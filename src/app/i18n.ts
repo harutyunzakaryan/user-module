@@ -15,7 +15,7 @@ i18n
             lookupFromPathIndex: 0,
         },
         backend: {
-            loadPath: '/locales/{{lng}}/translation.json',
+            loadPath: '/src/locales/{{lng}}/translation.json',
         },
         interpolation: {
             escapeValue: false,

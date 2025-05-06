@@ -22,7 +22,7 @@ const AppRoutes: React.FC = () => {
 
     return (
         <Routes>
-            <Route path="home" element={<HomePage />} />
+            <Route path="user" element={<HomePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="*" element={<Navigate to={`/${lang}/home`} />} />
         </Routes>
