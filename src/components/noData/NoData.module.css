@@ -1,0 +1,34 @@
+.emptyWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    border-radius: 8px;
+    color:rgba(115, 115, 115, 0.88);
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+}
+
+.emptyIcon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    margin-bottom: 24px;
+
+}
+
+.emptyText {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.emptyButton {
+    background: none;
+    border: 1px solid silver;
+    margin-top: 10px;
+    color: #737373;
+}

@@ -1,16 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { AuthProvider } from './context/AuthContext';
+import {AuthProvider} from './context/AuthContext';
+import {ThemeProvider} from "./context/ThemeContext";
 import App from './App';
-import './app/i18n';
+import './conf/i18n';
+import 'antd/dist/reset.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 root.render(
-    <React.StrictMode>
-            <AuthProvider>
-                <App />
-            </AuthProvider>
-    </React.StrictMode>
+        <AuthProvider>
+            <ThemeProvider>
+                <App/>
+            </ThemeProvider>
+        </AuthProvider>
 );
 
 
