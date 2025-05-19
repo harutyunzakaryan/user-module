@@ -1,8 +1,31 @@
-.title{
-    color: #737373;
-    font-size: 16px;
+.companyCell{
+    display: flex;
+    gap: 10px;
+}
+.companyIcon{
+    width: 40px;
+    height: 40px;
+}
+.company{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+    display: block;
+}
+.jobTitle{
+    font-size: 14px;
     font-style: normal;
     font-weight: 600;
-    line-height: 24px;
-    margin-bottom: 24px;
+    line-height: 22px;
+    display: block;
+}
+.viewMore{
+    margin-right: 10px;
+}
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
 }

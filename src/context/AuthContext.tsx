@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
+import {useClientApi} from "../api/clientApi";
 
 
 interface User {
@@ -29,13 +30,15 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         user: null,
     });
 
+    const {getUser} = useClientApi();
+
     useEffect(() => {
         const loadUser = async () => {
             try {
-
+                const user = await getUser();
                 setAuthData({
                     isAuthenticated: true,
-                    user: null,
+                    user: user,
                 });
             } catch (error) {
                 setAuthData({

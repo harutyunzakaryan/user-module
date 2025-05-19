@@ -1,8 +1,8 @@
-
 import React from 'react';
+
+import {Button, Typography} from '@hkarapetyan/react-component';
+import {useNavigate} from 'react-router-dom';
 import styles from './NoData.module.css';
-import { Button } from 'antd';
-import { useNavigate } from 'react-router-dom';
 
 interface NoDataProps {
     icon: string;
@@ -20,13 +20,13 @@ const NoData: React.FC<NoDataProps> = ({
                                            showButton = false,
                                        }) => {
     const navigate = useNavigate();
-
+    const {Text} = Typography;
     return (
         <div className={styles.emptyWrapper}>
-            <img className={styles.emptyIcon} src={icon} alt="No Data" />
-            <div className={styles.emptyText}>{message}</div>
+            <img className={styles.emptyIcon} src={icon} alt="No Data"/>
+            <Text className={styles.emptyText}>{message}</Text>
             {showButton && buttonText && (
-                <Button className={styles.emptyButton} onClick={onButtonClick || (() => navigate('/'))}>
+                <Button onClick={onButtonClick || (() => navigate('/'))}>
                     {buttonText}
                 </Button>
             )}

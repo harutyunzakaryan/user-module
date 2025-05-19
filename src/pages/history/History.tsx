@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Button, message, Popconfirm, Spin, Table} from 'antd';
+import {Button, message, Popconfirm, Spin, Table, Typography} from '@hkarapetyan/react-component';
 import type {ColumnsType} from 'antd/es/table';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
@@ -7,8 +7,11 @@ import {Images} from '../../assets/images';
 import NoData from '../../components/noData/NoData';
 import {useClientApi} from '../../api/clientApi';
 import {DeleteOutlined} from "@ant-design/icons";
-
+import {useThemeToken} from "../../hooks/useThemeToken";
+import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
+import Heading from "../../components/Heading";
 import styles from './History.module.css';
+
 
 interface HistoryRecord {
     key: string;
@@ -17,6 +20,7 @@ interface HistoryRecord {
     status: string;
     date: string;
     deadline: string;
+    slug: string;
 }
 
 const History: React.FC = () => {
@@ -26,8 +30,12 @@ const History: React.FC = () => {
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const navigate = useNavigate();
+    const token = useThemeToken();
+    const {getExternalUrl} = useLocalizedUrl();
+    const {Text} = Typography;
 
     useEffect(() => {
+
         const fetchData = async () => {
             setLoading(true);
             try {
@@ -39,6 +47,7 @@ const History: React.FC = () => {
                     status: item.status_title,
                     date: item.date,
                     deadline: item.deadline,
+                    slug: item.slug,
                 }));
                 setData(fetchedData);
                 setLoading(false);
@@ -74,40 +83,58 @@ const History: React.FC = () => {
             title: t('company'),
             dataIndex: 'company',
             key: 'company',
+                 render: (description:string) => (
+                <Text>{description}</Text>
+            ),
         },
         {
             title: t('jobTitle'),
             dataIndex: 'jobTitle',
             key: 'jobTitle',
+                 render: (description:string) => (
+                <Text>{description}</Text>
+            ),
         },
         {
             title: t('status'),
             dataIndex: 'status',
             key: 'status',
+                 render: (description:string) => (
+                <Text>{description}</Text>
+            ),
         },
         {
             title: t('date'),
             dataIndex: 'date',
             key: 'date',
+                 render: (description:string) => (
+                <Text>{description}</Text>
+            ),
         },
         {
             title: t('deadline'),
             dataIndex: 'deadline',
             key: 'deadline',
+                 render: (description:string) => (
+                <Text>{description}</Text>
+            ),
         },
         {
             title: '',
             key: 'delete',
             align: 'center',
             render: (_, record) => (
-                <Popconfirm
-                    title={<span dangerouslySetInnerHTML={{__html: t('confirmDelete')}}/>}
-                    onConfirm={() => handleDeleteRow(record.key)}
-                    okText={t('ok')}
-                    cancelText={t('cancel')}
-                >
-                    <DeleteOutlined className={styles.deleteBtn}/>
-                </Popconfirm>
+             <>
+                 <Button className="mr-10 mb-10"><a href={getExternalUrl(`job/${record.slug}`)}>View more</a></Button>
+                 <Popconfirm
+                     title={<span dangerouslySetInnerHTML={{__html: t('confirmDelete')}}/>}
+                     onConfirm={() => handleDeleteRow(record.key)}
+                     okText={t('ok')}
+                     cancelText={t('cancel')}
+                 >
+                     <DeleteOutlined className={styles.deleteBtn}/>
+                 </Popconfirm>
+             </>
             )
         }
     ];
@@ -128,8 +155,10 @@ const History: React.FC = () => {
     };
 
     return (
-        <div>
-            <h2 className={styles.title}>{t('applicationHistory')}</h2>
+        <div style={{background: token.colorBgBase}}>
+            <Heading>
+                {t('applicationHistory')}
+            </Heading>
 
             {loading ? (
                 <div className={styles.loadingContainer}>
@@ -153,7 +182,7 @@ const History: React.FC = () => {
                             cancelText={t('cancel')}
                             disabled={selectedRowKeys.length === 0}
                         >
-                            <Button disabled={selectedRowKeys.length === 0} className={styles.clearButton} >
+                            <Button disabled={selectedRowKeys.length === 0} className="mb-16" >
                                 <img src={Images.trashIcon} alt="Trash"/>
                                 {t('clear')}
                             </Button>

@@ -1,15 +1,18 @@
 import React, {useEffect}  from 'react';
 import {useTranslation} from "react-i18next";
-import styles from './Subscriptions.module.css';
-import { Row, Col } from 'antd';
+import {Row, Col, Typography} from '@hkarapetyan/react-component';
 import {Images} from "../../assets/images";
 import { useModal } from '../../context/ModalContext';
-import { Modal } from 'antd';
+import { Modal } from '@hkarapetyan/react-component';
 import { useClientApi } from '../../api/clientApi';
+import {useThemeToken} from "../../hooks/useThemeToken";
+import Heading from "../../components/Heading";
+import styles from './Subscriptions.module.css';
 const Subscriptions: React.FC = () => {
     const {t} = useTranslation();
     const { getFollows } = useClientApi();
-
+    const token = useThemeToken();
+    const {Text} = Typography;
     useEffect(() => {
         getFollows()
             .then((clients) => {
@@ -28,10 +31,9 @@ const Subscriptions: React.FC = () => {
     );
     const { showModal, hideModal  } = useModal();
     return (
-        <div>
-            <h2 className={styles.title}>{t('subscriptions')}</h2>
-
-            <div className={styles.subsciptionHeading}>{t('subsciptionHeading')}</div>
+        <div style={{background: token.colorBgBase}}>
+            <Heading>{t('subscriptions')}</Heading>
+            <Text className={styles.subsciptionHeading}>{t('subsciptionHeading')}</Text>
 
             <Row
                 justify="center"
@@ -39,21 +41,21 @@ const Subscriptions: React.FC = () => {
                 className={styles.subscriptionBlock}
             >
                 <Col xs={24} sm={12} md={6}>
-                    <div className={styles.subscriptionItem} onClick={() => showModal(<MyModal />)}>
+                    <div style={{background: token.colorBgBase}} className={styles.subscriptionItem} onClick={() => showModal(<MyModal />)}>
                         <img src={Images.subCategories} alt="Categories" />
-                        <div className={styles.itemDesc}>Categories</div>
+                        <Text className={styles.itemDesc}>Categories</Text>
                     </div>
                 </Col>
                 <Col xs={24} sm={12} md={6}>
-                    <div className={styles.subscriptionItem}>
+                    <div style={{background: token.colorBgBase}} className={styles.subscriptionItem}>
                         <img src={Images.subCompanies} alt="Companies" />
-                        <div className={styles.itemDesc}>Companies</div>
+                        <Text className={styles.itemDesc}>Companies</Text>
                     </div>
                 </Col>
                 <Col xs={24} sm={12} md={6}>
-                    <div className={styles.subscriptionItem}>
+                    <div  className={styles.subscriptionItem}>
                         <img src={Images.subSkills} alt="Skills" />
-                        <div className={styles.itemDesc}>Skills</div>
+                        <Text className={styles.itemDesc}>Skills</Text>
                     </div>
                 </Col>
             </Row>

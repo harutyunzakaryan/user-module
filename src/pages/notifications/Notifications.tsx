@@ -1,43 +1,48 @@
 import React, { useState } from 'react';
-import { Table, Button, Popconfirm, message } from 'antd';
+import {Table, Button, Popconfirm, message, Typography} from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { DeleteOutlined } from '@ant-design/icons';
 import NoData from "../../components/noData/NoData";
 import { Images } from '../../assets/images';
+import {useThemeToken} from "../../hooks/useThemeToken";
+import Heading from "../../components/Heading";
 
 import styles from './Notifications.module.css';
 
 interface NotificationRecord {
     key: string;
     company: string;
-    description: string;
+    jobTitle: string;
     received: string;
+    description: string;
 }
 
 const Notifications: React.FC = () => {
     const { t } = useTranslation();
-    const navigate = useNavigate();
-
+    const token = useThemeToken();
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+    const {Text} = Typography;
     const [data, setData] = useState<NotificationRecord[]>([
         {
             key: '1',
             company: 'Yeremyan Project',
-            description: 'Graphic Designer',
+            jobTitle: 'Graphic Designer',
+            description:'Description',
             received: '2025-05-12',
         },
         {
             key: '2',
             company: 'Yeremyan Project',
-            description: 'Graphic Designer',
+            jobTitle: 'Graphic Designer',
+            description:'Description',
             received: '2025-05-12',
         },
         {
             key: '3',
             company: 'Yeremyan Project',
-            description: 'Graphic Designer',
+            jobTitle: 'Graphic Designer',
+            description:'Description',
             received: '2025-05-12',
         },
     ]);
@@ -52,16 +57,31 @@ const Notifications: React.FC = () => {
             title: t('Company'),
             dataIndex: 'company',
             key: 'company',
+            render: (text: string, record) => (
+                <div className={styles.companyCell}>
+                    <img src={Images.udemy} alt="company" className={styles.companyIcon} />
+                    <div>
+                        <Text className={styles.jobTitle}>{record.jobTitle}</Text>
+                        <Text className={styles.company}>{record.company}</Text>
+                    </div>
+                </div>
+            ),
         },
         {
             title: t('Description'),
             dataIndex: 'description',
             key: 'description',
+            render: (description:string) => (
+                <Text>{description}</Text>
+            ),
         },
         {
             title: t('Received'),
             dataIndex: 'received',
             key: 'received',
+            render: (received:string) => (
+                <Text>{received}</Text>
+            ),
         },
         {
             title: '',
@@ -74,7 +94,7 @@ const Notifications: React.FC = () => {
                     okText={t('ok')}
                     cancelText={t('cancel')}
                 >
-                    <DeleteOutlined className={styles.deleteBtn} />
+                    <DeleteOutlined className="cursor-pointer fz-16" />
                 </Popconfirm>
             ),
         },
@@ -89,14 +109,13 @@ const Notifications: React.FC = () => {
 
     const components = {
         header: {
-            row: (props: any) => <tr {...props} className={styles.tableTitle} />,
+            row: (props: any) => <tr {...props}  />,
         },
     };
 
     return (
-        <div>
-            <h2 className={styles.title}>{t('notifications')}</h2>
-
+        <div style={{background: token.colorBgBase}}>
+            <Heading>{t('notifications')}</Heading>
             {data.length === 0 ? (
                 <NoData
                     icon={Images.notificationOutlined}
@@ -105,7 +124,7 @@ const Notifications: React.FC = () => {
             ) : (
                 <>
                     <div className={styles.clearWrapper}>
-                        <Button className={styles.clearButton} onClick={() => setData([])}>
+                        <Button className="mb-16" onClick={() => setData([])}>
                             <img src={Images.trashIcon} alt="Trash" />
                             {t('clear')}
                         </Button>

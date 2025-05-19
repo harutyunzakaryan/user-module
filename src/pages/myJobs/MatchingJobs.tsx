@@ -1,9 +1,126 @@
-import React from 'react';
-import {useTranslation} from "react-i18next";
+import React, {useEffect, useState} from 'react';
+import {Button, Spin, Table, Typography} from '@hkarapetyan/react-component';
+import type {ColumnsType} from 'antd/es/table';
+import {useTranslation} from 'react-i18next';
+import {Images} from "../../assets/images";
+import NoData from "../../components/noData/NoData";
+import {useClientApi} from "../../api/clientApi";
+import {useThemeToken} from "../../hooks/useThemeToken";
+import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
+import Heading from "../../components/Heading";
+import styles from './Job.module.css';
+
+interface Record {
+    id: string;
+    company: string;
+    jobTitle: string;
+    deadline: string;
+    feature_image: string;
+    slug: string;
+}
 
 const MatchingJobs: React.FC = () => {
-    const { t } = useTranslation();
-    return <h2>{t('matchingJobs')}</h2>
+    const {t} = useTranslation();
+    const [loading, setLoading] = useState<boolean>(false);
+    const [data, setData] = useState<Record[]>([]);
+    const {getMatchingJob} = useClientApi();
+    const {getExternalUrl} = useLocalizedUrl();
+    const token = useThemeToken();
+    const {Text} = Typography;
+    useEffect(() => {
+
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const response = await getMatchingJob();
+                const fetchedData: Record[] = response.map((item: any) => ({
+                    id: item.id.toString(),
+                    company: item.company_title,
+                    jobTitle: item.job_title,
+                    slug: item.slug,
+                    deadline: item.deadline,
+                    feature_image: item.company_image,
+                }));
+                setData(fetchedData);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        };
+        fetchData();
+    }, []);
+
+
+    const columns: ColumnsType<Record> = [
+        {
+            title: t('Company'),
+            dataIndex: 'company',
+            key: 'company',
+            render: (text: string, record: Record) => (
+                <div className={styles.companyCell}>
+                    <img src={record.feature_image} alt="company" className={styles.companyIcon}/>
+                    <div>
+                        <Text className={styles.jobTitle}>{record.jobTitle}</Text>
+                        <Text className={styles.company}>{text}</Text>
+                    </div>
+                </div>
+            ),
+        },
+        {
+            title: t('Deadline'),
+            dataIndex: 'deadline',
+            key: 'deadline',
+            render: (deadline: string) => (
+                <div className={styles.companyCell}>
+                    <img src={Images.calendarOutlined} alt="calendar"/>
+                    <Text>{deadline}</Text>
+                </div>
+            ),
+        },
+        {
+            title: '',
+            dataIndex: 'action',
+            key: 'action',
+        },
+        {
+            title: '',
+            key: 'delete',
+            align: 'center',
+            render: (_, record) => (
+                <Button className={styles.viewMore}><a href={getExternalUrl(`job/${record.slug}`)}>{t('viewMore')}</a></Button>
+            ),
+        }
+    ];
+
+
+    return (
+        <div style={{background: token.colorBgBase}}>
+            <Heading>{t('matchingJobs')}</Heading>
+
+            {loading ? (
+                <div className={styles.loadingContainer}>
+                    <Spin size="large" tip={'Loading'}/>
+                </div>
+
+            ) : data.length === 0 ? (
+                <NoData
+                    icon={Images.historyOutlined}
+                    message={t('noDataMatchingJobs')}
+                />
+            ) : (
+                <Table
+                    columns={columns}
+                    dataSource={data}
+                    pagination={{
+                        pageSize: 20,
+                        showSizeChanger: true,
+                        pageSizeOptions: ['50', '100'],
+                    }}
+                    showHeader={false}
+                />
+            )}
+        </div>
+    );
 };
 
 export default MatchingJobs;

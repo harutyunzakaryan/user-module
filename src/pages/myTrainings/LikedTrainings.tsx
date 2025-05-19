@@ -1,78 +1,121 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from '../myTrainings/Trainings.module.css';
-import bookOutlined from '../../assets/bookOutlined.svg';
-import calendarOutlined from '../../assets/calendarOutlined.svg';
-import environmentOutlined from '../../assets/environmentOutlined.svg';
-import udemy from '../../assets/udemy.png';
-import { Row, Col, Typography, Button, Space } from 'antd';
-import likeOutlined from '../../assets/likeOutlined.svg';
+
+import {Row, Col, Typography, Button, Space, Spin, Popconfirm, message} from '@hkarapetyan/react-component';
+
 import {useNavigate} from "react-router-dom";
 import NoData from "../../components/noData/NoData";
+import {useClientApi} from '../../api/clientApi';
+import {Images} from "../../assets/images";
+import HtmlView from "../../components/htmlView";
+import {useThemeToken} from "../../hooks/useThemeToken";
+import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
+import Heading from "../../components/Heading";
 
-const { Title, Text, Paragraph } = Typography;
+import styles from '../myTrainings/Trainings.module.css';
+interface Record {
+    id: string;
+    company: string;
+    jobTitle: string;
+    shortDescription: string;
+    fullDescription: string;
+    status: string;
+    date: string;
+    date_on_request: boolean;
+    is_free: boolean;
+    deadline: string;
+    feature_image: string;
+    city: string;
+    slug: string;
+    training_type_id: number;
+    fee:string;
+    currencyInfoName:string
+}
 
 const LikedTrainings: React.FC = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
-//    const trainings = [];
+    const [loading, setLoading] = useState<boolean>(false);
+    const [data, setData] = useState<Record[]>([]);
+    const {getLikedTrainings} = useClientApi();
+    const { Title, Text, Paragraph } = Typography;
+    const token = useThemeToken();
+    const {getExternalUrl} = useLocalizedUrl();
+    const {removeLikedTrainings} = useClientApi();
+    const handleDeleteRow = async (key: string) => {
+        try {
+            setData(prev => prev.filter(item => item.id !== key));
+            await removeLikedTrainings(Number(key));
+            message.success(t('deletedSuccessfully'));
+        } catch (error) {
+            console.error('Failed to delete:', error);
+            message.error(t('deleteFailed'));
+        }
+    };
 
-    const trainings = [
-        {
-            id: 1,
-            image: udemy,
-            title: 'Learn Blender 3D Modeling for Unity Video Game Development',
-            shortDescription: 'Udemy',
-            fullDescription:
-                "This course was designed for Unity developers who want to extend their capabilities to include 3D modeling in Blender. Whether you're interested in designing unique 3D props for your games, building awesome levels, or tweaking your existing Unity Assets, this course can...",
-            icons: [
-                { icon: bookOutlined, label: 'eLearning' },
-                { icon: calendarOutlined, label: 'onRequest' },
-                { icon: environmentOutlined, label: 'online' },
-            ],
-        },
-        {
-            id: 2,
-            image: udemy,
-            title: 'Learn Blender 3D Modeling for Unity Video Game Development',
-            shortDescription: 'Udemy',
-            fullDescription:
-                "This course was designed for Unity developers who want to extend their capabilities to include 3D modeling in Blender. Whether you're interested in designing unique 3D props for your games, building awesome levels, or tweaking your existing Unity Assets, this course can...",
-            icons: [
-                { icon: bookOutlined, label: 'eLearning' },
-                { icon: calendarOutlined, label: 'onRequest' },
-                { icon: environmentOutlined, label: 'online' },
-            ],
-        },
-    ];
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const response = await getLikedTrainings();
+                const fetchedData: Record[] = response['trainings'].map((item: any) => ({
+                    id: item.id.toString(),
+                    company: item.dataInfo.title,
+                    jobTitle: item.dataInfo.title,
+                    shortDescription: item.companyInfo.title,
+                    fullDescription: item.dataInfo.description,
+                    status: item.status_title,
+                    date: item.date,
+                    deadline: item.deadline,
+                    feature_image: item.feature_image,
+                    city: item?.city?.name,
+                    slug: item?.dataInfo?.slug,
+                    date_on_request: item?.date_on_request,
+                    training_type_id: item.training_type_id,
+                    is_free: item.is_free,
+                    fee: item?.fee,
+                    currencyInfoName: item?.currencyInfo?.name,
+                }));
+                setData(fetchedData);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error fetching applicants:', error);
+            }
+        };
 
+        fetchData();
+    }, []);
     return (
-        <div>
-            <h2 className={styles.title}>{t('likedTrainings')}</h2>
+        <div style={{background: token.colorBgBase}}>
+            <Heading>{t('likedTrainings')}</Heading>
 
-            {trainings.length === 0 ? (
+            {loading ? (
+                <div className={styles.loadingContainer}>
+                    <Spin size="large" tip={'Loading'}/>
+                </div>
+            ) : data.length === 0 ? (
                 <NoData
-                    icon={likeOutlined}
+                    icon={Images.likeOutlined}
                     message={t('noDataLikedTrainings')}
                     buttonText={t('goToTrainings')}
                     onButtonClick={() => navigate('/jobs')}
                     showButton
                 />
             ) : (
-                trainings.map((training) => (
+                data.map((training) => (
                     <div key={training.id} style={{ padding: 16 }}>
                         <Row gutter={16} align="top">
                             <Col>
                                 <img
                                     className={styles.img}
-                                    src={training.image}
-                                    alt={training.title}
+                                    src={training.feature_image}
+                                    alt={'training.title'}
                                     style={{ width: 50, height: 50, borderRadius: 4 }}
                                 />
                             </Col>
                             <Col flex="auto">
                                 <Title className={styles.itemTitle} level={5}>
-                                    {training.title}
+                                    {training.company}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
                                     {training.shortDescription}
@@ -82,24 +125,35 @@ const LikedTrainings: React.FC = () => {
 
                         <Row style={{ marginTop: 16 }}>
                             <Col span={24}>
-                                <Paragraph className={styles.fullDescription}>{training.fullDescription}</Paragraph>
+                            <Paragraph className={styles.fullDescription}>     <HtmlView customStyle={{color: token.colorText}} html={training.fullDescription} /></Paragraph>
                             </Col>
                         </Row>
 
-                        <Row justify="space-between" align="middle" style={{ marginTop: 10 }}>
+                        <Row justify="space-between" align="middle" className="mt-10">
                             <Col>
                                 <Space>
-                                    {training.icons.map((item, index) => (
-                                        <React.Fragment key={index}>
-                                            <img src={item.icon} alt={item.label} />
-                                            <span className={styles.tabs}>{t(item.label)}</span>
-                                        </React.Fragment>
-                                    ))}
+                                    <img src={Images.bookOutlined} alt={'Book'} />
+                                    <span className={styles.tabs}>{t(`trainingType${training.training_type_id}`)}</span>
+                                    <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    <span className={styles.tabs}>{training.date_on_request ? t('onRequest') : training.date}</span>
+                                    {
+                                        training.is_free
+                                            ? t('price') + ': '+ t ('free')
+                                            : training.fee + ' ' + training.currencyInfoName
+                                    }
                                 </Space>
                             </Col>
                             <Col>
-                                <Button className={styles.deleteButton}>{t('delete')}</Button>
-                                <Button>{t('viewMore')}</Button>
+
+                                <Popconfirm
+                                    title={<span dangerouslySetInnerHTML={{__html: t('confirmDelete')}}/>}
+                                    onConfirm={() => handleDeleteRow(training.id)}
+                                    okText={t('ok')}
+                                    cancelText={t('cancel')}
+                                >
+                                    <Button className={styles.deleteButton}>{t('delete')}</Button>
+                                </Popconfirm>
+                                <Button><a href={getExternalUrl(`trainings/${training.slug}`)}>View more</a></Button>
                             </Col>
                         </Row>
                     </div>

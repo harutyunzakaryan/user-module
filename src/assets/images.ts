@@ -37,9 +37,19 @@ import google from './google.svg';
 import subCategories from './subCategories.png';
 import subCompanies from './subCompanies.png';
 import subSkills from './subSkills.png';
+import logoDark from './logoDark.svg';
+import googleDark from './googleDark.png';
+import appleDark from './appleDark.png';
+import callCallingDark from './callCallingDark.svg';
+import smsDark from './smsDark.svg';
+import locationDark from './locationDark.svg';
+import callDark from './callDark.svg';
 
 export const Images = {
     logo,
+    logoDark,
+    googleDark,
+    appleDark,
     logoSmall,
     headerUser,
     moonIcon,
@@ -77,5 +87,9 @@ export const Images = {
     google,
     subCategories,
     subSkills,
-    subCompanies
+    subCompanies,
+    callCallingDark,
+    smsDark,
+    locationDark,
+    callDark
 };

@@ -1,46 +1,40 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {useTranslation} from 'react-i18next';
-import {useTheme} from '../../context/ThemeContext';
 import {
     Grid,
     Row,
-    Col,
-    ConfigProvider,
-    theme as antdTheme
-} from 'antd';
+    Col, theme
+} from '@hkarapetyan/react-component';
 
-
-import styles from './Layout.module.css';
 import Footer from "./Footer";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
+import {useThemeMode} from "../../context/ThemeContext";
+import Container from "../Container";
 
+import styles from './Layout.module.css';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
 
     const {useBreakpoint} = Grid;
     const screens = useBreakpoint();
-    const {isDarkMode} = useTheme();
     const {i18n} = useTranslation();
-
-    useEffect(() => {
-        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-    }, [isDarkMode]);
-
-
+    const {token} = theme.useToken();
+    const {isDark} = useThemeMode();
     return (
-        <ConfigProvider
-            theme={{
-                algorithm: isDarkMode ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
-            }}
+        <div className={`${styles.layoutWrapper} ${isDark() ? 'dark' : ''}`}
+             style={{
+                 backgroundColor: token.colorBgBase,
+                 color: token.colorText,
+             }}
         >
-            <div className={`${styles.layoutWrapper} ${isDarkMode ? styles.darkMode : ''}`}>
-                <Header/>
-                <main className={styles.customContainer}>
+            <Header/>
+            <main>
+                <Container>
                     <Row gutter={24}>
                         {screens.lg && (
-                            <Col span={5}>
-                                <Sidebar isDarkMode={isDarkMode} theme={'light'} language={i18n.language}/>
+                            <Col span={5} style={{background: token.colorBgBase}}>
+                                <Sidebar language={i18n.language}/>
                             </Col>
                         )}
                         <Col span={screens.lg ? 19 : 24}>
@@ -49,10 +43,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
                             </section>
                         </Col>
                     </Row>
-                </main>
+                </Container>
+            </main>
+            <Container>
                 <Footer language={i18n.language}/>
-            </div>
-        </ConfigProvider>
+            </Container>
+        </div>
     );
 };
 

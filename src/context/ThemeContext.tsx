@@ -1,36 +1,44 @@
-
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-interface ThemeContextType {
-    isDarkMode: boolean;
-    toggleDarkMode: () => void;
-}
+type ThemeMode = 'light' | 'dark';
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const LOCAL_STORAGE_KEY = 'theme-mode';
+
+const ThemeContext = createContext<{
+    algorithm: ThemeMode;
+    setAlgorithm: (mode: ThemeMode) => void;
+    isDark: () => boolean;
+}>({
+    algorithm: 'light',
+    setAlgorithm: () => {},
+    isDark: () => false,
+});
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [isDarkMode, setIsDarkMode] = useState(false);
+    const [algorithm, setAlgorithmState] = useState<ThemeMode>(() => {
+        const storedMode = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return (storedMode === 'dark' || storedMode === 'light') ? storedMode : 'light';
+    });
 
     useEffect(() => {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'dark') setIsDarkMode(true);
-    }, []);
+        localStorage.setItem(LOCAL_STORAGE_KEY, algorithm);
+    }, [algorithm]);
 
-    useEffect(() => {
-        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-    }, [isDarkMode]);
-
-    const toggleDarkMode = () => setIsDarkMode(prev => !prev);
+    const setAlgorithm = (mode: ThemeMode) => {
+        setAlgorithmState(mode);
+    };
 
     return (
-        <ThemeContext.Provider value={{ isDarkMode, toggleDarkMode }}>
+        <ThemeContext.Provider
+            value={{
+                algorithm,
+                setAlgorithm,
+                isDark: () => algorithm === 'dark',
+            }}
+        >
             {children}
         </ThemeContext.Provider>
     );
 };
 
-export const useTheme = () => {
-    const context = useContext(ThemeContext);
-    if (!context) throw new Error('useTheme must be used within ThemeProvider');
-    return context;
-};
+export const useThemeMode = () => useContext(ThemeContext);

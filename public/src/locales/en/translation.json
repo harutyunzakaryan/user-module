@@ -69,5 +69,11 @@
   "noDataLikedTrainings": "You don't have training likes",
   "noDataMatchingTrainings": "You don't have any matching trainings, because you have either not selected skills yet, or there are no matching trainings based on your skills",
   "delete": "Delete",
-  "subsciptionHeading": "You haven't added any subscription yet. You can create customized subscriptions, get notified when a new job matching your criteria is available and never miss another opportunity again"
+  "subsciptionHeading": "You haven't added any subscription yet. You can create customized subscriptions, get notified when a new job matching your criteria is available and never miss another opportunity again",
+  "noDataInvitations": "You don't have invitations yet",
+ "noDataMatchingJobs": "You don't have any matching jobs, because you have either not created subscriptions yet, or there are no matching jobs based on your subscriptions",
+  "trainingType1": "Training",
+  "trainingType5": "E-learning",
+  "free" : "Free",
+  "price": "Price"
 }

@@ -1,18 +1,15 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import {AuthProvider} from './context/AuthContext';
-import {ThemeProvider} from "./context/ThemeContext";
 import App from './App';
 import './conf/i18n';
 import 'antd/dist/reset.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 root.render(
-        <AuthProvider>
-            <ThemeProvider>
-                <App/>
-            </ThemeProvider>
-        </AuthProvider>
+    <AuthProvider>
+        <App/>
+    </AuthProvider>
 );
 
 
