@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {Table, Button, Popconfirm, message, Typography} from '@hkarapetyan/react-component';
+import {Table, Button, Popconfirm, message, Typography, Grid} from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -7,6 +7,7 @@ import NoData from "../../components/noData/NoData";
 import { Images } from '../../assets/images';
 import {useThemeToken} from "../../hooks/useThemeToken";
 import Heading from "../../components/Heading";
+const { useBreakpoint } = Grid;
 
 import styles from './Notifications.module.css';
 
@@ -23,6 +24,8 @@ const Notifications: React.FC = () => {
     const token = useThemeToken();
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const {Text} = Typography;
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
     const [data, setData] = useState<NotificationRecord[]>([
         {
             key: '1',
@@ -136,6 +139,7 @@ const Notifications: React.FC = () => {
                         dataSource={data}
                         pagination={false}
                         components={components}
+                        scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />
                 </>
             )}

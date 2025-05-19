@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {Popconfirm, Table} from '@hkarapetyan/react-component';
+import {Grid, Popconfirm, Table} from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import {Images} from "../../assets/images";
@@ -7,6 +7,7 @@ import NoData from "../../components/noData/NoData";
 import {DeleteOutlined} from "@ant-design/icons";
 import {useThemeToken} from "../../hooks/useThemeToken";
 import Heading from "../../components/Heading";
+const { useBreakpoint } = Grid;
 import styles from './Job.module.css';
 
 interface JobRecord {
@@ -19,6 +20,8 @@ interface JobRecord {
 const JobInvitations: React.FC = () => {
     const { t } = useTranslation();
     const token = useThemeToken();
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
     const columns: ColumnsType<JobRecord> = [
         {
             title: t('Company'),
@@ -104,6 +107,7 @@ const JobInvitations: React.FC = () => {
                     dataSource={data}
                     pagination={false}
                     showHeader={false}
+                    scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                 />
             )}
         </div>

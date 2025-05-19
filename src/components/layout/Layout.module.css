@@ -260,6 +260,10 @@ main {
     .preHeader {
         padding: 20px;
     }
+
+    .headerMobile{
+        justify-content: space-between;
+    }
 }
 
 @media (min-width: 768px) {

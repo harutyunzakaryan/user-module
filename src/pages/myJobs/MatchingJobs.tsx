@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Button, Spin, Table, Typography} from '@hkarapetyan/react-component';
+import {Button, Grid, Spin, Table, Typography} from '@hkarapetyan/react-component';
 import type {ColumnsType} from 'antd/es/table';
 import {useTranslation} from 'react-i18next';
 import {Images} from "../../assets/images";
@@ -8,6 +8,7 @@ import {useClientApi} from "../../api/clientApi";
 import {useThemeToken} from "../../hooks/useThemeToken";
 import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
 import Heading from "../../components/Heading";
+const { useBreakpoint } = Grid;
 import styles from './Job.module.css';
 
 interface Record {
@@ -27,6 +28,8 @@ const MatchingJobs: React.FC = () => {
     const {getExternalUrl} = useLocalizedUrl();
     const token = useThemeToken();
     const {Text} = Typography;
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
     useEffect(() => {
 
         const fetchData = async () => {
@@ -117,6 +120,7 @@ const MatchingJobs: React.FC = () => {
                         pageSizeOptions: ['50', '100'],
                     }}
                     showHeader={false}
+                    scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                 />
             )}
         </div>

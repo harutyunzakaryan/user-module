@@ -103,14 +103,13 @@ const LikedTrainings: React.FC = () => {
                 />
             ) : (
                 data.map((training) => (
-                    <div key={training.id} style={{ padding: 16 }}>
+                    <div key={training.id} className="p-16">
                         <Row gutter={16} align="top">
                             <Col>
                                 <img
                                     className={styles.img}
                                     src={training.feature_image}
                                     alt={'training.title'}
-                                    style={{ width: 50, height: 50, borderRadius: 4 }}
                                 />
                             </Col>
                             <Col flex="auto">
@@ -123,7 +122,7 @@ const LikedTrainings: React.FC = () => {
                             </Col>
                         </Row>
 
-                        <Row style={{ marginTop: 16 }}>
+                        <Row className="mt-16">
                             <Col span={24}>
                             <Paragraph className={styles.fullDescription}>     <HtmlView customStyle={{color: token.colorText}} html={training.fullDescription} /></Paragraph>
                             </Col>

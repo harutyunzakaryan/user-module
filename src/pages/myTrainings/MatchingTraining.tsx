@@ -93,14 +93,13 @@ const MatchingTraining: React.FC = () => {
                 />
             ) : (
                 data.map((training) => (
-                    <div key={training.id} style={{ padding: 16 }}>
+                    <div key={training.id} className="p-16">
                         <Row gutter={16} align="top">
                             <Col>
                                 <img
                                     className={styles.img}
                                     src={training.feature_image}
                                     alt={'training.title'}
-                                    style={{ width: 50, height: 50, borderRadius: 4 }}
                                 />
                             </Col>
                             <Col flex="auto">
@@ -113,13 +112,13 @@ const MatchingTraining: React.FC = () => {
                             </Col>
                         </Row>
 
-                        <Row style={{ marginTop: 16 }}>
+                        <Row className="mt-16">
                             <Col span={24}>
                                 <Paragraph className={styles.fullDescription}>     <HtmlView customStyle={{color: token.colorText}} html={training.fullDescription} /></Paragraph>
                             </Col>
                         </Row>
 
-                        <Row justify="space-between" align="middle" style={{ marginTop: 10 }}>
+                        <Row justify="space-between" align="middle" className="mt-10">
                             <Col>
                                 <Space>
                                     <img src={Images.bookOutlined} alt={'Book'} />

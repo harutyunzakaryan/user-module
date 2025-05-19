@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Button, message, Popconfirm, Spin, Table, Typography} from '@hkarapetyan/react-component';
+import {Button, message, Popconfirm, Spin, Table, Typography, Grid} from '@hkarapetyan/react-component';
 import type {ColumnsType} from 'antd/es/table';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
@@ -10,6 +10,7 @@ import {DeleteOutlined} from "@ant-design/icons";
 import {useThemeToken} from "../../hooks/useThemeToken";
 import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
 import Heading from "../../components/Heading";
+const { useBreakpoint } = Grid;
 import styles from './History.module.css';
 
 
@@ -33,7 +34,8 @@ const History: React.FC = () => {
     const token = useThemeToken();
     const {getExternalUrl} = useLocalizedUrl();
     const {Text} = Typography;
-
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
     useEffect(() => {
 
         const fetchData = async () => {
@@ -194,6 +196,7 @@ const History: React.FC = () => {
                         columns={columns}
                         dataSource={data}
                         components={components}
+                        scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                         pagination={{
                             pageSize: 20,
                             showSizeChanger: true,

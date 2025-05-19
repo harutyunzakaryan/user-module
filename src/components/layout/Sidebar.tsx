@@ -19,7 +19,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
     return (
         <aside className={styles.sidebar}>
             <div>
-                <Menu mode="vertical" style={{borderRight: 0}}>
+                <Menu mode="vertical" className="br-0">
                     <Menu.Item key="cv" icon={<img src={Images.myCv} alt="CV"/>} className={styles.sidebarItem}>
                         <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
                     </Menu.Item>

@@ -54,16 +54,61 @@ const Header: React.FC = () => {
                     <Text>{t('companies')}</Text>
                 </a>
             </Menu.Item>
-            <Menu.Item key="4">
-                <Link to={getInternalUrl(`settings`)}>
-                    <Text>{t('profile')}</Text>
-                </Link>
+        </Menu>
+    );
+
+    const mobileLeftMenuLinks = (
+        <Menu mode="vertical">
+            <Menu.Item key="cv">
+                <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
             </Menu.Item>
-            <Menu.Item key="5">
-                <Text>{t('logout')}</Text>
+            <Menu.Item key="history">
+                <Link to={getInternalUrl('history')}>{t('applicationHistory')}</Link>
+            </Menu.Item>
+            <Menu.Item key="letters">
+                <Link to={getInternalUrl('letters')}>{t('myCoverLetters')}</Link>
+            </Menu.Item>
+            <Menu.SubMenu
+                key="jobs"
+                title={t('myJobs')}
+            >
+                <Menu.Item key="job_invitations">
+                    <Link to={getInternalUrl('job-invitations')}>{t('jobInvitations')}</Link>
+                </Menu.Item>
+                <Menu.Item key="matching_jobs">
+                    <Link to={getInternalUrl('matching-jobs')}>{t('matchingJobs')}</Link>
+                </Menu.Item>
+                <Menu.Item key="saved_jobs">
+                    <Link to={getInternalUrl('saved-jobs')}>{t('savedJobs')}</Link>
+                </Menu.Item>
+                <Menu.Item key="liked_jobs">
+                    <Link to={getInternalUrl('liked-jobs')}>{t('likedJobs')}</Link>
+                </Menu.Item>
+            </Menu.SubMenu>
+            <Menu.SubMenu
+                key="trainings"
+                title={t('myTrainings')}
+            >
+                <Menu.Item key="matching_trainings">
+                    <Link to={getInternalUrl('matching-trainings')}>{t('matchingTrainings')}</Link>
+                </Menu.Item>
+                <Menu.Item key="liked_trainings">
+                    <Link to={getInternalUrl('liked-trainings')}>{t('likedTrainings')}</Link>
+                </Menu.Item>
+            </Menu.SubMenu>
+            <Menu.Item key="subscriptions">
+                <Link to={getInternalUrl('subscriptions')}>{t('subscriptions')}</Link>
+            </Menu.Item>
+            <Menu.Item key="notifications">
+                <Link to={getInternalUrl('notifications')}>{t('notifications')}</Link>
+            </Menu.Item>
+            <Menu.Item key="settings">
+                <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
             </Menu.Item>
         </Menu>
     );
+
+
 
     return (
         <>
@@ -108,10 +153,13 @@ const Header: React.FC = () => {
                 color: token.colorText,
                 borderColor: token.colorBorder
             }}>
-                <Container className="d-flex">
-                <img src={isDark() ? Images.logoDark : Images.logo} alt="Logo" className={styles.logo}/>
+                <Container  className={`${styles.headerMobile} d-flex`}>
+
 
                 {screens.lg ? (
+                       <>
+                           <img src={isDark() ? Images.logoDark : Images.logo} alt="Logo" className={styles.logo}/>
+
                     <Menu
                         mode="horizontal"
                         className={`${styles.horizontalMenu}`}
@@ -160,17 +208,19 @@ const Header: React.FC = () => {
                             </Menu.Item>
                         </Menu.SubMenu>
                     </Menu>
+                       </>
                 ) : (
                     <>
-                        <Button type="text" icon={<UserOutlined />} onClick={() => setLeftDrawerVisible(true)}/>
-                        <Button type="text" icon={<MenuOutlined />} onClick={() => setDrawerVisible(true)}/>
+                        <Button type="text" icon={<UserOutlined className="fs-24" />} onClick={() => setLeftDrawerVisible(true)}/>
+                        <img src={isDark() ? Images.logoDark : Images.logo} alt="Logo" className={styles.logo}/>
+                        <Button type="text" icon={<MenuOutlined className="fs-24" />} onClick={() => setDrawerVisible(true)}/>
                         <Drawer
                             title={<Text>{t('menu')}</Text>}
                             placement="right"
                             onClose={() => setDrawerVisible(false)}
                             open={drawerVisible}
                         >
-                            <div style={{paddingTop: '1rem'}}>
+                            <div>
                                 {mobileMenuLinks}
                             </div>
                         </Drawer>
@@ -190,6 +240,9 @@ const Header: React.FC = () => {
                                     <Text>{t('logout')}</Text>
                                 </Menu.Item>
                             </Menu>
+                            <div>
+                                {mobileLeftMenuLinks}
+                            </div>
                         </Drawer>
                     </>
                 )}
