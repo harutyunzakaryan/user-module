@@ -11,6 +11,7 @@ import {useThemeToken} from "../../hooks/useThemeToken";
 import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
 import Heading from "../../components/Heading";
 const { useBreakpoint } = Grid;
+import {useFormattedDate} from "../../hooks/useFormattedDate";
 import styles from './History.module.css';
 
 
@@ -36,6 +37,8 @@ const History: React.FC = () => {
     const {Text} = Typography;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
+    const formatDate = useFormattedDate();
+
     useEffect(() => {
 
         const fetchData = async () => {
@@ -85,40 +88,40 @@ const History: React.FC = () => {
             title: t('company'),
             dataIndex: 'company',
             key: 'company',
-                 render: (description:string) => (
-                <Text>{description}</Text>
+                 render: (company:string) => (
+                <Text>{company}</Text>
             ),
         },
         {
             title: t('jobTitle'),
             dataIndex: 'jobTitle',
             key: 'jobTitle',
-                 render: (description:string) => (
-                <Text>{description}</Text>
+                 render: (jobTitle:string) => (
+                <Text>{jobTitle}</Text>
             ),
         },
         {
             title: t('status'),
             dataIndex: 'status',
             key: 'status',
-                 render: (description:string) => (
-                <Text>{description}</Text>
+                 render: (status:string) => (
+                <Text>{status}</Text>
             ),
         },
         {
             title: t('date'),
             dataIndex: 'date',
             key: 'date',
-                 render: (description:string) => (
-                <Text>{description}</Text>
+                 render: (date:string) => (
+                <Text>{formatDate(date)}</Text>
             ),
         },
         {
             title: t('deadline'),
             dataIndex: 'deadline',
             key: 'deadline',
-                 render: (description:string) => (
-                <Text>{description}</Text>
+                 render: (deadline:string) => (
+                <Text>{formatDate(deadline)}</Text>
             ),
         },
         {

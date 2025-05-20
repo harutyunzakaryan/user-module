@@ -8,6 +8,7 @@ import {DeleteOutlined} from "@ant-design/icons";
 import {useThemeToken} from "../../hooks/useThemeToken";
 import Heading from "../../components/Heading";
 const { useBreakpoint } = Grid;
+import {useFormattedDate} from "../../hooks/useFormattedDate";
 import styles from './Job.module.css';
 
 interface JobRecord {
@@ -22,6 +23,7 @@ const JobInvitations: React.FC = () => {
     const token = useThemeToken();
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
+    const formatDate = useFormattedDate();
     const columns: ColumnsType<JobRecord> = [
         {
             title: t('Company'),
@@ -44,7 +46,7 @@ const JobInvitations: React.FC = () => {
             render: (date: string) => (
                 <div className={styles.companyCell}>
                     <img src={Images.calendarOutlined} alt="calendar"  />
-                    <div>{date}</div>
+                    <div>{formatDate(date)}</div>
                 </div>
             ),
         },

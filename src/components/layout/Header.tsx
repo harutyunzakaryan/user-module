@@ -31,26 +31,20 @@ const Header: React.FC = () => {
         navigate(`/${lang}/user`);
     };
 
-    const handleSubMenuToggle = (key: string) => {
-        setOpenKeys(prev =>
-            prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]
-        );
-    };
-
     const mobileMenuLinks = (
         <Menu mode="vertical">
             <Menu.Item key="1">
-                <a href={getExternalUrl('jobs')} className="fz-16">
+                <a href={getExternalUrl('jobs')} className="fs-16">
                     <Text>{t('jobs')}</Text>
                 </a>
             </Menu.Item>
             <Menu.Item key="2">
-                <a href={getExternalUrl('trainings')} className="fz-16">
+                <a href={getExternalUrl('trainings')} className="fs-16">
                     <Text>{t('trainings')}</Text>
                 </a>
             </Menu.Item>
             <Menu.Item key="3">
-                <a href={getExternalUrl('companies')} className="fz-16">
+                <a href={getExternalUrl('companies')} className="fs-16">
                     <Text>{t('companies')}</Text>
                 </a>
             </Menu.Item>
@@ -108,8 +102,6 @@ const Header: React.FC = () => {
         </Menu>
     );
 
-
-
     return (
         <>
             {screens.lg && (
@@ -120,13 +112,13 @@ const Header: React.FC = () => {
                     <Container>
                     <div className={styles.preHeader}>
                         <nav className={styles.navItem}>
-                            <Link to="https://staff.am/staffmedia/" className="fz-16 text-none">
+                            <Link to="https://staff.am/staffmedia/" className="fs-16 text-none">
                                 <Text>staffmedia.am</Text>
                             </Link>
-                            <Link to="https://careerfactory.am/" className="fz-16 text-none">
+                            <Link to="https://careerfactory.am/" className="fs-16 text-none">
                                 <Text>Career Factory</Text>
                             </Link>
-                            <Link to="https://staff.am/staffmedia/compass-by-staff-am/" className="fz-16 text-none">
+                            <Link to="https://staff.am/staffmedia/compass-by-staff-am/" className="fs-16 text-none">
                                 <Text>Compass by staff.am</Text>
                             </Link>
                         </nav>
@@ -136,8 +128,8 @@ const Header: React.FC = () => {
                             <span onClick={() => handleLanguageChange('am')}><Text >ՀԱՅ</Text></span>
                             <span className="ml-8" onClick={() => setAlgorithm(isDark() ? 'light' : 'dark')}>
                                 <img
-                                    src={isDark() ? Images.moonIcon : Images.sunIcon}
-                                    alt={isDark() ? 'Moon' : 'Sun'}
+                                    src={isDark() ? Images.sunIcon : Images.moonIcon}
+                                    alt={isDark() ? 'Sun' : 'Moon'}
                                     width={20}
                                     height={20}
                                 />
@@ -151,10 +143,9 @@ const Header: React.FC = () => {
             <header className={`${styles.header} py-20`} style={{
                 backgroundColor: token.colorBgBase,
                 color: token.colorText,
-                borderColor: token.colorBorder
+                borderColor: isDark() ? token.colorBorder : token.controlItemBgHover
             }}>
                 <Container  className={`${styles.headerMobile} d-flex`}>
-
 
                 {screens.lg ? (
                        <>
@@ -168,17 +159,17 @@ const Header: React.FC = () => {
                         onOpenChange={setOpenKeys}
                     >
                         <Menu.Item key="jobs">
-                            <a href={getExternalUrl('jobs')} className="fz-16">
+                            <a href={getExternalUrl('jobs')} className="fs-16">
                                 <Text className="fs-16">{t('jobs')}</Text>
                             </a>
                         </Menu.Item>
                         <Menu.Item key="trainings">
-                            <a href={getExternalUrl('trainings')} className="fz-16">
+                            <a href={getExternalUrl('trainings')} className="fs-16">
                                 <Text className="fs-16">{t('trainings')}</Text>
                             </a>
                         </Menu.Item>
                         <Menu.Item key="companies">
-                            <a href={getExternalUrl('companies')} className="fz-16">
+                            <a href={getExternalUrl('companies')} className="fs-16">
                                 <Text className="fs-16">{t('companies')}</Text>
                             </a>
                         </Menu.Item>
@@ -186,7 +177,7 @@ const Header: React.FC = () => {
                             key="user"
                             className={`fs-16 ${styles.noHoverBorder}`}
                             title={
-                                <div className={`${styles.profile} gap-8`} onClick={() => handleSubMenuToggle('user')}>
+                                <div className={`${styles.profile} gap-8`} >
                                     <img src={Images.headerUser} alt="User" className={styles.avatar}/>
                                     <Text>
                                         {t('hello')} {authContext?.authData.user?.name || 'Guest'}

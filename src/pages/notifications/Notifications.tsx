@@ -8,7 +8,7 @@ import { Images } from '../../assets/images';
 import {useThemeToken} from "../../hooks/useThemeToken";
 import Heading from "../../components/Heading";
 const { useBreakpoint } = Grid;
-
+import {useFormattedDate} from "../../hooks/useFormattedDate";
 import styles from './Notifications.module.css';
 
 interface NotificationRecord {
@@ -26,6 +26,7 @@ const Notifications: React.FC = () => {
     const {Text} = Typography;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
+    const formatDate = useFormattedDate();
     const [data, setData] = useState<NotificationRecord[]>([
         {
             key: '1',
@@ -97,7 +98,7 @@ const Notifications: React.FC = () => {
                     okText={t('ok')}
                     cancelText={t('cancel')}
                 >
-                    <DeleteOutlined className="cursor-pointer fz-16" />
+                    <DeleteOutlined className="cursor-pointer fs-16" />
                 </Popconfirm>
             ),
         },

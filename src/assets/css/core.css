@@ -122,3 +122,9 @@
 }
 
 .br-0 { border-right: 0 !important; }
+
+.antd-menu-light.antd-menu-horizontal >.antd-menu-submenu-open::after,
+.antd-menu-light.antd-menu-horizontal >.antd-menu-submenu:hover::after,
+.antd-menu-light.antd-menu-horizontal >.antd-menu-item:hover::after{
+    border-bottom-color: transparent;
+}

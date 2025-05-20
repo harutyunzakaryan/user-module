@@ -9,6 +9,7 @@ import {useThemeToken} from "../../hooks/useThemeToken";
 import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
 import Heading from "../../components/Heading";
 const { useBreakpoint } = Grid;
+import {useFormattedDate} from "../../hooks/useFormattedDate";
 import styles from './Job.module.css';
 
 interface Record {
@@ -30,6 +31,7 @@ const MatchingJobs: React.FC = () => {
     const {Text} = Typography;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
+    const formatDate = useFormattedDate();
     useEffect(() => {
 
         const fetchData = async () => {
@@ -76,7 +78,7 @@ const MatchingJobs: React.FC = () => {
             render: (deadline: string) => (
                 <div className={styles.companyCell}>
                     <img src={Images.calendarOutlined} alt="calendar"/>
-                    <Text>{deadline}</Text>
+                    <Text>{formatDate(deadline)}</Text>
                 </div>
             ),
         },
