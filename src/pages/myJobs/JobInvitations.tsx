@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {Grid, Popconfirm, Table} from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
@@ -59,7 +59,7 @@ const JobInvitations: React.FC = () => {
             title: '',
             key: 'delete',
             align: 'center',
-            render: (_, record) => (
+            render: () => (
                 <Popconfirm
                     title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                     okText={t('ok')}
@@ -71,28 +71,26 @@ const JobInvitations: React.FC = () => {
         }
     ];
 
-    const data: JobRecord[] = [];
-    // const data: JobRecord[] = [
-    //     {
-    //         key: '1',
-    //         company: 'Udemy',
-    //         jobTitle: 'Graphic Designer',
-    //         date: '2025-05-12'
-    //     },
-    //     {
-    //         key: '2',
-    //         company: 'Udemy',
-    //         jobTitle: 'Senior Specialist',
-    //         date: '2025-05-12'
-    //     },
-    //     {
-    //         key: '3',
-    //         company: 'Udemy',
-    //         jobTitle: 'Graphic Designer',
-    //         date: '2025-05-12'
-    //     }
-    // ];
-
+    const data: JobRecord[] = [
+        {
+            key: '1',
+            company: 'Udemy',
+            jobTitle: 'Graphic Designer',
+            date: '2025-05-12'
+        },
+        {
+            key: '2',
+            company: 'Udemy',
+            jobTitle: 'Senior Specialist',
+            date: '2025-05-12'
+        },
+        {
+            key: '3',
+            company: 'Udemy',
+            jobTitle: 'Graphic Designer',
+            date: '2025-05-12'
+        }
+    ];
 
     return (
         <div style={{background: token.colorBgBase}}>

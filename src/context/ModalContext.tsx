@@ -1,19 +1,30 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-export const ModalContext = createContext<any>(null);
+interface ModalContextType {
+  showModal: (component: ReactNode) => void;
+  hideModal: () => void;
+}
 
-export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
-    const [modal, setModal] = useState<null | React.ReactNode>(null);
+const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
-    const showModal = (component: React.ReactNode) => setModal(component);
-    const hideModal = () => setModal(null);
+export const ModalProvider = ({ children }: { children: ReactNode }) => {
+  const [modal, setModal] = useState<ReactNode | null>(null);
 
-    return (
-        <ModalContext.Provider value={{ showModal, hideModal }}>
-            {children}
-            {modal}
-        </ModalContext.Provider>
-    );
+  const showModal = (component: ReactNode) => setModal(component);
+  const hideModal = () => setModal(null);
+
+  return (
+    <ModalContext.Provider value={{ showModal, hideModal }}>
+      {children}
+      {modal}
+    </ModalContext.Provider>
+  );
 };
 
-export const useModal = () => useContext(ModalContext);
+export const useModal = (): ModalContextType => {
+  const context = useContext(ModalContext);
+  if (!context) {
+    throw new Error('useModal must be used within a ModalProvider');
+  }
+  return context;
+};

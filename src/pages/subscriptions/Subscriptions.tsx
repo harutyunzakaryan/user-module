@@ -13,6 +13,7 @@ const Subscriptions: React.FC = () => {
     const { getFollows } = useClientApi();
     const token = useThemeToken();
     const {Text} = Typography;
+    const { showModal, hideModal  } = useModal();
     useEffect(() => {
         getFollows()
             .then((clients) => {
@@ -29,7 +30,7 @@ const Subscriptions: React.FC = () => {
             Choose a job category to follow. You can narrow your subscriptions by choosing companies and/or skills within the category
         </Modal>
     );
-    const { showModal, hideModal  } = useModal();
+
     return (
         <div style={{background: token.colorBgBase}}>
             <Heading>{t('subscriptions')}</Heading>
@@ -41,22 +42,22 @@ const Subscriptions: React.FC = () => {
                 className={styles.subscriptionBlock}
             >
                 <Col xs={24} sm={12} md={6}>
-                    <div style={{background: token.colorBgBase}} className={styles.subscriptionItem} onClick={() => showModal(<MyModal />)}>
+                    <button style={{background: token.colorBgBase}} className={styles.subscriptionItem} onClick={() => showModal(<MyModal />)}>
                         <img src={Images.subCategories} alt="Categories" />
                         <Text className={styles.itemDesc}>Categories</Text>
-                    </div>
+                    </button>
                 </Col>
                 <Col xs={24} sm={12} md={6}>
-                    <div style={{background: token.colorBgBase}} className={styles.subscriptionItem}>
+                    <button style={{background: token.colorBgBase}} className={styles.subscriptionItem}>
                         <img src={Images.subCompanies} alt="Companies" />
                         <Text className={styles.itemDesc}>Companies</Text>
-                    </div>
+                    </button>
                 </Col>
                 <Col xs={24} sm={12} md={6}>
-                    <div  className={styles.subscriptionItem}>
+                    <button  className={styles.subscriptionItem}>
                         <img src={Images.subSkills} alt="Skills" />
                         <Text className={styles.itemDesc}>Skills</Text>
-                    </div>
+                    </button>
                 </Col>
             </Row>
 

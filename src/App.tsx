@@ -9,33 +9,33 @@ import { ConfigProvider } from '@hkarapetyan/react-component';
 import './assets/css/core.css';
 
 const AppWithTheme: React.FC = () => {
-    const { algorithm } = useThemeMode();
+  const { algorithm } = useThemeMode();
 
-    return (
-        <ConfigProvider algorithm={algorithm}>
-            <BrowserRouter>
-                <ModalProvider>
-                    <Routes>
-                        <Route
-                            path="/:lang/*"
-                            element={
-                                <Layout>
-                                    <AppRoutes />
-                                </Layout>
-                            }
-                        />
-                        <Route path="*" element={<Navigate to="/en/home" replace />} />
-                    </Routes>
-                </ModalProvider>
-            </BrowserRouter>
-        </ConfigProvider>
-    );
+  return (
+    <ConfigProvider algorithm={algorithm}>
+      <BrowserRouter>
+        <ModalProvider>
+          <Routes>
+            <Route
+              path="/:lang/*"
+              element={
+                <Layout>
+                  <AppRoutes />
+                </Layout>
+              }
+            />
+            <Route path="*" element={<Navigate to="/en/home" replace />} />
+          </Routes>
+        </ModalProvider>
+      </BrowserRouter>
+    </ConfigProvider>
+  );
 };
 
 const App: React.FC = () => (
-    <ThemeProvider>
-        <AppWithTheme />
-    </ThemeProvider>
+  <ThemeProvider>
+    <AppWithTheme />
+  </ThemeProvider>
 );
 
 export default App;

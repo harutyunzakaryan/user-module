@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
+import { CustomDayjsLocale } from '../../types/api';
 
-const locale = {
+const locale: CustomDayjsLocale = {
     name: 'hy',
     months: 'Հունվար_Փետրվար_Մարտ_Ապրիլ_Մայիս_Հունիս_Հուլիս_Օգոստոս_Սեպտեմբեր_Հոկտեմբեր_Նոյեմբեր_Դեկտեմբեր'.split('_'),
     monthsShort: 'Հնվ_Փետ_Մար_Ապր_Մայ_Հնս_Հլս_Օգս_Սեպ_Հոկ_Նոյ_Դեկ'.split('_'),

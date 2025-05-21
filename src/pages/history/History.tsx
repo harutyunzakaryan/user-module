@@ -1,215 +1,219 @@
-import React, {useEffect, useState} from 'react';
-import {Button, message, Popconfirm, Spin, Table, Typography, Grid} from '@hkarapetyan/react-component';
-import type {ColumnsType} from 'antd/es/table';
-import {useTranslation} from 'react-i18next';
-import {useNavigate} from 'react-router-dom';
-import {Images} from '../../assets/images';
+import React, { useEffect, useState } from 'react';
+import {
+  Button,
+  message,
+  Popconfirm,
+  Spin,
+  Table,
+  Typography,
+  Grid,
+} from '@hkarapetyan/react-component';
+import type { ColumnsType } from 'antd/es/table';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { Images } from '../../assets/images';
 import NoData from '../../components/noData/NoData';
-import {useClientApi} from '../../api/clientApi';
-import {DeleteOutlined} from "@ant-design/icons";
-import {useThemeToken} from "../../hooks/useThemeToken";
-import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
-import Heading from "../../components/Heading";
+import { useClientApi } from '../../api/clientApi';
+import { DeleteOutlined } from '@ant-design/icons';
+import { useThemeToken } from '../../hooks/useThemeToken';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
+import Heading from '../../components/Heading';
 const { useBreakpoint } = Grid;
-import {useFormattedDate} from "../../hooks/useFormattedDate";
+import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './History.module.css';
 
-
+interface ApplicantResponseItem {
+  id: number;
+  company_title: string;
+  job_announcement_title: string;
+  status_title: string;
+  date: string;
+  deadline: string;
+  slug: string;
+}
 interface HistoryRecord {
-    key: string;
-    company: string;
-    jobTitle: string;
-    status: string;
-    date: string;
-    deadline: string;
-    slug: string;
+  key: string;
+  company: string;
+  jobTitle: string;
+  status: string;
+  date: string;
+  deadline: string;
+  slug: string;
 }
 
 const History: React.FC = () => {
-    const {getApplicant, removeApplicant} = useClientApi();
-    const {t} = useTranslation();
-    const [data, setData] = useState<HistoryRecord[]>([]);
-    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
-    const navigate = useNavigate();
-    const token = useThemeToken();
-    const {getExternalUrl} = useLocalizedUrl();
-    const {Text} = Typography;
-    const screens = useBreakpoint();
-    const isSmallScreen = !screens.md;
-    const formatDate = useFormattedDate();
+  const { getApplicant, removeApplicant } = useClientApi();
+  const { t } = useTranslation();
+  const [data, setData] = useState<HistoryRecord[]>([]);
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const navigate = useNavigate();
+  const token = useThemeToken();
+  const { getExternalUrl } = useLocalizedUrl();
+  const { Text } = Typography;
+  const screens = useBreakpoint();
+  const isSmallScreen = !screens.md;
+  const formatDate = useFormattedDate();
 
-    useEffect(() => {
-
-        const fetchData = async () => {
-            setLoading(true);
-            try {
-                const response = await getApplicant();
-                const fetchedData: HistoryRecord[] = response.map((item: any) => ({
-                    key: item.id.toString(),
-                    company: item.company_title,
-                    jobTitle: item.job_announcement_title,
-                    status: item.status_title,
-                    date: item.date,
-                    deadline: item.deadline,
-                    slug: item.slug,
-                }));
-                setData(fetchedData);
-                setLoading(false);
-            } catch (error) {
-                console.error('Error fetching applicants:', error);
-            }
-        };
-
-        fetchData();
-    }, []);
-
-    const handleDeleteRow = async (key: string) => {
-        try {
-            setData(prev => prev.filter(item => item.key !== key));
-            await removeApplicant(Number(key));
-            message.success(t('deletedSuccessfully'));
-        } catch (error) {
-            console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
-        }
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await getApplicant();
+        const fetchedData: HistoryRecord[] = (response as ApplicantResponseItem[]).map((item) => ({
+          key: item.id.toString(),
+          company: item.company_title,
+          jobTitle: item.job_announcement_title,
+          status: item.status_title,
+          date: item.date,
+          deadline: item.deadline,
+          slug: item.slug,
+        }));
+        setData(fetchedData);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error fetching applicants:', error);
+      }
     };
 
+    fetchData();
+  }, []);
 
-    const handleBulkDelete = () => {
-        if (selectedRowKeys.length === 0) return;
-        setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.key)));
-        setSelectedRowKeys([]);
-        message.success(t('deletedSuccessfully'));
-    };
+  const handleDeleteRow = async (key: string) => {
+    try {
+      setData((prev) => prev.filter((item) => item.key !== key));
+      await removeApplicant(Number(key));
+      message.success(t('deletedSuccessfully'));
+    } catch (error) {
+      console.error('Failed to delete:', error);
+      message.error(t('deleteFailed'));
+    }
+  };
 
-    const columns: ColumnsType<HistoryRecord> = [
-        {
-            title: t('company'),
-            dataIndex: 'company',
-            key: 'company',
-                 render: (company:string) => (
-                <Text>{company}</Text>
-            ),
-        },
-        {
-            title: t('jobTitle'),
-            dataIndex: 'jobTitle',
-            key: 'jobTitle',
-                 render: (jobTitle:string) => (
-                <Text>{jobTitle}</Text>
-            ),
-        },
-        {
-            title: t('status'),
-            dataIndex: 'status',
-            key: 'status',
-                 render: (status:string) => (
-                <Text>{status}</Text>
-            ),
-        },
-        {
-            title: t('date'),
-            dataIndex: 'date',
-            key: 'date',
-                 render: (date:string) => (
-                <Text>{formatDate(date)}</Text>
-            ),
-        },
-        {
-            title: t('deadline'),
-            dataIndex: 'deadline',
-            key: 'deadline',
-                 render: (deadline:string) => (
-                <Text>{formatDate(deadline)}</Text>
-            ),
-        },
-        {
-            title: '',
-            key: 'delete',
-            align: 'center',
-            render: (_, record) => (
-             <>
-                 <Button className="mr-10 mb-10"><a href={getExternalUrl(`job/${record.slug}`)}>View more</a></Button>
-                 <Popconfirm
-                     title={<span dangerouslySetInnerHTML={{__html: t('confirmDelete')}}/>}
-                     onConfirm={() => handleDeleteRow(record.key)}
-                     okText={t('ok')}
-                     cancelText={t('cancel')}
-                 >
-                     <DeleteOutlined className={styles.deleteBtn}/>
-                 </Popconfirm>
-             </>
-            )
-        }
-    ];
+  const handleBulkDelete = () => {
+    if (selectedRowKeys.length === 0) return;
+    setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.key)));
+    setSelectedRowKeys([]);
+    message.success(t('deletedSuccessfully'));
+  };
 
-    const rowSelection = {
-        selectedRowKeys,
-        onChange: (newSelectedRowKeys: React.Key[]) => {
-            setSelectedRowKeys(newSelectedRowKeys);
-        },
-    };
+  const columns: ColumnsType<HistoryRecord> = [
+    {
+      title: t('company'),
+      dataIndex: 'company',
+      key: 'company',
+      render: (company: string) => <Text>{company}</Text>,
+    },
+    {
+      title: t('jobTitle'),
+      dataIndex: 'jobTitle',
+      key: 'jobTitle',
+      render: (jobTitle: string) => <Text>{jobTitle}</Text>,
+    },
+    {
+      title: t('status'),
+      dataIndex: 'status',
+      key: 'status',
+      render: (status: string) => <Text>{status}</Text>,
+    },
+    {
+      title: t('date'),
+      dataIndex: 'date',
+      key: 'date',
+      render: (date: string) => <Text>{formatDate(date)}</Text>,
+    },
+    {
+      title: t('deadline'),
+      dataIndex: 'deadline',
+      key: 'deadline',
+      render: (deadline: string) => <Text>{formatDate(deadline)}</Text>,
+    },
+    {
+      title: '',
+      key: 'delete',
+      align: 'center',
+      render: (_, record) => (
+        <>
+          <Button className="mr-10 mb-10">
+            <a href={getExternalUrl(`job/${record.slug}`)}>View more</a>
+          </Button>
+          <Popconfirm
+            title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+            onConfirm={() => handleDeleteRow(record.key)}
+            okText={t('ok')}
+            cancelText={t('cancel')}
+          >
+            <DeleteOutlined className={styles.deleteBtn} />
+          </Popconfirm>
+        </>
+      ),
+    },
+  ];
 
-    const components = {
-        header: {
-            row: (props: any) => (
-                <tr {...props} className={styles.tableTitle}/>
-            ),
-        },
-    };
+  const rowSelection = {
+    selectedRowKeys,
+    onChange: (newSelectedRowKeys: React.Key[]) => {
+      setSelectedRowKeys(newSelectedRowKeys);
+    },
+  };
 
-    return (
-        <div style={{background: token.colorBgBase}}>
-            <Heading>
-                {t('applicationHistory')}
-            </Heading>
+  const components = {
+    header: {
+      row: (props: React.HTMLAttributes<HTMLTableRowElement>) => (
+        <tr {...props} className={styles.tableTitle} />
+      ),
+    },
+  };
 
-            {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'}/>
-                </div>
-            ) : data.length === 0 ? (
-                <NoData
-                    icon={Images.historyOutlined}
-                    message={t('noDataHistory')}
-                    buttonText={t('goToJobs')}
-                    onButtonClick={() => navigate('/jobs')}
-                    showButton
-                />
-            ) : (
-                <>
-                    <div className={styles.clearWrapper}>
-                        <Popconfirm
-                            title={<span dangerouslySetInnerHTML={{__html: t('confirmDelete')}} />}
-                            onConfirm={handleBulkDelete}
-                            okText={t('ok')}
-                            cancelText={t('cancel')}
-                            disabled={selectedRowKeys.length === 0}
-                        >
-                            <Button disabled={selectedRowKeys.length === 0} className="mb-16" >
-                                <img src={Images.trashIcon} alt="Trash"/>
-                                {t('clear')}
-                            </Button>
-                        </Popconfirm>
-                    </div>
+  return (
+    <div style={{ background: token.colorBgBase }}>
+      <Heading>{t('applicationHistory')}</Heading>
 
-                    <Table
-                        rowSelection={rowSelection}
-                        columns={columns}
-                        dataSource={data}
-                        components={components}
-                        scroll={isSmallScreen ? { x: 'max-content' } : undefined}
-                        pagination={{
-                            pageSize: 20,
-                            showSizeChanger: true,
-                            pageSizeOptions: ['50', '100'],
-                        }}
-                    />
-                </>
-            )}
+      {loading ? (
+        <div className={styles.loadingContainer}>
+          <Spin size="large" tip={'Loading'} />
         </div>
-    );
+      ) : data.length === 0 ? (
+        <NoData
+          icon={Images.historyOutlined}
+          message={t('noDataHistory')}
+          buttonText={t('goToJobs')}
+          onButtonClick={() => navigate('/jobs')}
+          showButton
+        />
+      ) : (
+        <>
+          <div className={styles.clearWrapper}>
+            <Popconfirm
+              title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+              onConfirm={handleBulkDelete}
+              okText={t('ok')}
+              cancelText={t('cancel')}
+              disabled={selectedRowKeys.length === 0}
+            >
+              <Button disabled={selectedRowKeys.length === 0} className="mb-16">
+                <img src={Images.trashIcon} alt="Trash" />
+                {t('clear')}
+              </Button>
+            </Popconfirm>
+          </div>
+
+          <Table
+            rowSelection={rowSelection}
+            columns={columns}
+            dataSource={data}
+            components={components}
+            scroll={isSmallScreen ? { x: 'max-content' } : undefined}
+            pagination={{
+              pageSize: 20,
+              showSizeChanger: true,
+              pageSizeOptions: ['50', '100'],
+            }}
+          />
+        </>
+      )}
+    </div>
+  );
 };
 
 export default History;

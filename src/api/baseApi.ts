@@ -3,16 +3,21 @@ import { useTranslation } from "react-i18next";
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
-interface RequestOptions {
-    body?: any;
+interface RequestOptions<ReqBody = unknown> {
+    body?: ReqBody;
     headers?: HeadersInit;
-    params?: Record<string, any>;
+    params?: Record<string, string | number | boolean>;
 }
 
-function buildUrl(baseUrl: string, endpoint: string, params?: Record<string, any>) {
+function buildUrl(baseUrl: string, endpoint: string, params?: Record<string, string | number | boolean>) {
     let url = `${baseUrl}/${endpoint}`;
     if (params && Object.keys(params).length > 0) {
-        const query = new URLSearchParams(params).toString();
+        const query = new URLSearchParams(
+            Object.entries(params).reduce<Record<string, string>>((acc, [key, value]) => {
+                acc[key] = String(value);
+                return acc;
+            }, {})
+        ).toString();
         url += `?${query}`;
     }
     return url;
@@ -26,7 +31,11 @@ export const useApi = (
     const baseUrl = `${import.meta.env.VITE_API_BASE_URL}/${i18n.language}/v4`;
 
     const request = useCallback(
-        async (method: HttpMethod, endpoint: string, options: RequestOptions = {}) => {
+        async <ResBody = unknown, ReqBody = unknown>(
+            method: HttpMethod,
+            endpoint: string,
+            options: RequestOptions<ReqBody> = {}
+        ): Promise<ResBody> => {
             const url = buildUrl(baseUrl, endpoint, options.params);
 
             const res = await fetch(url, {
@@ -40,38 +49,58 @@ export const useApi = (
                 credentials: 'include',
             });
 
-            console.log(res, 'Response details');
+            // Consider replacing or removing this
+            // console.log(res, 'Response details');
+
             if (!res.ok) {
                 const error = await res.text();
                 throw new Error(error || `HTTP ${res.status}`);
             }
 
-            return res.json();
+            return res.json() as Promise<ResBody>;
         },
         [baseUrl, defaultHeaders]
     );
 
     const get = useCallback(
-        (endpoint: string, params?: Record<string, any>, headers?: HeadersInit) =>
-            request('GET', endpoint, { params, headers }),
+        <ResBody = unknown>(
+            endpoint: string,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody>('GET', endpoint, { params, headers }),
         [request]
     );
 
     const post = useCallback(
-        (endpoint: string, body?: any, params?: Record<string, any>, headers?: HeadersInit) =>
-            request('POST', endpoint, { body, params, headers }),
+        <ResBody = unknown, ReqBody = unknown>(
+            endpoint: string,
+            body?: ReqBody,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody, ReqBody>('POST', endpoint, { body, params, headers }),
         [request]
     );
 
     const put = useCallback(
-        (endpoint: string, body?: any, params?: Record<string, any>, headers?: HeadersInit) =>
-            request('PUT', endpoint, { body, params, headers }),
+        <ResBody = unknown, ReqBody = unknown>(
+            endpoint: string,
+            body?: ReqBody,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody, ReqBody>('PUT', endpoint, { body, params, headers }),
         [request]
     );
 
     const del = useCallback(
-        (endpoint: string, body?: any, headers?: HeadersInit) =>
-            request('DELETE', endpoint, { body, headers }),
+        <ResBody = unknown, ReqBody = unknown>(
+            endpoint: string,
+            body?: ReqBody,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody, ReqBody>('DELETE', endpoint, { body, headers }),
         [request]
     );
 

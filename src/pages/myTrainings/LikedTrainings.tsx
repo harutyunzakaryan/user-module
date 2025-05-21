@@ -11,8 +11,9 @@ import HtmlView from "../../components/htmlView";
 import {useThemeToken} from "../../hooks/useThemeToken";
 import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
 import Heading from "../../components/Heading";
-
+import type { TrainingResponseItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
+
 interface Record {
     id: string;
     company: string;
@@ -58,7 +59,7 @@ const LikedTrainings: React.FC = () => {
             setLoading(true);
             try {
                 const response = await getLikedTrainings();
-                const fetchedData: Record[] = response['trainings'].map((item: any) => ({
+                const fetchedData: Record[] = response.trainings.map((item: TrainingResponseItem) => ({
                     id: item.id.toString(),
                     company: item.dataInfo.title,
                     jobTitle: item.dataInfo.title,

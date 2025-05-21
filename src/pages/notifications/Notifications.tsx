@@ -33,21 +33,21 @@ const Notifications: React.FC = () => {
             company: 'Yeremyan Project',
             jobTitle: 'Graphic Designer',
             description:'Description',
-            received: '2025-05-12',
+            received: formatDate('2025-05-12'),
         },
         {
             key: '2',
             company: 'Yeremyan Project',
             jobTitle: 'Graphic Designer',
             description:'Description',
-            received: '2025-05-12',
+            received: formatDate('2025-05-12'),
         },
         {
             key: '3',
             company: 'Yeremyan Project',
             jobTitle: 'Graphic Designer',
             description:'Description',
-            received: '2025-05-12',
+            received: formatDate('2025-05-12'),
         },
     ]);
 
@@ -111,11 +111,6 @@ const Notifications: React.FC = () => {
         },
     };
 
-    const components = {
-        header: {
-            row: (props: any) => <tr {...props}  />,
-        },
-    };
 
     return (
         <div style={{background: token.colorBgBase}}>
@@ -139,7 +134,6 @@ const Notifications: React.FC = () => {
                         columns={columns}
                         dataSource={data}
                         pagination={false}
-                        components={components}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />
                 </>

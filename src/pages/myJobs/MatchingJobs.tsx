@@ -12,6 +12,14 @@ const { useBreakpoint } = Grid;
 import {useFormattedDate} from "../../hooks/useFormattedDate";
 import styles from './Job.module.css';
 
+interface MatchingJobResponseItem {
+    id: number | string;
+    company_title: string;
+    job_title: string;
+    slug: string;
+    deadline: string;
+    company_image: string;
+}
 interface Record {
     id: string;
     company: string;
@@ -38,7 +46,7 @@ const MatchingJobs: React.FC = () => {
             setLoading(true);
             try {
                 const response = await getMatchingJob();
-                const fetchedData: Record[] = response.map((item: any) => ({
+                const fetchedData: Record[] = response.map((item: MatchingJobResponseItem) => ({
                     id: item.id.toString(),
                     company: item.company_title,
                     jobTitle: item.job_title,
