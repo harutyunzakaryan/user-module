@@ -1,0 +1,20 @@
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}
+
+.clearWrapper {
+    display: flex;
+    justify-content: end;
+}
+
+.deleteBtn {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.deleteBtn:hover {
+    color: #ff4d4f;
+}

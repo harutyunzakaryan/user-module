@@ -1,0 +1,108 @@
+import { useCallback } from 'react';
+import { useTranslation } from "react-i18next";
+
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
+
+interface RequestOptions<ReqBody = unknown> {
+    body?: ReqBody;
+    headers?: HeadersInit;
+    params?: Record<string, string | number | boolean>;
+}
+
+function buildUrl(baseUrl: string, endpoint: string, params?: Record<string, string | number | boolean>) {
+    let url = `${baseUrl}/${endpoint}`;
+    if (params && Object.keys(params).length > 0) {
+        const query = new URLSearchParams(
+            Object.entries(params).reduce<Record<string, string>>((acc, [key, value]) => {
+                acc[key] = String(value);
+                return acc;
+            }, {})
+        ).toString();
+        url += `?${query}`;
+    }
+    return url;
+}
+
+export const useApi = (
+    defaultHeaders: HeadersInit = {}
+) => {
+    const { i18n } = useTranslation();
+
+    const baseUrl = `${import.meta.env.VITE_API_BASE_URL}/${i18n.language}/v4`;
+
+    const request = useCallback(
+        async <ResBody = unknown, ReqBody = unknown>(
+            method: HttpMethod,
+            endpoint: string,
+            options: RequestOptions<ReqBody> = {}
+        ): Promise<ResBody> => {
+            const url = buildUrl(baseUrl, endpoint, options.params);
+
+            const res = await fetch(url, {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...defaultHeaders,
+                    ...options.headers,
+                },
+                body: options.body ? JSON.stringify(options.body) : undefined,
+                credentials: 'include',
+            });
+
+            // Consider replacing or removing this
+            // console.log(res, 'Response details');
+
+            if (!res.ok) {
+                const error = await res.text();
+                throw new Error(error || `HTTP ${res.status}`);
+            }
+
+            return res.json() as Promise<ResBody>;
+        },
+        [baseUrl, defaultHeaders]
+    );
+
+    const get = useCallback(
+        <ResBody = unknown>(
+            endpoint: string,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody>('GET', endpoint, { params, headers }),
+        [request]
+    );
+
+    const post = useCallback(
+        <ResBody = unknown, ReqBody = unknown>(
+            endpoint: string,
+            body?: ReqBody,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody, ReqBody>('POST', endpoint, { body, params, headers }),
+        [request]
+    );
+
+    const put = useCallback(
+        <ResBody = unknown, ReqBody = unknown>(
+            endpoint: string,
+            body?: ReqBody,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody, ReqBody>('PUT', endpoint, { body, params, headers }),
+        [request]
+    );
+
+    const del = useCallback(
+        <ResBody = unknown, ReqBody = unknown>(
+            endpoint: string,
+            body?: ReqBody,
+            headers?: HeadersInit
+        ): Promise<ResBody> =>
+            request<ResBody, ReqBody>('DELETE', endpoint, { body, headers }),
+        [request]
+    );
+
+    return { get, post, put, del };
+};

@@ -1,8 +1,7 @@
-import { Routes, Route, useParams, Navigate } from 'react-router-dom';
+import { Routes, Route, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import HomePage from '../pages/Home';
-import AboutPage from '../pages/About';
+import { routeList } from './routeList';
 
 const supportedLanguages = ['en', 'ru', 'am'];
 
@@ -16,15 +15,11 @@ const AppRoutes: React.FC = () => {
         }
     }, [lang]);
 
-    if (!lang || !supportedLanguages.includes(lang)) {
-        return <Navigate to="/en/home" replace />;
-    }
-
     return (
         <Routes>
-            <Route path="user" element={<HomePage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="*" element={<Navigate to={`/${lang}/home`} />} />
+            {routeList.map(({ path, element }) => (
+                <Route key={path} path={path} element={element} />
+            ))}
         </Routes>
     );
 };

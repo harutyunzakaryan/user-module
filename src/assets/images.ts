@@ -1,0 +1,95 @@
+import logo from './logo.png';
+import headerUser from './headerUser.png';
+import moonIcon from './moon.svg';
+import sunIcon from './sun.svg';
+import notificationOutlined from './notificationOutlined.svg';
+import trashIcon from './trash.svg';
+import bookOutlined from './bookOutlined.svg';
+import calendarOutlined from './calendarOutlined.svg';
+import environmentOutlined from './environmentOutlined.svg';
+import historyOutlined from './historyOutlined.svg';
+import likeOutlined from './likeOutlined.svg';
+import readOutlined from './readOutlined.svg';
+import notification from './notification.svg';
+import profileSettings from './settings.svg';
+import heart from './heart.svg';
+import udemy from './udemy.png';
+import history from './history.svg';
+import myCv from './myCv.svg';
+import letters from './letters.svg';
+import myJobs from './myJobs.svg';
+import myTrainings from './myTrainings.svg';
+import logoSmall from './logoSmall.png';
+import reviewSites from './reviewSites.png';
+import paymentMethods from './paymentMethods.png';
+import location from './location.svg';
+import sms from './sms.svg';
+import call from './call.svg';
+import callCalling from './call-calling.svg';
+import facebook from './facebook.svg';
+import linkedin from './linkedin.svg';
+import x from './x.svg';
+import telegram from './telegram.svg';
+import instagram from './instagram.svg';
+import youtube from './youtube.svg';
+import apple from './apple.svg';
+import google from './google.svg';
+import subCategories from './subCategories.png';
+import subCompanies from './subCompanies.png';
+import subSkills from './subSkills.png';
+import logoDark from './logoDark.svg';
+import googleDark from './googleDark.png';
+import appleDark from './appleDark.png';
+import callCallingDark from './callCallingDark.svg';
+import smsDark from './smsDark.svg';
+import locationDark from './locationDark.svg';
+import callDark from './callDark.svg';
+
+export const Images = {
+    logo,
+    logoDark,
+    googleDark,
+    appleDark,
+    logoSmall,
+    headerUser,
+    moonIcon,
+    sunIcon,
+    notificationOutlined,
+    trashIcon,
+    bookOutlined,
+    calendarOutlined,
+    environmentOutlined,
+    historyOutlined,
+    likeOutlined,
+    readOutlined,
+    notification,
+    profileSettings,
+    heart,
+    udemy,
+    history,
+    myCv,
+    letters,
+    myJobs,
+    myTrainings,
+    reviewSites,
+    paymentMethods,
+    location,
+    sms,
+    call,
+    callCalling,
+    facebook,
+    linkedin,
+    x,
+    telegram,
+    instagram,
+    youtube,
+    apple,
+    google,
+    subCategories,
+    subSkills,
+    subCompanies,
+    callCallingDark,
+    smsDark,
+    locationDark,
+    callDark
+};

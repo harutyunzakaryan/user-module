@@ -1,40 +1,55 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import logo from '../../assets/logo.png';
-import headerUser from '../../assets/headerUser.png';
+import {useTranslation} from 'react-i18next';
+import {
+    Grid,
+    Row,
+    Col, theme
+} from '@hkarapetyan/react-component';
+
+import Footer from "./Footer";
+import Header from "./Header";
+import Sidebar from "./Sidebar";
+import {useThemeMode} from "../../context/ThemeContext";
+import Container from "../Container";
+
 import styles from './Layout.module.css';
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <div>
-        <div className={styles.preHeader}>
-            <nav className={styles.nav}>
-                <Link to="/" className={styles.link}>staffmedia.am</Link>
-                <Link to="/" className={styles.link}>Career Factory</Link>
-                <Link to="/" className={styles.link}>Compass by staff.am</Link>
-            </nav>
-            <div className={styles.lang}>
-                <span>HY</span>
-                <span>EN</span>
-                <span>RU</span>
-            </div>
+
+const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
+
+    const {useBreakpoint} = Grid;
+    const screens = useBreakpoint();
+    const {i18n} = useTranslation();
+    const {token} = theme.useToken();
+    const {isDark} = useThemeMode();
+    return (
+        <div className={`${styles.layoutWrapper} ${isDark() ? 'dark' : ''}`}
+             style={{
+                 backgroundColor: token.colorBgBase,
+                 color: token.colorText,
+             }}
+        >
+            <Header/>
+            <main>
+                <Container>
+                    <Row gutter={24}>
+                        {screens.lg && (
+                            <Col span={5} style={{background: token.colorBgBase}}>
+                                <Sidebar language={i18n.language}/>
+                            </Col>
+                        )}
+                        <Col span={screens.lg ? 19 : 24}>
+                            <section className={`${styles.topMargin} ${styles.contentArea}`}>
+                                {children}
+                            </section>
+                        </Col>
+                    </Row>
+                </Container>
+            </main>
+            <Container>
+                <Footer language={i18n.language}/>
+            </Container>
         </div>
-        <header className={styles.header}>
-            <img src={logo} alt="Logo" className={styles.logo} />
-            <nav className={styles.nav}>
-                <Link to="/" className={styles.link}>My feed</Link>
-                <Link to="/" className={styles.link}>Jobs</Link>
-                <Link to="/" className={styles.link}>Trainings</Link>
-                <Link to="/" className={styles.link}>Companies</Link>
-                <div className={styles.profile}>
-                    <img src={headerUser} alt="headerUser" className={styles.avatar} />
-                    <div> Hello name</div>
-                </div>
-            </nav>
-        </header>
-        <main style={{ padding: '1rem' }}>{children}</main>
-    </div>
-);
+    );
+};
 
 export default Layout;
-
-
-
