@@ -1,0 +1,60 @@
+# Template React Deploy with Yarn, Node 20.13.1, and Slack Notifications
+
+image: node:20.13.1
+
+pipelines:
+  branches:
+    alpha:
+      - step:
+          name: Build
+          caches:
+            - node
+          script:
+            - yarn install
+            - yarn build:alpha
+          artifacts:
+            - dist/**
+          after-script:
+            - pipe: atlassian/slack-notify:1.2.0
+              variables:
+                WEBHOOK_URL: $SLACK_WEBHOOK_URL
+                MESSAGE: "✅ User Module|Alpha front end Build completed successfully!"
+                COLOR: "#36a64f"
+
+      - step:
+          name: Security Scan
+          script:
+            - pipe: atlassian/git-secrets-scan:0.5.1
+          after-script:
+            - pipe: atlassian/slack-notify:1.2.0
+              variables:
+                WEBHOOK_URL: $SLACK_WEBHOOK_URL
+                MESSAGE: "🔍 User Module|Alpha front end Scan completed successfully!"
+                COLOR: "#ffcc00"
+      - step:
+          name: Deploy to Alpha
+          deployment: Alpha
+          clone:
+            enabled: false
+          script:
+            - echo "Deploying to Alpha S3 Bucket..."
+            - pipe: atlassian/aws-s3-deploy:1.1.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $ALPHA_AWS_DEFAULT_REGION
+                S3_BUCKET: $ALPHA_S3_BUCKET
+                LOCAL_PATH: 'dist'
+            - echo "Invalidating CloudFront Cache for Alpha..."
+            - pipe: atlassian/aws-cloudfront-invalidate:0.6.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $ALPHA_AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: $ALPHA_CLOUDFRONT_ID
+          after-script:
+            - pipe: atlassian/slack-notify:1.2.0
+              variables:
+                WEBHOOK_URL: $SLACK_WEBHOOK_URL
+                MESSAGE: "🚀 User Module|Alpha front end to Alpha completed successfully!"
+                COLOR: "#00aaff"
