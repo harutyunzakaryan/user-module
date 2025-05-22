@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite --port 4000",
     "build": "vite build",
+    "build:alpha": "vite build --mode alpha",
+    "build:prod": "vite build --mode production",
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix"
