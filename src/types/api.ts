@@ -1,3 +1,33 @@
+export interface JobResponseItem {
+    id: number | string;
+    company_title: string;
+    job_title: string;
+    slug: string;
+    deadline: string;
+    company_image: string;
+    user_action?: string;
+    isActive?: boolean;
+    image?: string;
+    actionTitle?: string;
+    savedJobId: string;
+    title?: string;
+}
+export interface JobItem {
+    id: string;
+    savedJobId: string;
+    company: string;
+    jobTitle: string;
+    deadline: string;
+    feature_image: string;
+    image?: string;
+    slug: string;
+    userAction?: string;
+    isActive?: boolean;
+    actionTitle?: string;
+    title?: string;
+    company_title?: string;
+}
+
 export interface TrainingResponseItem {
     id: string | number;
     dataInfo: {
@@ -24,36 +54,55 @@ export interface TrainingResponseItem {
     };
 }
 
+export interface TrainingItem {
+    id: string;
+    company: string;
+    jobTitle: string;
+    shortDescription: string;
+    fullDescription: string;
+    status: string;
+    date: string;
+    date_on_request: boolean;
+    is_free: boolean;
+    deadline: string;
+    feature_image: string;
+    city: string;
+    slug: string;
+    training_type_id: number;
+    fee: string;
+    currencyInfoName: string;
+}
+
 export type CustomDayjsLocale = {
-  name: string;
-  weekdays: string[];
-  months: string[];
-  weekdaysShort?: string[];
-  weekdaysMin?: string[];
-  monthsShort?: string[];
-  weekStart?: number;
-  formats: {
-    LT: string;
-    LTS: string;
-    L: string;
-    LL: string;
-    LLL: string;
-    LLLL: string;
-  };
-  relativeTime: {
-    future: string;
-    past: string;
-    s: string;
-    m: string;
-    mm: string;
-    h: string;
-    hh: string;
-    d: string;
-    dd: string;
-    M: string;
-    MM: string;
-    y: string;
-    yy: string;
-  };
-  ordinal?: (n: number) => string;
+    name: string;
+    weekdays: string[];
+    months: string[];
+    weekdaysShort?: string[];
+    weekdaysMin?: string[];
+    monthsShort?: string[];
+    weekStart?: number;
+    formats: {
+        LT: string;
+        LTS: string;
+        L: string;
+        LL: string;
+        LLL: string;
+        LLLL: string;
+    };
+    relativeTime: {
+        future: string;
+        past: string;
+        s: string;
+        m: string;
+        mm: string;
+        h: string;
+        hh: string;
+        d: string;
+        dd: string;
+        M: string;
+        MM: string;
+        y: string;
+        yy: string;
+    };
+    ordinal?: (n: number) => string;
 };

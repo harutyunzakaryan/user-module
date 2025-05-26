@@ -11,27 +11,8 @@ import HtmlView from '../../components/htmlView';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
-import type { TrainingResponseItem } from '../../types/api';
+import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
-
-interface Record {
-  id: string;
-  company: string;
-  jobTitle: string;
-  shortDescription: string;
-  fullDescription: string;
-  status: string;
-  date: string;
-  date_on_request: boolean;
-  is_free: boolean;
-  deadline: string;
-  feature_image: string;
-  city: string;
-  slug: string;
-  training_type_id: number;
-  fee: string;
-  currencyInfoName: string;
-}
 
 const MatchingTraining: React.FC = () => {
   const { t } = useTranslation();
@@ -48,7 +29,7 @@ const MatchingTraining: React.FC = () => {
       setLoading(true);
       try {
         const response = await getTrainings();
-        const fetchedData: Record[] = response.map((item: TrainingResponseItem) => ({
+        const fetchedData: TrainingItem[] = response.map((item: TrainingResponseItem) => ({
           id: item.id.toString(),
           company: item.dataInfo.title,
           jobTitle: item.dataInfo.title,
@@ -58,7 +39,7 @@ const MatchingTraining: React.FC = () => {
           date: item.date,
           deadline: item.deadline,
           feature_image: item.feature_image,
-          city: item.city.name,
+          city: item?.city?.name,
           slug: item.dataInfo.slug,
           date_on_request: item.date_on_request,
           training_type_id: item.training_type_id,

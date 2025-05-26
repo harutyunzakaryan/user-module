@@ -1,15 +1,155 @@
-import React from 'react';
-import {useTranslation} from "react-i18next";
-import {useThemeToken} from "../../hooks/useThemeToken";
-import Heading from "../../components/Heading";
+import React, { useEffect, useState } from 'react';
+import {
+    Button,
+    Grid,
+    message,
+    Popconfirm,
+    Spin,
+    Table,
+    Typography,
+} from '@hkarapetyan/react-component';
+import type { ColumnsType } from 'antd/es/table';
+import { useTranslation } from 'react-i18next';
+import { Images } from '../../assets/images';
+import NoData from '../../components/noData/NoData';
+import { useClientApi } from '../../api/clientApi';
+import { useThemeToken } from '../../hooks/useThemeToken';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
+import Heading from '../../components/Heading';
+const { useBreakpoint } = Grid;
+import { useFormattedDate } from '../../hooks/useFormattedDate';
+import { JobItem, JobResponseItem } from '../../types/api';
+import { DeleteOutlined } from '@ant-design/icons';
 
+import styles from './Job.module.css';
 const SavedJobs: React.FC = () => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
+    const [loading, setLoading] = useState<boolean>(false);
+    const [data, setData] = useState<JobItem[]>([]);
+    const { getSavedJob, removeSavedJob } = useClientApi();
+    const { getExternalUrl } = useLocalizedUrl();
     const token = useThemeToken();
+    const { Text } = Typography;
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
+    const formatDate = useFormattedDate();
 
-    return <div style={{background: token.colorBgBase}}>
-        <Heading>{t('savedJobs')}</Heading>
-    </div>
+    const handleDeleteRow = async (id: string) => {
+        try {
+            setData((prev) => prev.filter((item) => item.id !== id));
+            await removeSavedJob(Number(id));
+            message.success(t('deletedSuccessfully'));
+        } catch (error) {
+            console.error('Failed to delete:', error);
+            message.error(t('deleteFailed'));
+        }
+    };
+
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const response = await getSavedJob();
+                const fetchedData: JobItem[] = response.map((item: JobResponseItem) => ({
+                    id: item.id.toString(),
+                    company: item.company_title,
+                    jobTitle: item.job_title,
+                    slug: item.slug,
+                    deadline: item.deadline,
+                    feature_image: item.company_image,
+                    savedJobId: item.savedJobId,
+                }));
+                setData(fetchedData);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        };
+        fetchData();
+    }, []);
+
+    const columns: ColumnsType<JobItem> = [
+        {
+            title: t('Company'),
+            dataIndex: 'company',
+            key: 'company',
+            render: (text: string, record: JobItem) => (
+                <div className={styles.companyCell}>
+                    <img src={record.feature_image} alt="company" className={styles.companyIcon} />
+                    <div>
+                        <Text className={styles.jobTitle}>{record.jobTitle}</Text>
+                        <Text className={styles.company}>{text}</Text>
+                    </div>
+                </div>
+            ),
+        },
+        {
+            title: t('Deadline'),
+            dataIndex: 'deadline',
+            key: 'deadline',
+            render: (deadline: string) => (
+                <div className={styles.companyCell}>
+                    <>
+                        <img src={Images.calendarOutlined} alt="calendar" />
+                        <Text style={{ color: token.colorError }}>
+                            {formatDate(deadline) ?? t('expired')}
+                        </Text>
+                    </>
+                </div>
+            ),
+        },
+        {
+            title: '',
+            dataIndex: 'action',
+            key: 'action',
+        },
+        {
+            title: '',
+            key: 'delete',
+            align: 'end',
+            render: (_, record) => (
+                <>
+                    <Button className={styles.viewMore}>
+                        <a href={getExternalUrl(`job/${record.slug}`)}>{t('viewMore')}</a>
+                    </Button>
+                    <Popconfirm
+                        title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                        okText={t('ok')}
+                        cancelText={t('cancel')}
+                        onConfirm={() => handleDeleteRow(record.savedJobId)}
+                    >
+                        <DeleteOutlined className={styles.deleteBtn} />
+                    </Popconfirm>
+                </>
+            ),
+        },
+    ];
+
+    return (
+        <div style={{ background: token.colorBgBase }}>
+            <Heading>{t('savedJobs')}</Heading>
+
+            {loading ? (
+                <div className={styles.loadingContainer}>
+                    <Spin size="large" tip={'Loading'} />
+                </div>
+            ) : data.length === 0 ? (
+                <NoData icon={Images.historyOutlined} message={t('noDataMatchingJobs')} />
+            ) : (
+                <Table
+                    columns={columns}
+                    dataSource={data}
+                    pagination={{
+                        pageSize: 20,
+                        showSizeChanger: true,
+                        pageSizeOptions: ['50', '100'],
+                    }}
+                    showHeader={false}
+                    scroll={isSmallScreen ? { x: 'max-content' } : undefined}
+                />
+            )}
+        </div>
+    );
 };
 
 export default SavedJobs;

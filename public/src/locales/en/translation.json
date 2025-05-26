@@ -75,5 +75,12 @@
   "trainingType1": "Training",
   "trainingType5": "E-learning",
   "free" : "Free",
-  "price": "Price"
+  "price": "Price",
+  "expired": "Expired Job",
+  "reject": "Reject",
+  "skip": "Skip",
+  "apply": "Apply",
+  "confirmReject": "Reject <br>Are you sure you want to reject?",
+  "confirmSkip": "Skip <br>Are you sure you want to skip?",
+  "confirmApply": "Apply <br>Are you sure you want to apply?"
 }

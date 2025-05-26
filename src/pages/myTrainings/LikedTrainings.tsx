@@ -1,51 +1,40 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {Row, Col, Typography, Button, Space, Spin, Popconfirm, message} from '@hkarapetyan/react-component';
+import {
+    Row,
+    Col,
+    Typography,
+    Button,
+    Space,
+    Spin,
+    Popconfirm,
+    message,
+} from '@hkarapetyan/react-component';
 
-import {useNavigate} from "react-router-dom";
-import NoData from "../../components/noData/NoData";
-import {useClientApi} from '../../api/clientApi';
-import {Images} from "../../assets/images";
-import HtmlView from "../../components/htmlView";
-import {useThemeToken} from "../../hooks/useThemeToken";
-import {useLocalizedUrl} from "../../hooks/useLocalizedUrl";
-import Heading from "../../components/Heading";
-import type { TrainingResponseItem } from '../../types/api';
+import { useNavigate } from 'react-router-dom';
+import NoData from '../../components/noData/NoData';
+import { useClientApi } from '../../api/clientApi';
+import { Images } from '../../assets/images';
+import HtmlView from '../../components/htmlView';
+import { useThemeToken } from '../../hooks/useThemeToken';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
+import Heading from '../../components/Heading';
+import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
-
-interface Record {
-    id: string;
-    company: string;
-    jobTitle: string;
-    shortDescription: string;
-    fullDescription: string;
-    status: string;
-    date: string;
-    date_on_request: boolean;
-    is_free: boolean;
-    deadline: string;
-    feature_image: string;
-    city: string;
-    slug: string;
-    training_type_id: number;
-    fee:string;
-    currencyInfoName:string
-}
 
 const LikedTrainings: React.FC = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false);
-    const [data, setData] = useState<Record[]>([]);
-    const {getLikedTrainings} = useClientApi();
+    const [data, setData] = useState<TrainingItem[]>([]);
+    const { getLikedTrainings, removeLikedTrainings } = useClientApi();
     const { Title, Text, Paragraph } = Typography;
     const token = useThemeToken();
-    const {getExternalUrl} = useLocalizedUrl();
-    const {removeLikedTrainings} = useClientApi();
+    const { getExternalUrl } = useLocalizedUrl();
     const handleDeleteRow = async (key: string) => {
         try {
-            setData(prev => prev.filter(item => item.id !== key));
+            setData((prev) => prev.filter((item) => item.id !== key));
             await removeLikedTrainings(Number(key));
             message.success(t('deletedSuccessfully'));
         } catch (error) {
@@ -59,24 +48,26 @@ const LikedTrainings: React.FC = () => {
             setLoading(true);
             try {
                 const response = await getLikedTrainings();
-                const fetchedData: Record[] = response.trainings.map((item: TrainingResponseItem) => ({
-                    id: item.id.toString(),
-                    company: item.dataInfo.title,
-                    jobTitle: item.dataInfo.title,
-                    shortDescription: item.companyInfo.title,
-                    fullDescription: item.dataInfo.description,
-                    status: item.status_title,
-                    date: item.date,
-                    deadline: item.deadline,
-                    feature_image: item.feature_image,
-                    city: item?.city?.name,
-                    slug: item?.dataInfo?.slug,
-                    date_on_request: item?.date_on_request,
-                    training_type_id: item.training_type_id,
-                    is_free: item.is_free,
-                    fee: item?.fee,
-                    currencyInfoName: item?.currencyInfo?.name,
-                }));
+                const fetchedData: TrainingItem[] = response.trainings.map(
+                    (item: TrainingResponseItem) => ({
+                        id: item.id.toString(),
+                        company: item.dataInfo.title,
+                        jobTitle: item.dataInfo.title,
+                        shortDescription: item.companyInfo.title,
+                        fullDescription: item.dataInfo.description,
+                        status: item.status_title,
+                        date: item.date,
+                        deadline: item.deadline,
+                        feature_image: item.feature_image,
+                        city: item?.city?.name,
+                        slug: item?.dataInfo?.slug,
+                        date_on_request: item?.date_on_request,
+                        training_type_id: item.training_type_id,
+                        is_free: item.is_free,
+                        fee: item?.fee,
+                        currencyInfoName: item?.currencyInfo?.name,
+                    }),
+                );
                 setData(fetchedData);
                 setLoading(false);
             } catch (error) {
@@ -87,12 +78,12 @@ const LikedTrainings: React.FC = () => {
         fetchData();
     }, []);
     return (
-        <div style={{background: token.colorBgBase}}>
+        <div style={{ background: token.colorBgBase }}>
             <Heading>{t('likedTrainings')}</Heading>
 
             {loading ? (
                 <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'}/>
+                    <Spin size="large" tip={'Loading'} />
                 </div>
             ) : data.length === 0 ? (
                 <NoData
@@ -125,7 +116,13 @@ const LikedTrainings: React.FC = () => {
 
                         <Row className="mt-16">
                             <Col span={24}>
-                            <Paragraph className={styles.fullDescription}>     <HtmlView customStyle={{color: token.colorText}} html={training.fullDescription} /></Paragraph>
+                                <Paragraph className={styles.fullDescription}>
+                                    {' '}
+                                    <HtmlView
+                                        customStyle={{ color: token.colorText }}
+                                        html={training.fullDescription}
+                                    />
+                                </Paragraph>
                             </Col>
                         </Row>
 
@@ -133,27 +130,36 @@ const LikedTrainings: React.FC = () => {
                             <Col>
                                 <Space>
                                     <img src={Images.bookOutlined} alt={'Book'} />
-                                    <span className={styles.tabs}>{t(`trainingType${training.training_type_id}`)}</span>
+                                    <span className={styles.tabs}>
+                                        {t(`trainingType${training.training_type_id}`)}
+                                    </span>
                                     <img src={Images.calendarOutlined} alt={'Calendar'} />
-                                    <span className={styles.tabs}>{training.date_on_request ? t('onRequest') : training.date}</span>
-                                    {
-                                        training.is_free
-                                            ? t('price') + ': '+ t ('free')
-                                            : training.fee + ' ' + training.currencyInfoName
-                                    }
+                                    <span className={styles.tabs}>
+                                        {training.date_on_request ? t('onRequest') : training.date}
+                                    </span>
+                                    {training.is_free
+                                        ? t('price') + ': ' + t('free')
+                                        : training.fee + ' ' + training.currencyInfoName}
                                 </Space>
                             </Col>
                             <Col>
-
                                 <Popconfirm
-                                    title={<span dangerouslySetInnerHTML={{__html: t('confirmDelete')}}/>}
+                                    title={
+                                        <span
+                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                                        />
+                                    }
                                     onConfirm={() => handleDeleteRow(training.id)}
                                     okText={t('ok')}
                                     cancelText={t('cancel')}
                                 >
                                     <Button className={styles.deleteButton}>{t('delete')}</Button>
                                 </Popconfirm>
-                                <Button><a href={getExternalUrl(`trainings/${training.slug}`)}>View more</a></Button>
+                                <Button>
+                                    <a href={getExternalUrl(`trainings/${training.slug}`)}>
+                                        View more
+                                    </a>
+                                </Button>
                             </Col>
                         </Row>
                     </div>
