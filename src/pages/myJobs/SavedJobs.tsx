@@ -91,9 +91,11 @@ const SavedJobs: React.FC = () => {
                 <div className={styles.companyCell}>
                     <>
                         <img src={Images.calendarOutlined} alt="calendar" />
-                        <Text style={{ color: token.colorError }}>
-                            {formatDate(deadline) ?? t('expired')}
-                        </Text>
+                        {formatDate(deadline) ? (
+                            <Text>{formatDate(deadline)}</Text>
+                        ) : (
+                            <Text style={{ color: token.colorError }}>{t('expired')}</Text>
+                        )}
                     </>
                 </div>
             ),
