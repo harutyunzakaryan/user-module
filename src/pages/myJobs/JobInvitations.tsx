@@ -184,7 +184,7 @@ const JobInvitations: React.FC = () => {
                     <Spin size="large" tip={'Loading'} />
                 </div>
             ) : data.length === 0 ? (
-                <NoData icon={Images.historyOutlined} message={t('noDataMatchingJobs')} />
+                <NoData icon={Images.mailOutlined} message={t('noDataJobInvitations')} />
             ) : (
                 <Table
                     columns={columns}

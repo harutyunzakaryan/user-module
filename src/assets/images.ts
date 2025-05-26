@@ -48,6 +48,8 @@ import callDark from './callDark.svg';
 import reject from './reject.svg';
 import skip from './skip.svg';
 import apply from './apply.svg';
+import mailOutlined from './mailOutlined.svg';
+import saveOutlined from './saveOutlined.svg';
 
 export const Images = {
     logo,
@@ -100,4 +102,6 @@ export const Images = {
     reject,
     skip,
     apply,
+    mailOutlined,
+    saveOutlined,
 };
