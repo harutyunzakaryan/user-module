@@ -1,111 +1,199 @@
-import React from 'react';
-import {Grid, Popconfirm, Table} from '@hkarapetyan/react-component';
+import React, { useEffect, useState } from 'react';
+import {
+    Button,
+    Grid,
+    message,
+    Popconfirm,
+    Spin,
+    Table,
+    Typography,
+} from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
-import {Images} from "../../assets/images";
-import NoData from "../../components/noData/NoData";
-import {DeleteOutlined} from "@ant-design/icons";
-import {useThemeToken} from "../../hooks/useThemeToken";
-import Heading from "../../components/Heading";
-const { useBreakpoint } = Grid;
-import {useFormattedDate} from "../../hooks/useFormattedDate";
+import { Images } from '../../assets/images';
+import NoData from '../../components/noData/NoData';
+import { DeleteOutlined } from '@ant-design/icons';
+import { useThemeToken } from '../../hooks/useThemeToken';
+import Heading from '../../components/Heading';
+import { JobItem, JobResponseItem } from '../../types/api';
+import { useClientApi } from '../../api/clientApi';
+
 import styles from './Job.module.css';
 
-interface JobRecord {
-    key: string;
-    company: string;
-    jobTitle: string;
-    date: string;
-}
-
 const JobInvitations: React.FC = () => {
+    const _USER_STATUS = {
+        APPLY_ACTION: 1,
+        SKIP_ACTION: 2,
+        REJECT_ACTION: 3,
+    };
     const { t } = useTranslation();
+    const { useBreakpoint } = Grid;
     const token = useThemeToken();
+    const [loading, setLoading] = useState<boolean>(false);
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
-    const formatDate = useFormattedDate();
-    const columns: ColumnsType<JobRecord> = [
+    const { getInvitationJob } = useClientApi();
+    const [data, setData] = useState<JobItem[]>([]);
+    const { updateInvitationJobAction, removeInvitationJob } = useClientApi();
+    const { Text } = Typography;
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const response = await getInvitationJob();
+                const fetchedData: JobItem[] = response.map((item: JobResponseItem) => ({
+                    id: item.id.toString(),
+                    company: item.company_title,
+                    jobTitle: item.job_title,
+                    slug: item.slug,
+                    deadline: item.deadline,
+                    image: item.image,
+                    actionTitle: item.actionTitle,
+                    userAction: item.user_action,
+                    isActive: item.isActive,
+                    title: item.title,
+                }));
+                setData(fetchedData);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        };
+        fetchData();
+    }, []);
+
+    const handleDeleteRow = async (id: string) => {
+        try {
+            setData((prev) => prev.filter((item) => item.id !== id));
+            await removeInvitationJob(Number(id));
+            message.success(t('deletedSuccessfully'));
+        } catch (error) {
+            console.error('Failed to delete:', error);
+            message.error(t('deleteFailed'));
+        }
+    };
+
+    const handleAction = async (id: string, action: number) => {
+        try {
+            await updateInvitationJobAction({ id: id, user_action: action });
+            message.success(t('updatedSuccessfully'));
+        } catch (error) {
+            console.error('Failed to update:', error);
+            message.error(t('updateFailed'));
+        }
+    };
+
+    const columns: ColumnsType<JobItem> = [
         {
             title: t('Company'),
             dataIndex: 'company',
             key: 'company',
-            render: (text: string, record: JobRecord) => (
+            render: (text: string, record: JobItem) => (
                 <div className={styles.companyCell}>
-                    <img src={Images.udemy} alt="company" className={styles.companyIcon} />
+                    <img src={record.image} alt="company" className={styles.companyIcon} />
                     <div>
-                        <div className={styles.jobTitle}>{record.jobTitle}</div>
-                        <div className={styles.company}>{text}</div>
+                        <div className={styles.jobTitle}>{record.title}</div>
+                        <div className={styles.company}>{record.company}</div>
                     </div>
                 </div>
             ),
         },
         {
-            title: t('Date'),
-            dataIndex: 'date',
-            key: 'date',
-            render: (date: string) => (
-                <div className={styles.companyCell}>
-                    <img src={Images.calendarOutlined} alt="calendar"  />
-                    <div>{formatDate(date)}</div>
-                </div>
-            ),
-        },
-        {
             title: '',
-            dataIndex: 'action',
-            key: 'action',
+            dataIndex: 'buttons',
+            key: 'buttons',
+            render: (_, record) => {
+                if (record.userAction === null && record.isActive) {
+                    return (
+                        <div className="d-flex gap-8">
+                            <Popconfirm
+                                title={
+                                    <span
+                                        dangerouslySetInnerHTML={{ __html: t('confirmReject') }}
+                                    />
+                                }
+                                okText={t('ok')}
+                                cancelText={t('cancel')}
+                                onConfirm={() => handleAction(record.id, 3)}
+                            >
+                                <Button type="primary" color="danger" variant="outlined">
+                                    <img className="mr-2" src={Images.reject} alt="reject" />{' '}
+                                    {t('reject')}
+                                </Button>
+                            </Popconfirm>
+                            <Popconfirm
+                                title={
+                                    <span dangerouslySetInnerHTML={{ __html: t('confirmSkip') }} />
+                                }
+                                okText={t('ok')}
+                                cancelText={t('cancel')}
+                                onConfirm={() => handleAction(record.id, 2)}
+                            >
+                                <Button type="primary" color="gold" variant="outlined">
+                                    <img className="mr-2" src={Images.skip} alt="skip" />{' '}
+                                    {t('skip')}
+                                </Button>
+                            </Popconfirm>
+                            <Popconfirm
+                                title={
+                                    <span dangerouslySetInnerHTML={{ __html: t('confirmApply') }} />
+                                }
+                                okText={t('ok')}
+                                cancelText={t('cancel')}
+                                onConfirm={() => handleAction(record.id, 1)}
+                            >
+                                <Button type="primary" color="green" variant="outlined">
+                                    <img className="mr-2" src={Images.apply} alt="apply" />{' '}
+                                    {t('apply')}
+                                </Button>
+                            </Popconfirm>
+                        </div>
+                    );
+                }
+
+                if (record.actionTitle !== null) {
+                    return <Text className="fs-14 fw-600">{record.actionTitle}</Text>;
+                }
+
+                return null;
+            },
         },
         {
             title: '',
             key: 'delete',
-            align: 'center',
-            render: () => (
+            align: 'end',
+            render: (_, record) => (
                 <Popconfirm
                     title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                     okText={t('ok')}
                     cancelText={t('cancel')}
+                    onConfirm={() => handleDeleteRow(record.id)}
                 >
                     <DeleteOutlined className={styles.deleteBtn} />
                 </Popconfirm>
             ),
-        }
-    ];
-
-    const data: JobRecord[] = [
-        {
-            key: '1',
-            company: 'Udemy',
-            jobTitle: 'Graphic Designer',
-            date: '2025-05-12'
         },
-        {
-            key: '2',
-            company: 'Udemy',
-            jobTitle: 'Senior Specialist',
-            date: '2025-05-12'
-        },
-        {
-            key: '3',
-            company: 'Udemy',
-            jobTitle: 'Graphic Designer',
-            date: '2025-05-12'
-        }
     ];
 
     return (
-        <div style={{background: token.colorBgBase}}>
+        <div style={{ background: token.colorBgBase }}>
             <Heading>{t('jobInvitations')}</Heading>
 
-            {data.length === 0 ? (
-                <NoData
-                    icon={Images.historyOutlined}
-                    message={t('noDataInvitations')}
-                />
+            {loading ? (
+                <div className={styles.loadingContainer}>
+                    <Spin size="large" tip={'Loading'} />
+                </div>
+            ) : data.length === 0 ? (
+                <NoData icon={Images.historyOutlined} message={t('noDataMatchingJobs')} />
             ) : (
                 <Table
                     columns={columns}
                     dataSource={data}
-                    pagination={false}
+                    pagination={{
+                        pageSize: 20,
+                        showSizeChanger: true,
+                        pageSizeOptions: ['50', '100'],
+                    }}
                     showHeader={false}
                     scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                 />

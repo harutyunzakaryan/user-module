@@ -1,5 +1,6 @@
 import logo from './logo.png';
 import headerUser from './headerUser.png';
+import headerUserDark from './headerUserDark.png';
 import moonIcon from './moon.svg';
 import sunIcon from './sun.svg';
 import notificationOutlined from './notificationOutlined.svg';
@@ -44,6 +45,9 @@ import callCallingDark from './callCallingDark.svg';
 import smsDark from './smsDark.svg';
 import locationDark from './locationDark.svg';
 import callDark from './callDark.svg';
+import reject from './reject.svg';
+import skip from './skip.svg';
+import apply from './apply.svg';
 
 export const Images = {
     logo,
@@ -52,6 +56,7 @@ export const Images = {
     appleDark,
     logoSmall,
     headerUser,
+    headerUserDark,
     moonIcon,
     sunIcon,
     notificationOutlined,
@@ -91,5 +96,8 @@ export const Images = {
     callCallingDark,
     smsDark,
     locationDark,
-    callDark
+    callDark,
+    reject,
+    skip,
+    apply,
 };

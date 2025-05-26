@@ -5,8 +5,7 @@ import AppRoutes from './routes/AppRoutes';
 import { ModalProvider } from './context/ModalContext';
 import { ThemeProvider, useThemeMode } from './context/ThemeContext';
 import { ConfigProvider } from '@hkarapetyan/react-component';
-
-import './assets/css/core.css';
+import '@hkarapetyan/react-component/dist/esm/index.css';
 
 const AppWithTheme: React.FC = () => {
   const { algorithm } = useThemeMode();
