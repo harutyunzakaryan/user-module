@@ -21,7 +21,7 @@ import { useClientApi } from '../../api/clientApi';
 import styles from './Job.module.css';
 
 const JobInvitations: React.FC = () => {
-    const _USER_STATUS = {
+    const USER_STATUS = {
         APPLY_ACTION: 1,
         SKIP_ACTION: 2,
         REJECT_ACTION: 3,
@@ -57,6 +57,8 @@ const JobInvitations: React.FC = () => {
                 setLoading(false);
             } catch (error) {
                 console.error('Error:', error);
+            } finally {
+                setLoading(false);
             }
         };
         fetchData();
@@ -114,7 +116,7 @@ const JobInvitations: React.FC = () => {
                                 }
                                 okText={t('ok')}
                                 cancelText={t('cancel')}
-                                onConfirm={() => handleAction(record.id, 3)}
+                                onConfirm={() => handleAction(record.id, USER_STATUS.REJECT_ACTION)}
                             >
                                 <Button type="primary" color="danger" variant="outlined">
                                     <img className="mr-2" src={Images.reject} alt="reject" />{' '}
@@ -127,7 +129,7 @@ const JobInvitations: React.FC = () => {
                                 }
                                 okText={t('ok')}
                                 cancelText={t('cancel')}
-                                onConfirm={() => handleAction(record.id, 2)}
+                                onConfirm={() => handleAction(record.id, USER_STATUS.SKIP_ACTION)}
                             >
                                 <Button type="primary" color="gold" variant="outlined">
                                     <img className="mr-2" src={Images.skip} alt="skip" />{' '}
@@ -140,7 +142,7 @@ const JobInvitations: React.FC = () => {
                                 }
                                 okText={t('ok')}
                                 cancelText={t('cancel')}
-                                onConfirm={() => handleAction(record.id, 1)}
+                                onConfirm={() => handleAction(record.id, USER_STATUS.APPLY_ACTION)}
                             >
                                 <Button type="primary" color="green" variant="outlined">
                                     <img className="mr-2" src={Images.apply} alt="apply" />{' '}
@@ -184,7 +186,7 @@ const JobInvitations: React.FC = () => {
                     <Spin size="large" tip={'Loading'} />
                 </div>
             ) : data.length === 0 ? (
-                <NoData icon={Images.historyOutlined} message={t('noDataMatchingJobs')} />
+                <NoData icon={Images.mailOutlined} message={t('noDataJobInvitations')} />
             ) : (
                 <Table
                     columns={columns}

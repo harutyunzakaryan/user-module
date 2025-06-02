@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, { ReactNode } from 'react';
 
 interface HeadingProps {
     children: ReactNode;
@@ -6,13 +6,12 @@ interface HeadingProps {
     className?: string;
 }
 
-const Heading: React.FC<HeadingProps> = ({children, style, className}) => {
+const Heading: React.FC<HeadingProps> = ({ children, style, className }) => {
     const containerStyle: React.CSSProperties = {
         fontSize: '16px',
-        fontStyle: 'normal',
         fontWeight: 600,
         lineHeight: '24px',
-        marginBottom: '24px',
+        marginBottom: '18px',
         ...style,
     };
     return (

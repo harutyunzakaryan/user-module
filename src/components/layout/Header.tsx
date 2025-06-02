@@ -43,15 +43,20 @@ const Header: React.FC = () => {
                 </a>
             </Menu.Item>
             <Menu.Item key="3">
-                <a href={getExternalUrl('companies')} className="fs-16">
-                    <Text>{t('companies')}</Text>
+                <a href={getExternalUrl('staffmedia')} className="fs-16">
+                    <Text>{t('StaffMedia')}</Text>
+                </a>
+            </Menu.Item>
+            <Menu.Item key="3">
+                <a href={'https://careerfactory.am/'} className="fs-16">
+                    <Text>{t('Career Factory')}</Text>
                 </a>
             </Menu.Item>
         </Menu>
     );
 
     const mobileLeftMenuLinks = (
-        <Menu mode="vertical">
+        <Menu mode="vertical" onClick={() => setLeftDrawerVisible(false)}>
             <Menu.Item key="cv">
                 <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
             </Menu.Item>
@@ -91,6 +96,9 @@ const Header: React.FC = () => {
             </Menu.Item>
             <Menu.Item key="settings">
                 <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
+            </Menu.Item>
+            <Menu.Item key="logout">
+                <Text>{t('logout')}</Text>
             </Menu.Item>
         </Menu>
     );
@@ -296,16 +304,6 @@ const Header: React.FC = () => {
                                 onClose={() => setLeftDrawerVisible(false)}
                                 open={leftDrawerVisible}
                             >
-                                <Menu mode="vertical">
-                                    <Menu.Item key="1">
-                                        <Link to={getInternalUrl('settings')}>
-                                            <Text>{t('profile')}</Text>
-                                        </Link>
-                                    </Menu.Item>
-                                    <Menu.Item key="2">
-                                        <Text>{t('logout')}</Text>
-                                    </Menu.Item>
-                                </Menu>
                                 <div>{mobileLeftMenuLinks}</div>
                             </Drawer>
                         </>

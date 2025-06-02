@@ -285,3 +285,9 @@ main {
         margin: 0 auto;
     }
 }
+
+:global(.submenuBottom) .ant-menu-submenu-popup {
+    top: 100% !important;
+    left: 0 !important;
+    transform: none !important;
+}

@@ -63,6 +63,8 @@ const SavedJobs: React.FC = () => {
                 setLoading(false);
             } catch (error) {
                 console.error('Error:', error);
+            } finally {
+                setLoading(false);
             }
         };
         fetchData();
@@ -91,9 +93,11 @@ const SavedJobs: React.FC = () => {
                 <div className={styles.companyCell}>
                     <>
                         <img src={Images.calendarOutlined} alt="calendar" />
-                        <Text style={{ color: token.colorError }}>
-                            {formatDate(deadline) ?? t('expired')}
-                        </Text>
+                        {formatDate(deadline) ? (
+                            <Text>{formatDate(deadline)}</Text>
+                        ) : (
+                            <Text style={{ color: token.colorError }}>{t('expired')}</Text>
+                        )}
                     </>
                 </div>
             ),
@@ -134,7 +138,7 @@ const SavedJobs: React.FC = () => {
                     <Spin size="large" tip={'Loading'} />
                 </div>
             ) : data.length === 0 ? (
-                <NoData icon={Images.historyOutlined} message={t('noDataMatchingJobs')} />
+                <NoData icon={Images.saveOutlined} message={t('noDataSavedJobs')} />
             ) : (
                 <Table
                     columns={columns}

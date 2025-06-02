@@ -1,40 +1,36 @@
 import React from 'react';
-import {useTranslation} from 'react-i18next';
-import {
-    Grid,
-    Row,
-    Col, theme
-} from '@hkarapetyan/react-component';
+import { useTranslation } from 'react-i18next';
+import { Grid, Row, Col, theme } from '@hkarapetyan/react-component';
 
-import Footer from "./Footer";
-import Header from "./Header";
-import Sidebar from "./Sidebar";
-import {useThemeMode} from "../../context/ThemeContext";
-import Container from "../Container";
+import Footer from './Footer';
+import Header from './Header';
+import Sidebar from './Sidebar';
+import { useThemeMode } from '../../context/ThemeContext';
+import Container from '../Container';
 
 import styles from './Layout.module.css';
 
-const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
-
-    const {useBreakpoint} = Grid;
+const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    const { useBreakpoint } = Grid;
     const screens = useBreakpoint();
-    const {i18n} = useTranslation();
-    const {token} = theme.useToken();
-    const {isDark} = useThemeMode();
+    const { i18n } = useTranslation();
+    const { token } = theme.useToken();
+    const { isDark } = useThemeMode();
     return (
-        <div className={`${styles.layoutWrapper} ${isDark() ? 'dark' : ''}`}
-             style={{
-                 backgroundColor: token.colorBgBase,
-                 color: token.colorText,
-             }}
+        <div
+            className={`${styles.layoutWrapper} ${isDark() ? 'dark' : ''}`}
+            style={{
+                backgroundColor: token.colorBgBase,
+                color: token.colorText,
+            }}
         >
-            <Header/>
+            <Header />
             <main>
                 <Container>
                     <Row gutter={24}>
                         {screens.lg && (
-                            <Col span={5} style={{background: token.colorBgBase}}>
-                                <Sidebar language={i18n.language}/>
+                            <Col span={5} style={{ background: token.colorBgBase }}>
+                                <Sidebar language={i18n.language} />
                             </Col>
                         )}
                         <Col span={screens.lg ? 19 : 24}>
@@ -46,7 +42,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
                 </Container>
             </main>
             <Container>
-                <Footer language={i18n.language}/>
+                <Footer language={i18n.language} />
             </Container>
         </div>
     );
