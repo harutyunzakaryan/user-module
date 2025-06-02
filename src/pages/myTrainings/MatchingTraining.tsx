@@ -15,126 +15,134 @@ import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
 
 const MatchingTraining: React.FC = () => {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState<boolean>(false);
-  const [data, setData] = useState<Record[]>([]);
-  const { getTrainings } = useClientApi();
-  const { Title, Text, Paragraph } = Typography;
-  const token = useThemeToken();
-  const { getExternalUrl } = useLocalizedUrl();
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const [loading, setLoading] = useState<boolean>(false);
+    const [data, setData] = useState<Record[]>([]);
+    const { getTrainings } = useClientApi();
+    const { Title, Text, Paragraph } = Typography;
+    const token = useThemeToken();
+    const { getExternalUrl } = useLocalizedUrl();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const response = await getTrainings();
-        const fetchedData: TrainingItem[] = response.map((item: TrainingResponseItem) => ({
-          id: item.id.toString(),
-          company: item.dataInfo.title,
-          jobTitle: item.dataInfo.title,
-          shortDescription: item.companyInfo.title,
-          fullDescription: item.dataInfo.description,
-          status: item.status_title,
-          date: item.date,
-          deadline: item.deadline,
-          feature_image: item.feature_image,
-          city: item?.city?.name,
-          slug: item.dataInfo.slug,
-          date_on_request: item.date_on_request,
-          training_type_id: item.training_type_id,
-          is_free: item.is_free,
-          fee: item.fee,
-          currencyInfoName: item.currencyInfo?.name ?? '',
-        }));
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const response = await getTrainings();
+                const fetchedData: TrainingItem[] = response.map((item: TrainingResponseItem) => ({
+                    id: item.id.toString(),
+                    company: item.dataInfo.title,
+                    jobTitle: item.dataInfo.title,
+                    shortDescription: item.companyInfo.title,
+                    fullDescription: item.dataInfo.description,
+                    status: item.status_title,
+                    date: item.date,
+                    deadline: item.deadline,
+                    feature_image: item.feature_image,
+                    city: item?.city?.name,
+                    slug: item.dataInfo.slug,
+                    date_on_request: item.date_on_request,
+                    training_type_id: item.training_type_id,
+                    is_free: item.is_free,
+                    fee: item.fee,
+                    currencyInfoName: item.currencyInfo?.name ?? '',
+                }));
 
-        setData(fetchedData);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching applicants:', error);
-      }
-    };
+                setData(fetchedData);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error fetching applicants:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    fetchData();
-  }, []);
+        fetchData();
+    }, []);
 
-  return (
-    <div style={{ background: token.colorBgBase }}>
-      <Heading>{t('matchingTrainings')}</Heading>
+    return (
+        <div style={{ background: token.colorBgBase }}>
+            <Heading>{t('matchingTrainings')}</Heading>
 
-      {loading ? (
-        <div className={styles.loadingContainer}>
-          <Spin size="large" tip={'Loading'} />
+            {loading ? (
+                <div className={styles.loadingContainer}>
+                    <Spin size="large" tip={'Loading'} />
+                </div>
+            ) : data.length === 0 ? (
+                <NoData
+                    icon={Images.likeOutlined}
+                    message={t('noDataMatchingTrainings')}
+                    buttonText={t('goToTrainings')}
+                    onButtonClick={() => navigate('/jobs')}
+                    showButton
+                />
+            ) : (
+                data.map((training) => (
+                    <div key={training.id} className="p-16">
+                        <Row gutter={16} align="top">
+                            <Col>
+                                <img
+                                    className={styles.img}
+                                    src={training.feature_image}
+                                    alt={'training.title'}
+                                />
+                            </Col>
+                            <Col flex="auto">
+                                <Title className={styles.itemTitle} level={5}>
+                                    {training.company}
+                                </Title>
+                                <Text className={styles.shortDescription} type="secondary">
+                                    {training.shortDescription}
+                                </Text>
+                            </Col>
+                        </Row>
+
+                        <Row className="mt-16">
+                            <Col span={24}>
+                                <Paragraph className={styles.fullDescription}>
+                                    {' '}
+                                    <HtmlView
+                                        customStyle={{ color: token.colorText }}
+                                        html={training.fullDescription}
+                                    />
+                                </Paragraph>
+                            </Col>
+                        </Row>
+
+                        <Row justify="space-between" align="middle" className="mt-10">
+                            <Col>
+                                <Space>
+                                    <img src={Images.bookOutlined} alt={'Book'} />
+                                    <span className={styles.tabs}>
+                                        {t(`trainingType${training.training_type_id}`)}
+                                    </span>
+
+                                    <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    <span className={styles.tabs}>
+                                        {training.date_on_request ? t('onRequest') : training.date}
+                                    </span>
+
+                                    <img src={Images.environmentOutlined} alt={'Env'} />
+                                    <span className={styles.tabs}>{training.city}</span>
+
+                                    {training.is_free
+                                        ? t('price') + ': ' + t('free')
+                                        : training.fee + ' ' + training.currencyInfoName}
+                                </Space>
+                            </Col>
+                            <Col>
+                                <Button>
+                                    <a href={getExternalUrl(`trainings/${training.slug}`)}>
+                                        View more
+                                    </a>
+                                </Button>
+                            </Col>
+                        </Row>
+                    </div>
+                ))
+            )}
         </div>
-      ) : data.length === 0 ? (
-        <NoData
-          icon={Images.likeOutlined}
-          message={t('noDataMatchingTrainings')}
-          buttonText={t('goToTrainings')}
-          onButtonClick={() => navigate('/jobs')}
-          showButton
-        />
-      ) : (
-        data.map((training) => (
-          <div key={training.id} className="p-16">
-            <Row gutter={16} align="top">
-              <Col>
-                <img className={styles.img} src={training.feature_image} alt={'training.title'} />
-              </Col>
-              <Col flex="auto">
-                <Title className={styles.itemTitle} level={5}>
-                  {training.company}
-                </Title>
-                <Text className={styles.shortDescription} type="secondary">
-                  {training.shortDescription}
-                </Text>
-              </Col>
-            </Row>
-
-            <Row className="mt-16">
-              <Col span={24}>
-                <Paragraph className={styles.fullDescription}>
-                  {' '}
-                  <HtmlView
-                    customStyle={{ color: token.colorText }}
-                    html={training.fullDescription}
-                  />
-                </Paragraph>
-              </Col>
-            </Row>
-
-            <Row justify="space-between" align="middle" className="mt-10">
-              <Col>
-                <Space>
-                  <img src={Images.bookOutlined} alt={'Book'} />
-                  <span className={styles.tabs}>
-                    {t(`trainingType${training.training_type_id}`)}
-                  </span>
-
-                  <img src={Images.calendarOutlined} alt={'Calendar'} />
-                  <span className={styles.tabs}>
-                    {training.date_on_request ? t('onRequest') : training.date}
-                  </span>
-
-                  <img src={Images.environmentOutlined} alt={'Env'} />
-                  <span className={styles.tabs}>{training.city}</span>
-
-                  {training.is_free
-                    ? t('price') + ': ' + t('free')
-                    : training.fee + ' ' + training.currencyInfoName}
-                </Space>
-              </Col>
-              <Col>
-                <Button>
-                  <a href={getExternalUrl(`trainings/${training.slug}`)}>View more</a>
-                </Button>
-              </Col>
-            </Row>
-          </div>
-        ))
-      )}
-    </div>
-  );
+    );
 };
 
 export default MatchingTraining;

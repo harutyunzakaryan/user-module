@@ -62,6 +62,8 @@ const LikedJobs: React.FC = () => {
                 setLoading(false);
             } catch (error) {
                 console.error('Error:', error);
+            } finally {
+                setLoading(false);
             }
         };
         fetchData();

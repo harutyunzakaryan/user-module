@@ -1,0 +1,36 @@
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}
+
+.letterHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.02);
+    border-bottom: 1px solid #B4B4B4 !important;
+}
+
+.letterContent{
+    display: block;
+    padding: 12px;
+}
+.addButton{
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.viewMore{
+    color: #52c41a;
+}
+
+.formButtons{
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 10px;
+}

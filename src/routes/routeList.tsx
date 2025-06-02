@@ -1,17 +1,17 @@
 import React from 'react';
 import HomePage from '../pages/Home';
-import MyCv from "../pages/MyCv";
-import History from "../pages/history/History";
-import Letters from "../pages/Letters";
-import Subscriptions from "../pages/subscriptions/Subscriptions";
-import Notifications from "../pages/notifications/Notifications";
-import ProfileSettings from "../pages/ProfileSettings";
-import MatchingTraining from "../pages/myTrainings/MatchingTraining";
-import LikedTrainings from "../pages/myTrainings/LikedTrainings";
-import JobInvitations from "../pages/myJobs/JobInvitations";
-import MatchingJobs from "../pages/myJobs/MatchingJobs";
-import SavedJobs from "../pages/myJobs/SavedJobs";
-import LikedJobs from "../pages/myJobs/LikedJobs";
+import MyCv from '../pages/MyCv';
+import History from '../pages/history/History';
+import Letters from '../pages/coverLetters/Letters';
+import Subscriptions from '../pages/subscriptions/Subscriptions';
+import Notifications from '../pages/notifications/Notifications';
+import ProfileSettings from '../pages/profileSettings/ProfileSettings';
+import MatchingTraining from '../pages/myTrainings/MatchingTraining';
+import LikedTrainings from '../pages/myTrainings/LikedTrainings';
+import JobInvitations from '../pages/myJobs/JobInvitations';
+import MatchingJobs from '../pages/myJobs/MatchingJobs';
+import SavedJobs from '../pages/myJobs/SavedJobs';
+import LikedJobs from '../pages/myJobs/LikedJobs';
 
 export const routeList = [
     { path: 'user', element: <HomePage /> },

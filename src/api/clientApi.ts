@@ -3,10 +3,9 @@ import { useApi } from './baseApi';
 type Params = Record<string, string | number | boolean | undefined>;
 
 export const useClientApi = () => {
-    const { get, del, put } = useApi();
+    const { get, del, put, post } = useApi();
 
     return {
-        getFollows: (params?: Params) => get('follows', params),
         getUser: (params?: Params) => get('user', params),
         getApplicant: (params?: Params) => get('applicant', params),
         removeApplicant: (id: number) => del(`applicant/${id}`),
@@ -24,5 +23,19 @@ export const useClientApi = () => {
 
         updateInvitationJobAction: (params?: Params) => put(`job-invites/${params.id}`, params),
         removeInvitationJob: (id: number) => del(`job-invites/${id}`),
+
+        getCoverLetters: (params?: Params) => get('cover-letters', params),
+        removeCoverLetters: (id: number) => del(`cover-letters/${id}`),
+        updateCoverLetters: (params?: Params) => put(`cover-letters/${params.id}`, params),
+        createCoverLetters: (params?: Params) => post(`cover-letters`, params),
+
+        getFollows: (params?: Params) => get('follows', params),
+        removeFollows: (id: number) => del(`follows/${id}`),
+        updateFollows: (params?: Params) => put(`follows/${params.id}`, params),
+        createFollows: (params?: Params) => post(`follows`, params),
+
+        getCompanies: (params?: Params) => get('companies', params),
+        getNotifications: (params?: Params) => get('messages', params),
+        removeNotifications: (id: number) => del(`messages/${id}`),
     };
 };

@@ -57,7 +57,12 @@ export const useApi = (
                 throw new Error(error || `HTTP ${res.status}`);
             }
 
-            return res.json() as Promise<ResBody>;
+            const contentType = res.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                return res.json() as Promise<ResBody>;
+            }
+            
+            return (method === 'DELETE' ? null : {}) as ResBody;
         },
         [baseUrl, defaultHeaders]
     );

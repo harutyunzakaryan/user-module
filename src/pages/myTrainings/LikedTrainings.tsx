@@ -72,6 +72,8 @@ const LikedTrainings: React.FC = () => {
                 setLoading(false);
             } catch (error) {
                 console.error('Error fetching applicants:', error);
+            } finally {
+                setLoading(false);
             }
         };
 
