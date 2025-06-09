@@ -1,0 +1,154 @@
+.summaryCard {
+    margin-bottom: 24px;
+}
+
+.summaryHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.progressInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.sections {
+    margin-top: 24px;
+}
+
+.sectionCard {
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    gap: 16px;
+    border: none;
+}
+
+.sectionIcon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    margin: 0 auto;
+    margin-bottom: 16px;
+}
+
+.sectionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formSection {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.formButtons {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.sectionContent h5 {
+    margin: 0;
+}
+
+.sectionContent button {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+.modalForm {
+    padding: 16px 0;
+}
+
+.modalButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 0;
+    margin-top: 24px;
+}
+
+.headerSection {
+    padding: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.activeStatus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.statusDot {
+    width: 8px;
+    height: 8px;
+    background-color: #52c41a;
+    border-radius: 50%;
+}
+
+.headerBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.progressSection {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 280px;
+}
+
+.progressRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.progressRow :global(.ant-progress) {
+    flex: 1;
+    margin: 0;
+    min-width: 100px;
+}
+
+.progressRow span {
+    white-space: nowrap;
+}
+
+.infoIcon {
+    color: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.infoIcon:hover {
+    color: rgba(0, 0, 0, 0.65);
+}
+
+.actionButtons {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+} 
+.actionButton {
+    margin: 16px auto;
+}

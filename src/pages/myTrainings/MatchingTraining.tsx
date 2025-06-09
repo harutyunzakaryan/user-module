@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Row, Col, Typography, Button, Space, Spin } from '@hkarapetyan/react-component';
+import { Row, Col, Typography, Button, Space } from '@hkarapetyan/react-component';
 
 import { useNavigate } from 'react-router-dom';
 import NoData from '../../components/noData/NoData';
@@ -13,6 +13,8 @@ import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
+import { Loading } from '../../components/loading/Loading';
+import { removeHtmlEntities } from '../../utils/helper';
 
 const MatchingTraining: React.FC = () => {
     const { t } = useTranslation();
@@ -65,9 +67,7 @@ const MatchingTraining: React.FC = () => {
             <Heading>{t('matchingTrainings')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData
                     icon={Images.likeOutlined}
@@ -89,7 +89,7 @@ const MatchingTraining: React.FC = () => {
                             </Col>
                             <Col flex="auto">
                                 <Title className={styles.itemTitle} level={5}>
-                                    {training.company}
+                                    {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
                                     {training.shortDescription}
@@ -127,7 +127,11 @@ const MatchingTraining: React.FC = () => {
 
                                     {training.is_free
                                         ? t('price') + ': ' + t('free')
-                                        : training.fee + ' ' + training.currencyInfoName}
+                                        : t('price') +
+                                          ': ' +
+                                          training.fee +
+                                          ' ' +
+                                          training.currencyInfoName}
                                 </Space>
                             </Col>
                             <Col>

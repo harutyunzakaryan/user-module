@@ -1,0 +1,63 @@
+.modal {
+    :global(.ant-modal-content) {
+        padding: 24px;
+    }
+
+    :global(.ant-modal-header) {
+        margin-bottom: 24px;
+    }
+
+    :global(.ant-modal-title) {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    :global(.ant-modal-close) {
+        top: 24px;
+        right: 24px;
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.socialIcons {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.socialButton {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.socialButton:hover {
+    border-color: #1890ff;
+    color: #1890ff;
+}
+
+.socialButton svg {
+    font-size: 20px;
+}
+
+.linkContainer {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.copyButton {
+    min-width: 80px;
+} 

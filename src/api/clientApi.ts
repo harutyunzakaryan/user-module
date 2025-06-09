@@ -29,7 +29,7 @@ export const useClientApi = () => {
         updateCoverLetters: (params?: Params) => put(`cover-letters/${params.id}`, params),
         createCoverLetters: (params?: Params) => post(`cover-letters`, params),
 
-        getFollows: (params?: Params) => get('follows', params),
+        getFollows: (params?: Params) => get('follows?expand=category,skill,company', params),
         removeFollows: (id: number) => del(`follows/${id}`),
         updateFollows: (params?: Params) => put(`follows/${params.id}`, params),
         createFollows: (params?: Params) => post(`follows`, params),
@@ -37,5 +37,8 @@ export const useClientApi = () => {
         getCompanies: (params?: Params) => get('companies', params),
         getNotifications: (params?: Params) => get('messages', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
+        getCategories: (params?: Params) => get('categories', params),
+        getSkills: (params?: Params) =>
+            get('user-skills?expand=skillData,knowledgeData&type=2', params),
     };
 };

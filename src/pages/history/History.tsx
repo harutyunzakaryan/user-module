@@ -3,7 +3,6 @@ import {
     Button,
     message,
     Popconfirm,
-    Spin,
     Table,
     Typography,
     Grid,
@@ -21,6 +20,7 @@ import Heading from '../../components/Heading';
 const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './History.module.css';
+import { Loading } from '../../components/loading/Loading';
 
 interface ApplicantResponseItem {
     id: number;
@@ -173,10 +173,8 @@ const History: React.FC = () => {
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('applicationHistory')}</Heading>
 
-            {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+            {true ? (
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData
                     icon={Images.historyOutlined}

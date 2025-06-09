@@ -9,7 +9,7 @@ import {
     Popconfirm,
     message,
     Button,
-    Spin,
+    Space,
 } from '@hkarapetyan/react-component';
 import { Images } from '../../assets/images';
 import { useModal } from '../../context/ModalContext';
@@ -18,36 +18,41 @@ import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import styles from './Subscriptions.module.css';
 import type { ColumnsType } from 'antd/es/table';
-import { DeleteOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import JobAlertModal from './JobAlertModal';
+import { Loading } from '../../components/loading/Loading';
+
+const SUBSCRIPTION_TYPES = {
+    COMPANY: 1,
+    CATEGORY: 2,
+    SKILL: 3,
+} as const;
+
+interface CategoryItem {
+    id: number;
+    title: string;
+}
 
 interface SubscriptionData {
     id: string;
-    frequency: string;
+    frequency: number;
+    frequencyTitle: string;
     message: string;
-    company: string;
-    jobTitle: string;
-    received: string;
-    categories?: string[];
-    companies?: string[];
-    skills?: string[];
+    category: CategoryItem[];
+    company: CategoryItem[];
+    skills: CategoryItem[];
     createdAt?: string;
 }
 
 interface ApiResponse {
-    data: {
-        id: string;
-        frequencyTitle: string;
-        message: string;
-        created_at: string;
-    }[];
+    data: SubscriptionData[];
 }
 
 const Subscriptions: React.FC = () => {
     const { t } = useTranslation();
-    const { getFollows } = useClientApi();
+    const { getFollows, removeFollows, updateFollows, createFollows } = useClientApi();
     const token = useThemeToken();
     const { Text } = Typography;
     const { showModal, hideModal } = useModal();
@@ -57,30 +62,206 @@ const Subscriptions: React.FC = () => {
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [data, setData] = useState<SubscriptionData[]>();
     const formatDate = useFormattedDate();
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+
+    const fetchFollows = async () => {
+        setLoading(true);
+        try {
+            const response = (await getFollows()) as ApiResponse;
+            setData(response.data);
+        } catch (error) {
+            message.error(t('failedToLoad'));
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        const fetchFollows = async () => {
-            setLoading(true);
-            try {
-                const response = await getFollows() as ApiResponse;
-                const formatted = response.data.map((item) => ({
-                    id: item.id,
-                    frequency: item.frequencyTitle,
-                    message: item.message,
-                    company: '',
-                    jobTitle: '',
-                    received: formatDate(item.created_at) || '',
-                }));
-                setData(formatted);
-            } catch (error) {
-                message.error(t('failedToLoad'));
-            } finally {
-                setLoading(false);
-            }
-        };
-
         fetchFollows();
     }, []);
+
+    const handleDeleteRow = async (id: string) => {
+        try {
+            await removeFollows(Number(id));
+            await fetchFollows();
+            message.success(t('deletedSuccessfully'));
+        } catch (error) {
+            message.error(t('deleteFailed'));
+        }
+    };
+
+    const handleEdit = (record: SubscriptionData) => {
+        if (record.category !== undefined) {
+            showModal(
+                <CategoryModal
+                    onCancel={hideModal}
+                    onSubmit={(values) =>
+                        handleSubmit({
+                            ...values,
+                            id: record.id,
+                            type: SUBSCRIPTION_TYPES.CATEGORY,
+                        })
+                    }
+                    initialValues={{
+                        id: record.id,
+                        categories: record.category || [],
+                        companies: record.company || [],
+                        skills: record.skills || [],
+                        frequency: record.frequency,
+                    }}
+                />,
+            );
+        } else if (record.company !== undefined) {
+            showModal(
+                <CompanyModal
+                    onCancel={hideModal}
+                    onSubmit={(values) =>
+                        handleSubmit({ ...values, id: record.id, type: SUBSCRIPTION_TYPES.COMPANY })
+                    }
+                    initialValues={{
+                        id: record.id,
+                        companies: record.company || [],
+                        categories: record.category || [],
+                        skills: record.skills || [],
+                        frequency: record.frequency,
+                    }}
+                />,
+            );
+        } else if (record.skills !== undefined) {
+            showModal(
+                <SkillModal
+                    onCancel={hideModal}
+                    onSubmit={(values) =>
+                        handleSubmit({ ...values, id: record.id, type: SUBSCRIPTION_TYPES.SKILL })
+                    }
+                    initialValues={{
+                        id: record.id,
+                        skills: record.skills || [],
+                        categories: record.category || [],
+                        companies: record.company || [],
+                        frequency: record.frequency,
+                    }}
+                />,
+            );
+        }
+    };
+
+    const columns: ColumnsType<SubscriptionData> = [
+        {
+            title: t('categories'),
+            dataIndex: 'categories',
+            key: 'categories',
+            render: (_, record) => (
+                <div className={styles.companyCell}>
+                    {record.category?.map((cat) => cat.title).join(', ') || t('allCategories')}
+                </div>
+            ),
+        },
+        {
+            title: t('companies'),
+            dataIndex: 'companies',
+            key: 'companies',
+            render: (_, record) => (
+                <div className={styles.companyCell}>
+                    {record.company?.map((comp) => comp.title).join(', ') || t('allCompanies')}
+                </div>
+            ),
+        },
+        {
+            title: t('skills'),
+            dataIndex: 'skills',
+            key: 'skills',
+            render: (_, record) => (
+                <Text>
+                    {record.skills?.map((skill) => skill.title).join(', ') || t('allSkills')}
+                </Text>
+            ),
+        },
+        {
+            title: t('createdAt'),
+            dataIndex: 'createdAt',
+            key: 'createdAt',
+            render: (_, record) => <Text>{record.createdAt}</Text>,
+        },
+        {
+            title: t('frequency'),
+            dataIndex: 'frequency',
+            key: 'frequency',
+            render: (_, record) => <Text>{record.frequencyTitle}</Text>,
+        },
+        {
+            title: '',
+            key: 'actions',
+            align: 'center' as const,
+            render: (_, record) => (
+                <Space>
+                    <Button
+                        type="text"
+                        icon={<EditOutlined />}
+                        onClick={() => handleEdit(record)}
+                    />
+                    <Popconfirm
+                        title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                        onConfirm={() => handleDeleteRow(record.id)}
+                        okText={t('ok')}
+                        cancelText={t('cancel')}
+                    >
+                        <Button type="text" icon={<DeleteOutlined />} />
+                    </Popconfirm>
+                </Space>
+            ),
+        },
+    ];
+
+    const handleSubmit = async (values: any) => {
+        try {
+            if (values.id) {
+                await updateFollows({
+                    id: values.id,
+                    frequency: values.frequency,
+                    parent: values.type,
+                    ...(values.category && {
+                        categories: Array.isArray(values.category)
+                            ? values.category
+                            : [values.category],
+                    }),
+                    ...(values.companies && {
+                        companies: Array.isArray(values.companies)
+                            ? values.companies
+                            : [values.companies],
+                    }),
+                    ...(values.skills && {
+                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                    }),
+                });
+                message.success(t('subscriptionUpdated'));
+            } else {
+                await createFollows({
+                    frequency: values.frequency,
+                    parent: values.type,
+                    ...(values.category && {
+                        categories: Array.isArray(values.category)
+                            ? values.category
+                            : [values.category],
+                    }),
+                    ...(values.companies && {
+                        companies: Array.isArray(values.companies)
+                            ? values.companies
+                            : [values.companies],
+                    }),
+                    ...(values.skills && {
+                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                    }),
+                });
+                message.success(t('subscriptionCreated'));
+            }
+            await fetchFollows();
+            hideModal();
+        } catch (error) {
+            message.error(t('updateFailed'));
+        }
+    };
 
     const rowSelection = {
         selectedRowKeys,
@@ -89,74 +270,37 @@ const Subscriptions: React.FC = () => {
         },
     };
 
-    const columns: ColumnsType<SubscriptionData> = [
-        {
-            title: t('categories'),
-            dataIndex: 'categories',
-            key: 'categories',
-            render: (_, record) => <div className={styles.companyCell}>{record.categories?.join(', ') || ''}</div>,
-        },
-        {
-            title: t('companies'),
-            dataIndex: 'companies',
-            key: 'companies',
-            render: (_, record) => <div className={styles.companyCell}>{record.companies?.join(', ') || ''}</div>,
-        },
-        {
-            title: t('skills'),
-            dataIndex: 'skills',
-            key: 'skills',
-            render: (_, record) => <Text>{record.skills?.join(', ') || ''}</Text>,
-        },
-        {
-            title: t('createdAt'),
-            dataIndex: 'createdAt',
-            key: 'createdAt',
-            render: (_, record) => <Text>{record.received}</Text>,
-        },
-        {
-            title: t('frequency'),
-            dataIndex: 'frequency',
-            key: 'frequency',
-            render: (_, record) => <Text>{record.frequency}</Text>,
-        },
-        {
-            title: '',
-            key: 'delete',
-            align: 'center' as const,
-            render: (_, record) => (
-                <Popconfirm
-                    title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
-                    // onConfirm={() => handleDeleteRow(record.id)}
-                    okText={t('ok')}
-                    cancelText={t('cancel')}
-                >
-                    <DeleteOutlined className="cursor-pointer fs-16" />
-                </Popconfirm>
-            ),
-        },
-    ];
-
-    const handleSubmit = (values: any) => {
-        console.log('Form values:', values);
-        // TODO: Implement API call to save subscription
-        hideModal();
-    };
-
     const showJobAlertModal = () => {
         showModal(<JobAlertModal onCancel={hideModal} />);
     };
 
     const showCategoryModal = () => {
-        showModal(<CategoryModal onCancel={hideModal} onSubmit={handleSubmit} />);
+        showModal(
+            <CategoryModal
+                onCancel={hideModal}
+                onSubmit={(values) =>
+                    handleSubmit({ ...values, type: SUBSCRIPTION_TYPES.CATEGORY })
+                }
+            />,
+        );
     };
 
     const showCompanyModal = () => {
-        showModal(<CompanyModal onCancel={hideModal} onSubmit={handleSubmit} />);
+        showModal(
+            <CompanyModal
+                onCancel={hideModal}
+                onSubmit={(values) => handleSubmit({ ...values, type: SUBSCRIPTION_TYPES.COMPANY })}
+            />,
+        );
     };
 
     const showSkillModal = () => {
-        showModal(<SkillModal onCancel={hideModal} onSubmit={handleSubmit} />);
+        showModal(
+            <SkillModal
+                onCancel={hideModal}
+                onSubmit={(values) => handleSubmit({ ...values, type: SUBSCRIPTION_TYPES.SKILL })}
+            />,
+        );
     };
 
     return (
@@ -164,11 +308,9 @@ const Subscriptions: React.FC = () => {
             <Heading>{t('subscriptions')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+                <Loading />
             ) : data && data.length > 0 ? (
-                <div style={{ marginTop: '40px' }}>
+                <div>
                     <div className={styles.clearWrapper}>
                         <Button>
                             <img src={Images.trashIcon} alt="Trash" />
@@ -184,44 +326,50 @@ const Subscriptions: React.FC = () => {
                         columns={columns}
                         dataSource={data}
                         loading={loading}
-                        pagination={false}
+                        pagination={{
+                            current: currentPage,
+                            pageSize: pageSize,
+                            onChange: (page, size) => {
+                                setCurrentPage(page);
+                                setPageSize(size);
+                            },
+                            showSizeChanger: true,
+                            pageSizeOptions: ['10', '20', '50', '100'],
+                        }}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />
                 </div>
             ) : (
                 <>
-                <Text className={styles.subsciptionHeading}>{t('subsciptionHeading')}</Text>
-                <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
-                    <Col xs={24} sm={12} md={6}>
-                        <button
-                            style={{ background: token.colorBgBase }}
-                            className={styles.subscriptionItem}
-                            onClick={showCategoryModal}
-                        >
-                            <img src={Images.subCategories} alt="Categories" />
-                            <Text className={styles.itemDesc}>{t('categories')}</Text>
-                        </button>
-                    </Col>
-                    <Col xs={24} sm={12} md={6}>
-                        <button
-                            style={{ background: token.colorBgBase }}
-                            className={styles.subscriptionItem}
-                            onClick={showCompanyModal}
-                        >
-                            <img src={Images.subCompanies} alt="Companies" />
-                            <Text className={styles.itemDesc}>{t('companies')}</Text>
-                        </button>
-                    </Col>
-                    <Col xs={24} sm={12} md={6}>
-                        <button 
-                            className={styles.subscriptionItem}
-                            onClick={showSkillModal}
-                        >
-                            <img src={Images.subSkills} alt="Skills" />
-                            <Text className={styles.itemDesc}>{t('skills')}</Text>
-                        </button>
-                    </Col>
-                </Row>
+                    <Text className={styles.subsciptionHeading}>{t('subsciptionHeading')}</Text>
+                    <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
+                        <Col xs={24} sm={12} md={6}>
+                            <Button
+                                style={{ background: token.colorBgBase }}
+                                className={styles.subscriptionItem}
+                                onClick={showCategoryModal}
+                            >
+                                <img src={Images.subCategories} alt="Categories" />
+                                <Text className={styles.itemDesc}>{t('categories')}</Text>
+                            </Button>
+                        </Col>
+                        <Col xs={24} sm={12} md={6}>
+                            <Button
+                                style={{ background: token.colorBgBase }}
+                                className={styles.subscriptionItem}
+                                onClick={showCompanyModal}
+                            >
+                                <img src={Images.subCompanies} alt="Companies" />
+                                <Text className={styles.itemDesc}>{t('companies')}</Text>
+                            </Button>
+                        </Col>
+                        <Col xs={24} sm={12} md={6}>
+                            <Button className={styles.subscriptionItem} onClick={showSkillModal}>
+                                <img src={Images.subSkills} alt="Skills" />
+                                <Text className={styles.itemDesc}>{t('skills')}</Text>
+                            </Button>
+                        </Col>
+                    </Row>
                 </>
             )}
         </div>

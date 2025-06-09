@@ -1,0 +1,73 @@
+.modal {
+  :global(.ant-modal-content) {
+    padding: 24px;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.rotateButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.85);
+  }
+
+  span {
+    font-size: 12px;
+  }
+}
+
+.imageContainer {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+}
+
+.zoomControl {
+  width: 100%;
+  padding: 0 16px;
+
+  :global(.ant-slider-track) {
+    background-color: #52c41a;
+  }
+
+  :global(.ant-slider-handle) {
+    border-color: #52c41a;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+} 

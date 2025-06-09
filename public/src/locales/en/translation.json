@@ -163,6 +163,15 @@
   "notificationFrequency": "Notification Frequency",
   "weekly": "Weekly",
   "biweekly": "Bi-weekly",
-  "jobAlertDescription": "Create subscriptions based on job categories, companies or skills. Narrow down your subscription by providing more filters."
-
+  "jobAlertDescription": "Create subscriptions based on job categories, companies or skills. Narrow down your subscription by providing more filters.",
+  "allCategories": "All Categories",
+  "allCompanies": "All Companies",
+  "allSkills": "All Skills",
+  "inviteFriendsTitle": "Invite friends to register on staff.am",
+  "inviteFriendsSubtitle": "You can invite through social media",
+  "inviteFriendsOrCopyLink": "Or copy the link and send via other channels",
+  "copied": "Copied",
+  "copy": "Copy",
+  "createCV": "Create CV",
+  "importPdf": "Import PDF"
 }

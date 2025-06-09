@@ -5,6 +5,8 @@ import { Images } from '../../assets/images';
 import styles from './Subscriptions.module.css';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import { useThemeToken } from '../../hooks/useThemeToken';
+import { useClientApi } from '../../api/clientApi';
+import { message } from '@hkarapetyan/react-component';
 
 interface JobAlertModalProps {
     onCancel: () => void;
@@ -14,68 +16,97 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel }) => {
     const { t } = useTranslation();
     const { Text } = Typography;
     const token = useThemeToken();
-    const [activeModal, setActiveModal] = useState<'category' | 'company' | 'skill' | null>(null);
+    const [activeModal, setActiveModal] = useState<string | null>(null);
+    const { createFollows } = useClientApi();
 
-    const handleSubmit = (values: any) => {
-        console.log('Form values:', values);
-        // TODO: Implement API call to save subscription
-        setActiveModal(null);
+    const handleSubmit = async (values: any) => {
+        try {
+            await createFollows({
+                frequency: values.frequency,
+                parent: values.type,
+                ...(values.category && {
+                    categories: Array.isArray(values.category)
+                        ? values.category
+                        : [values.category],
+                }),
+                ...(values.companies && {
+                    companies: Array.isArray(values.companies)
+                        ? values.companies
+                        : [values.companies],
+                }),
+                ...(values.skills && {
+                    skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                }),
+            });
+            message.success(t('subscriptionCreated'));
+            setActiveModal(null);
+            onCancel();
+        } catch (error) {
+            console.error('Failed to create subscription:', error);
+            message.error(t('failedToCreate'));
+        }
     };
 
-    if (activeModal === 'category') {
-        return <CategoryModal onCancel={() => setActiveModal(null)} onSubmit={handleSubmit} />;
-    }
+    const showCategoryModal = () => setActiveModal('category');
+    const showCompanyModal = () => setActiveModal('company');
+    const showSkillModal = () => setActiveModal('skill');
 
-    if (activeModal === 'company') {
-        return <CompanyModal onCancel={() => setActiveModal(null)} onSubmit={handleSubmit} />;
-    }
-
-    if (activeModal === 'skill') {
-        return <SkillModal onCancel={() => setActiveModal(null)} onSubmit={handleSubmit} />;
-    }
+    const handleModalCancel = () => setActiveModal(null);
 
     return (
-        <Modal
-            title={t('jobAlertDescription')}
-            open={true}
-            onCancel={onCancel}
-            footer={null}
-            width={800}
-        >
-            <Text>{t('jobAlertDescription')}</Text>
-            <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
-                <Col xs={24} sm={12} md={8}>
-                    <button
-                        className={styles.subscriptionItem}
-                        onClick={() => setActiveModal('category')}
-                        style={{ background: token.colorBgBase }}
-                    >
-                        <img src={Images.subCategories} alt="Categories" />
-                        <Text className={styles.itemDesc}>{t('categories')}</Text>
-                    </button>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                    <button
-                        className={styles.subscriptionItem}
-                        onClick={() => setActiveModal('company')}
-                        style={{ background: token.colorBgBase }}
-                    >
-                        <img src={Images.subCompanies} alt="Companies" />
-                        <Text className={styles.itemDesc}>{t('companies')}</Text>
-                    </button>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                    <button
-                        className={styles.subscriptionItem}
-                        onClick={() => setActiveModal('skill')}
-                        style={{ background: token.colorBgBase }}
-                    >
-                        <img src={Images.subSkills} alt="Skills" />
-                        <Text className={styles.itemDesc}>{t('skills')}</Text>
-                    </button>
-                </Col>
-            </Row>
-        </Modal>
+        <>
+            <Modal
+                title={t('jobAlertDescription')}
+                open={true}
+                onCancel={onCancel}
+                footer={null}
+                width={800}
+            >
+                <Text>{t('jobAlertDescription')}</Text>
+                <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
+                    <Col xs={24} sm={12} md={8}>
+                        <Button
+                            className={styles.subscriptionItem}
+                            onClick={showCategoryModal}
+                            style={{ background: token.colorBgBase }}
+                        >
+                            <img src={Images.subCategories} alt="Categories" />
+                            <Text className={styles.itemDesc}>{t('categories')}</Text>
+                        </Button>
+                    </Col>
+                    <Col xs={24} sm={12} md={8}>
+                        <Button
+                            className={styles.subscriptionItem}
+                            onClick={showCompanyModal}
+                            style={{ background: token.colorBgBase }}
+                        >
+                            <img src={Images.subCompanies} alt="Companies" />
+                            <Text className={styles.itemDesc}>{t('companies')}</Text>
+                        </Button>
+                    </Col>
+                    <Col xs={24} sm={12} md={8}>
+                        <Button
+                            className={styles.subscriptionItem}
+                            onClick={showSkillModal}
+                            style={{ background: token.colorBgBase }}
+                        >
+                            <img src={Images.subSkills} alt="Skills" />
+                            <Text className={styles.itemDesc}>{t('skills')}</Text>
+                        </Button>
+                    </Col>
+                </Row>
+            </Modal>
+
+            {activeModal === 'category' && (
+                <CategoryModal onCancel={handleModalCancel} onSubmit={handleSubmit} />
+            )}
+            {activeModal === 'company' && (
+                <CompanyModal onCancel={handleModalCancel} onSubmit={handleSubmit} />
+            )}
+            {activeModal === 'skill' && (
+                <SkillModal onCancel={handleModalCancel} onSubmit={handleSubmit} />
+            )}
+        </>
     );
 };
 

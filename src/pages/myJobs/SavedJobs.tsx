@@ -4,7 +4,6 @@ import {
     Grid,
     message,
     Popconfirm,
-    Spin,
     Table,
     Typography,
 } from '@hkarapetyan/react-component';
@@ -22,6 +21,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
 
 import styles from './Job.module.css';
+import { Loading } from '../../components/loading/Loading';
 const SavedJobs: React.FC = () => {
     const { t } = useTranslation();
     const [loading, setLoading] = useState<boolean>(false);
@@ -134,9 +134,7 @@ const SavedJobs: React.FC = () => {
             <Heading>{t('savedJobs')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+              <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.saveOutlined} message={t('noDataSavedJobs')} />
             ) : (

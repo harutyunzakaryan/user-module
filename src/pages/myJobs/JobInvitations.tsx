@@ -4,9 +4,8 @@ import {
     Grid,
     message,
     Popconfirm,
-    Spin,
     Table,
-    Typography,
+    Typography
 } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +18,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { useClientApi } from '../../api/clientApi';
 
 import styles from './Job.module.css';
+import { Loading } from '../../components/loading/Loading';
 
 const JobInvitations: React.FC = () => {
     const USER_STATUS = {
@@ -182,9 +182,7 @@ const JobInvitations: React.FC = () => {
             <Heading>{t('jobInvitations')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+          <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.mailOutlined} message={t('noDataJobInvitations')} />
             ) : (

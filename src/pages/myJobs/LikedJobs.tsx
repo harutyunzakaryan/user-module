@@ -4,7 +4,6 @@ import {
     Grid,
     message,
     Popconfirm,
-    Spin,
     Table,
     Typography,
 } from '@hkarapetyan/react-component';
@@ -21,6 +20,7 @@ import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
 import styles from './Job.module.css';
+import { Loading } from '../../components/loading/Loading';
 
 const LikedJobs: React.FC = () => {
     const { t } = useTranslation();
@@ -122,9 +122,7 @@ const LikedJobs: React.FC = () => {
             <Heading>{t('likedJobs')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+               <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.likeOutlined} message={t('noDataLikedJobs')} />
             ) : (

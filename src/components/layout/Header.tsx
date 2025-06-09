@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Grid, Button, Drawer, Menu, Typography, Container } from '@hkarapetyan/react-component';
 import { MenuOutlined, DownOutlined, UserOutlined } from '@ant-design/icons';
@@ -10,6 +10,7 @@ import { useThemeToken } from '../../hooks/useThemeToken';
 import { Images } from '../../assets/images';
 
 import styles from './Layout.module.css';
+import { getImagePathFromString } from '../../utils/helper';
 
 const Header: React.FC = () => {
     const { useBreakpoint } = Grid;
@@ -24,11 +25,24 @@ const Header: React.FC = () => {
     const { t, i18n } = useTranslation();
     const { Text } = Typography;
     const token = useThemeToken();
-
+    const [avatarUrl, setAvatarUrl] = useState<any>('');
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
         navigate(`/${lang}/user`);
     };
+
+    
+    useEffect(() => {
+     
+        const profileImage = authContext?.authData?.user?.profile_image;
+        if (profileImage) {
+            const fullUrl = profileImage.startsWith('http') 
+                ? profileImage 
+                : getImagePathFromString(profileImage);
+            setAvatarUrl(fullUrl);
+        }
+
+    }, [authContext]);
 
     const mobileMenuLinks = (
         <Menu mode="vertical">
@@ -240,7 +254,7 @@ const Header: React.FC = () => {
                                         <div className={`${styles.profile} gap-8`}>
                                             <img
                                                 src={
-                                                    isDark()
+                                                    avatarUrl ? avatarUrl : isDark()
                                                         ? Images.headerUserDark
                                                         : Images.headerUser
                                                 }
@@ -249,7 +263,7 @@ const Header: React.FC = () => {
                                             />
                                             <Text className="fs-16">
                                                 {t('hello')}{' '}
-                                                {authContext?.authData.user?.name || 'Guest'}
+                                                {authContext?.authData.user?.first_name || 'Guest'}
                                             </Text>
                                             <DownOutlined
                                                 className={

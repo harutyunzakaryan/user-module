@@ -1,0 +1,86 @@
+.profileCard {
+    margin-bottom: 24px;
+    border-radius: 8px;
+}
+
+.profileContent {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+}
+
+.avatarContainer {
+    position: relative;
+    cursor: pointer;
+    transition: opacity 0.3s;
+
+    &:hover {
+        opacity: 0.8;
+
+        .cameraIconOverlay {
+            opacity: 1;
+        }
+    }
+}
+
+.cameraIconOverlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.textContent {
+    flex: 1;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 0.8;
+    }
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.subtitle {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.45);
+    margin: 0;
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profileContent button {
+    position: absolute;
+    right: 0;
+}
+
+@media (max-width: 768px) {
+    .profileContent {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profileContent button {
+        position: static;
+        margin-top: 16px;
+    }
+} 

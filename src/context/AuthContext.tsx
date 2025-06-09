@@ -1,11 +1,16 @@
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
-import {useClientApi} from "../api/clientApi";
-
+import { useClientApi } from '../api/clientApi';
 
 interface User {
     id: string;
-    name: string;
+    first_name: string;
+    last_name: string;
     email: string;
+    profile_image: string;
+}
+
+interface UserResponse {
+    user: User;
 }
 
 interface AuthData {
@@ -30,15 +35,15 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         user: null,
     });
 
-    const {getUser} = useClientApi();
+    const { getUser } = useClientApi();
 
     useEffect(() => {
         const loadUser = async () => {
             try {
-                const user = await getUser();
+                const response = await getUser() as UserResponse;
                 setAuthData({
                     isAuthenticated: true,
-                    user: user,
+                    user: response.user,
                 });
             } catch (error) {
                 setAuthData({
@@ -52,9 +57,7 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }, []);
 
     return (
-        <AuthContext.Provider value={{ authData, setAuthData }}>
-            {children}
-        </AuthContext.Provider>
+        <AuthContext.Provider value={{ authData, setAuthData }}>{children}</AuthContext.Provider>
     );
 };
 

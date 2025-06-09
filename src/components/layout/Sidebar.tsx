@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { DownOutlined } from '@ant-design/icons';
 import { Images } from '../../assets/images';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
+import InviteFriendsModal from '../InviteFriendsModal';
 
 import styles from './Layout.module.css';
 
@@ -12,6 +13,8 @@ const Sidebar: React.FC<{ language: string }> = () => {
   const { t } = useTranslation();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { getInternalUrl } = useLocalizedUrl();
+  const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+
   const toggleDropdown = (key: string) => {
     setActiveDropdown((prev) => (prev === key ? null : key));
   };
@@ -116,9 +119,18 @@ const Sidebar: React.FC<{ language: string }> = () => {
             <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
           </Menu.Item>
         </Menu>
-        <Button block className={styles.addButton}>
+        <Button 
+          block 
+          className={styles.addButton}
+          onClick={() => setIsInviteModalOpen(true)}
+        >
           + {t('inviteFriends')}
         </Button>
+
+        <InviteFriendsModal 
+          open={isInviteModalOpen}
+          onClose={() => setIsInviteModalOpen(false)}
+        />
       </div>
     </aside>
   );

@@ -21,6 +21,7 @@ import {
 } from '@ant-design/icons';
 import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
+import CustomTitle from '../../components/customTitle/CustomTitle';
 
 interface TimeZoneOption {
     label: string;
@@ -130,18 +131,7 @@ const ProfileSettings: React.FC = () => {
     return (
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('profileSettings')}</Heading>
-            <div className={styles.headingSpace}>
-                <div
-                    style={{
-                        borderColor: token.colorBorder,
-                    }}
-                    className={styles.headingParent}
-                >
-                    <div style={{ background: token.colorBgBase }} className={styles.heading}>
-                        {t('profile')}
-                    </div>
-                </div>
-            </div>
+            <CustomTitle title={t('profile')} />
 
             <Form form={form} layout="vertical">
                 <div>
@@ -235,18 +225,7 @@ const ProfileSettings: React.FC = () => {
                     <Button type="primary">{t('save')}</Button>
                 </div>
             </Form>
-            <div className={styles.headingSpace}>
-                <div
-                    style={{
-                        borderColor: token.colorBorder,
-                    }}
-                    className={styles.headingParent}
-                >
-                    <div style={{ background: token.colorBgBase }} className={styles.heading}>
-                        {t('language')}
-                    </div>
-                </div>
-            </div>
+            <CustomTitle title={t('language')} />
             <Form>
                 <Text className="d-block mb-10" strong>
                     {t('profileHeading4')}
@@ -284,18 +263,7 @@ const ProfileSettings: React.FC = () => {
                 </Form.Item>
             </Form>
 
-            <div className={styles.headingSpace}>
-                <div
-                    style={{
-                        borderColor: token.colorBorder,
-                    }}
-                    className={styles.headingParent}
-                >
-                    <div style={{ background: token.colorBgBase }} className={styles.heading}>
-                        {t('confidential')}
-                    </div>
-                </div>
-            </div>
+            <CustomTitle title={t('confidential')} />
 
             <Text className="d-block mb-10" strong>
                 {t('profileHeading6')}

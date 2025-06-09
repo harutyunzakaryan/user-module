@@ -7,7 +7,6 @@ import {
     Typography,
     Button,
     Space,
-    Spin,
     Popconfirm,
     message,
 } from '@hkarapetyan/react-component';
@@ -22,6 +21,8 @@ import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
+import { Loading } from '../../components/loading/Loading';
+import { removeHtmlEntities } from '../../utils/helper';
 
 const LikedTrainings: React.FC = () => {
     const { t } = useTranslation();
@@ -84,9 +85,7 @@ const LikedTrainings: React.FC = () => {
             <Heading>{t('likedTrainings')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData
                     icon={Images.likeOutlined}
@@ -108,7 +107,7 @@ const LikedTrainings: React.FC = () => {
                             </Col>
                             <Col flex="auto">
                                 <Title className={styles.itemTitle} level={5}>
-                                    {training.company}
+                                    {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
                                     {training.shortDescription}
@@ -141,7 +140,11 @@ const LikedTrainings: React.FC = () => {
                                     </span>
                                     {training.is_free
                                         ? t('price') + ': ' + t('free')
-                                        : training.fee + ' ' + training.currencyInfoName}
+                                        : t('price') +
+                                          ': ' +
+                                          training.fee +
+                                          ' ' +
+                                          training.currencyInfoName}
                                 </Space>
                             </Col>
                             <Col>
