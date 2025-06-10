@@ -24,3 +24,11 @@
 .viewMore{
     margin-right: 10px;
 }
+.skipButton{
+    border-color: #FF6500 !important;
+    color: #FF6500 !important;
+}
+.skipButton:hover{
+    color: #fc8130 !important;
+    border-color: #fa802f !important;
+}

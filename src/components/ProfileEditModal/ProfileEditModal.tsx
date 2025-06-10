@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal, Form, Input, Button, Steps, Row, Col, Tooltip, DatePicker, Select, Radio, Checkbox, Cascader,Typography } from '@hkarapetyan/react-component';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import styles from './ProfileEditModal.module.css';
+import { Images } from '../../assets/images';
 
 interface ProfileEditModalProps {
     isOpen: boolean;
@@ -16,6 +17,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
 }) => {
     const [currentStep, setCurrentStep] = useState(0);
     const [form] = Form.useForm();
+    const [showRepatCode, setShowRepatCode] = useState(false);
 
     const steps = [
         { title: 'Personal' },
@@ -82,30 +84,79 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                 </Form.Item>
                             </Col>
                         </Row>
-                        <Form.Item name="phone" label="Phone number">
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <div className={styles.socialLinks}>
-                            <Typography.Text>Social media links</Typography.Text>
-                            <div className={styles.socialIcons}>
-                                <span>Be</span>
-                                <span>Dr</span>
-                                <span>In</span>
-                                <span>Fb</span>
-                            </div>
+                        <Row gutter={16} align="middle" className='mb-16'>
+                        <Col span={12}>
+                                <Form.Item name="phone" label="Phone number">
+                                    <Input placeholder="Type..." />
+                                </Form.Item>
+                            </Col>
+                            <Col span={12}>
+                                <Form.Item name="hidePhoneFromCV" valuePropName="checked" noStyle>
+                                    <Checkbox>Hide from CV</Checkbox>
+                                </Form.Item>
+                            </Col>
+                        </Row>
+                        <div className="social-inputs">
+                            <Row gutter={16} align="middle" className='mb-16'>
+                                <Col span={12}>
+                                <img className="mr-10" src={Images.linkedInOutlined} alt="LinkedIn" />
+                                    <Typography.Text>LinkedIn</Typography.Text>
+                                </Col>
+                                <Col span={12}>
+                                    <Form.Item name="linkedin" noStyle>
+                                        <Input placeholder="Enter your LinkedIn URL" />
+                                    </Form.Item>
+                                </Col>
+                            </Row>
+
+                            <Row gutter={16} align="middle" className='mb-16'>
+                                <Col span={12}>
+                                <img className="mr-10" src={Images.behanceOutlined} alt="LinkedIn" />
+                                    <Typography.Text>Behance</Typography.Text>
+                                </Col>
+                                <Col span={12}>
+                                    <Form.Item name="behance" noStyle>
+                                        <Input placeholder="Enter your Behance URL" />
+                                    </Form.Item>
+                                </Col>
+                            </Row>
+
+                            <Row gutter={16} align="middle" className='mb-16'>
+                                <Col span={12}>
+                                <img className="mr-10" src={Images.dribbbleOutlined} alt="LinkedIn" />
+                                    <Typography.Text>Dribbble</Typography.Text>
+                                </Col>
+                                <Col span={12}>
+                                    <Form.Item name="dribbble" noStyle>
+                                        <Input placeholder="Enter your Dribbble URL" />
+                                    </Form.Item>
+                                </Col>
+                            </Row>
+
+                            <Row gutter={16} align="middle" className='mb-16'>
+                                <Col span={12}>
+                                <img className="mr-10" src={Images.facebookOutlined} alt="Facebook" />
+                                    <Typography.Text>Facebook</Typography.Text>
+                                </Col>
+                                <Col span={12}>
+                                    <Form.Item name="facebook" noStyle>
+                                        <Input placeholder="Enter your Facebook URL" />
+                                    </Form.Item>
+                                </Col>
+                            </Row>
+
+                            <Row gutter={16} align="middle" className='mb-16'>
+                                <Col span={12}>
+                                <img className="mr-10" src={Images.instagramOutlined} alt="Instagram" />
+                                    <Typography.Text>Instagram</Typography.Text>
+                                </Col>
+                                <Col span={12}>
+                                    <Form.Item name="instagram" noStyle>
+                                        <Input placeholder="Enter your Instagram URL" />
+                                    </Form.Item>
+                                </Col>
+                            </Row>
                         </div>
-                        <Form.Item name="behance" label="Behance">
-                            <Input placeholder="https://www.behance.net/" />
-                        </Form.Item>
-                        <Form.Item name="dribbble" label="Dribbble">
-                            <Input placeholder="https://www.dribbble.net/" />
-                        </Form.Item>
-                        <Form.Item name="linkedin" label="LinkedIn">
-                            <Input placeholder="Paste the link" />
-                        </Form.Item>
-                        <Form.Item name="facebook" label="Facebook">
-                            <Input placeholder="Paste the link" />
-                        </Form.Item>
                     </div>
                 );
             case 1:
@@ -133,33 +184,57 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                         </Form.Item>
 
                         <Form.Item label="When can you start the job?">
-                            <Radio.Group name="startTime">
-                                <Radio value="2weeks">in 2 weeks</Radio>
-                                <Radio value="1month">in 1 month</Radio>
-                                <Radio value="moreThan1month">More than 1 months</Radio>
-                            </Radio.Group>
+                            <Checkbox.Group name="startTime">
+                                <Checkbox value="2weeks">in 2 weeks</Checkbox>
+                                <Checkbox value="1month">in 1 month</Checkbox>
+                                <Checkbox value="moreThan1month">More than 1 months</Checkbox>
+                            </Checkbox.Group>
                         </Form.Item>
 
-                        <Form.Item name="drivingLicense" label="Driving license">
-                            <Radio.Group>
-                                <Radio value="yes">Yes</Radio>
-                                <Radio value="no">No</Radio>
-                            </Radio.Group>
-                        </Form.Item>
+            
 
-                        <Form.Item name="readyToRelocate" label="Ready to relocate to another country/city">
-                            <Radio.Group>
-                                <Radio value="yes">Yes</Radio>
-                                <Radio value="no">No</Radio>
-                            </Radio.Group>
-                        </Form.Item>
+                        <Row gutter={16} align="middle" className='mb-16'>
+                            <Col flex="auto">
+                                <Typography.Text>Driving license</Typography.Text>
+                            </Col>
+                            <Col>
+                                <Form.Item name="drivingLicense" noStyle>
+                                <Checkbox.Group>
+                                <Checkbox value="yes">Yes</Checkbox>
+                                <Checkbox value="no">No</Checkbox>
+                            </Checkbox.Group>
+                                </Form.Item>
+                            </Col>
+                        </Row>
 
-                        <Form.Item name="readyForBusinessTrips" label="Ready for business trips">
-                            <Radio.Group>
-                                <Radio value="yes">Yes</Radio>
-                                <Radio value="no">No</Radio>
-                            </Radio.Group>
-                        </Form.Item>
+
+                        <Row gutter={16} align="middle" className='mb-16'>
+                            <Col flex="auto">
+                                <Typography.Text>Ready to relocate to another country/city</Typography.Text>
+                            </Col>
+                            <Col>
+                                <Form.Item name="readyToRelocate" noStyle>
+                                <Checkbox.Group>
+                                <Checkbox value="yes">Yes</Checkbox>
+                                <Checkbox value="no">No</Checkbox>
+                            </Checkbox.Group>
+                                </Form.Item>
+                            </Col>
+                        </Row>
+
+                        <Row gutter={16} align="middle" className='mb-16'>
+                            <Col flex="auto">
+                                <Typography.Text>Ready for business trips</Typography.Text>
+                            </Col>
+                            <Col>
+                                <Form.Item name="readyForBusinessTrips" noStyle>
+                                <Checkbox.Group>
+                                <Checkbox value="yes">Yes</Checkbox>
+                                <Checkbox value="no">No</Checkbox>
+                            </Checkbox.Group>
+                                </Form.Item>
+                            </Col>
+                        </Row>
                     </div>
                 );
             case 2:
@@ -204,13 +279,20 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                 </Col>
                             </Row>
                         </Form.Item>
-
-                        <Form.Item name="legalStatus" label="Legal status in Armenia (Passport or residency card)">
-                            <Radio.Group>
-                                <Radio value="yes">Yes</Radio>
-                                <Radio value="no">No</Radio>
-                            </Radio.Group>
-                        </Form.Item>
+                        
+                        <Row gutter={16} align="middle" className='mb-16'>
+                            <Col flex="auto">
+                                <Typography.Text>Legal status in Armenia (Passport or residency card)</Typography.Text>
+                            </Col>
+                            <Col>
+                                <Form.Item name="legalStatus" noStyle>
+                                    <Checkbox.Group>
+                                        <Checkbox value="yes">Yes</Checkbox>
+                                        <Checkbox value="no">No</Checkbox>
+                                    </Checkbox.Group>
+                                </Form.Item>
+                            </Col>
+                        </Row>
 
                         <Row gutter={16}>
                             <Col span={8}>
@@ -231,14 +313,18 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                         </Row>
 
                         <Form.Item name="isRepatApplicant" valuePropName="checked">
-                            <Checkbox>I am a Repat Armenia applicant</Checkbox>
+                            <Checkbox onChange={(e) => setShowRepatCode(e.target.checked)}>I am a Repat Armenia applicant</Checkbox>
                         </Form.Item>
 
-                        <Form.Item label={
-                            <span>The Confirmation code provided by <a href="#" className={styles.repatLink}>Repat Armenia</a></span>
-                        }>
-                            <Input placeholder="Enter the confirmation code" />
-                        </Form.Item>
+                        {showRepatCode && (
+                            <Form.Item 
+                                label={
+                                    <span>The Confirmation code provided by <a href="#" className={styles.repatLink}>Repat Armenia</a></span>
+                                }
+                            >
+                                <Input placeholder="Enter the confirmation code" />
+                            </Form.Item>
+                        )}
                     </div>
                 );
             default:

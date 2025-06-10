@@ -10,7 +10,7 @@ import {
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -21,7 +21,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
 
 import styles from './Job.module.css';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
 const SavedJobs: React.FC = () => {
     const { t } = useTranslation();
     const [loading, setLoading] = useState<boolean>(false);
@@ -36,7 +36,7 @@ const SavedJobs: React.FC = () => {
 
     const handleDeleteRow = async (id: string) => {
         try {
-            setData((prev) => prev.filter((item) => item.id !== id));
+            setData((prev) => prev.filter((item) => item.savedJobId !== id));
             await removeSavedJob(Number(id));
             message.success(t('deletedSuccessfully'));
         } catch (error) {
@@ -49,7 +49,7 @@ const SavedJobs: React.FC = () => {
         const fetchData = async () => {
             setLoading(true);
             try {
-                const response = await getSavedJob();
+                const response = (await getSavedJob()) as JobResponseItem[];
                 const fetchedData: JobItem[] = response.map((item: JobResponseItem) => ({
                     id: item.id.toString(),
                     company: item.company_title,

@@ -21,7 +21,7 @@ import {
 } from '@ant-design/icons';
 import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
-import CustomTitle from '../../components/customTitle/CustomTitle';
+import CustomTitle from '../../components/CustomTitle/CustomTitle';
 
 interface TimeZoneOption {
     label: string;

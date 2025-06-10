@@ -14,11 +14,11 @@ import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import { EditOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { Images } from '../../assets/images';
 import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
 
 const { TextArea } = Input;
 const { Text, Link } = Typography;
@@ -129,7 +129,7 @@ const Letters: React.FC = () => {
                 pageSizeOptions: ['10', '20', '50']
             }}
             renderItem={(letter) => (
-                <div className="mb-16">
+                <div className="mb-20">
                     <div className={styles.letterHead}>
                         <Text strong>{letter.name}</Text>
                         <Space>

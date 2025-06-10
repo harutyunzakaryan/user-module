@@ -19,22 +19,20 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
     name = 'Name Surname',
     email = 'namesurname1@gmail.com',
     phone = '+374 000 12 34 56',
-    onAddClick
+    onAddClick,
 }) => {
     const authContext = useContext(AuthContext);
     const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
     const [avatarUrl, setAvatarUrl] = useState<any>('');
 
     useEffect(() => {
-     
         const profileImage = authContext?.authData?.user?.profile_image;
         if (profileImage) {
-            const fullUrl = profileImage.startsWith('http') 
-                ? profileImage 
+            const fullUrl = profileImage.startsWith('http')
+                ? profileImage
                 : getImagePathFromString(profileImage);
             setAvatarUrl(fullUrl);
         }
-
     }, [authContext]);
 
     const handleAvatarClick = () => {
@@ -42,7 +40,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
     };
 
     const handleAvatarSave = (imageData: any) => {
-        // Handle the edited image data
         setAvatarUrl(imageData);
         setIsAvatarModalOpen(false);
     };
@@ -51,11 +48,14 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
         <>
             <Card className={styles.profileCard}>
                 <div className={styles.profileContent}>
-                    <div className={`${styles.avatarContainer} ${!avatarUrl ? styles.noAvatar : ''}`} onClick={handleAvatarClick}>
-                        <Avatar 
-                            size={120} 
+                    <div
+                        className={`${styles.avatarContainer} ${!avatarUrl ? styles.noAvatar : ''}`}
+                        onClick={handleAvatarClick}
+                    >
+                        <Avatar
+                            size={120}
                             icon={!avatarUrl && <UserOutlined />}
-                            src={avatarUrl || undefined} 
+                            src={avatarUrl || undefined}
                             style={{ borderRadius: 0 }}
                         />
                         <div className={styles.cameraIconOverlay}>
@@ -64,8 +64,8 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                     </div>
                     <div className={styles.userInfo}>
                         <Text strong>{name}</Text>
-                        <Text >{email}</Text>
-                        <Text >{phone}</Text>
+                        <Text>{email}</Text>
+                        <Text>{phone}</Text>
                     </div>
                     <Button type="primary" ghost onClick={onAddClick}>
                         + Add
@@ -83,4 +83,4 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
     );
 };
 
-export default ProfileCard; 
+export default ProfileCard;

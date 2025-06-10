@@ -67,7 +67,11 @@ import globalOutlined from './globalOutlined.svg';
 import videoCameraOutlined from './videoCameraOutlined.svg';
 import infoCircleOutlined from './infoCircleOutlined.svg';
 import booksOutlined from './booksOutlined.svg';
-
+import behanceOutlined from './behanceOutlined.svg';
+import linkedInOutlined from './linkedInOutlined.svg';
+import dribbbleOutlined from './dribbbleOutlined.svg';
+import facebookOutlined from './facebookOutlined.svg';
+import instagramOutlined from './instagramOutlined.svg';
 
 export const Images = {
     logo,
@@ -137,5 +141,10 @@ export const Images = {
     globalOutlined,
     videoCameraOutlined,
     infoCircleOutlined,
-    booksOutlined
+    booksOutlined,
+    behanceOutlined,
+    linkedInOutlined,
+    dribbbleOutlined,
+    facebookOutlined,
+    instagramOutlined
 };

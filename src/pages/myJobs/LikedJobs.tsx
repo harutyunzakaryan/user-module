@@ -10,7 +10,7 @@ import {
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -20,7 +20,7 @@ import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
 import styles from './Job.module.css';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
 
 const LikedJobs: React.FC = () => {
     const { t } = useTranslation();
@@ -34,10 +34,10 @@ const LikedJobs: React.FC = () => {
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
 
-    const handleDeleteRow = async (key: string) => {
+    const handleDeleteRow = async (id: number, like_id: number) => {
         try {
-            setData((prev) => prev.filter((item) => item.id !== key));
-            await removeLikedJobs(Number(key));
+            setData((prev) => prev.filter((item) => item.id !== id));
+            await removeLikedJobs(like_id);
             message.success(t('deletedSuccessfully'));
         } catch (error) {
             console.error('Failed to delete:', error);
@@ -57,6 +57,8 @@ const LikedJobs: React.FC = () => {
                     slug: item.slug,
                     deadline: item.deadline,
                     feature_image: item.company_image,
+                    company_id: item.company_id,
+                    like_id: item.like_id
                 }));
                 setData(fetchedData);
                 setLoading(false);
@@ -108,7 +110,7 @@ const LikedJobs: React.FC = () => {
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                         okText={t('ok')}
                         cancelText={t('cancel')}
-                        onConfirm={() => handleDeleteRow(record.id)}
+                        onConfirm={() => handleDeleteRow(record.id, record.like_id)}
                     >
                         <DeleteOutlined className={styles.deleteBtn} />
                     </Popconfirm>

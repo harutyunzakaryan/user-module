@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     Typography,
     Button,
@@ -6,20 +6,16 @@ import {
     Progress,
     Row,
     Col,
-    theme,
     Form,
     Input,
-    DatePicker,
-    Rate,
     Select,
-    Upload,
     Dropdown,
     Switch,
     Tooltip,
     Space,
+    DatePicker,
 } from '@hkarapetyan/react-component';
 import {
-    UploadOutlined,
     DownOutlined,
     ShareAltOutlined,
     DownloadOutlined,
@@ -28,14 +24,17 @@ import {
 } from '@ant-design/icons';
 import ProfileCard from '../../components/ProfileCard/ProfileCard';
 import ProfileEditModal from '../../components/ProfileEditModal/ProfileEditModal';
-import CustomTitle from '../../components/customTitle/CustomTitle';
-import styles from './CreateCV.module.css';
-
-const { Title, Text } = Typography;
-const { RangePicker } = DatePicker;
-const { Option } = Select;
+import CustomTitle from '../../components/CustomTitle/CustomTitle';
+import WorkExperience from '../../components/CVSections/WorkExperience';
+import SkillsForm from '../../components/SkillsForm/SkillsForm';
+import LanguageForm from '../../components/LanguageForm/LanguageForm';
+import RequestSkillModal from '../../components/RequestSkillModal/RequestSkillModal';
+import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
+import { useClientApi } from '../../api/clientApi';
+
+import styles from './CreateCV.module.css';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -121,12 +120,26 @@ const sections = [
     },
 ];
 
+interface WorkExperienceType {
+    company: string;
+    job_title: string;
+    location: string;
+    start_date: string;
+    end_date: string;
+    description: string;
+}
+
 const CreateCV: React.FC = () => {
     const [expandedSection, setExpandedSection] = useState<string | null>(null);
     const [isActivelySearching, setIsActivelySearching] = useState(false);
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+    const [workExperience, setWorkExperience] = useState<WorkExperienceType[]>([]);
+    const [editingWorkExpIndex, setEditingWorkExpIndex] = useState<number | null>(null);
+    const { Text } = Typography;
+    const { RangePicker } = DatePicker;
     const [forms] = Form.useForm();
-    const { token } = theme.useToken();
+    const { t } = useTranslation();
+    const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSection(expandedSection === sectionTitle ? null : sectionTitle);
@@ -138,9 +151,70 @@ const CreateCV: React.FC = () => {
         setExpandedSection(null);
         forms.resetFields();
     };
+    const { getWorkExperience } = useClientApi();
+
+    useEffect(() => {
+        getWorkExperience().then((res) => {
+            if (Array.isArray(res)) {
+                const typedRes = res as WorkExperienceType[];
+                setWorkExperience(typedRes);
+                if (typedRes.length > 0) {
+                    setExpandedSection('Work experience');
+                }
+            }
+        });
+    }, []);
 
     const handleCancel = () => {
         setExpandedSection(null);
+        forms.resetFields();
+    };
+
+    const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
+        console.log('Requested new skill:', values);
+        // Here you would typically send this to your backend
+        setIsRequestModalOpen(false);
+    };
+
+    const handleWorkExperienceEdit = (index: number) => {
+        setEditingWorkExpIndex(index);
+        setExpandedSection('Work experience');
+        const exp = workExperience[index];
+        forms.setFieldsValue({
+            company: exp.company,
+            job_title: exp.job_title,
+            location: exp.location,
+            period: [dayjs(exp.start_date), dayjs(exp.end_date)],
+            description: exp.description,
+        });
+    };
+
+    const handleWorkExperienceAdd = () => {
+        setEditingWorkExpIndex(null);
+        setExpandedSection('Work experience');
+        forms.resetFields();
+    };
+
+    const handleWorkExperienceSubmit = (values: any) => {
+        const formattedExp = {
+            company: values.company,
+            job_title: values.job_title,
+            location: values.location,
+            start_date: values.period[0].format('YYYY-MM-DD'),
+            end_date: values.period[1].format('YYYY-MM-DD'),
+            description: values.description,
+        };
+
+        if (editingWorkExpIndex !== null) {
+            const newWorkExp = [...workExperience];
+            newWorkExp[editingWorkExpIndex] = formattedExp;
+            setWorkExperience(newWorkExp);
+        } else {
+            setWorkExperience([...workExperience, formattedExp]);
+        }
+
+        setExpandedSection(null);
+        setEditingWorkExpIndex(null);
         forms.resetFields();
     };
 
@@ -148,29 +222,51 @@ const CreateCV: React.FC = () => {
         switch (section) {
             case 'Summary':
                 return (
-                    <Form.Item name="summary" rules={[{ required: true }]}>
+                    <Form.Item name="summary" rules={[{ required: true, message: t('required') }]}>
                         <Input.TextArea rows={4} placeholder="Text area" />
                     </Form.Item>
                 );
             case 'Work experience':
-                return (
-                    <>
-                        <Form.Item name="company" label="Company name" rules={[{ required: true }]}>
+                return workExperience.length > 0 ? (
+                    <WorkExperience
+                        workExperience={workExperience}
+                        onEdit={handleWorkExperienceEdit}
+                        onAdd={handleWorkExperienceAdd}
+                    />
+                ) : (
+                    <Form form={forms} layout="vertical" onFinish={handleWorkExperienceSubmit}>
+                        <Form.Item
+                            name="company"
+                            label="Company name"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="position" label="Job title" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="job_title"
+                            label="Job title"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="location" label="Location" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="location"
+                            label="Location"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="period" label="Date" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="period"
+                            label="Date"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Job details">
                             <Input.TextArea rows={4} placeholder="Text Area" />
                         </Form.Item>
-                    </>
+                    </Form>
                 );
             case 'Education and training':
                 return (
@@ -178,21 +274,29 @@ const CreateCV: React.FC = () => {
                         <Form.Item
                             name="institution"
                             label="University/Organization name"
-                            rules={[{ required: true }]}
+                            rules={[{ required: true, message: t('required') }]}
                         >
                             <Input placeholder="Type..." />
                         </Form.Item>
                         <Form.Item
                             name="degree"
                             label="Degree/certificate"
-                            rules={[{ required: true }]}
+                            rules={[{ required: true, message: t('required') }]}
                         >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="location" label="Location" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="location"
+                            label="Location"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="period" label="Date" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="period"
+                            label="Date"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Education Details">
@@ -204,20 +308,32 @@ const CreateCV: React.FC = () => {
                 return (
                     <>
                         <Form.Item
-                            name="Company name"
+                            name="organization"
                             label="Organization"
-                            rules={[{ required: true }]}
+                            rules={[{ required: true, message: t('required') }]}
                         >
                             <Input placeholder="Type" />
                         </Form.Item>
-                        <Form.Item name="role" label="Job Title" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="job_title"
+                            label="Job Title"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <Input placeholder="Type" />
                         </Form.Item>
-                        <Form.Item name="location" label="Location" rules={[{ required: true }]}>
+                        <Form.Item
+                            name="location"
+                            label="Location"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="period" label="Date" rules={[{ required: true }]}>
-                            <RangePicker />
+                        <Form.Item
+                            name="period"
+                            label="Date"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Volunteering Details">
                             <Input.TextArea rows={4} placeholder="Text Area" />
@@ -225,61 +341,94 @@ const CreateCV: React.FC = () => {
                     </>
                 );
             case 'Professional skills':
+                return (
+                    <SkillsForm
+                        onSave={(skills) => {
+                            console.log('Saved skills:', skills);
+                            // Here you would typically save the skills to your backend
+                            forms.setFieldsValue({ skills });
+                            setExpandedSection(null);
+                        }}
+                        onCancel={() => setExpandedSection(null)}
+                    />
+                );
             case 'Personal skills':
                 return (
                     <>
-                        <Form.Item name="skillName" label="Skill Name" rules={[{ required: true }]}>
-                            <Input placeholder="Enter skill name" />
-                        </Form.Item>
                         <Form.Item
-                            name="proficiency"
-                            label={
-                                section === 'Professional skills'
-                                    ? 'Proficiency Level'
-                                    : 'Self Assessment'
-                            }
-                            rules={[{ required: true }]}
+                            name="personalSkills"
+                            label="Please add up to 10 soft skills that best describe you from professional perspective. If you can't find required skill, you can Request below. Please note that total number of skills, including requested, cannot exceed 10."
+                            rules={[{ required: true, message: t('required') }]}
                         >
-                            <Rate />
+                            <Select
+                                mode="multiple"
+                                placeholder="Select soft skills"
+                                maxTagCount={10}
+                                style={{ width: '100%' }}
+                                className="mt-16"
+                            >
+                                <Select.Option value="communication">Communication</Select.Option>
+                                <Select.Option value="teamwork">Teamwork</Select.Option>
+                                <Select.Option value="leadership">Leadership</Select.Option>
+                                <Select.Option value="problem-solving">
+                                    Problem Solving
+                                </Select.Option>
+                                <Select.Option value="adaptability">Adaptability</Select.Option>
+                                <Select.Option value="creativity">Creativity</Select.Option>
+                                <Select.Option value="time-management">
+                                    Time Management
+                                </Select.Option>
+                                <Select.Option value="critical-thinking">
+                                    Critical Thinking
+                                </Select.Option>
+                                <Select.Option value="emotional-intelligence">
+                                    Emotional Intelligence
+                                </Select.Option>
+                                <Select.Option value="decision-making">
+                                    Decision Making
+                                </Select.Option>
+                                <Select.Option value="conflict-resolution">
+                                    Conflict Resolution
+                                </Select.Option>
+                                <Select.Option value="flexibility">Flexibility</Select.Option>
+                                <Select.Option value="organization">Organization</Select.Option>
+                                <Select.Option value="attention-to-detail">
+                                    Attention to Detail
+                                </Select.Option>
+                                <Select.Option value="interpersonal-skills">
+                                    Interpersonal Skills
+                                </Select.Option>
+                            </Select>
                         </Form.Item>
-                        <Form.Item name="description" label="Description">
-                            <Input.TextArea
-                                rows={4}
-                                placeholder={
-                                    section === 'Professional skills'
-                                        ? 'Describe your experience with this skill'
-                                        : 'Describe how you demonstrate this skill'
-                                }
-                            />
-                        </Form.Item>
+                        <div className={styles.requestSkill}>
+                            Can't find what you're looking for?{' '}
+                            <a
+                                href="#"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    setIsRequestModalOpen(true);
+                                }}
+                            >
+                                Request a new skill
+                            </a>
+                        </div>
+
+                        <RequestSkillModal
+                            open={isRequestModalOpen}
+                            onCancel={() => setIsRequestModalOpen(false)}
+                            onSave={handleRequestSkill}
+                        />
                     </>
                 );
             case 'Languages':
                 return (
-                    <>
-                        <Form.Item name="language" label="Language" rules={[{ required: true }]}>
-                            <Input placeholder="Enter language" />
-                        </Form.Item>
-                        <Form.Item
-                            name="level"
-                            label="Proficiency Level"
-                            rules={[{ required: true }]}
-                        >
-                            <Select placeholder="Select level">
-                                <Option value="A1">A1 - Beginner</Option>
-                                <Option value="A2">A2 - Elementary</Option>
-                                <Option value="B1">B1 - Intermediate</Option>
-                                <Option value="B2">B2 - Upper Intermediate</Option>
-                                <Option value="C1">C1 - Advanced</Option>
-                                <Option value="C2">C2 - Mastery</Option>
-                            </Select>
-                        </Form.Item>
-                        <Form.Item name="certificate" label="Certificate">
-                            <Upload>
-                                <Button icon={<UploadOutlined />}>Upload Certificate</Button>
-                            </Upload>
-                        </Form.Item>
-                    </>
+                    <LanguageForm
+                        onSave={(languages) => {
+                            forms.setFieldsValue({ languages });
+                            setExpandedSection(null);
+                        }}
+                        onCancel={() => setExpandedSection(null)}
+                    />
                 );
             case 'Video':
                 return (
@@ -288,7 +437,7 @@ const CreateCV: React.FC = () => {
                             name="videoUrl"
                             label="Here you can place a link to your Youtube or Vimeo video. Along with the video, also provide an appropriate description to complete your CV."
                             rules={[
-                                { required: true },
+                                { required: true, message: t('required') },
                                 { type: 'url', message: 'Please enter a valid URL' },
                             ]}
                         >
@@ -304,25 +453,37 @@ const CreateCV: React.FC = () => {
                         <Form.Item
                             name="institution"
                             label="First name"
-                            rules={[{ required: true }]}
+                            rules={[{ required: true, message: t('required') }]}
                         >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item name="degree" label="Last name" rules={[{ required: true }]}>
                             <Input placeholder="Type..." />
                         </Form.Item>
                         <Form.Item
-                            name="location"
-                            label="Company name"
-                            rules={[{ required: true }]}
+                            name="last_name"
+                            label="Last name"
+                            rules={[{ required: true, message: t('required') }]}
                         >
                             <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="period" label="Email" rules={[{ required: true }]}>
-                            <RangePicker style={{ width: '100%' }} />
+                        <Form.Item
+                            name="company_name"
+                            label="Company name"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input placeholder="Type..." />
                         </Form.Item>
-                        <Form.Item name="period" label="Phone number" rules={[{ required: true }]}>
-                            <RangePicker style={{ width: '100%' }} />
+                        <Form.Item
+                            name="email"
+                            label="Email"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input type="email" placeholder="Type..." />
+                        </Form.Item>
+                        <Form.Item
+                            name="phone"
+                            label="Phone number"
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input placeholder="Type..." />
                         </Form.Item>
                     </>
                 );
@@ -435,21 +596,24 @@ const CreateCV: React.FC = () => {
                     <Col xs={24} key={index}>
                         <CustomTitle title={section.title} />
                         <Card className={styles.sectionCard}>
-                            <div className={styles.sectionIcon}>{section.icon}</div>
-                            <div className={`${styles.sectionContent} mb-16`}>
-                                <Text type="secondary" className="mb-16 fs-16">
-                                    {section.description}
-                                </Text>
-                                {expandedSection != section.title && (
-                                    <Button
-                                        type="default"
-                                        onClick={() => handleToggleSection(section.title)}
-                                        className={styles.actionButton}
-                                    >
-                                        {section.buttonText}
-                                    </Button>
-                                )}
-                            </div>
+                            {expandedSection != section.title && (
+                                <>
+                                    <div className={styles.sectionIcon}>{section.icon}</div>
+                                    <div className={`${styles.sectionContent} mb-16`}>
+                                        <Text type="secondary" className="mb-16 fs-16">
+                                            {section.description}
+                                        </Text>
+                                        <Button
+                                            type="default"
+                                            onClick={() => handleToggleSection(section.title)}
+                                            className={styles.actionButton}
+                                        >
+                                            {section.buttonText}
+                                        </Button>
+                                    </div>
+                                </>
+                            )}
+
                             {expandedSection === section.title && (
                                 <Form form={forms} layout="vertical" onFinish={handleSubmit}>
                                     {renderForm(section.title)}

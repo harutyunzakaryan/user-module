@@ -16,13 +16,13 @@ import { useModal } from '../../context/ModalContext';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
-import styles from './Subscriptions.module.css';
 import type { ColumnsType } from 'antd/es/table';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import JobAlertModal from './JobAlertModal';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
+
+import styles from './Subscriptions.module.css';
 
 const SUBSCRIPTION_TYPES = {
     COMPANY: 1,
@@ -61,7 +61,6 @@ const Subscriptions: React.FC = () => {
     const isSmallScreen = !screens.md;
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [data, setData] = useState<SubscriptionData[]>();
-    const formatDate = useFormattedDate();
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
@@ -88,6 +87,55 @@ const Subscriptions: React.FC = () => {
             message.success(t('deletedSuccessfully'));
         } catch (error) {
             message.error(t('deleteFailed'));
+        }
+    };
+
+    const handleSubmit = async (values: any) => {
+        try {
+            if (values.id) {
+                await updateFollows({
+                    id: values.id,
+                    frequency: values.frequency,
+                    parent: values.type,
+                    ...(values.category && {
+                        categories: Array.isArray(values.category)
+                            ? values.category
+                            : [values.category],
+                    }),
+                    ...(values.companies && {
+                        companies: Array.isArray(values.companies)
+                            ? values.companies
+                            : [values.companies],
+                    }),
+                    ...(values.skills && {
+                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                    }),
+                });
+                message.success(t('subscriptionUpdated'));
+            } else {
+                await createFollows({
+                    frequency: values.frequency,
+                    parent: values.type,
+                    ...(values.category && {
+                        categories: Array.isArray(values.category)
+                            ? values.category
+                            : [values.category],
+                    }),
+                    ...(values.companies && {
+                        companies: Array.isArray(values.companies)
+                            ? values.companies
+                            : [values.companies],
+                    }),
+                    ...(values.skills && {
+                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                    }),
+                });
+                message.success(t('subscriptionCreated'));
+            }
+            await fetchFollows();
+            hideModal();
+        } catch (error) {
+            message.error(t('updateFailed'));
         }
     };
 
@@ -213,55 +261,6 @@ const Subscriptions: React.FC = () => {
             ),
         },
     ];
-
-    const handleSubmit = async (values: any) => {
-        try {
-            if (values.id) {
-                await updateFollows({
-                    id: values.id,
-                    frequency: values.frequency,
-                    parent: values.type,
-                    ...(values.category && {
-                        categories: Array.isArray(values.category)
-                            ? values.category
-                            : [values.category],
-                    }),
-                    ...(values.companies && {
-                        companies: Array.isArray(values.companies)
-                            ? values.companies
-                            : [values.companies],
-                    }),
-                    ...(values.skills && {
-                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
-                    }),
-                });
-                message.success(t('subscriptionUpdated'));
-            } else {
-                await createFollows({
-                    frequency: values.frequency,
-                    parent: values.type,
-                    ...(values.category && {
-                        categories: Array.isArray(values.category)
-                            ? values.category
-                            : [values.category],
-                    }),
-                    ...(values.companies && {
-                        companies: Array.isArray(values.companies)
-                            ? values.companies
-                            : [values.companies],
-                    }),
-                    ...(values.skills && {
-                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
-                    }),
-                });
-                message.success(t('subscriptionCreated'));
-            }
-            await fetchFollows();
-            hideModal();
-        } catch (error) {
-            message.error(t('updateFailed'));
-        }
-    };
 
     const rowSelection = {
         selectedRowKeys,

@@ -1,0 +1,71 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.experienceItem {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+}
+
+.imageContainer {
+    flex-shrink: 0;
+}
+
+.placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 4px;
+    display: flex;
+}
+
+.placeholder img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.content {
+    flex: 1;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.jobTitle {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+    text-align: start;
+}
+
+.companyName {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.location {
+    display: block;
+    margin-bottom: 4px;
+    text-align: start;
+}
+
+.duration {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #595959;
+    white-space: pre-wrap;
+}
+
+.addButton {
+    margin-top: 16px;
+}

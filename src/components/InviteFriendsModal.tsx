@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Modal, Typography, Input, Button } from 'antd';
-import { CloseOutlined, FacebookFilled, LinkedinFilled, InstagramFilled } from '@ant-design/icons';
+import { CloseOutlined } from '@ant-design/icons';
 import styles from './InviteFriendsModal.module.css';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../assets/images';
@@ -33,7 +33,7 @@ const InviteFriendsModal: React.FC<InviteFriendsModalProps> = ({ open, onClose }
         >
             <div className={styles.content}>
                 <Text>{t('inviteFriendsSubtitle')}</Text>
-                
+
                 <div className={styles.socialIcons}>
                     <Button className={styles.socialButton}>
                         <img src={Images.facebookIcon} alt="Facebook" />
@@ -47,21 +47,13 @@ const InviteFriendsModal: React.FC<InviteFriendsModalProps> = ({ open, onClose }
                     <Button className={styles.socialButton}>
                         <img src={Images.twiterIcon} alt="Twitter" />
                     </Button>
-                
                 </div>
 
                 <Text className={styles.subtitle}>{t('inviteFriendsOrCopyLink')}</Text>
-                
+
                 <div className={styles.linkContainer}>
-                    <Input 
-                        value={inviteLink}
-                        readOnly
-                    />
-                    <Button 
-                        type="primary"
-                        onClick={handleCopy}
-                        className={styles.copyButton}
-                    >
+                    <Input value={inviteLink} readOnly />
+                    <Button type="primary" onClick={handleCopy} className={styles.copyButton}>
                         {copied ? t('copied') : t('copy')}
                     </Button>
                 </div>
@@ -70,4 +62,4 @@ const InviteFriendsModal: React.FC<InviteFriendsModalProps> = ({ open, onClose }
     );
 };
 
-export default InviteFriendsModal; 
+export default InviteFriendsModal;

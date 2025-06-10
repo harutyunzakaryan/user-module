@@ -4,16 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { Row, Col, Typography, Button, Space } from '@hkarapetyan/react-component';
 
 import { useNavigate } from 'react-router-dom';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
-import HtmlView from '../../components/htmlView';
+import HtmlView from '../../components/HtmlView';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
 import { removeHtmlEntities } from '../../utils/helper';
 
 const MatchingTraining: React.FC = () => {
@@ -112,17 +112,22 @@ const MatchingTraining: React.FC = () => {
                         <Row justify="space-between" align="middle" className="mt-10">
                             <Col>
                                 <Space>
+                                <div className='d-flex'>
                                     <img src={Images.bookOutlined} alt={'Book'} />
+                                    </div>
                                     <span className={styles.tabs}>
                                         {t(`trainingType${training.training_type_id}`)}
                                     </span>
-
+                                    <div className='d-flex'>
                                     <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    </div>
                                     <span className={styles.tabs}>
                                         {training.date_on_request ? t('onRequest') : training.date}
                                     </span>
 
+                                    <div className='d-flex'>
                                     <img src={Images.environmentOutlined} alt={'Env'} />
+                                    </div>
                                     <span className={styles.tabs}>{training.city}</span>
 
                                     {training.is_free

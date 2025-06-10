@@ -3,14 +3,14 @@ import { Table, Button, Popconfirm, message, Typography, Grid } from '@hkarapety
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { DeleteOutlined } from '@ant-design/icons';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { Images } from '../../assets/images';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './Notifications.module.css';
 import { useClientApi } from '../../api/clientApi';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
 
 interface ApiResponse {
     id: string;

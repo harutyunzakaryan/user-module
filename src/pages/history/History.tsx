@@ -11,7 +11,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Images } from '../../assets/images';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useThemeToken } from '../../hooks/useThemeToken';
@@ -20,7 +20,7 @@ import Heading from '../../components/Heading';
 const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './History.module.css';
-import { Loading } from '../../components/loading/Loading';
+import { Loading } from '../../components/Loading/Loading';
 
 interface ApplicantResponseItem {
     id: number;
@@ -42,7 +42,7 @@ interface HistoryRecord {
 }
 
 const History: React.FC = () => {
-    const { getApplicant, removeApplicant } = useClientApi();
+    const { getApplicant, removeApplicant, removeBulkApplicant } = useClientApi();
     const { t } = useTranslation();
     const [data, setData] = useState<HistoryRecord[]>([]);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -94,11 +94,18 @@ const History: React.FC = () => {
         }
     };
 
-    const handleBulkDelete = () => {
+    const handleBulkDelete = async () => {
         if (selectedRowKeys.length === 0) return;
-        setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.key)));
-        setSelectedRowKeys([]);
-        message.success(t('deletedSuccessfully'));
+        try {
+            const ids = selectedRowKeys.map(key => Number(key));
+            await removeBulkApplicant(ids);
+            setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.key)));
+            setSelectedRowKeys([]);
+            message.success(t('deletedSuccessfully'));
+        } catch (error) {
+            console.error('Failed to delete:', error);
+            message.error(t('deleteFailed'));
+        }
     };
 
     const columns: ColumnsType<HistoryRecord> = [
@@ -173,7 +180,7 @@ const History: React.FC = () => {
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('applicationHistory')}</Heading>
 
-            {true ? (
+            {loading ? (
                 <Loading />
             ) : data.length === 0 ? (
                 <NoData
