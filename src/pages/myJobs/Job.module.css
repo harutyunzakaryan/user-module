@@ -24,9 +24,11 @@
 .viewMore{
     margin-right: 10px;
 }
-.loadingContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100px;
+.skipButton{
+    border-color: #FF6500 !important;
+    color: #FF6500 !important;
+}
+.skipButton:hover{
+    color: #fc8130 !important;
+    border-color: #fa802f !important;
 }

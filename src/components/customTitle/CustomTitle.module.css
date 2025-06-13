@@ -1,0 +1,16 @@
+.headingSpace {
+    margin: 40px 0;
+}
+.heading {
+    position: absolute;
+    left: 20px;
+    bottom: -10px;
+    text-align: center;
+    padding: 0 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.headingParent {
+    border-bottom: 1px solid black;
+    position: relative;
+}

@@ -9,6 +9,7 @@ export const useClientApi = () => {
         getUser: (params?: Params) => get('user', params),
         getApplicant: (params?: Params) => get('applicant', params),
         removeApplicant: (id: number) => del(`applicant/${id}`),
+        removeBulkApplicant: (ids: number[]) => post('applicant/bulk-delete', { ids }),
 
         getTrainings: (params?: Params) =>
             get('trainings/get-matching?expand=companyInfo,dataInfo,currencyInfo,city', params),
@@ -29,13 +30,26 @@ export const useClientApi = () => {
         updateCoverLetters: (params?: Params) => put(`cover-letters/${params.id}`, params),
         createCoverLetters: (params?: Params) => post(`cover-letters`, params),
 
-        getFollows: (params?: Params) => get('follows', params),
+        getFollows: (params?: Params) => get('follows?expand=category,skill,company', params),
         removeFollows: (id: number) => del(`follows/${id}`),
+        removeBulkFollows: (ids: number[]) => post('follows/bulk-delete', { ids }),
         updateFollows: (params?: Params) => put(`follows/${params.id}`, params),
         createFollows: (params?: Params) => post(`follows`, params),
 
         getCompanies: (params?: Params) => get('companies', params),
         getNotifications: (params?: Params) => get('messages', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
+        removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
+        getCategories: (params?: Params) => get('categories', params),
+        getSkills: (params?: Params) =>
+            get('user-skills?expand=skillData,knowledgeData&type=2', params),
+
+        getWorkExperience: (params?: Params) => get('work-experiences', params),
+        logOut: () => post('auths/logout'),
+
+        changeEmail: (params?: Params) => post('user/change-email', params),
+        changePassword: (params?: Params) => post('user/change-password', params),
+        changeCommunicationLanguage: (params?: Params) =>
+            post('user/change-communication-language', params),
     };
 };

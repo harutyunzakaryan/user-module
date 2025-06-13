@@ -1,6 +1,6 @@
 import React from 'react';
 import HomePage from '../pages/Home';
-import MyCv from '../pages/MyCv';
+import MyCv from '../pages/myCV/MyCv';
 import History from '../pages/history/History';
 import Letters from '../pages/coverLetters/Letters';
 import Subscriptions from '../pages/subscriptions/Subscriptions';
@@ -12,6 +12,7 @@ import JobInvitations from '../pages/myJobs/JobInvitations';
 import MatchingJobs from '../pages/myJobs/MatchingJobs';
 import SavedJobs from '../pages/myJobs/SavedJobs';
 import LikedJobs from '../pages/myJobs/LikedJobs';
+import CreateCV from '../pages/createCV/CreateCV';
 
 export const routeList = [
     { path: 'user', element: <HomePage /> },
@@ -27,4 +28,5 @@ export const routeList = [
     { path: 'user/matching-jobs', element: <MatchingJobs /> },
     { path: 'user/saved-jobs', element: <SavedJobs /> },
     { path: 'user/liked-jobs', element: <LikedJobs /> },
+    { path: 'user/create-cv', element: <CreateCV /> }
 ];

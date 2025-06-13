@@ -1,32 +1,42 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Table,
-    Button,
-    Popconfirm,
-    message,
-    Typography,
-    Grid,
-    Spin,
-} from '@hkarapetyan/react-component';
+import { Table, Button, Popconfirm, message, Typography, Grid } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { DeleteOutlined } from '@ant-design/icons';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { Images } from '../../assets/images';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './Notifications.module.css';
 import { useClientApi } from '../../api/clientApi';
+import { Loading } from '../../components/Loading/Loading';
+
+interface ApiResponse {
+    id: string;
+    logo: string;
+    message: string;
+    created_at: string;
+}
 
 interface NotificationRecord {
-    key: string;
     logo: string;
     company: string;
     jobTitle: string;
     received: string;
-    description: string;
-    id: string; // assuming `id` comes from backend
+    message: string;
+    id: string;
+}
+
+interface MessageData {
+    messageKey: string;
+    varsKey: string[];
+    companyName: {
+        [key: string]: string | null;
+    };
+    position: {
+        [key: string]: string;
+    };
 }
 
 const Notifications: React.FC = () => {
@@ -37,23 +47,42 @@ const Notifications: React.FC = () => {
     const screens = Grid.useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
 
     const { getNotifications, removeNotifications } = useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
 
+    const parseMessage = (messageStr: string) => {
+        try {
+            const messageData = JSON.parse(messageStr) as MessageData;
+            const companyName = messageData.companyName?.[1] || '';
+            const position = messageData.position?.[1] || '';
+
+            switch (messageData.messageKey) {
+                case '6':
+                    return `${companyName} posted a new job: ${position}`;
+                default:
+                    return messageStr;
+            }
+        } catch (e) {
+            return messageStr;
+        }
+    };
+
     useEffect(() => {
         const fetchNotifications = async () => {
             setLoading(true);
             try {
-                const response = await getNotifications();
-                const formatted = response.map((item: any) => ({
+                const response = (await getNotifications()) as ApiResponse[];
+                const formatted = response.map((item) => ({
                     id: item.id,
                     logo: item.logo,
                     message: item.message,
                     company: '',
                     jobTitle: '',
-                    received: formatDate(item.created_at),
+                    received: formatDate(item.created_at) || '',
                 }));
                 setData(formatted);
             } catch (error) {
@@ -68,7 +97,7 @@ const Notifications: React.FC = () => {
 
     const handleDeleteRow = async (id: string) => {
         try {
-            await removeNotifications([id]);
+            await removeNotifications(Number(id));
             setData((prev) => prev.filter((item) => item.id !== id));
             message.success(t('deletedSuccessfully'));
         } catch (error) {
@@ -93,9 +122,9 @@ const Notifications: React.FC = () => {
         },
         {
             title: t('description'),
-            dataIndex: 'description',
-            key: 'description',
-            render: (message) => <Text>{message}</Text>,
+            dataIndex: 'message',
+            key: 'message',
+            render: (message) => <Text>{parseMessage(message)}</Text>,
         },
         {
             title: t('received'),
@@ -129,8 +158,7 @@ const Notifications: React.FC = () => {
 
     const handleClearAll = async () => {
         try {
-            const idsToDelete = data.map((item) => item.id);
-            await removeNotifications(idsToDelete);
+            await removeNotifications(data.map((item) => Number(item.id))[0]);
             setData([]);
             message.success(t('deletedSuccessfully'));
         } catch (error) {
@@ -143,9 +171,7 @@ const Notifications: React.FC = () => {
             <Heading>{t('notifications')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.notificationOutlined} message={t('noDataNotifications')} />
             ) : (
@@ -162,7 +188,17 @@ const Notifications: React.FC = () => {
                         columns={columns}
                         dataSource={data}
                         loading={loading}
-                        pagination={false}
+                        pagination={{
+                            current: currentPage,
+                            pageSize: pageSize,
+                            onChange: (page, size) => {
+                                setCurrentPage(page);
+                                setPageSize(size || 10);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            },
+                            showSizeChanger: true,
+                            pageSizeOptions: ['10', '20', '50'],
+                        }}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />
                 </>

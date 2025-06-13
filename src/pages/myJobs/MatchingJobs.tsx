@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Grid, Spin, Table, Typography } from '@hkarapetyan/react-component';
+import { Button, Grid, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -12,6 +12,7 @@ const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import styles from './Job.module.css';
+import { Loading } from '../../components/Loading/Loading';
 
 const MatchingJobs: React.FC = () => {
     const { t } = useTranslation();
@@ -96,9 +97,7 @@ const MatchingJobs: React.FC = () => {
             <Heading>{t('matchingJobs')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+              <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.mailOutlined} message={t('noDataMatchingJobs')} />
             ) : (

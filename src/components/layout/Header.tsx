@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Grid, Button, Drawer, Menu, Typography, Container } from '@hkarapetyan/react-component';
 import { MenuOutlined, DownOutlined, UserOutlined } from '@ant-design/icons';
@@ -8,8 +8,13 @@ import { useThemeMode } from '../../context/ThemeContext';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { Images } from '../../assets/images';
+import { useClientApi } from '../../api/clientApi';
+import { MenuClickEventHandler } from 'rc-menu/lib/interface';
 
 import styles from './Layout.module.css';
+import { getImagePathFromString } from '../../utils/helper';
+
+const { Text } = Typography;
 
 const Header: React.FC = () => {
     const { useBreakpoint } = Grid;
@@ -18,17 +23,43 @@ const Header: React.FC = () => {
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [leftDrawerVisible, setLeftDrawerVisible] = useState(false);
     const [openKeys, setOpenKeys] = useState<string[]>([]);
+    const [mobileOpenSubmenu, setMobileOpenSubmenu] = useState<string | null>(null);
     const { isDark, setAlgorithm } = useThemeMode();
     const navigate = useNavigate();
     const { getExternalUrl, getInternalUrl } = useLocalizedUrl();
     const { t, i18n } = useTranslation();
-    const { Text } = Typography;
     const token = useThemeToken();
+    const [avatarUrl, setAvatarUrl] = useState<any>('');
+    const { logOut } = useClientApi();
+
+    const handleLogout = async () => {
+        try {
+            await logOut();
+            navigate('/');
+        } catch (error) {
+            console.error('Logout failed:', error);
+        }
+    };
 
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
-        navigate(`/${lang}/user`);
     };
+
+    const handleMenuClick = (event: { key: string }, action: string) => {
+        if (action === 'language') {
+            handleLanguageChange(event.key);
+        }
+    };
+
+    useEffect(() => {
+        const profileImage = authContext?.authData?.user?.profile_image;
+        if (profileImage) {
+            const fullUrl = profileImage.startsWith('http')
+                ? profileImage
+                : getImagePathFromString(profileImage);
+            setAvatarUrl(fullUrl);
+        }
+    }, [authContext]);
 
     const mobileMenuLinks = (
         <Menu mode="vertical">
@@ -56,7 +87,15 @@ const Header: React.FC = () => {
     );
 
     const mobileLeftMenuLinks = (
-        <Menu mode="vertical" onClick={() => setLeftDrawerVisible(false)}>
+        <Menu
+            mode="vertical"
+            onClick={(info) => {
+                // Only close drawer for non-submenu items
+                if (info.key !== 'jobs' && info.key !== 'trainings') {
+                    setLeftDrawerVisible(false);
+                }
+            }}
+        >
             <Menu.Item key="cv">
                 <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
             </Menu.Item>
@@ -66,28 +105,77 @@ const Header: React.FC = () => {
             <Menu.Item key="letters">
                 <Link to={getInternalUrl('letters')}>{t('myCoverLetters')}</Link>
             </Menu.Item>
-            <Menu.SubMenu key="jobs" title={t('myJobs')}>
-                <Menu.Item key="job_invitations">
-                    <Link to={getInternalUrl('job-invitations')}>{t('jobInvitations')}</Link>
-                </Menu.Item>
-                <Menu.Item key="matching_jobs">
-                    <Link to={getInternalUrl('matching-jobs')}>{t('matchingJobs')}</Link>
-                </Menu.Item>
-                <Menu.Item key="saved_jobs">
-                    <Link to={getInternalUrl('saved-jobs')}>{t('savedJobs')}</Link>
-                </Menu.Item>
-                <Menu.Item key="liked_jobs">
-                    <Link to={getInternalUrl('liked-jobs')}>{t('likedJobs')}</Link>
-                </Menu.Item>
-            </Menu.SubMenu>
-            <Menu.SubMenu key="trainings" title={t('myTrainings')}>
-                <Menu.Item key="matching_trainings">
-                    <Link to={getInternalUrl('matching-trainings')}>{t('matchingTrainings')}</Link>
-                </Menu.Item>
-                <Menu.Item key="liked_trainings">
-                    <Link to={getInternalUrl('liked-trainings')}>{t('likedTrainings')}</Link>
-                </Menu.Item>
-            </Menu.SubMenu>
+            <Menu.Item
+                key="jobs"
+                onClick={(e) => {
+                    e.domEvent.stopPropagation();
+                    setMobileOpenSubmenu((prev) => (prev === 'jobs' ? null : 'jobs'));
+                }}
+            >
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}
+                >
+                    {t('myJobs')}
+                    <DownOutlined
+                        className={mobileOpenSubmenu === 'jobs' ? styles.arrowRotated : ''}
+                    />
+                </div>
+            </Menu.Item>
+            {mobileOpenSubmenu === 'jobs' && (
+                <div className={styles.childMenu}>
+                    <Menu.Item key="job_invitations" onClick={(e) => e.domEvent.stopPropagation()}>
+                        <Link to={getInternalUrl('job-invitations')}>{t('jobInvitations')}</Link>
+                    </Menu.Item>
+                    <Menu.Item key="matching_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
+                        <Link to={getInternalUrl('matching-jobs')}>{t('matchingJobs')}</Link>
+                    </Menu.Item>
+                    <Menu.Item key="saved_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
+                        <Link to={getInternalUrl('saved-jobs')}>{t('savedJobs')}</Link>
+                    </Menu.Item>
+                    <Menu.Item key="liked_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
+                        <Link to={getInternalUrl('liked-jobs')}>{t('likedJobs')}</Link>
+                    </Menu.Item>
+                </div>
+            )}
+            <Menu.Item
+                key="trainings"
+                onClick={(e) => {
+                    e.domEvent.stopPropagation();
+                    setMobileOpenSubmenu((prev) => (prev === 'trainings' ? null : 'trainings'));
+                }}
+            >
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}
+                >
+                    {t('myTrainings')}
+                    <DownOutlined
+                        className={mobileOpenSubmenu === 'trainings' ? styles.arrowRotated : ''}
+                    />
+                </div>
+            </Menu.Item>
+            {mobileOpenSubmenu === 'trainings' && (
+                <div className={styles.childMenu}>
+                    <Menu.Item
+                        key="matching_trainings"
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
+                        <Link to={getInternalUrl('matching-trainings')}>
+                            {t('matchingTrainings')}
+                        </Link>
+                    </Menu.Item>
+                    <Menu.Item key="liked_trainings" onClick={(e) => e.domEvent.stopPropagation()}>
+                        <Link to={getInternalUrl('liked-trainings')}>{t('likedTrainings')}</Link>
+                    </Menu.Item>
+                </div>
+            )}
             <Menu.Item key="subscriptions">
                 <Link to={getInternalUrl('subscriptions')}>{t('subscriptions')}</Link>
             </Menu.Item>
@@ -98,7 +186,7 @@ const Header: React.FC = () => {
                 <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
             </Menu.Item>
             <Menu.Item key="logout">
-                <Text>{t('logout')}</Text>
+                <Text onClick={handleLogout} className="cursor-pointer">{t('logout')}</Text>
             </Menu.Item>
         </Menu>
     );
@@ -240,16 +328,18 @@ const Header: React.FC = () => {
                                         <div className={`${styles.profile} gap-8`}>
                                             <img
                                                 src={
-                                                    isDark()
-                                                        ? Images.headerUserDark
-                                                        : Images.headerUser
+                                                    avatarUrl
+                                                        ? avatarUrl
+                                                        : isDark()
+                                                          ? Images.headerUserDark
+                                                          : Images.headerUser
                                                 }
                                                 alt="User"
                                                 className={styles.avatar}
                                             />
                                             <Text className="fs-16">
                                                 {t('hello')}{' '}
-                                                {authContext?.authData.user?.name || 'Guest'}
+                                                {authContext?.authData.user?.first_name || 'Guest'}
                                             </Text>
                                             <DownOutlined
                                                 className={
@@ -268,7 +358,7 @@ const Header: React.FC = () => {
                                         </Link>
                                     </Menu.Item>
                                     <Menu.Item key="logout">
-                                        <Text>{t('logout')}</Text>
+                                        <Text onClick={handleLogout}>{t('logout')}</Text>
                                     </Menu.Item>
                                 </Menu.SubMenu>
                             </Menu>

@@ -154,6 +154,8 @@
   "confirmPassword": "Հաստատել Գաղտնաբառը",
   "oldPassword": "Հին Գաղտնաբառ",
   "validEmail": "Անվավեր Էլ․ հասցե",
+  "password_change_success": "Գաղտնաբառը հաջողությամբ փոխվել է",
+  "password_change_failed": "Չհաջողվեց փոխել գաղտնաբառը",
   "createdAt": "Ստեղծման ամսաթիվ",
   "frequency": "Հաճախականություն",
   "description": "Նկարագրություն",
@@ -165,6 +167,16 @@
   "notificationFrequency": "Հաճախականություն",
   "weekly": "Ամիսը",
   "biweekly": "Երկու շաբաթը մեկ",
-  "jobAlertDescription": "Բաժանորդագրվեք և ստացեք ծանուցումներ ըստ աշխատանքի կատեգորիայի, ընկերության կամ հմտությունների։ Ավելի թիրախային դարձրեք բաժանորդագրությունը՝ ընտրելով մանրամասներ։"
-
+  "jobAlertDescription": "Բաժանորդագրվեք և ստացեք ծանուցումներ ըստ աշխատանքի կատեգորիայի, ընկերության կամ հմտությունների։ Ավելի թիրախային դարձրեք բաժանորդագրությունը՝ ընտրելով մանրամասներ։",
+  "allCategories": "Բոլոր կատեգորիաները",
+  "allCompanies": "Բոլոր ընկերությունները",
+  "allSkills": "Բոլոր հմտությունները",
+  "inviteFriendsTitle": "Invite friends to register on staff.am",
+  "inviteFriendsSubtitle": "You can invite through social media",
+  "inviteFriendsOrCopyLink": "Or copy the link and send via other channels",
+  "copied": "Copied",
+  "copy": "Copy",
+  "createCV": "Create CV",
+  "importPdf": "Import PDF",
+  "type": "Type..."
 }

@@ -1,0 +1,37 @@
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.socialIcons {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.socialButton {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.socialButton svg {
+    font-size: 20px;
+}
+
+.linkContainer {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.copyButton {
+    min-width: 80px;
+} 

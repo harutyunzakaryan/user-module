@@ -13,7 +13,7 @@ export interface JobResponseItem {
     title?: string;
 }
 export interface JobItem {
-    id: string;
+    id: number | string;
     savedJobId: string;
     company: string;
     jobTitle: string;
@@ -26,6 +26,8 @@ export interface JobItem {
     actionTitle?: string;
     title?: string;
     company_title?: string;
+    like_id?: number;
+    company_id?: number;
 }
 
 export interface TrainingResponseItem {
@@ -52,6 +54,7 @@ export interface TrainingResponseItem {
     currencyInfo?: {
         name: string;
     };
+    like_id?: number;
 }
 
 export interface TrainingItem {
@@ -71,6 +74,7 @@ export interface TrainingItem {
     training_type_id: number;
     fee: string;
     currencyInfoName: string;
+    like_id: number;
 }
 
 export type CustomDayjsLocale = {

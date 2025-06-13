@@ -50,6 +50,45 @@ import skip from './skip.svg';
 import apply from './apply.svg';
 import mailOutlined from './mailOutlined.svg';
 import saveOutlined from './saveOutlined.svg';
+import createCv from './createCv.svg';
+import importPdf from './importPdf.svg';
+import profileImg from './profileImg.svg';
+import twiterIcon from './twiterIcon.svg';
+import facebookIcon from './facebookIcon.svg';
+import linkedinIcon from './linkedinIcon.svg';
+import instagramIcon from './instagramIcon.svg';
+
+import solutionOutlined from './solutionOutlined.svg';
+import goldOutlined from './goldOutlined.svg';
+import heartOutlined from './heartOutlined.svg';
+import bulbOutlined from './bulbOutlined.svg';
+import userOutlined from './userOutlined.svg';
+import globalOutlined from './globalOutlined.svg';
+import videoCameraOutlined from './videoCameraOutlined.svg';
+import infoCircleOutlined from './infoCircleOutlined.svg';
+import booksOutlined from './booksOutlined.svg';
+import behanceOutlined from './behanceOutlined.svg';
+import linkedInOutlined from './linkedInOutlined.svg';
+import dribbbleOutlined from './dribbbleOutlined.svg';
+import facebookOutlined from './facebookOutlined.svg';
+import instagramOutlined from './instagramOutlined.svg';
+import dollarOutlined from './dollarOutlined.svg';
+import smallMailOutlined from './smallMailOutlined.svg';
+import smallPhoneOutlined from './smallPhoneOutlined.svg';
+
+import smallHourglassOutlined from './smallHourglassOutlined.svg';
+import smallIdcardOutlined from './smallIdcardOutlined.svg';
+import smallHomeOutlined from './smallHomeOutlined.svg';
+import smallCarOutlined from './smallCarOutlined.svg';
+import smallEnvironmentOutlined from './smallEnvironmentOutlined.svg';
+import smallFlagOutlined from './smallFlagOutlined.svg';
+import smallUserOutlined from './smallUserOutlined.svg';
+import smallClockCircleOutlined from './smallClockCircleOutlined.svg';
+
+import smallTwitter from './smallTwitter.svg';
+import smallInstagram from './smallInstagram.svg';
+import smallLinkedin from './smallLinkedin.svg';
+import smallFacebook from './smallFacebook.svg';
 
 export const Images = {
     logo,
@@ -104,4 +143,40 @@ export const Images = {
     apply,
     mailOutlined,
     saveOutlined,
+    createCv,
+    importPdf,
+    profileImg,
+    twiterIcon,
+    facebookIcon,
+    linkedinIcon,
+    instagramIcon,
+    solutionOutlined,
+    goldOutlined,
+    heartOutlined,
+    bulbOutlined,
+    userOutlined,
+    globalOutlined,
+    videoCameraOutlined,
+    infoCircleOutlined,
+    booksOutlined,
+    behanceOutlined,
+    linkedInOutlined,
+    dribbbleOutlined,
+    facebookOutlined,
+    instagramOutlined,
+    dollarOutlined,
+    smallMailOutlined,
+    smallPhoneOutlined,
+    smallHourglassOutlined,
+    smallIdcardOutlined,
+    smallHomeOutlined,
+    smallCarOutlined,
+    smallEnvironmentOutlined,
+    smallFlagOutlined,
+    smallUserOutlined,
+    smallClockCircleOutlined,
+    smallTwitter,
+    smallInstagram,
+    smallLinkedin,
+    smallFacebook,
 };

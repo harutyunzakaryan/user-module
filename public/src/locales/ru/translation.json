@@ -152,7 +152,9 @@
   "confirmPassword": "Подтвердить пароль",
   "oldPassword": "Старый пароль",
   "validEmail": "Неверный электронный адрес",
-  "createdAt": "Создано", 
+  "password_change_success": "Пароль успешно изменен",
+  "password_change_failed": "Не удалось изменить пароль",
+  "createdAt": "Создано",
   "frequency" : "Частота",
   "description" : "Описание",
   "received": "Получено",
@@ -163,5 +165,16 @@
   "notificationFrequency": "Частота",
   "weekly": "Еженедельно",
   "biweekly": "Раз в две недели",
-  "jobAlertDescription": "Создавайте подписку по категориям вакансий, компаниям или по требуемым навыкам. Сузьте свою подписку, выбрав больше фильтров."
+  "jobAlertDescription": "Создавайте подписку по категориям вакансий, компаниям или по требуемым навыкам. Сузьте свою подписку, выбрав больше фильтров.",
+  "allCategories": "Все категории",
+  "allCompanies": "Все компании",
+  "allSkills": "Все навыки",
+  "inviteFriendsTitle": "Пригласить друзей зарегистрироваться на staff.am",
+  "inviteFriendsSubtitle": "Вы можете пригласить друзей через социальные сети",
+  "inviteFriendsOrCopyLink": "Скопируйте ссылку и отправьте по другим каналам",
+  "copied": "Скопировано",
+  "copy": "Скопировать",
+  "createCV": "Create CV",
+  "importPdf": "Import PDF",
+  "type": "Type..."
 }

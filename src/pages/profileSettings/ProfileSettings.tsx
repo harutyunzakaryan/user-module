@@ -12,7 +12,8 @@ import {
     Checkbox,
     Typography,
     Modal,
-} from 'antd';
+    Card,
+} from '@hkarapetyan/react-component';
 import {
     EditOutlined,
     QuestionCircleOutlined,
@@ -21,7 +22,10 @@ import {
 } from '@ant-design/icons';
 import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
-
+import CustomTitle from '../../components/CustomTitle/CustomTitle';
+import { useClientApi } from '../../api/clientApi';
+import FormError from '../../components/FormError';
+import { message } from '../../components/Message';
 interface TimeZoneOption {
     label: string;
     value: string;
@@ -46,6 +50,11 @@ interface Company {
 type CommunicationMethodType = 'email' | 'sms' | 'viber' | 'whatsapp' | 'telegram' | 'none';
 type LanguageType = 'english' | 'armenian' | 'russian';
 
+interface ApiError {
+    key: string;
+    message: string;
+}
+
 const ProfileSettings: React.FC = () => {
     const { t } = useTranslation();
     const token = useThemeToken();
@@ -65,7 +74,8 @@ const ProfileSettings: React.FC = () => {
     const [searchCompany, setSearchCompany] = useState('');
     const [selectedCompanies, setSelectedCompanies] = useState<string[]>([]);
     const [tempSelectedCompanies, setTempSelectedCompanies] = useState<string[]>([]);
-
+    const { changeEmail, changePassword } = useClientApi();
+    const [formError, setFormError] = useState<ApiError[] | null>(null);
     const timeZoneOptions: TimeZoneOption[] = [
         { label: 'UTC−08:00 Pacific Time (US & Canada)', value: 'PST' },
         { label: 'UTC−05:00 Eastern Time (US & Canada)', value: 'EST' },
@@ -111,37 +121,55 @@ const ProfileSettings: React.FC = () => {
     };
 
     const handleDeactivate = () => {
-        // Add your deactivation logic here
         setIsDeactivateModalOpen(false);
     };
 
-    const handlePasswordChange = (values: PasswordFormValues) => {
-        console.log('Password change:', values);
-        passwordForm.resetFields();
-        setShowPasswordForm(false);
+    const handlePasswordChange = async (values: PasswordFormValues) => {
+        setFormError(null);
+        try {
+            await changePassword({
+                oldPassword: values.oldPassword,
+                newPassword: values.newPassword,
+                confirmPassword: values.confirmPassword,
+            });
+            passwordForm.resetFields();
+            setShowPasswordForm(false);
+            message.success(t('password_change_success'));
+        } catch (error: any) {
+            message.error(t('Something went wrong'));
+            try {
+                const errorString = error.toString().replace('Error: ', '');
+                setFormError(JSON.parse(errorString));
+            } catch (parseError) {
+                console.error('Failed to parse error:', parseError);
+            }
+        }
     };
 
-    const handleEmailChange = (values: EmailFormValues) => {
-        console.log('Email change:', values);
-        emailForm.resetFields();
-        setShowEmailForm(false);
+    const handleEmailChange = async (values: EmailFormValues) => {
+        setFormError(null);
+        try {
+            await changeEmail({
+                currentPassword: values.currentPassword,
+                email: values.newEmail,
+            });
+            emailForm.resetFields();
+            setShowEmailForm(false);
+        } catch (error: any) {
+            try {
+                const errorString = error.toString().replace('Error: ', '');
+                setFormError(JSON.parse(errorString));
+            } catch (parseError) {
+                console.error('Failed to parse error:', parseError);
+                message.error(t('email_change_failed'));
+            }
+        }
     };
 
     return (
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('profileSettings')}</Heading>
-            <div className={styles.headingSpace}>
-                <div
-                    style={{
-                        borderColor: token.colorBorder,
-                    }}
-                    className={styles.headingParent}
-                >
-                    <div style={{ background: token.colorBgBase }} className={styles.heading}>
-                        {t('profile')}
-                    </div>
-                </div>
-            </div>
+            <CustomTitle title={t('profile')} />
 
             <Form form={form} layout="vertical">
                 <div>
@@ -235,18 +263,7 @@ const ProfileSettings: React.FC = () => {
                     <Button type="primary">{t('save')}</Button>
                 </div>
             </Form>
-            <div className={styles.headingSpace}>
-                <div
-                    style={{
-                        borderColor: token.colorBorder,
-                    }}
-                    className={styles.headingParent}
-                >
-                    <div style={{ background: token.colorBgBase }} className={styles.heading}>
-                        {t('language')}
-                    </div>
-                </div>
-            </div>
+            <CustomTitle title={t('language')} />
             <Form>
                 <Text className="d-block mb-10" strong>
                     {t('profileHeading4')}
@@ -284,18 +301,7 @@ const ProfileSettings: React.FC = () => {
                 </Form.Item>
             </Form>
 
-            <div className={styles.headingSpace}>
-                <div
-                    style={{
-                        borderColor: token.colorBorder,
-                    }}
-                    className={styles.headingParent}
-                >
-                    <div style={{ background: token.colorBgBase }} className={styles.heading}>
-                        {t('confidential')}
-                    </div>
-                </div>
-            </div>
+            <CustomTitle title={t('confidential')} />
 
             <Text className="d-block mb-10" strong>
                 {t('profileHeading6')}
@@ -379,7 +385,7 @@ const ProfileSettings: React.FC = () => {
                         label={t('currentPassword')}
                         rules={[{ required: true, message: t('required') }]}
                     >
-                        <Input.Password />
+                        <Input.Password placeholder={t('type')} />
                     </Form.Item>
                     <Form.Item
                         name="newEmail"
@@ -389,7 +395,7 @@ const ProfileSettings: React.FC = () => {
                             { type: 'email', message: t('validEmail') },
                         ]}
                     >
-                        <Input />
+                        <Input placeholder={t('type')} />
                     </Form.Item>
                     <Form.Item>
                         <Space>
@@ -399,6 +405,7 @@ const ProfileSettings: React.FC = () => {
                             <Button onClick={() => setShowEmailForm(false)}>{t('cancel')}</Button>
                         </Space>
                     </Form.Item>
+                    <FormError error={formError} />
                 </Form>
             )}
 

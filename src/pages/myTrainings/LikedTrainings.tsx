@@ -7,21 +7,22 @@ import {
     Typography,
     Button,
     Space,
-    Spin,
     Popconfirm,
     message,
 } from '@hkarapetyan/react-component';
 
 import { useNavigate } from 'react-router-dom';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
-import HtmlView from '../../components/htmlView';
+import HtmlView from '../../components/HtmlView';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
+import { Loading } from '../../components/Loading/Loading';
+import { removeHtmlEntities } from '../../utils/helper';
 
 const LikedTrainings: React.FC = () => {
     const { t } = useTranslation();
@@ -32,10 +33,10 @@ const LikedTrainings: React.FC = () => {
     const { Title, Text, Paragraph } = Typography;
     const token = useThemeToken();
     const { getExternalUrl } = useLocalizedUrl();
-    const handleDeleteRow = async (key: string) => {
+    const handleDeleteRow = async (key: string, like_id: number) => {
         try {
             setData((prev) => prev.filter((item) => item.id !== key));
-            await removeLikedTrainings(Number(key));
+            await removeLikedTrainings(like_id);
             message.success(t('deletedSuccessfully'));
         } catch (error) {
             console.error('Failed to delete:', error);
@@ -66,6 +67,7 @@ const LikedTrainings: React.FC = () => {
                         is_free: item.is_free,
                         fee: item?.fee,
                         currencyInfoName: item?.currencyInfo?.name,
+                        like_id: item.like_id,
                     }),
                 );
                 setData(fetchedData);
@@ -84,9 +86,7 @@ const LikedTrainings: React.FC = () => {
             <Heading>{t('likedTrainings')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData
                     icon={Images.likeOutlined}
@@ -108,7 +108,7 @@ const LikedTrainings: React.FC = () => {
                             </Col>
                             <Col flex="auto">
                                 <Title className={styles.itemTitle} level={5}>
-                                    {training.company}
+                                    {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
                                     {training.shortDescription}
@@ -131,17 +131,26 @@ const LikedTrainings: React.FC = () => {
                         <Row justify="space-between" align="middle" className="mt-10">
                             <Col>
                                 <Space>
-                                    <img src={Images.bookOutlined} alt={'Book'} />
+                                    <div className="d-flex">
+                                        <img src={Images.bookOutlined} alt={'Book'} />
+                                    </div>
                                     <span className={styles.tabs}>
                                         {t(`trainingType${training.training_type_id}`)}
                                     </span>
-                                    <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    <div className="d-flex">
+                                        <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    </div>
                                     <span className={styles.tabs}>
                                         {training.date_on_request ? t('onRequest') : training.date}
                                     </span>
-                                    {training.is_free
-                                        ? t('price') + ': ' + t('free')
-                                        : training.fee + ' ' + training.currencyInfoName}
+                                    <div className="d-flex">
+                                        <img src={Images.dollarOutlined} alt={'Dollar'} />
+                                    </div>
+                                    <span className={styles.tabs}>
+                                        {training.is_free
+                                            ? t('free')
+                                            : training.fee + ' ' + training.currencyInfoName}
+                                    </span>
                                 </Space>
                             </Col>
                             <Col>
@@ -151,7 +160,7 @@ const LikedTrainings: React.FC = () => {
                                             dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
                                         />
                                     }
-                                    onConfirm={() => handleDeleteRow(training.id)}
+                                    onConfirm={() => handleDeleteRow(training.id, training.like_id)}
                                     okText={t('ok')}
                                     cancelText={t('cancel')}
                                 >

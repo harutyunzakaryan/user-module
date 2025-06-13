@@ -1,24 +1,101 @@
-import React, { useState } from 'react';
-import { Modal, Select, Radio, Form, Button } from '@hkarapetyan/react-component';
+import React, { useState, useEffect } from 'react';
+import { Modal, Select, Radio, Form, Button, Spin } from '@hkarapetyan/react-component';
 import { useTranslation } from 'react-i18next';
+import { useClientApi } from '../../api/clientApi';
 
 interface SubscriptionModalProps {
     onCancel: () => void;
     onSubmit: (values: any) => void;
+    initialValues?: {
+        id?: string;
+        categories?: { id: number; title: string }[];
+        companies?: { id: number; title: string }[];
+        skills?: { id: number; title: string }[];
+        frequency?: number;
+    };
 }
 
-const mockData = {
-    categories: ['IT', 'Finance', 'Marketing', 'Sales', 'HR'],
-    companies: ['Company A', 'Company B', 'Company C', 'Company D3', 'Company D4' ,'Company D5' ,'Company D6'],
-    skills: ['React', 'TypeScript', 'Node.js', 'Python', 'Java'],
-};
+interface Title {
+    en: string;
+    am: string;
+    ru: string;
+}
 
-export const CategoryModal: React.FC<SubscriptionModalProps> = ({ onCancel, onSubmit }) => {
+interface SkillData {
+    title: string;
+    description?: string;
+}
+
+interface DataItem {
+    id: number;
+    title?: Title;
+    skillData?: SkillData;
+    knowledgeData?: any;
+}
+
+interface CompanyResponse {
+    companies: DataItem[];
+}
+
+interface ApiResponse {
+    data: DataItem[];
+}
+
+const SUBSCRIPTION_TYPES = {
+    COMPANY: 1,
+    CATEGORY: 2,
+    SKILL: 3,
+} as const;
+
+export const CategoryModal: React.FC<SubscriptionModalProps> = ({
+    onCancel,
+    onSubmit,
+    initialValues,
+}) => {
     const { t } = useTranslation();
     const [form] = Form.useForm();
+    const { getCategories, getCompanies, getSkills } = useClientApi();
+    const [categories, setCategories] = useState<DataItem[]>([]);
+    const [companies, setCompanies] = useState<DataItem[]>([]);
+    const [skills, setSkills] = useState<DataItem[]>([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const [categoriesRes, companiesRes, skillsRes] = (await Promise.all([
+                    getCategories(),
+                    getCompanies(),
+                    getSkills(),
+                ])) as [DataItem[], CompanyResponse, DataItem[]];
+
+                setCategories(categoriesRes || []);
+                setCompanies(companiesRes.companies || []);
+                setSkills(skillsRes || []);
+
+                if (initialValues) {
+                    const formValues = {
+                        category: initialValues.categories?.map((cat) => cat.id),
+                        companies: initialValues.companies?.map((comp) => comp.id),
+                        skills: initialValues.skills?.map((skill) => skill.id),
+                        frequency: initialValues.frequency || 1,
+                    };
+                    form.setFieldsValue(formValues);
+                }
+            } catch (error) {
+                console.error('Failed to fetch data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
 
     const handleSubmit = () => {
-        form.validateFields().then(onSubmit);
+        form.validateFields().then((values) =>
+            onSubmit({ ...values, type: SUBSCRIPTION_TYPES.CATEGORY }),
+        );
     };
 
     return (
@@ -35,56 +112,126 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({ onCancel, onSu
                 </Button>,
             ]}
         >
-            <Form form={form} layout="vertical">
-                <Form.Item
-                    name="category"
-                    label={t('categories')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
-                    <Select options={mockData.categories.map(cat => ({ label: cat, value: cat }))} />
-                </Form.Item>
-                
-                <Form.Item
-                    name="companies"
-                    label={t('companies')}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.companies.map(comp => ({ label: comp, value: comp }))}
-                    />
-                </Form.Item>
+            <Spin spinning={loading}>
+                <Form form={form} layout="vertical">
+                    <Form.Item
+                        name="category"
+                        label={t('categories')}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
+                    >
+                        <Select
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={categories.map((cat) => ({
+                                label: cat.title?.en,
+                                value: cat.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="skills"
-                    label={t('skills')}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.skills.map(skill => ({ label: skill, value: skill }))}
-                    />
-                </Form.Item>
+                    <Form.Item name="companies" label={t('companies')}>
+                        <Select
+                            mode="multiple"
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={companies.map((comp) => ({
+                                label: comp.title?.en,
+                                value: comp.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="frequency"
-                    label={t('notificationFrequency')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
-                    <Radio.Group>
-                        <Radio value="weekly">{t('weekly')}</Radio>
-                        <Radio value="biweekly">{t('biweekly')}</Radio>
-                    </Radio.Group>
-                </Form.Item>
-            </Form>
+                    <Form.Item name="skills" label={t('skills')}>
+                        <Select
+                            mode="multiple"
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={skills.map((skill) => ({
+                                label: skill.skillData?.title,
+                                value: skill.id,
+                            }))}
+                        />
+                    </Form.Item>
+
+                    <Form.Item
+                        name="frequency"
+                        label={t('notificationFrequency')}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
+                    >
+                        <Radio.Group>
+                            <Radio value={1}>{t('weekly')}</Radio>
+                            <Radio value={2}>{t('biweekly')}</Radio>
+                        </Radio.Group>
+                    </Form.Item>
+                </Form>
+            </Spin>
         </Modal>
     );
 };
 
-export const CompanyModal: React.FC<SubscriptionModalProps> = ({ onCancel, onSubmit }) => {
+export const CompanyModal: React.FC<SubscriptionModalProps> = ({
+    onCancel,
+    onSubmit,
+    initialValues,
+}) => {
     const { t } = useTranslation();
     const [form] = Form.useForm();
+    const { getCategories, getCompanies, getSkills } = useClientApi();
+    const [categories, setCategories] = useState<DataItem[]>([]);
+    const [companies, setCompanies] = useState<DataItem[]>([]);
+    const [skills, setSkills] = useState<DataItem[]>([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const [categoriesRes, companiesRes, skillsRes] = (await Promise.all([
+                    getCategories(),
+                    getCompanies(),
+                    getSkills(),
+                ])) as [DataItem[], CompanyResponse, DataItem[]];
+
+                setCategories(categoriesRes || []);
+                setCompanies(companiesRes.companies || []);
+                setSkills(skillsRes || []);
+
+                if (initialValues) {
+                    const formValues = {
+                        category: initialValues.categories?.map((cat) => cat.id),
+                        companies: initialValues.companies?.map((comp) => comp.id),
+                        skills: initialValues.skills?.map((skill) => skill.id),
+                        frequency: initialValues.frequency || 1,
+                    };
+                    form.setFieldsValue(formValues);
+                }
+            } catch (error) {
+                console.error('Failed to fetch data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
 
     const handleSubmit = () => {
-        form.validateFields().then(onSubmit);
+        form.validateFields().then((values) =>
+            onSubmit({ ...values, type: SUBSCRIPTION_TYPES.COMPANY }),
+        );
     };
 
     return (
@@ -101,59 +248,126 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({ onCancel, onSub
                 </Button>,
             ]}
         >
-            <Form form={form} layout="vertical">
-                <Form.Item
-                    name="companies"
-                    label={t('companies')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.companies.map(comp => ({ label: comp, value: comp }))}
-                    />
-                </Form.Item>
+            <Spin spinning={loading}>
+                <Form form={form} layout="vertical">
+                    <Form.Item
+                        name="companies"
+                        label={t('companies')}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
+                    >
+                        <Select
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={companies.map((comp) => ({
+                                label: comp.title?.en,
+                                value: comp.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="categories"
-                    label={t('categories')}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.categories.map(cat => ({ label: cat, value: cat }))}
-                    />
-                </Form.Item>
+                    <Form.Item name="category" label={t('categories')}>
+                        <Select
+                            mode="multiple"
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={categories.map((cat) => ({
+                                label: cat.title?.en,
+                                value: cat.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="skills"
-                    label={t('skills')}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.skills.map(skill => ({ label: skill, value: skill }))}
-                    />
-                </Form.Item>
+                    <Form.Item name="skills" label={t('skills')}>
+                        <Select
+                            mode="multiple"
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={skills.map((skill) => ({
+                                label: skill.skillData?.title,
+                                value: skill.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="frequency"
-                    label={t('notificationFrequency')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
-                    <Radio.Group>
-                        <Radio value="weekly">{t('weekly')}</Radio>
-                        <Radio value="biweekly">{t('biweekly')}</Radio>
-                    </Radio.Group>
-                </Form.Item>
-            </Form>
+                    <Form.Item
+                        name="frequency"
+                        label={t('notificationFrequency')}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
+                    >
+                        <Radio.Group>
+                            <Radio value={1}>{t('weekly')}</Radio>
+                            <Radio value={2}>{t('biweekly')}</Radio>
+                        </Radio.Group>
+                    </Form.Item>
+                </Form>
+            </Spin>
         </Modal>
     );
 };
 
-export const SkillModal: React.FC<SubscriptionModalProps> = ({ onCancel, onSubmit }) => {
+export const SkillModal: React.FC<SubscriptionModalProps> = ({
+    onCancel,
+    onSubmit,
+    initialValues,
+}) => {
     const { t } = useTranslation();
     const [form] = Form.useForm();
+    const { getCategories, getCompanies, getSkills } = useClientApi();
+    const [categories, setCategories] = useState<DataItem[]>([]);
+    const [companies, setCompanies] = useState<DataItem[]>([]);
+    const [skills, setSkills] = useState<DataItem[]>([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const [categoriesRes, companiesRes, skillsRes] = (await Promise.all([
+                    getCategories(),
+                    getCompanies(),
+                    getSkills(),
+                ])) as [DataItem[], CompanyResponse, DataItem[]];
+
+                setCategories(categoriesRes || []);
+                setCompanies(companiesRes.companies || []);
+                setSkills(skillsRes || []);
+
+                if (initialValues) {
+                    const formValues = {
+                        category: initialValues.categories?.map((cat) => cat.id),
+                        companies: initialValues.companies?.map((comp) => comp.id),
+                        skills: initialValues.skills?.map((skill) => skill.id),
+                        frequency: initialValues.frequency || 1,
+                    };
+                    form.setFieldsValue(formValues);
+                }
+            } catch (error) {
+                console.error('Failed to fetch data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
 
     const handleSubmit = () => {
-        form.validateFields().then(onSubmit);
+        form.validateFields().then((values) =>
+            onSubmit({ ...values, type: SUBSCRIPTION_TYPES.SKILL }),
+        );
     };
 
     return (
@@ -170,49 +384,73 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({ onCancel, onSubmi
                 </Button>,
             ]}
         >
-            <Form form={form} layout="vertical">
-                <Form.Item
-                    name="skills"
-                    label={t('skills')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.skills.map(skill => ({ label: skill, value: skill }))}
-                    />
-                </Form.Item>
+            <Spin spinning={loading}>
+                <Form form={form} layout="vertical">
+                    <Form.Item
+                        name="skills"
+                        label={t('skills')}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
+                    >
+                        <Select
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={skills.map((skill) => ({
+                                label: skill.skillData?.title,
+                                value: skill.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="categories"
-                    label={t('categories')}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.categories.map(cat => ({ label: cat, value: cat }))}
-                    />
-                </Form.Item>
+                    <Form.Item name="category" label={t('categories')}>
+                        <Select
+                            mode="multiple"
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={categories.map((cat) => ({
+                                label: cat.title?.en,
+                                value: cat.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="companies"
-                    label={t('companies')}
-                >
-                    <Select
-                        mode="multiple"
-                        options={mockData.companies.map(comp => ({ label: comp, value: comp }))}
-                    />
-                </Form.Item>
+                    <Form.Item name="companies" label={t('companies')}>
+                        <Select
+                            mode="multiple"
+                            showSearch
+                            filterOption={(input, option) =>
+                                (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            }
+                            options={companies.map((comp) => ({
+                                label: comp.title?.en,
+                                value: comp.id,
+                            }))}
+                        />
+                    </Form.Item>
 
-                <Form.Item
-                    name="frequency"
-                    label={t('notificationFrequency')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
-                    <Radio.Group>
-                        <Radio value="weekly">{t('Weekly')}</Radio>
-                        <Radio value="biweekly">{t('Bi-weekly')}</Radio>
-                    </Radio.Group>
-                </Form.Item>
-            </Form>
+                    <Form.Item
+                        name="frequency"
+                        label={t('notificationFrequency')}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
+                    >
+                        <Radio.Group>
+                            <Radio value={1}>{t('weekly')}</Radio>
+                            <Radio value={2}>{t('biweekly')}</Radio>
+                        </Radio.Group>
+                    </Form.Item>
+                </Form>
+            </Spin>
         </Modal>
     );
-}; 
+};

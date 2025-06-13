@@ -1,0 +1,31 @@
+.stepsContainer {
+    margin-bottom: 32px;
+}
+
+.stepContent {
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px;
+
+}
+
+.repatLink {
+    color: #52c41a;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.buttonContainer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+    padding: 0 24px;
+}
+
+.rightButtons {
+    display: flex;
+    gap: 8px;
+}

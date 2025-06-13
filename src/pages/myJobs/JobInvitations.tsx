@@ -1,17 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Button,
-    Grid,
-    message,
-    Popconfirm,
-    Spin,
-    Table,
-    Typography,
-} from '@hkarapetyan/react-component';
+import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/noData/NoData';
+import NoData from '../../components/NoData/NoData';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
@@ -19,6 +11,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { useClientApi } from '../../api/clientApi';
 
 import styles from './Job.module.css';
+import { Loading } from '../../components/Loading/Loading';
 
 const JobInvitations: React.FC = () => {
     const USER_STATUS = {
@@ -36,12 +29,13 @@ const JobInvitations: React.FC = () => {
     const [data, setData] = useState<JobItem[]>([]);
     const { updateInvitationJobAction, removeInvitationJob } = useClientApi();
     const { Text } = Typography;
-    useEffect(() => {
-        const fetchData = async () => {
-            setLoading(true);
-            try {
-                const response = await getInvitationJob();
-                const fetchedData: JobItem[] = response.map((item: JobResponseItem) => ({
+
+    const fetchData = async () => {
+        setLoading(true);
+        try {
+            const response = await getInvitationJob();
+            const fetchedData: JobItem[] = (response as JobResponseItem[]).map(
+                (item: JobResponseItem) => ({
                     id: item.id.toString(),
                     company: item.company_title,
                     jobTitle: item.job_title,
@@ -52,15 +46,18 @@ const JobInvitations: React.FC = () => {
                     userAction: item.user_action,
                     isActive: item.isActive,
                     title: item.title,
-                }));
-                setData(fetchedData);
-                setLoading(false);
-            } catch (error) {
-                console.error('Error:', error);
-            } finally {
-                setLoading(false);
-            }
-        };
+                }),
+            );
+            setData(fetchedData);
+            setLoading(false);
+        } catch (error) {
+            console.error('Error:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
         fetchData();
     }, []);
 
@@ -79,6 +76,7 @@ const JobInvitations: React.FC = () => {
         try {
             await updateInvitationJobAction({ id: id, user_action: action });
             message.success(t('updatedSuccessfully'));
+            fetchData();
         } catch (error) {
             console.error('Failed to update:', error);
             message.error(t('updateFailed'));
@@ -131,7 +129,12 @@ const JobInvitations: React.FC = () => {
                                 cancelText={t('cancel')}
                                 onConfirm={() => handleAction(record.id, USER_STATUS.SKIP_ACTION)}
                             >
-                                <Button type="primary" color="gold" variant="outlined">
+                                <Button
+                                    type="primary"
+                                    color="gold"
+                                    className={styles.skipButton}
+                                    variant="outlined"
+                                >
                                     <img className="mr-2" src={Images.skip} alt="skip" />{' '}
                                     {t('skip')}
                                 </Button>
@@ -182,9 +185,7 @@ const JobInvitations: React.FC = () => {
             <Heading>{t('jobInvitations')}</Heading>
 
             {loading ? (
-                <div className={styles.loadingContainer}>
-                    <Spin size="large" tip={'Loading'} />
-                </div>
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.mailOutlined} message={t('noDataJobInvitations')} />
             ) : (
