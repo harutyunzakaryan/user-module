@@ -152,7 +152,9 @@
   "confirmPassword": "Подтвердить пароль",
   "oldPassword": "Старый пароль",
   "validEmail": "Неверный электронный адрес",
-  "createdAt": "Создано", 
+  "password_change_success": "Пароль успешно изменен",
+  "password_change_failed": "Не удалось изменить пароль",
+  "createdAt": "Создано",
   "frequency" : "Частота",
   "description" : "Описание",
   "received": "Получено",
@@ -173,5 +175,6 @@
   "copied": "Скопировано",
   "copy": "Скопировать",
   "createCV": "Create CV",
-  "importPdf": "Import PDF"
+  "importPdf": "Import PDF",
+  "type": "Type..."
 }

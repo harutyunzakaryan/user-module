@@ -172,7 +172,6 @@ const CreateCV: React.FC = () => {
 
     const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
         console.log('Requested new skill:', values);
-        // Here you would typically send this to your backend
         setIsRequestModalOpen(false);
     };
 
@@ -344,8 +343,6 @@ const CreateCV: React.FC = () => {
                 return (
                     <SkillsForm
                         onSave={(skills) => {
-                            console.log('Saved skills:', skills);
-                            // Here you would typically save the skills to your backend
                             forms.setFieldsValue({ skills });
                             setExpandedSection(null);
                         }}

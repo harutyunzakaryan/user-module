@@ -112,31 +112,32 @@ const MatchingTraining: React.FC = () => {
                         <Row justify="space-between" align="middle" className="mt-10">
                             <Col>
                                 <Space>
-                                <div className='d-flex'>
-                                    <img src={Images.bookOutlined} alt={'Book'} />
+                                    <div className="d-flex">
+                                        <img src={Images.bookOutlined} alt={'Book'} />
                                     </div>
                                     <span className={styles.tabs}>
                                         {t(`trainingType${training.training_type_id}`)}
                                     </span>
-                                    <div className='d-flex'>
-                                    <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    <div className="d-flex">
+                                        <img src={Images.calendarOutlined} alt={'Calendar'} />
                                     </div>
                                     <span className={styles.tabs}>
                                         {training.date_on_request ? t('onRequest') : training.date}
                                     </span>
 
-                                    <div className='d-flex'>
-                                    <img src={Images.environmentOutlined} alt={'Env'} />
+                                    <div className="d-flex">
+                                        <img src={Images.environmentOutlined} alt={'Env'} />
                                     </div>
                                     <span className={styles.tabs}>{training.city}</span>
 
-                                    {training.is_free
-                                        ? t('price') + ': ' + t('free')
-                                        : t('price') +
-                                          ': ' +
-                                          training.fee +
-                                          ' ' +
-                                          training.currencyInfoName}
+                                    <div className="d-flex">
+                                        <img src={Images.dollarOutlined} alt={'Dollar'} />
+                                    </div>
+                                    <span className={styles.tabs}>
+                                        {training.is_free
+                                            ? t('free')
+                                            : training.fee + ' ' + training.currencyInfoName}
+                                    </span>
                                 </Space>
                             </Col>
                             <Col>

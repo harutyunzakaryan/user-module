@@ -154,6 +154,8 @@
   "confirmPassword": "Հաստատել Գաղտնաբառը",
   "oldPassword": "Հին Գաղտնաբառ",
   "validEmail": "Անվավեր Էլ․ հասցե",
+  "password_change_success": "Գաղտնաբառը հաջողությամբ փոխվել է",
+  "password_change_failed": "Չհաջողվեց փոխել գաղտնաբառը",
   "createdAt": "Ստեղծման ամսաթիվ",
   "frequency": "Հաճախականություն",
   "description": "Նկարագրություն",
@@ -175,5 +177,6 @@
   "copied": "Copied",
   "copy": "Copy",
   "createCV": "Create CV",
-  "importPdf": "Import PDF"
+  "importPdf": "Import PDF",
+  "type": "Type..."
 }

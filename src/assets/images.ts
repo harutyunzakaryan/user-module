@@ -55,7 +55,7 @@ import importPdf from './importPdf.svg';
 import profileImg from './profileImg.svg';
 import twiterIcon from './twiterIcon.svg';
 import facebookIcon from './facebookIcon.svg';
-import linkedinIcon from './linkedinIcon.svg';  
+import linkedinIcon from './linkedinIcon.svg';
 import instagramIcon from './instagramIcon.svg';
 
 import solutionOutlined from './solutionOutlined.svg';
@@ -72,6 +72,23 @@ import linkedInOutlined from './linkedInOutlined.svg';
 import dribbbleOutlined from './dribbbleOutlined.svg';
 import facebookOutlined from './facebookOutlined.svg';
 import instagramOutlined from './instagramOutlined.svg';
+import dollarOutlined from './dollarOutlined.svg';
+import smallMailOutlined from './smallMailOutlined.svg';
+import smallPhoneOutlined from './smallPhoneOutlined.svg';
+
+import smallHourglassOutlined from './smallHourglassOutlined.svg';
+import smallIdcardOutlined from './smallIdcardOutlined.svg';
+import smallHomeOutlined from './smallHomeOutlined.svg';
+import smallCarOutlined from './smallCarOutlined.svg';
+import smallEnvironmentOutlined from './smallEnvironmentOutlined.svg';
+import smallFlagOutlined from './smallFlagOutlined.svg';
+import smallUserOutlined from './smallUserOutlined.svg';
+import smallClockCircleOutlined from './smallClockCircleOutlined.svg';
+
+import smallTwitter from './smallTwitter.svg';
+import smallInstagram from './smallInstagram.svg';
+import smallLinkedin from './smallLinkedin.svg';
+import smallFacebook from './smallFacebook.svg';
 
 export const Images = {
     logo,
@@ -146,5 +163,20 @@ export const Images = {
     linkedInOutlined,
     dribbbleOutlined,
     facebookOutlined,
-    instagramOutlined
+    instagramOutlined,
+    dollarOutlined,
+    smallMailOutlined,
+    smallPhoneOutlined,
+    smallHourglassOutlined,
+    smallIdcardOutlined,
+    smallHomeOutlined,
+    smallCarOutlined,
+    smallEnvironmentOutlined,
+    smallFlagOutlined,
+    smallUserOutlined,
+    smallClockCircleOutlined,
+    smallTwitter,
+    smallInstagram,
+    smallLinkedin,
+    smallFacebook,
 };

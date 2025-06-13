@@ -1,12 +1,13 @@
 import React, { useContext, useState, useEffect } from 'react';
-import { Card, Typography, Button, Avatar } from 'antd';
-import { UserOutlined, CameraOutlined } from '@ant-design/icons';
+import { Card, Typography, Button, Avatar, Dropdown } from 'antd';
+import { UserOutlined, CameraOutlined, MoreOutlined } from '@ant-design/icons';
 import styles from './ProfileCard.module.css';
 import AvatarEditModal from '../AvatarEditModal/AvatarEditModal';
 import { AuthContext } from '../../context/AuthContext';
 import { getImagePathFromString } from '../../utils/helper';
+import { Images } from '../../assets/images';
 
-const { Text } = Typography;
+const { Text, Title } = Typography;
 
 interface ProfileCardProps {
     name?: string;
@@ -15,12 +16,7 @@ interface ProfileCardProps {
     onAddClick?: () => void;
 }
 
-const ProfileCard: React.FC<ProfileCardProps> = ({
-    name = 'Name Surname',
-    email = 'namesurname1@gmail.com',
-    phone = '+374 000 12 34 56',
-    onAddClick,
-}) => {
+const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
     const authContext = useContext(AuthContext);
     const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
     const [avatarUrl, setAvatarUrl] = useState<any>('');
@@ -47,6 +43,27 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
     return (
         <>
             <Card className={styles.profileCard}>
+                <div className={styles.dropdownWrapper}>
+                    <Dropdown
+                        menu={{
+                            items: [
+                                {
+                                    key: '1',
+                                    label: 'Personal information',
+                                },
+                                {
+                                    key: '2',
+                                    label: 'Contact information',
+                                },
+                            ],
+                        }}
+                        trigger={['click']}
+                        placement="bottomRight"
+                        overlayStyle={{ marginTop: '8px' }}
+                    >
+                        <MoreOutlined className={styles.moreIcon} />
+                    </Dropdown>
+                </div>
                 <div className={styles.profileContent}>
                     <div
                         className={`${styles.avatarContainer} ${!avatarUrl ? styles.noAvatar : ''}`}
@@ -63,10 +80,94 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                         </div>
                     </div>
                     <div className={styles.userInfo}>
-                        <Text strong>{name}</Text>
-                        <Text>{email}</Text>
-                        <Text>{phone}</Text>
+                        <Title level={5}>
+                            {authContext?.authData?.user?.first_name}{' '}
+                            {authContext?.authData?.user?.last_name}
+                        </Title>
+                        <div className={styles.threeColumns}>
+                            <div className={styles.firstColumn}>
+                                <Text strong>{authContext?.authData?.user?.headline}</Text>
+                                <Text type="secondary">
+                                    <img src={Images.smallMailOutlined} />{' '}
+                                    {authContext?.authData?.user?.email}
+                                </Text>
+                                <Text type="secondary">
+                                    <img src={Images.smallPhoneOutlined} />{' '}
+                                    {authContext?.authData?.user?.phone}
+                                </Text>
+                                <div className="d-flex gap-10 mt-6 cursor-pointer">
+                                    <span>
+                                        <img src={Images.smallFacebook} alt="Facebook" />
+                                    </span>
+                                    <span>
+                                        <img src={Images.smallLinkedin} alt="Linkedin" />
+                                    </span>
+                                    <span>
+                                        <img src={Images.smallInstagram} alt="Instagram" />
+                                    </span>
+                                    <span>
+                                        <img src={Images.smallTwitter} alt="Twitter" />
+                                    </span>
+                                </div>
+                            </div>
+                            <div className={styles.secondColumn}>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallUserOutlined} />
+                                    <Text strong>Age: </Text>
+                                    {authContext?.authData?.user?.age || 20}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallClockCircleOutlined} />
+                                    <Text strong>Job type: </Text>
+                                    {authContext?.authData?.user?.job_type || 'Part time'}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallHourglassOutlined} />
+                                    <Text strong>I'll get to work: </Text>
+                                    {authContext?.authData?.user?.start_date || 'Within 1 month'}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallIdcardOutlined} />
+                                    <Text strong>Driving license: </Text>
+                                    {authContext?.authData?.user?.has_driving_license
+                                        ? 'Yes'
+                                        : 'No'}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallHomeOutlined} />
+                                    <Text strong>Ready to relocate: </Text>
+                                    {authContext?.authData?.user?.ready_to_relocate ? 'Yes' : 'No'}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallCarOutlined} />
+                                    <Text strong>Business trips: </Text>
+                                    {authContext?.authData?.user?.accepts_business_trips
+                                        ? 'Yes'
+                                        : 'No'}
+                                </Text>
+                            </div>
+                            <div className={styles.thirdColumn}>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallEnvironmentOutlined} />
+                                    <Text strong>Currently located: </Text>
+                                    {authContext?.authData?.user?.current_location ||
+                                        '24 Azatutyan Ave, Yerevan, Armenia'}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.smallFlagOutlined} />
+                                    <Text strong>Residential address: </Text>
+                                    {authContext?.authData?.user?.residential_address ||
+                                        '24 Azatutyan Ave, Yerevan, Armenia'}
+                                </Text>
+                                <Text>
+                                    <img className="mr-6" src={Images.dollarOutlined} />
+                                    <Text strong>Salary: </Text>
+                                    {authContext?.authData?.user?.salary || '100 USD a week'}
+                                </Text>
+                            </div>
+                        </div>
                     </div>
+
                     <Button type="primary" ghost onClick={onAddClick}>
                         + Add
                     </Button>

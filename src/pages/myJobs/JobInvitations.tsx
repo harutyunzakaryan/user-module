@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Button,
-    Grid,
-    message,
-    Popconfirm,
-    Table,
-    Typography
-} from '@hkarapetyan/react-component';
+import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
@@ -41,18 +34,20 @@ const JobInvitations: React.FC = () => {
         setLoading(true);
         try {
             const response = await getInvitationJob();
-            const fetchedData: JobItem[] = (response as JobResponseItem[]).map((item: JobResponseItem) => ({
-                id: item.id.toString(),
-                company: item.company_title,
-                jobTitle: item.job_title,
-                slug: item.slug,
-                deadline: item.deadline,
-                image: item.image,
-                actionTitle: item.actionTitle,
-                userAction: item.user_action,
-                isActive: item.isActive,
-                title: item.title,
-            }));
+            const fetchedData: JobItem[] = (response as JobResponseItem[]).map(
+                (item: JobResponseItem) => ({
+                    id: item.id.toString(),
+                    company: item.company_title,
+                    jobTitle: item.job_title,
+                    slug: item.slug,
+                    deadline: item.deadline,
+                    image: item.image,
+                    actionTitle: item.actionTitle,
+                    userAction: item.user_action,
+                    isActive: item.isActive,
+                    title: item.title,
+                }),
+            );
             setData(fetchedData);
             setLoading(false);
         } catch (error) {
@@ -108,7 +103,7 @@ const JobInvitations: React.FC = () => {
             dataIndex: 'buttons',
             key: 'buttons',
             render: (_, record) => {
-                if (true) {
+                if (record.userAction === null && record.isActive) {
                     return (
                         <div className="d-flex gap-8">
                             <Popconfirm
@@ -134,7 +129,12 @@ const JobInvitations: React.FC = () => {
                                 cancelText={t('cancel')}
                                 onConfirm={() => handleAction(record.id, USER_STATUS.SKIP_ACTION)}
                             >
-                                <Button type="primary" color="gold" className={styles.skipButton} variant="outlined">
+                                <Button
+                                    type="primary"
+                                    color="gold"
+                                    className={styles.skipButton}
+                                    variant="outlined"
+                                >
                                     <img className="mr-2" src={Images.skip} alt="skip" />{' '}
                                     {t('skip')}
                                 </Button>
@@ -185,7 +185,7 @@ const JobInvitations: React.FC = () => {
             <Heading>{t('jobInvitations')}</Heading>
 
             {loading ? (
-          <Loading />
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.mailOutlined} message={t('noDataJobInvitations')} />
             ) : (

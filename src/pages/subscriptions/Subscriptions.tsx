@@ -342,28 +342,31 @@ const Subscriptions: React.FC = () => {
                 <>
                     <Text className={styles.subsciptionHeading}>{t('subsciptionHeading')}</Text>
                     <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
-                        <Col xs={24} sm={12} md={6}>
+                        <Col className={styles.subCol} xs={24} sm={12} md={6}>
                             <Button
                                 style={{ background: token.colorBgBase }}
-                                className={styles.subscriptionItem}
+                                className={`${styles.subscriptionItem} mb-12`}
                                 onClick={showCategoryModal}
                             >
                                 <img src={Images.subCategories} alt="Categories" />
                                 <Text className={styles.itemDesc}>{t('categories')}</Text>
                             </Button>
                         </Col>
-                        <Col xs={24} sm={12} md={6}>
+                        <Col className={styles.subCol} xs={24} sm={12} md={6}>
                             <Button
                                 style={{ background: token.colorBgBase }}
-                                className={styles.subscriptionItem}
+                                className={`${styles.subscriptionItem} mb-12`}
                                 onClick={showCompanyModal}
                             >
                                 <img src={Images.subCompanies} alt="Companies" />
                                 <Text className={styles.itemDesc}>{t('companies')}</Text>
                             </Button>
                         </Col>
-                        <Col xs={24} sm={12} md={6}>
-                            <Button className={styles.subscriptionItem} onClick={showSkillModal}>
+                        <Col className={styles.subCol} xs={24} sm={12} md={6}>
+                            <Button
+                                className={`${styles.subscriptionItem} mb-12`}
+                                onClick={showSkillModal}
+                            >
                                 <img src={Images.subSkills} alt="Skills" />
                                 <Text className={styles.itemDesc}>{t('skills')}</Text>
                             </Button>

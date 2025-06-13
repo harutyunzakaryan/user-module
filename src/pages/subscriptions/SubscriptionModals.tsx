@@ -41,6 +41,12 @@ interface ApiResponse {
     data: DataItem[];
 }
 
+const SUBSCRIPTION_TYPES = {
+    COMPANY: 1,
+    CATEGORY: 2,
+    SKILL: 3,
+} as const;
+
 export const CategoryModal: React.FC<SubscriptionModalProps> = ({
     onCancel,
     onSubmit,
@@ -58,11 +64,11 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
         const fetchData = async () => {
             setLoading(true);
             try {
-                const [categoriesRes, companiesRes, skillsRes] = await Promise.all([
+                const [categoriesRes, companiesRes, skillsRes] = (await Promise.all([
                     getCategories(),
                     getCompanies(),
                     getSkills(),
-                ]) as [DataItem[], CompanyResponse, DataItem[]];
+                ])) as [DataItem[], CompanyResponse, DataItem[]];
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
@@ -73,7 +79,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
                         skills: initialValues.skills?.map((skill) => skill.id),
-                        frequency: initialValues.frequency || 1
+                        frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
                 }
@@ -87,7 +93,9 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
     }, []);
 
     const handleSubmit = () => {
-        form.validateFields().then((values) => onSubmit({ ...values, type: 'categories' }));
+        form.validateFields().then((values) =>
+            onSubmit({ ...values, type: SUBSCRIPTION_TYPES.CATEGORY }),
+        );
     };
 
     return (
@@ -109,7 +117,11 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                     <Form.Item
                         name="category"
                         label={t('categories')}
-                        rules={!initialValues?.id ? [{ required: true, message: t('required') }] : undefined}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
                     >
                         <Select
                             showSearch
@@ -154,7 +166,11 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                     <Form.Item
                         name="frequency"
                         label={t('notificationFrequency')}
-                        rules={!initialValues?.id ? [{ required: true, message: t('required') }] : undefined}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
                     >
                         <Radio.Group>
                             <Radio value={1}>{t('weekly')}</Radio>
@@ -184,11 +200,11 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
         const fetchData = async () => {
             setLoading(true);
             try {
-                const [categoriesRes, companiesRes, skillsRes] = await Promise.all([
+                const [categoriesRes, companiesRes, skillsRes] = (await Promise.all([
                     getCategories(),
                     getCompanies(),
                     getSkills(),
-                ]) as [DataItem[], CompanyResponse, DataItem[]];
+                ])) as [DataItem[], CompanyResponse, DataItem[]];
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
@@ -199,7 +215,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
                         skills: initialValues.skills?.map((skill) => skill.id),
-                        frequency: initialValues.frequency || 1
+                        frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
                 }
@@ -213,7 +229,9 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
     }, []);
 
     const handleSubmit = () => {
-        form.validateFields().then((values) => onSubmit({ ...values, type: 'companies' }));
+        form.validateFields().then((values) =>
+            onSubmit({ ...values, type: SUBSCRIPTION_TYPES.COMPANY }),
+        );
     };
 
     return (
@@ -235,7 +253,11 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                     <Form.Item
                         name="companies"
                         label={t('companies')}
-                        rules={!initialValues?.id ? [{ required: true, message: t('required') }] : undefined}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
                     >
                         <Select
                             showSearch
@@ -245,7 +267,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                             options={companies.map((comp) => ({
                                 label: comp.title?.en,
                                 value: comp.id,
-                            }))}      
+                            }))}
                         />
                     </Form.Item>
 
@@ -280,7 +302,11 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                     <Form.Item
                         name="frequency"
                         label={t('notificationFrequency')}
-                        rules={!initialValues?.id ? [{ required: true, message: t('required') }] : undefined}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
                     >
                         <Radio.Group>
                             <Radio value={1}>{t('weekly')}</Radio>
@@ -310,11 +336,11 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
         const fetchData = async () => {
             setLoading(true);
             try {
-                const [categoriesRes, companiesRes, skillsRes] = await Promise.all([
+                const [categoriesRes, companiesRes, skillsRes] = (await Promise.all([
                     getCategories(),
                     getCompanies(),
                     getSkills(),
-                ]) as [DataItem[], CompanyResponse, DataItem[]];
+                ])) as [DataItem[], CompanyResponse, DataItem[]];
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
@@ -325,7 +351,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
                         skills: initialValues.skills?.map((skill) => skill.id),
-                        frequency: initialValues.frequency || 1
+                        frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
                 }
@@ -339,7 +365,9 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
     }, []);
 
     const handleSubmit = () => {
-        form.validateFields().then((values) => onSubmit({ ...values, type: 'skills' }));
+        form.validateFields().then((values) =>
+            onSubmit({ ...values, type: SUBSCRIPTION_TYPES.SKILL }),
+        );
     };
 
     return (
@@ -361,7 +389,11 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                     <Form.Item
                         name="skills"
                         label={t('skills')}
-                        rules={!initialValues?.id ? [{ required: true, message: t('required') }] : undefined}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
                     >
                         <Select
                             showSearch
@@ -406,7 +438,11 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                     <Form.Item
                         name="frequency"
                         label={t('notificationFrequency')}
-                        rules={!initialValues?.id ? [{ required: true, message: t('required') }] : undefined}
+                        rules={
+                            !initialValues?.id
+                                ? [{ required: true, message: t('required') }]
+                                : undefined
+                        }
                     >
                         <Radio.Group>
                             <Radio value={1}>{t('weekly')}</Radio>

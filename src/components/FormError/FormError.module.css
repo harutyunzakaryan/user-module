@@ -1,0 +1,10 @@
+.errorWrapper {
+    margin: 8px 0;
+    width: 100%;
+}
+
+.errorText {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+} 

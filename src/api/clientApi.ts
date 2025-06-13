@@ -46,5 +46,10 @@ export const useClientApi = () => {
 
         getWorkExperience: (params?: Params) => get('work-experiences', params),
         logOut: () => post('auths/logout'),
+
+        changeEmail: (params?: Params) => post('user/change-email', params),
+        changePassword: (params?: Params) => post('user/change-password', params),
+        changeCommunicationLanguage: (params?: Params) =>
+            post('user/change-communication-language', params),
     };
 };

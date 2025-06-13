@@ -1,10 +1,11 @@
-.subsciptionHeading{
+.subsciptionHeading {
     text-align: center;
     font-style: normal;
     font-weight: 400;
     line-height: 22px;
     margin-bottom: 24px;
 }
+
 .subscriptionItem {
     padding: 32px;
     display: flex;
@@ -16,7 +17,8 @@
     cursor: pointer;
     height: 100%;
 }
-.itemDesc{
+
+.itemDesc {
     display: flex;
     padding: 8px;
     flex-direction: column;
@@ -35,13 +37,6 @@
     justify-content: space-around;
 }
 
-.subscriptionItem:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.subscriptionItem img {
-    margin-bottom: 12px;
-}
 
 .itemDesc {
     font-size: 16px;
@@ -53,4 +48,9 @@
     justify-content: flex-end;
     gap: 16px;
     margin-bottom: 16px;
+}
+
+.subCol {
+    display: flex;
+    justify-content: center;
 }

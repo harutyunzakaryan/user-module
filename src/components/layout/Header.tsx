@@ -8,9 +8,13 @@ import { useThemeMode } from '../../context/ThemeContext';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { Images } from '../../assets/images';
+import { useClientApi } from '../../api/clientApi';
+import { MenuClickEventHandler } from 'rc-menu/lib/interface';
 
 import styles from './Layout.module.css';
 import { getImagePathFromString } from '../../utils/helper';
+
+const { Text } = Typography;
 
 const Header: React.FC = () => {
     const { useBreakpoint } = Grid;
@@ -24,12 +28,27 @@ const Header: React.FC = () => {
     const navigate = useNavigate();
     const { getExternalUrl, getInternalUrl } = useLocalizedUrl();
     const { t, i18n } = useTranslation();
-    const { Text } = Typography;
     const token = useThemeToken();
     const [avatarUrl, setAvatarUrl] = useState<any>('');
+    const { logOut } = useClientApi();
+
+    const handleLogout = async () => {
+        try {
+            await logOut();
+            navigate('/');
+        } catch (error) {
+            console.error('Logout failed:', error);
+        }
+    };
+
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
-        navigate(`/${lang}/user`);
+    };
+
+    const handleMenuClick = (event: { key: string }, action: string) => {
+        if (action === 'language') {
+            handleLanguageChange(event.key);
+        }
     };
 
     useEffect(() => {
@@ -68,8 +87,8 @@ const Header: React.FC = () => {
     );
 
     const mobileLeftMenuLinks = (
-        <Menu 
-            mode="vertical" 
+        <Menu
+            mode="vertical"
             onClick={(info) => {
                 // Only close drawer for non-submenu items
                 if (info.key !== 'jobs' && info.key !== 'trainings') {
@@ -86,16 +105,24 @@ const Header: React.FC = () => {
             <Menu.Item key="letters">
                 <Link to={getInternalUrl('letters')}>{t('myCoverLetters')}</Link>
             </Menu.Item>
-            <Menu.Item 
+            <Menu.Item
                 key="jobs"
                 onClick={(e) => {
                     e.domEvent.stopPropagation();
-                    setMobileOpenSubmenu(prev => prev === 'jobs' ? null : 'jobs');
+                    setMobileOpenSubmenu((prev) => (prev === 'jobs' ? null : 'jobs'));
                 }}
             >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}
+                >
                     {t('myJobs')}
-                    <DownOutlined className={mobileOpenSubmenu === 'jobs' ? styles.arrowRotated : ''} />
+                    <DownOutlined
+                        className={mobileOpenSubmenu === 'jobs' ? styles.arrowRotated : ''}
+                    />
                 </div>
             </Menu.Item>
             {mobileOpenSubmenu === 'jobs' && (
@@ -114,22 +141,35 @@ const Header: React.FC = () => {
                     </Menu.Item>
                 </div>
             )}
-            <Menu.Item 
+            <Menu.Item
                 key="trainings"
                 onClick={(e) => {
                     e.domEvent.stopPropagation();
-                    setMobileOpenSubmenu(prev => prev === 'trainings' ? null : 'trainings');
+                    setMobileOpenSubmenu((prev) => (prev === 'trainings' ? null : 'trainings'));
                 }}
             >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}
+                >
                     {t('myTrainings')}
-                    <DownOutlined className={mobileOpenSubmenu === 'trainings' ? styles.arrowRotated : ''} />
+                    <DownOutlined
+                        className={mobileOpenSubmenu === 'trainings' ? styles.arrowRotated : ''}
+                    />
                 </div>
             </Menu.Item>
             {mobileOpenSubmenu === 'trainings' && (
                 <div className={styles.childMenu}>
-                    <Menu.Item key="matching_trainings" onClick={(e) => e.domEvent.stopPropagation()}>
-                        <Link to={getInternalUrl('matching-trainings')}>{t('matchingTrainings')}</Link>
+                    <Menu.Item
+                        key="matching_trainings"
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
+                        <Link to={getInternalUrl('matching-trainings')}>
+                            {t('matchingTrainings')}
+                        </Link>
                     </Menu.Item>
                     <Menu.Item key="liked_trainings" onClick={(e) => e.domEvent.stopPropagation()}>
                         <Link to={getInternalUrl('liked-trainings')}>{t('likedTrainings')}</Link>
@@ -146,7 +186,7 @@ const Header: React.FC = () => {
                 <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
             </Menu.Item>
             <Menu.Item key="logout">
-                <Text>{t('logout')}</Text>
+                <Text onClick={handleLogout} className="cursor-pointer">{t('logout')}</Text>
             </Menu.Item>
         </Menu>
     );
@@ -318,7 +358,7 @@ const Header: React.FC = () => {
                                         </Link>
                                     </Menu.Item>
                                     <Menu.Item key="logout">
-                                        <Text>{t('logout')}</Text>
+                                        <Text onClick={handleLogout}>{t('logout')}</Text>
                                     </Menu.Item>
                                 </Menu.SubMenu>
                             </Menu>
