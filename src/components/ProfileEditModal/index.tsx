@@ -191,6 +191,8 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Checkbox.Group>
                         </Form.Item>
 
+            
+
                         <Row gutter={16} align="middle" className='mb-16'>
                             <Col flex="auto">
                                 <Typography.Text>Driving license</Typography.Text>
@@ -204,6 +206,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                 </Form.Item>
                             </Col>
                         </Row>
+
 
                         <Row gutter={16} align="middle" className='mb-16'>
                             <Col flex="auto">
@@ -257,25 +260,71 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Row>
                         </Form.Item>
 
-                        <Form.Item label="Current address">
+                        <Form.Item label="Residential address">
                             <Row gutter={16}>
                                 <Col span={8}>
-                                    <Form.Item name={['current', 'country']} noStyle>
+                                    <Form.Item name={['residential', 'country']} noStyle>
                                         <Select placeholder="Country" />
                                     </Form.Item>
                                 </Col>
                                 <Col span={8}>
-                                    <Form.Item name={['current', 'city']} noStyle>
+                                    <Form.Item name={['residential', 'city']} noStyle>
                                         <Select placeholder="City" />
                                     </Form.Item>
                                 </Col>
                                 <Col span={8}>
-                                    <Form.Item name={['current', 'address']} noStyle>
+                                    <Form.Item name={['residential', 'address']} noStyle>
                                         <Input placeholder="Address" />
                                     </Form.Item>
                                 </Col>
                             </Row>
                         </Form.Item>
+                        
+                        <Row gutter={16} align="middle" className='mb-16'>
+                            <Col flex="auto">
+                                <Typography.Text>Legal status in Armenia (Passport or residency card)</Typography.Text>
+                            </Col>
+                            <Col>
+                                <Form.Item name="legalStatus" noStyle>
+                                    <Checkbox.Group>
+                                        <Checkbox value="yes">Yes</Checkbox>
+                                        <Checkbox value="no">No</Checkbox>
+                                    </Checkbox.Group>
+                                </Form.Item>
+                            </Col>
+                        </Row>
+
+                        <Row gutter={16}>
+                            <Col span={8}>
+                                <Form.Item name="salary" label="Salary">
+                                    <Cascader placeholder="Cascader" />
+                                </Form.Item>
+                            </Col>
+                            <Col span={8}>
+                                <Form.Item name="currency" label="Currency">
+                                    <Cascader placeholder="Cascader" />
+                                </Form.Item>
+                            </Col>
+                            <Col span={8}>
+                                <Form.Item name="period" label="Period">
+                                    <Cascader placeholder="Cascader" />
+                                </Form.Item>
+                            </Col>
+                        </Row>
+
+                        <Form.Item name="isRepatApplicant" valuePropName="checked">
+                            <Checkbox onChange={(e) => setShowRepatCode(e.target.checked)}>I am a Repat Armenia applicant</Checkbox>
+                        </Form.Item>
+
+                        {showRepatCode && (
+                            <Form.Item 
+                                label={
+                                    <span>The Confirmation code provided by <a href="#" className={styles.repatLink}>Repat Armenia</a></span>
+                                }
+                            >
+                                <Input placeholder="Enter the confirmation code" />
+                            </Form.Item>
+                        )}
                     </div>
                 );
             default:
@@ -285,26 +334,29 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
 
     return (
         <Modal
-            title="Edit Profile"
+            title="General Information"
             open={isOpen}
             onCancel={onClose}
             footer={null}
-            width={800}
+            width={600}
+            className={styles.modal}
         >
-            <Form form={form} layout="vertical">
+            <div className={styles.stepsContainer}>
                 <Steps current={currentStep} items={steps} />
-                <div className={styles.modalContent}>
-                    {renderStepContent()}
-                </div>
-                <div className={styles.modalFooter}>
-                    {currentStep > 0 && (
-                        <Button onClick={handleBack}>
-                            Back
+            </div>
+            
+            <Form form={form} layout="vertical">
+                {renderStepContent()}
+                
+                <div className={styles.buttonContainer}>
+                    <div className={styles.rightButtons}>
+                        {currentStep > 0 && (
+                            <Button onClick={handleBack}>Back</Button>
+                        )}
+                        <Button type="primary" onClick={handleNext}>
+                            {currentStep === steps.length - 1 ? 'Save' : 'Next'}
                         </Button>
-                    )}
-                    <Button type="primary" onClick={handleNext}>
-                        {currentStep === steps.length - 1 ? 'Submit' : 'Next'}
-                    </Button>
+                    </div>
                 </div>
             </Form>
         </Modal>
