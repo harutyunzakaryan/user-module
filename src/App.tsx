@@ -8,37 +8,37 @@ import { ConfigProvider, App as AntApp } from '@hkarapetyan/react-component';
 import '@hkarapetyan/react-component/dist/esm/index.css';
 
 const AppWithTheme: React.FC = () => {
-  const { algorithm } = useThemeMode();
+    const { algorithm } = useThemeMode();
 
-  return (
-    <ConfigProvider algorithm={algorithm}>
-      <AntApp>
-        <BrowserRouter>
-          <ModalProvider>
-            <Routes>
-              <Route
-                path="/:lang/*"
-                element={
-                  <Layout>
-                    <AppRoutes />
-                  </Layout>
-                }
-              />
-              <Route path="*" element={<Navigate to="/en/home" replace />} />
-            </Routes>
-          </ModalProvider>
-        </BrowserRouter>
-      </AntApp>
-    </ConfigProvider>
-  );
+    return (
+        <ConfigProvider algorithm={algorithm}>
+            <AntApp>
+                <BrowserRouter>
+                    <ModalProvider>
+                        <Routes>
+                            <Route
+                                path="/:lang/*"
+                                element={
+                                    <Layout>
+                                        <AppRoutes />
+                                    </Layout>
+                                }
+                            />
+                            <Route path="*" element={<Navigate to="/en/home" replace />} />
+                        </Routes>
+                    </ModalProvider>
+                </BrowserRouter>
+            </AntApp>
+        </ConfigProvider>
+    );
 };
 
 const App: React.FC = () => {
-  return (
-    <ThemeProvider>
-      <AppWithTheme />
-    </ThemeProvider>
-  );
+    return (
+        <ThemeProvider>
+            <AppWithTheme />
+        </ThemeProvider>
+    );
 };
 
 export default App;

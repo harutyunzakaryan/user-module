@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import {
@@ -26,13 +26,15 @@ import CustomTitle from '../../components/CustomTitle';
 import { useClientApi } from '../../api/clientApi';
 import FormError from '../../components/FormError';
 import { message } from '../../components/Message';
+import { AuthContext } from '../../context/AuthContext';
+import { current } from '@reduxjs/toolkit';
 interface TimeZoneOption {
     label: string;
     value: string;
 }
 
 interface PasswordFormValues {
-    oldPassword: string;
+    currentPassword: string;
     newPassword: string;
     confirmPassword: string;
 }
@@ -40,11 +42,21 @@ interface PasswordFormValues {
 interface EmailFormValues {
     currentPassword: string;
     newEmail: string;
+    oldEmail: string;
 }
 
 interface Company {
     name: string;
     id: string;
+}
+
+interface CompanyResponse {
+    companies: Array<{
+        id: number;
+        title: {
+            en?: string;
+        };
+    }>;
 }
 
 type CommunicationMethodType = 'email' | 'sms' | 'viber' | 'whatsapp' | 'telegram' | 'none';
@@ -74,8 +86,42 @@ const ProfileSettings: React.FC = () => {
     const [searchCompany, setSearchCompany] = useState('');
     const [selectedCompanies, setSelectedCompanies] = useState<string[]>([]);
     const [tempSelectedCompanies, setTempSelectedCompanies] = useState<string[]>([]);
-    const { changeEmail, changePassword } = useClientApi();
+    const { changeEmail, changePassword, hideCompanies, getCompanies, changeProfilePrivancySettings, changeCommunicationLanguage, deactivateProfile } = useClientApi();
     const [formError, setFormError] = useState<ApiError[] | null>(null);
+    const [companies, setCompanies] = useState<Company[]>([]);
+    const [loading, setLoading] = useState(false);
+    const authContext = useContext(AuthContext);
+    const [deactivateForm] = Form.useForm();
+
+    useEffect(() => {
+        const fetchCompanies = async () => {
+            setLoading(true);
+            try {
+                const response = await getCompanies();
+                const companiesData = (response as CompanyResponse).companies.map((company) => ({
+                    name: company.title?.en || '',
+                    id: company.id.toString(),
+                }));
+                setCompanies(companiesData);
+            } catch (error) {
+                console.error('Failed to fetch companies:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchCompanies();
+    }, []);
+
+    useEffect(() => {
+        if (authContext?.authData?.user?.hidden_companies) {
+            const hiddenCompaniesArray = authContext.authData.user.hidden_companies.map(company => company.id.toString());
+            setSelectedCompanies(hiddenCompaniesArray);
+            setTempSelectedCompanies(hiddenCompaniesArray);
+        }
+    }, [authContext]);
+
+    const hiddenCompanies = authContext?.authData?.user?.hidden_companies;
     const timeZoneOptions: TimeZoneOption[] = [
         { label: 'UTC−08:00 Pacific Time (US & Canada)', value: 'PST' },
         { label: 'UTC−05:00 Eastern Time (US & Canada)', value: 'EST' },
@@ -83,35 +129,27 @@ const ProfileSettings: React.FC = () => {
         { label: 'UTC+04:00 Moscow Time', value: 'MSK' },
     ];
 
-    const companies: Company[] = [
-        { name: 'INGO ARMENIA Insurance CJSC', id: 'ingo' },
-        { name: 'GNC-ALFA CJSC, Rostelecom Arm', id: 'gnc' },
-        { name: 'Fast Credit Capital UCO CJSC', id: 'fcc' },
-        { name: 'Պարսպաքնին Կոմիտեա', id: 'pk' },
-        { name: 'Tourxel', id: 'tourxel' },
-        { name: 'FYG', id: 'fyg' },
-        { name: 'BARSIS LLC', id: 'barsis' },
-        { name: 'DEEPRED', id: 'deepred' },
-        { name: 'STAFF', id: 'staff' },
-    ];
-
-    const filteredCompanies = companies.filter((company) =>
-        company.name.toLowerCase().includes(searchCompany.toLowerCase()),
-    );
-
-    const handleModalOpen = () => {
-        setTempSelectedCompanies([...selectedCompanies]);
+    const handleCompanyModalOpen = () => {
+        setTempSelectedCompanies(selectedCompanies);
         setIsCompanyModalOpen(true);
     };
 
-    const handleModalCancel = () => {
-        setTempSelectedCompanies([]);
+    const handleCompanyModalClose = () => {
+        setTempSelectedCompanies(selectedCompanies);
         setIsCompanyModalOpen(false);
     };
 
-    const handleHide = () => {
-        setSelectedCompanies([...tempSelectedCompanies]);
-        setIsCompanyModalOpen(false);
+    const handleHide = async () => {
+        try {
+            const companyIds = tempSelectedCompanies.map(id => Number(id));
+            await hideCompanies({ companies: companyIds });
+            setSelectedCompanies([...tempSelectedCompanies]);
+            setIsCompanyModalOpen(false);
+            message.success(t('companiesHidden'));
+        } catch (error) {
+            console.error('Failed to hide companies:', error);
+            message.error(t('failedToHideCompanies'));
+        }
     };
 
     const toggleCompanySelection = (companyId: string) => {
@@ -120,15 +158,29 @@ const ProfileSettings: React.FC = () => {
         );
     };
 
-    const handleDeactivate = () => {
-        setIsDeactivateModalOpen(false);
+    const handleDeactivate = async () => {
+        try {
+            setFormError(null);
+            const values = await deactivateForm.validateFields();
+            await deactivateProfile({ password: values.password });
+            setIsDeactivateModalOpen(false);
+            message.success(t('profileDeactivated'));
+        } catch (error: any) {
+            console.error('Failed to deactivate profile:', error);
+            try {
+                const errorString = error.toString().replace('Error: ', '');
+                setFormError(JSON.parse(errorString));
+            } catch (parseError) {
+                console.error('Failed to parse error:', parseError);
+            }
+        }
     };
 
     const handlePasswordChange = async (values: PasswordFormValues) => {
         setFormError(null);
         try {
             await changePassword({
-                oldPassword: values.oldPassword,
+                currentPassword: values.currentPassword,
                 newPassword: values.newPassword,
                 confirmPassword: values.confirmPassword,
             });
@@ -150,8 +202,9 @@ const ProfileSettings: React.FC = () => {
         setFormError(null);
         try {
             await changeEmail({
-                currentPassword: values.currentPassword,
+                password: values.currentPassword,
                 email: values.newEmail,
+                oldEmail: values.oldEmail,
             });
             emailForm.resetFields();
             setShowEmailForm(false);
@@ -165,6 +218,10 @@ const ProfileSettings: React.FC = () => {
             }
         }
     };
+
+    const filteredCompanies = companies.filter((company) =>
+        company.name.toLowerCase().includes(searchCompany.toLowerCase()),
+    );
 
     return (
         <div style={{ background: token.colorBgBase }}>
@@ -183,10 +240,10 @@ const ProfileSettings: React.FC = () => {
                     <Text>{t('profileHeading1Desc')}</Text>
 
                     <Form.Item className="mt-8">
-                        <Radio.Group defaultValue="private">
+                        <Radio.Group defaultValue="private" onChange={(e) => changeProfilePrivancySettings({ isPrivate: Number(e.target.value) })}>
                             <Space>
-                                <Radio value="public">{t('public')}</Radio>
-                                <Radio value="private">{t('private')}</Radio>
+                                <Radio value="0">{t('public')}</Radio>
+                                <Radio value="1">{t('private')}</Radio>
                             </Space>
                         </Radio.Group>
                     </Form.Item>
@@ -201,7 +258,7 @@ const ProfileSettings: React.FC = () => {
                             type="link"
                             style={{ float: 'right' }}
                             icon={<EditOutlined />}
-                            onClick={handleModalOpen}
+                            onClick={handleCompanyModalOpen}
                         >
                             {t('edit')}
                         </Button>
@@ -272,12 +329,17 @@ const ProfileSettings: React.FC = () => {
                 <Form.Item>
                     <Space direction="vertical">
                         <Radio.Group
-                            value={language}
-                            onChange={(e) => setLanguage(e.target.value as LanguageType)}
+                            value={authContext?.authData?.user?.preferred_language_id?.toString()}
+                            onChange={(e) =>
+                                {
+                                    setLanguage(e.target.value as LanguageType)
+                                    changeCommunicationLanguage({ langId: Number(e.target.value) 
+                                })}
+                            }
                             options={[
-                                { label: 'English', value: 'english' },
-                                { label: 'Armenian', value: 'armenian' },
-                                { label: 'Russian', value: 'russian' },
+                                { label: 'English', value: '1' },
+                                { label: 'Armenian', value: '3' },
+                                { label: 'Russian', value: '2' },
                             ]}
                         />
                     </Space>
@@ -320,8 +382,8 @@ const ProfileSettings: React.FC = () => {
                     className="mb-20"
                 >
                     <Form.Item
-                        name="oldPassword"
-                        label={t('oldPassword')}
+                        name="currentPassword"
+                        label={t('currentPassword')}
                         rules={[{ required: true, message: t('required') }]}
                     >
                         <Input.Password />
@@ -388,6 +450,16 @@ const ProfileSettings: React.FC = () => {
                         <Input.Password placeholder={t('type')} />
                     </Form.Item>
                     <Form.Item
+                        name="oldEmail"
+                        label={t('oldEmail')}
+                        rules={[
+                            { required: true, message: t('required') },
+                            { type: 'email', message: t('validEmail') },
+                        ]}
+                    >
+                        <Input placeholder={t('type')} />
+                    </Form.Item>
+                    <Form.Item
                         name="newEmail"
                         label={t('newEmail')}
                         rules={[
@@ -423,23 +495,33 @@ const ProfileSettings: React.FC = () => {
             </Button>
 
             <Modal
-                title={t('deactivate')}
+                title={t('deactivateProfile')}
                 open={isDeactivateModalOpen}
                 onCancel={() => setIsDeactivateModalOpen(false)}
                 footer={[
                     <Button key="cancel" onClick={() => setIsDeactivateModalOpen(false)}>
                         {t('cancel')}
                     </Button>,
-                    <Button key="deactivate" danger type="primary" onClick={handleDeactivate}>
+                    <Button key="deactivate" type="primary" danger onClick={handleDeactivate}>
                         {t('deactivate')}
                     </Button>,
                 ]}
             >
-                <p>
+                  <p>
                     Are you sure you want to deactivate your profile? After you deactivate your
                     profile you will no longer be able to sign in to your account. You will have to
                     contact us to activate it again.
                 </p>
+                <Form form={deactivateForm} layout="vertical">
+                    <Form.Item
+                        name="password"
+                        label={t('currentPassword')}
+                        rules={[{ required: true, message: t('required') }]}
+                    >
+                        <Input.Password placeholder={t('type')} />
+                    </Form.Item>
+                </Form>
+                <FormError error={formError} />
             </Modal>
 
             <Text className="d-block mb-10" strong>
@@ -455,9 +537,9 @@ const ProfileSettings: React.FC = () => {
             <Modal
                 title={t('hideActivelySearching')}
                 open={isCompanyModalOpen}
-                onCancel={handleModalCancel}
+                onCancel={handleCompanyModalClose}
                 footer={[
-                    <Button key="cancel" onClick={handleModalCancel}>
+                    <Button key="cancel" onClick={handleCompanyModalClose}>
                         {t('cancel')}
                     </Button>,
                     <Button key="hide" type="primary" onClick={handleHide}>

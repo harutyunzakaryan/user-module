@@ -1,12 +1,12 @@
 import { useApi } from './baseApi';
 
-type Params = Record<string, string | number | boolean | undefined>;
+type Params = Record<string, string | number | boolean | undefined | number[]>;
 
 export const useClientApi = () => {
     const { get, del, put, post } = useApi();
 
     return {
-        getUser: (params?: Params) => get('user', params),
+        getUser: (params?: Params) => get('user?expand=langInfo,skillData,knowledgeData,referenceData', params),
         getApplicant: (params?: Params) => get('applicant', params),
         removeApplicant: (id: number) => del(`applicant/${id}`),
         removeBulkApplicant: (ids: number[]) => post('applicant/bulk-delete', { ids }),
@@ -36,7 +36,7 @@ export const useClientApi = () => {
         updateFollows: (params?: Params) => put(`follows/${params.id}`, params),
         createFollows: (params?: Params) => post(`follows`, params),
 
-        getCompanies: (params?: Params) => get('companies', params),
+        getCompanies: (params?: Params) => get('inputs?type=companies', params),
         getNotifications: (params?: Params) => get('messages', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
         removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
@@ -46,10 +46,15 @@ export const useClientApi = () => {
 
         getWorkExperience: (params?: Params) => get('work-experiences', params),
         logOut: () => post('auths/logout'),
+        deactivateProfile:  (params?: Params) => post('user/deactivate-profile', params),
 
         changeEmail: (params?: Params) => post('user/change-email', params),
         changePassword: (params?: Params) => post('user/change-password', params),
         changeCommunicationLanguage: (params?: Params) =>
             post('user/change-communication-language', params),
+
+        hideCompanies: (params: { companies: number[] }) => post<unknown, { companies: number[] }>('user/hide-companies', params),
+        changeProfilePrivancySettings: (params?: Params) => post('user/profile-privancy-settings', params),
+      
     };
 };

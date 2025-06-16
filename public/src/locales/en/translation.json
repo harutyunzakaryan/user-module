@@ -149,6 +149,7 @@
   "currentPassword": "Current Password",
   "newPassword": "New Password",
   "newEmail": "New Email",
+  "oldEmail": "Old Email",
   "confirmPassword": "Confirm Password",
   "oldPassword": "Old Password",
   "validEmail": "Please enter a valid email!",
