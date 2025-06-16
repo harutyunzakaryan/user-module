@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Layout from './components/layout/Layout';
+import Layout from './components/Layout';
 import AppRoutes from './routes/AppRoutes';
 import { ModalProvider } from './context/ModalContext';
 import { ThemeProvider, useThemeMode } from './context/ThemeContext';

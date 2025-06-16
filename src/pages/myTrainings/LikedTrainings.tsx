@@ -12,7 +12,7 @@ import {
 } from '@hkarapetyan/react-component';
 
 import { useNavigate } from 'react-router-dom';
-import NoData from '../../components/EmptyData/NoData';
+import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
 import HtmlView from '../../components/HtmlView';
@@ -21,7 +21,7 @@ import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
-import { Loading } from '../../components/Loading/Loading';
+import { Loading } from '../../components/Loading';
 import { removeHtmlEntities } from '../../utils/helper';
 
 const LikedTrainings: React.FC = () => {

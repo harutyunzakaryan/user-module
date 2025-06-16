@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Row, Col, Typography, Card, Button } from 'antd';
 import { Images } from '../../assets/images';
-import ProfileCard from '../../components/ProfileCard/ProfileCard';
+import ProfileCard from '../../components/ProfileCard';
 import styles from './MyCV.module.css';
 import { useTranslation } from 'react-i18next';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
-import ProfileEditModal from '../../components/ProfileEditModal/ProfileEditModal';
+import ProfileEditModal from '../../components/ProfileEditModal';
 
 interface ProfileFormValues {
     firstName: string;

@@ -3,7 +3,7 @@ import { Button, Grid, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/EmptyData/NoData';
+import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -12,7 +12,7 @@ const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import styles from './Job.module.css';
-import { Loading } from '../../components/Loading/Loading';
+import { Loading } from '../../components/Loading';
 
 const MatchingJobs: React.FC = () => {
     const { t } = useTranslation();

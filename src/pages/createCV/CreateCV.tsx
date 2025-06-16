@@ -22,13 +22,13 @@ import {
     EyeOutlined,
     InfoCircleOutlined,
 } from '@ant-design/icons';
-import ProfileCard from '../../components/ProfileCard/ProfileCard';
-import ProfileEditModal from '../../components/ProfileEditModal/ProfileEditModal';
-import CustomTitle from '../../components/CustomTitle/CustomTitle';
+import ProfileCard from '../../components/ProfileCard';
+import ProfileEditModal from '../../components/ProfileEditModal';
+import CustomTitle from '../../components/CustomTitle';
 import WorkExperience from '../../components/CVSections/WorkExperience';
-import SkillsForm from '../../components/SkillsForm/SkillsForm';
-import LanguageForm from '../../components/LanguageForm/LanguageForm';
-import RequestSkillModal from '../../components/RequestSkillModal/RequestSkillModal';
+import SkillsForm from '../../components/SkillsForm';
+import LanguageForm from '../../components/LanguageForm';
+import RequestSkillModal from '../../components/RequestSkillModal';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';

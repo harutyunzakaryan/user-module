@@ -144,4 +144,4 @@ const SkillsForm: React.FC<SkillsFormProps> = ({ skills, onEdit, onDelete }) => 
     );
 };
 
-export default SkillsForm;
+export default SkillsForm; 

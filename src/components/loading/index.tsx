@@ -8,4 +8,4 @@ export const Loading = () => {
             <Spin size="large" tip={'Loading'} />
         </div>
     );
-};
+}; 
