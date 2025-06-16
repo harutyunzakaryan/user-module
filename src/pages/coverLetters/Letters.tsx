@@ -8,13 +8,13 @@ import {
     message,
     List,
     Popconfirm,
-    Collapse
+    Collapse,
 } from '@hkarapetyan/react-component';
 import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import { EditOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { Images } from '../../assets/images';
 import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
@@ -126,7 +126,7 @@ const Letters: React.FC = () => {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 },
                 showSizeChanger: true,
-                pageSizeOptions: ['10', '20', '50']
+                pageSizeOptions: ['10', '20', '50'],
             }}
             renderItem={(letter) => (
                 <div className="mb-20">

@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Button,
-    Grid,
-    message,
-    Popconfirm,
-    Table,
-    Typography,
-} from '@hkarapetyan/react-component';
+import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -58,7 +51,7 @@ const LikedJobs: React.FC = () => {
                     deadline: item.deadline,
                     feature_image: item.company_image,
                     company_id: item.company_id,
-                    like_id: item.like_id
+                    like_id: item.like_id,
                 }));
                 setData(fetchedData);
                 setLoading(false);
@@ -124,7 +117,7 @@ const LikedJobs: React.FC = () => {
             <Heading>{t('likedJobs')}</Heading>
 
             {loading ? (
-               <Loading />
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.likeOutlined} message={t('noDataLikedJobs')} />
             ) : (

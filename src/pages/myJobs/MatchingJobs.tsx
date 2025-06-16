@@ -3,7 +3,7 @@ import { Button, Grid, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -97,7 +97,7 @@ const MatchingJobs: React.FC = () => {
             <Heading>{t('matchingJobs')}</Heading>
 
             {loading ? (
-              <Loading />
+                <Loading />
             ) : data.length === 0 ? (
                 <NoData icon={Images.mailOutlined} message={t('noDataMatchingJobs')} />
             ) : (

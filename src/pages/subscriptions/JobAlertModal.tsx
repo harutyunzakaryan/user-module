@@ -8,6 +8,13 @@ import { useThemeToken } from '../../hooks/useThemeToken';
 import { useClientApi } from '../../api/clientApi';
 import { message } from '@hkarapetyan/react-component';
 
+interface FormValues {
+    categories?: number[];
+    companies?: number[];
+    skills?: number[];
+    frequency: number;
+}
+
 interface JobAlertModalProps {
     onCancel: () => void;
 }
@@ -19,23 +26,25 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel }) => {
     const [activeModal, setActiveModal] = useState<string | null>(null);
     const { createFollows } = useClientApi();
 
-    const handleSubmit = async (values: any) => {
+    const handleSubmit = async (values: FormValues & { type: number }) => {
         try {
             await createFollows({
                 frequency: values.frequency,
                 parent: values.type,
-                ...(values.category && {
-                    categories: Array.isArray(values.category)
-                        ? values.category
-                        : [values.category],
+                ...(values.categories && {
+                    categories: Array.isArray(values.categories)
+                        ? values.categories.join(',')
+                        : String(values.categories),
                 }),
                 ...(values.companies && {
                     companies: Array.isArray(values.companies)
-                        ? values.companies
-                        : [values.companies],
+                        ? values.companies.join(',')
+                        : String(values.companies),
                 }),
                 ...(values.skills && {
-                    skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                    skills: Array.isArray(values.skills)
+                        ? values.skills.join(',')
+                        : String(values.skills),
                 }),
             });
             message.success(t('subscriptionCreated'));

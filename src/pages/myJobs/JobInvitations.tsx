@@ -3,7 +3,7 @@ import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapety
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
