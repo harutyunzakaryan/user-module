@@ -18,7 +18,7 @@ import NoData from '../../components/EmptyData';
 import { Images } from '../../assets/images';
 import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
-import { Loading } from '../../components/Loading';
+import { Loading } from '../../components/LoadingOld';
 
 const { TextArea } = Input;
 const { Text, Link } = Typography;
@@ -154,10 +154,18 @@ const Letters: React.FC = () => {
                     </div>
                     <div className={styles.letterContent}>
                         <Text style={{ color: token.colorTextSecondary }}>
-                            {expandedLetter === letter.id ? letter.description : truncateContent(letter.description)}
+                            {expandedLetter === letter.id
+                                ? letter.description
+                                : truncateContent(letter.description)}
                         </Text>
                         {letter.description.length > 200 && (
-                            <Link onClick={() => setExpandedLetter(expandedLetter === letter.id ? null : letter.id)}>
+                            <Link
+                                onClick={() =>
+                                    setExpandedLetter(
+                                        expandedLetter === letter.id ? null : letter.id,
+                                    )
+                                }
+                            >
                                 <Text className={styles.viewMore}>
                                     {expandedLetter === letter.id ? '' : t('viewMore')}
                                 </Text>

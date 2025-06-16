@@ -12,7 +12,7 @@ const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import styles from './Job.module.css';
-import { Loading } from '../../components/Loading';
+import { Loading } from '../../components/LoadingOld';
 
 const MatchingJobs: React.FC = () => {
     const { t } = useTranslation();
