@@ -22,7 +22,7 @@ import {
 } from '@ant-design/icons';
 import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
-import CustomTitle from '../../components/CustomTitle';
+import CustomTitle from '../../components/CustomTitleOld';
 import { useClientApi } from '../../api/clientApi';
 import FormError from '../../components/FormError';
 import { message } from '../../components/Message';
@@ -86,7 +86,15 @@ const ProfileSettings: React.FC = () => {
     const [searchCompany, setSearchCompany] = useState('');
     const [selectedCompanies, setSelectedCompanies] = useState<string[]>([]);
     const [tempSelectedCompanies, setTempSelectedCompanies] = useState<string[]>([]);
-    const { changeEmail, changePassword, hideCompanies, getCompanies, changeProfilePrivancySettings, changeCommunicationLanguage, deactivateProfile } = useClientApi();
+    const {
+        changeEmail,
+        changePassword,
+        hideCompanies,
+        getCompanies,
+        changeProfilePrivancySettings,
+        changeCommunicationLanguage,
+        deactivateProfile,
+    } = useClientApi();
     const [formError, setFormError] = useState<ApiError[] | null>(null);
     const [companies, setCompanies] = useState<Company[]>([]);
     const [loading, setLoading] = useState(false);
@@ -115,7 +123,9 @@ const ProfileSettings: React.FC = () => {
 
     useEffect(() => {
         if (authContext?.authData?.user?.hidden_companies) {
-            const hiddenCompaniesArray = authContext.authData.user.hidden_companies.map(company => company.id.toString());
+            const hiddenCompaniesArray = authContext.authData.user.hidden_companies.map((company) =>
+                company.id.toString(),
+            );
             setSelectedCompanies(hiddenCompaniesArray);
             setTempSelectedCompanies(hiddenCompaniesArray);
         }
@@ -141,7 +151,7 @@ const ProfileSettings: React.FC = () => {
 
     const handleHide = async () => {
         try {
-            const companyIds = tempSelectedCompanies.map(id => Number(id));
+            const companyIds = tempSelectedCompanies.map((id) => Number(id));
             await hideCompanies({ companies: companyIds });
             setSelectedCompanies([...tempSelectedCompanies]);
             setIsCompanyModalOpen(false);
@@ -240,7 +250,12 @@ const ProfileSettings: React.FC = () => {
                     <Text>{t('profileHeading1Desc')}</Text>
 
                     <Form.Item className="mt-8">
-                        <Radio.Group defaultValue="private" onChange={(e) => changeProfilePrivancySettings({ isPrivate: Number(e.target.value) })}>
+                        <Radio.Group
+                            defaultValue="private"
+                            onChange={(e) =>
+                                changeProfilePrivancySettings({ isPrivate: Number(e.target.value) })
+                            }
+                        >
                             <Space>
                                 <Radio value="0">{t('public')}</Radio>
                                 <Radio value="1">{t('private')}</Radio>
@@ -330,12 +345,10 @@ const ProfileSettings: React.FC = () => {
                     <Space direction="vertical">
                         <Radio.Group
                             value={authContext?.authData?.user?.preferred_language_id?.toString()}
-                            onChange={(e) =>
-                                {
-                                    setLanguage(e.target.value as LanguageType)
-                                    changeCommunicationLanguage({ langId: Number(e.target.value) 
-                                })}
-                            }
+                            onChange={(e) => {
+                                setLanguage(e.target.value as LanguageType);
+                                changeCommunicationLanguage({ langId: Number(e.target.value) });
+                            }}
                             options={[
                                 { label: 'English', value: '1' },
                                 { label: 'Armenian', value: '3' },
@@ -507,7 +520,7 @@ const ProfileSettings: React.FC = () => {
                     </Button>,
                 ]}
             >
-                  <p>
+                <p>
                     Are you sure you want to deactivate your profile? After you deactivate your
                     profile you will no longer be able to sign in to your account. You will have to
                     contact us to activate it again.
