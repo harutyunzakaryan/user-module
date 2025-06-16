@@ -68,7 +68,7 @@ import videoCameraOutlined from './videoCameraOutlined.svg';
 import infoCircleOutlined from './infoCircleOutlined.svg';
 import booksOutlined from './BooksOutlined.svg';
 import behanceOutlined from './behanceOutlined.svg';
-import linkedInOutlined from './linkedInOutlined.svg';
+import linkedInOutlined from './linkedInOutline.svg';
 import dribbbleOutlined from './dribbbleOutlined.svg';
 import facebookOutlined from './facebookOutlined.svg';
 import instagramOutlined from './instagramOutlined.svg';
