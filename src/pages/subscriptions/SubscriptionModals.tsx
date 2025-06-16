@@ -3,9 +3,16 @@ import { Modal, Select, Radio, Form, Button, Spin } from '@hkarapetyan/react-com
 import { useTranslation } from 'react-i18next';
 import { useClientApi } from '../../api/clientApi';
 
+interface FormValues {
+    categories?: number[];
+    companies?: number[];
+    skills?: number[];
+    frequency: number;
+}
+
 interface SubscriptionModalProps {
     onCancel: () => void;
-    onSubmit: (values: any) => void;
+    onSubmit: (values: FormValues & { type: number }) => void;
     initialValues?: {
         id?: string;
         categories?: { id: number; title: string }[];
@@ -26,19 +33,21 @@ interface SkillData {
     description?: string;
 }
 
+interface KnowledgeData {
+    title: string;
+    description?: string;
+    level?: number;
+}
+
 interface DataItem {
     id: number;
     title?: Title;
     skillData?: SkillData;
-    knowledgeData?: any;
+    knowledgeData?: KnowledgeData;
 }
 
 interface CompanyResponse {
     companies: DataItem[];
-}
-
-interface ApiResponse {
-    data: DataItem[];
 }
 
 const SUBSCRIPTION_TYPES = {

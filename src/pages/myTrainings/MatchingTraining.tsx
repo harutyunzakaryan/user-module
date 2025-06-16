@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Row, Col, Typography, Button, Space } from '@hkarapetyan/react-component';
 
 import { useNavigate } from 'react-router-dom';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
 import HtmlView from '../../components/HtmlView';

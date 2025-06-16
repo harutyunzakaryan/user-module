@@ -8,6 +8,32 @@ import { useTranslation } from 'react-i18next';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import ProfileEditModal from '../../components/ProfileEditModal/ProfileEditModal';
 
+interface ProfileFormValues {
+    firstName: string;
+    lastName: string;
+    headline: string;
+    email: string;
+    phone: string;
+    hidePhoneFromCV: boolean;
+    linkedin?: string;
+    behance?: string;
+    dribbble?: string;
+    facebook?: string;
+    instagram?: string;
+    dateOfBirth?: string;
+    jobType?: 'fullTime' | 'partTime' | 'contract';
+    hideFromCV: boolean;
+    startTime?: string[];
+    drivingLicense?: string[];
+    readyToRelocate?: string[];
+    readyForBusinessTrips?: string[];
+    registration?: {
+        country?: string;
+        city?: string;
+        address?: string;
+    };
+}
+
 const MyCV: React.FC = () => {
     const navigate = useNavigate();
     const { Text } = Typography;
@@ -22,7 +48,7 @@ const MyCV: React.FC = () => {
         setIsProfileModalOpen(false);
     };
 
-    const handleProfileSubmit = (values: any) => {
+    const handleProfileSubmit = (values: ProfileFormValues) => {
         console.log('Profile values:', values);
         setIsProfileModalOpen(false);
     };

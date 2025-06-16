@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Table, Button, Popconfirm, message, Typography, Grid } from '@hkarapetyan/react-component';
+import {
+    Table,
+    Button,
+    Popconfirm,
+    message as messageApi,
+    Typography,
+    Grid,
+} from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { DeleteOutlined } from '@ant-design/icons';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { Images } from '../../assets/images';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
@@ -86,7 +93,7 @@ const Notifications: React.FC = () => {
                 }));
                 setData(formatted);
             } catch (error) {
-                message.error(t('failedToLoad'));
+                messageApi.error(t('failedToLoad'));
             } finally {
                 setLoading(false);
             }
@@ -99,9 +106,9 @@ const Notifications: React.FC = () => {
         try {
             await removeNotifications(Number(id));
             setData((prev) => prev.filter((item) => item.id !== id));
-            message.success(t('deletedSuccessfully'));
+            messageApi.success(t('deletedSuccessfully'));
         } catch (error) {
-            message.error(t('deleteFailed'));
+            messageApi.error(t('deleteFailed'));
         }
     };
 
@@ -160,9 +167,9 @@ const Notifications: React.FC = () => {
         try {
             await removeNotifications(data.map((item) => Number(item.id))[0]);
             setData([]);
-            message.success(t('deletedSuccessfully'));
+            messageApi.success(t('deletedSuccessfully'));
         } catch (error) {
-            message.error(t('deleteFailed'));
+            messageApi.error(t('deleteFailed'));
         }
     };
 

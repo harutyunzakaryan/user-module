@@ -46,6 +46,16 @@ interface SubscriptionData {
     createdAt?: string;
 }
 
+interface SubmitValues {
+    id?: string;
+    frequency: number;
+    type: number;
+    parent: number;
+    categories?: number[];
+    companies?: number[];
+    skills?: number[];
+}
+
 interface ApiResponse {
     data: SubscriptionData[];
 }
@@ -90,25 +100,27 @@ const Subscriptions: React.FC = () => {
         }
     };
 
-    const handleSubmit = async (values: any) => {
+    const handleSubmit = async (values: SubmitValues) => {
         try {
             if (values.id) {
                 await updateFollows({
                     id: values.id,
                     frequency: values.frequency,
                     parent: values.type,
-                    ...(values.category && {
-                        categories: Array.isArray(values.category)
-                            ? values.category
-                            : [values.category],
+                    ...(values.categories && {
+                        categories: Array.isArray(values.categories)
+                            ? values.categories.join(',')
+                            : String(values.categories),
                     }),
                     ...(values.companies && {
                         companies: Array.isArray(values.companies)
-                            ? values.companies
-                            : [values.companies],
+                            ? values.companies.join(',')
+                            : String(values.companies),
                     }),
                     ...(values.skills && {
-                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                        skills: Array.isArray(values.skills)
+                            ? values.skills.join(',')
+                            : String(values.skills),
                     }),
                 });
                 message.success(t('subscriptionUpdated'));
@@ -116,18 +128,20 @@ const Subscriptions: React.FC = () => {
                 await createFollows({
                     frequency: values.frequency,
                     parent: values.type,
-                    ...(values.category && {
-                        categories: Array.isArray(values.category)
-                            ? values.category
-                            : [values.category],
+                    ...(values.categories && {
+                        categories: Array.isArray(values.categories)
+                            ? values.categories.join(',')
+                            : String(values.categories),
                     }),
                     ...(values.companies && {
                         companies: Array.isArray(values.companies)
-                            ? values.companies
-                            : [values.companies],
+                            ? values.companies.join(',')
+                            : String(values.companies),
                     }),
                     ...(values.skills && {
-                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
+                        skills: Array.isArray(values.skills)
+                            ? values.skills.join(',')
+                            : String(values.skills),
                     }),
                 });
                 message.success(t('subscriptionCreated'));

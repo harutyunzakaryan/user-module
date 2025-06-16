@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Grid, Button, Drawer, Menu, Typography, Container } from '@hkarapetyan/react-component';
-import { MenuOutlined, DownOutlined, UserOutlined } from '@ant-design/icons';
+import { Grid, Button, Drawer, Menu, Typography, Container, Space } from '@hkarapetyan/react-component';
+import { MenuOutlined, DownOutlined, UserOutlined, LogoutOutlined } from '@ant-design/icons';
 import { AuthContext } from '../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { useThemeMode } from '../../context/ThemeContext';
@@ -15,6 +15,19 @@ import styles from './Layout.module.css';
 import { getImagePathFromString } from '../../utils/helper';
 
 const { Text } = Typography;
+
+interface MenuItem {
+    key: string;
+    label: string;
+    icon?: React.ReactNode;
+}
+
+interface MenuClickEvent {
+    key: string;
+    keyPath: string[];
+    item: React.ReactInstance;
+    domEvent: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>;
+}
 
 const Header: React.FC = () => {
     const { useBreakpoint } = Grid;
@@ -45,9 +58,11 @@ const Header: React.FC = () => {
         i18n.changeLanguage(lang);
     };
 
-    const handleMenuClick = (event: { key: string }, action: string) => {
-        if (action === 'language') {
-            handleLanguageChange(event.key);
+    const handleMenuClick = (event: MenuClickEvent) => {
+        if (event.key === 'logout') {
+            handleLogout();
+        } else if (event.key === 'profile') {
+            navigate('/profile');
         }
     };
 
@@ -197,6 +212,19 @@ const Header: React.FC = () => {
             action();
         }
     };
+
+    const menuItems: MenuItem[] = [
+        {
+            key: 'profile',
+            label: 'Profile',
+            icon: <UserOutlined />
+        },
+        {
+            key: 'logout',
+            label: 'Logout',
+            icon: <LogoutOutlined />
+        }
+    ];
 
     return (
         <>

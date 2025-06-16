@@ -1,17 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Button,
-    message,
-    Popconfirm,
-    Table,
-    Typography,
-    Grid,
-} from '@hkarapetyan/react-component';
+import { Button, message, Popconfirm, Table, Typography, Grid } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Images } from '../../assets/images';
-import NoData from '../../components/NoData/NoData';
+import NoData from '../../components/EmptyData/NoData';
 import { useClientApi } from '../../api/clientApi';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useThemeToken } from '../../hooks/useThemeToken';
@@ -97,7 +90,7 @@ const History: React.FC = () => {
     const handleBulkDelete = async () => {
         if (selectedRowKeys.length === 0) return;
         try {
-            const ids = selectedRowKeys.map(key => Number(key));
+            const ids = selectedRowKeys.map((key) => Number(key));
             await removeBulkApplicant(ids);
             setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.key)));
             setSelectedRowKeys([]);
