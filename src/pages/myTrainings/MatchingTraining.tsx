@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
-import HtmlView from '../../components/HtmlView';
+import HtmlViewOld from '../../components/HtmlViewOld';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
@@ -101,7 +101,7 @@ const MatchingTraining: React.FC = () => {
                             <Col span={24}>
                                 <Paragraph className={styles.fullDescription}>
                                     {' '}
-                                    <HtmlView
+                                    <HtmlViewOld
                                         customStyle={{ color: token.colorText }}
                                         html={training.fullDescription}
                                     />

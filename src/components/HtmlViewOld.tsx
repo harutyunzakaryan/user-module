@@ -17,7 +17,7 @@ const STYL_TO_IGNORE = {
     textAlign: '',
 };
 
-const HtmlView = ({ html, customStyle = {} }) => {
+const HtmlViewOld = ({ html, customStyle = {} }) => {
     const { colors, dark } = useContext(ThemeContext);
     const [ignoredStyles, setIgnoredStyles] = useState(STYL_TO_IGNORE);
     const { token } = theme.useToken();
@@ -92,9 +92,9 @@ const HtmlView = ({ html, customStyle = {} }) => {
     return <div style={{ color: colors.html }}>{parse(html, { replace })}</div>;
 };
 
-HtmlView.propTypes = {
+HtmlViewOld.propTypes = {
     html: PropTypes.string.isRequired,
     customStyle: PropTypes.objectOf(PropTypes.oneOfType([PropTypes.string, PropTypes.number])),
 };
 
-export default HtmlView;
+export default HtmlViewOld;
