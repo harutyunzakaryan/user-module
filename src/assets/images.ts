@@ -66,7 +66,7 @@ import userOutlined from './userOutlined.svg';
 import globalOutlined from './globalOutlined.svg';
 import videoCameraOutlined from './videoCameraOutlined.svg';
 import infoCircleOutlined from './infoCircleOutlined.svg';
-import booksOutlined from './booksOutlined.svg';
+import booksOutlined from './BooksOutlined.svg';
 import behanceOutlined from './behanceOutlined.svg';
 import linkedInOutlined from './linkedInOutlined.svg';
 import dribbbleOutlined from './dribbbleOutlined.svg';
