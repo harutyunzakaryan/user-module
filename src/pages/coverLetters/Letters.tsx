@@ -18,7 +18,7 @@ import NoData from '../../components/EmptyData';
 import { Images } from '../../assets/images';
 import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 
 const { TextArea } = Input;
 const { Text, Link } = Typography;

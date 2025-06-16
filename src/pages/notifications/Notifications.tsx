@@ -17,7 +17,7 @@ import Heading from '../../components/Heading';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './Notifications.module.css';
 import { useClientApi } from '../../api/clientApi';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 
 interface ApiResponse {
     id: string;

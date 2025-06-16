@@ -14,7 +14,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
 
 import styles from './Job.module.css';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 const SavedJobs: React.FC = () => {
     const { t } = useTranslation();
     const [loading, setLoading] = useState<boolean>(false);

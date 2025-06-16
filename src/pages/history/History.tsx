@@ -13,7 +13,7 @@ import Heading from '../../components/Heading';
 const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './History.module.css';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 
 interface ApplicantResponseItem {
     id: number;

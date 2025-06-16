@@ -20,7 +20,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import JobAlertModal from './JobAlertModal';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 
 import styles from './Subscriptions.module.css';
 

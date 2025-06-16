@@ -11,7 +11,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { useClientApi } from '../../api/clientApi';
 
 import styles from './Job.module.css';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 
 const JobInvitations: React.FC = () => {
     const USER_STATUS = {

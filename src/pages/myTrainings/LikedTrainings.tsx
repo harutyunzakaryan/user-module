@@ -21,7 +21,7 @@ import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 import type { TrainingResponseItem, TrainingItem } from '../../types/api';
 import styles from '../myTrainings/Trainings.module.css';
-import { Loading } from '../../components/LoadingOld';
+import { Loading } from '../../components/Loading';
 import { removeHtmlEntities } from '../../utils/helper';
 
 const LikedTrainings: React.FC = () => {
