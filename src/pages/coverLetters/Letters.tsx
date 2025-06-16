@@ -14,11 +14,11 @@ import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import { EditOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
-import NoData from '../../components/EmptyData/NoData';
+import NoData from '../../components/EmptyData';
 import { Images } from '../../assets/images';
 import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
-import { Loading } from '../../components/Loading/Loading';
+import { Loading } from '../../components/Loading';
 
 const { TextArea } = Input;
 const { Text, Link } = Typography;
@@ -153,30 +153,15 @@ const Letters: React.FC = () => {
                         </Space>
                     </div>
                     <div className={styles.letterContent}>
-                        {expandedLetter === letter.id ? (
-                            <Collapse
-                                activeKey={expandedLetter}
-                                onChange={() => setExpandedLetter(null)}
-                                bordered={false}
-                                style={{ background: 'transparent' }}
-                            >
-                                <Panel header={truncateContent(letter.description)} key={letter.id}>
-                                    <Text style={{ color: token.colorTextSecondary }}>
-                                        {letter.description}
-                                    </Text>
-                                </Panel>
-                            </Collapse>
-                        ) : (
-                            <>
-                                <Text style={{ color: token.colorTextSecondary }}>
-                                    {truncateContent(letter.description)}
+                        <Text style={{ color: token.colorTextSecondary }}>
+                            {expandedLetter === letter.id ? letter.description : truncateContent(letter.description)}
+                        </Text>
+                        {letter.description.length > 200 && (
+                            <Link onClick={() => setExpandedLetter(expandedLetter === letter.id ? null : letter.id)}>
+                                <Text className={styles.viewMore}>
+                                    {expandedLetter === letter.id ? '' : t('viewMore')}
                                 </Text>
-                                {letter.description.length > 200 && (
-                                    <Link onClick={() => setExpandedLetter(letter.id)}>
-                                        <Text className={styles.viewMore}>{t('viewMore')}</Text>
-                                    </Link>
-                                )}
-                            </>
+                            </Link>
                         )}
                     </div>
                 </div>

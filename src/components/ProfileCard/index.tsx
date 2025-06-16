@@ -2,7 +2,7 @@ import React, { useContext, useState, useEffect } from 'react';
 import { Card, Typography, Button, Avatar, Dropdown } from 'antd';
 import { UserOutlined, CameraOutlined, MoreOutlined } from '@ant-design/icons';
 import styles from './ProfileCard.module.css';
-import AvatarEditModal from '../AvatarEditModal/AvatarEditModal';
+import AvatarEditModal from '../AvatarEditModal';
 import { AuthContext } from '../../context/AuthContext';
 import { getImagePathFromString } from '../../utils/helper';
 import { Images } from '../../assets/images';
@@ -184,4 +184,4 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
     );
 };
 
-export default ProfileCard;
+export default ProfileCard; 

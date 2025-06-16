@@ -25,4 +25,4 @@ export const CustomTitle: React.FC<CustomTitleProps> = ({ title }) => {
     );
 };
 
-export default CustomTitle;
+export default CustomTitle; 

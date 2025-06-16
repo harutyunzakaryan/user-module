@@ -34,4 +34,4 @@ const NoData: React.FC<NoDataProps> = ({
     );
 };
 
-export default NoData;
+export default NoData; 
