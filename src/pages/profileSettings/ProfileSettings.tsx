@@ -22,7 +22,7 @@ import {
 } from '@ant-design/icons';
 import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
-import CustomTitle from '../../components/CustomTitleOld';
+import CustomTitle from '../../components/CustomTitle';
 import { useClientApi } from '../../api/clientApi';
 import FormError from '../../components/FormError';
 import { message } from '../../components/Message';

@@ -24,7 +24,7 @@ import {
 } from '@ant-design/icons';
 import ProfileCard from '../../components/ProfileCard';
 import ProfileEditModal from '../../components/ProfileEditModal';
-import CustomTitle from '../../components/CustomTitleOld';
+import CustomTitle from '../../components/CustomTitle';
 import WorkExperience from '../../components/CVSections/WorkExperience';
 import SkillsForm from '../../components/SkillsForm';
 import LanguageForm from '../../components/LanguageForm';
