@@ -149,6 +149,7 @@
   "currentPassword": "Текущий пароль",
   "newPassword": "Новый пароль",
   "newEmail": "Новый электронный адрес",
+  "oldEmail": "Старый электронный адрес",
   "confirmPassword": "Подтвердить пароль",
   "oldPassword": "Старый пароль",
   "validEmail": "Неверный электронный адрес",

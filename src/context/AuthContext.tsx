@@ -7,6 +7,15 @@ interface User {
     last_name: string;
     email: string;
     profile_image: string;
+    hidden_companies?: Array<{
+        id: number;
+        title: {
+            ru: string;
+            en: string;
+            am: string;
+        };
+    }>;
+    preferred_language_id?: number;
 }
 
 interface UserResponse {
