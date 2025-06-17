@@ -1,16 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-    Row,
-    Col,
-    Typography,
-    Button,
-    Space,
-    Popconfirm,
-    message,
-} from '@hkarapetyan/react-component';
-
+import { Row, Col, Typography, Button, Space, Popconfirm } from '@hkarapetyan/react-component';
+import message from '../../components/Message';
 import { useNavigate } from 'react-router-dom';
 import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
@@ -37,10 +29,10 @@ const LikedTrainings: React.FC = () => {
         try {
             setData((prev) => prev.filter((item) => item.id !== key));
             await removeLikedTrainings(like_id);
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -107,7 +99,7 @@ const LikedTrainings: React.FC = () => {
                                 />
                             </Col>
                             <Col flex="auto">
-                                <Title className={styles.itemTitle} level={5}>
+                                <Title className={`${styles.itemTitle} fs-14`} level={5}>
                                     {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
@@ -164,10 +156,15 @@ const LikedTrainings: React.FC = () => {
                                     okText={t('ok')}
                                     cancelText={t('cancel')}
                                 >
-                                    <Button className={styles.deleteButton}>{t('delete')}</Button>
+                                    <Button className={`${styles.deleteButton} fs-12`}>
+                                        {t('delete')}
+                                    </Button>
                                 </Popconfirm>
                                 <Button>
-                                    <a href={getExternalUrl(`trainings/${training.slug}`)}>
+                                    <a
+                                        className="fs-12"
+                                        href={getExternalUrl(`trainings/${training.slug}`)}
+                                    >
                                         View more
                                     </a>
                                 </Button>

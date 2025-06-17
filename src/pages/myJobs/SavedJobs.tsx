@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
+import { Button, Grid, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
@@ -9,6 +9,7 @@ import { useThemeToken } from '../../hooks/useThemeToken';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import Heading from '../../components/Heading';
 const { useBreakpoint } = Grid;
+import message from '../../components/Message';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -31,10 +32,10 @@ const SavedJobs: React.FC = () => {
         try {
             setData((prev) => prev.filter((item) => item.savedJobId !== id));
             await removeSavedJob(Number(id));
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -89,7 +90,7 @@ const SavedJobs: React.FC = () => {
                         {formatDate(deadline) ? (
                             <Text>{formatDate(deadline)}</Text>
                         ) : (
-                            <Text style={{ color: token.colorError }}>{t('expired')}</Text>
+                            <Text style={{ color: '#F62C2C' }}>{t('expired')}</Text>
                         )}
                     </>
                 </div>

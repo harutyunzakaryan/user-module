@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
+import { Button, Grid, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
@@ -9,6 +9,7 @@ import { useThemeToken } from '../../hooks/useThemeToken';
 import Heading from '../../components/Heading';
 import { JobItem, JobResponseItem } from '../../types/api';
 import { useClientApi } from '../../api/clientApi';
+import message from '../../components/Message';
 
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
@@ -65,21 +66,21 @@ const JobInvitations: React.FC = () => {
         try {
             setData((prev) => prev.filter((item) => item.id !== id));
             await removeInvitationJob(Number(id));
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
     const handleAction = async (id: string, action: number) => {
         try {
             await updateInvitationJobAction({ id: id, user_action: action });
-            message.success(t('updatedSuccessfully'));
+            message.success(t('success'));
             fetchData();
         } catch (error) {
             console.error('Failed to update:', error);
-            message.error(t('updateFailed'));
+            message.error(t('error'));
         }
     };
 

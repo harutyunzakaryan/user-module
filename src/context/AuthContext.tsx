@@ -7,6 +7,7 @@ interface User {
     last_name: string;
     email: string;
     profile_image: string;
+    is_private: boolean;
     hidden_companies?: Array<{
         id: number;
         title: {

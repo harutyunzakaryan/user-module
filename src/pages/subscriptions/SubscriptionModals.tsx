@@ -44,6 +44,17 @@ interface DataItem {
     title?: Title;
     skillData?: SkillData;
     knowledgeData?: KnowledgeData;
+    skills?: Array<{
+        id: number;
+        title: {
+            en: string;
+            am: string;
+            ru: string;
+        };
+        type: number;
+        categories: any[];
+        updated_at: number;
+    }>;
 }
 
 interface CompanyResponse {
@@ -66,7 +77,17 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
     const { getCategories, getCompanies, getSkills } = useClientApi();
     const [categories, setCategories] = useState<DataItem[]>([]);
     const [companies, setCompanies] = useState<DataItem[]>([]);
-    const [skills, setSkills] = useState<DataItem[]>([]);
+    const [skills, setSkills] = useState<Array<{
+        id: number;
+        title: {
+            en: string;
+            am: string;
+            ru: string;
+        };
+        type: number;
+        categories: any[];
+        updated_at: number;
+    }>>([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -77,11 +98,21 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                     getCategories(),
                     getCompanies(),
                     getSkills(),
-                ])) as [DataItem[], CompanyResponse, DataItem[]];
+                ])) as [DataItem[], CompanyResponse, { skills: Array<{
+                    id: number;
+                    title: {
+                        en: string;
+                        am: string;
+                        ru: string;
+                    };
+                    type: number;
+                    categories: any[];
+                    updated_at: number;
+                }> }];
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
-                setSkills(skillsRes || []);
+                setSkills(skillsRes.skills || []);
 
                 if (initialValues) {
                     const formValues = {
@@ -166,7 +197,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.skillData?.title,
+                                label: skill.title?.en || '',
                                 value: skill.id,
                             }))}
                         />
@@ -217,7 +248,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
-                setSkills(skillsRes || []);
+                setSkills(skillsRes.skills || []);
 
                 if (initialValues) {
                     const formValues = {
@@ -302,7 +333,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.skillData?.title,
+                                label: skill.title?.en || '',
                                 value: skill.id,
                             }))}
                         />
@@ -353,7 +384,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
-                setSkills(skillsRes || []);
+                setSkills(skillsRes.skills || []);
 
                 if (initialValues) {
                     const formValues = {
@@ -410,7 +441,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.skillData?.title,
+                                label: skill.title?.en || '',
                                 value: skill.id,
                             }))}
                         />

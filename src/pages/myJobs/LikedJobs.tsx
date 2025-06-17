@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Grid, message, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
+import { Button, Grid, Popconfirm, Table, Typography } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
@@ -14,6 +14,7 @@ import { JobItem, JobResponseItem } from '../../types/api';
 import { DeleteOutlined } from '@ant-design/icons';
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
+import message from '../../components/Message';
 
 const LikedJobs: React.FC = () => {
     const { t } = useTranslation();
@@ -31,10 +32,10 @@ const LikedJobs: React.FC = () => {
         try {
             setData((prev) => prev.filter((item) => item.id !== id));
             await removeLikedJobs(like_id);
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 

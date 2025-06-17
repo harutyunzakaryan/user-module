@@ -24,7 +24,6 @@ import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
 import CustomTitle from '../../components/CustomTitle';
 import { useClientApi } from '../../api/clientApi';
-import FormError from '../../components/FormError';
 import { message } from '../../components/Message';
 import { AuthContext } from '../../context/AuthContext';
 import { current } from '@reduxjs/toolkit';
@@ -95,11 +94,12 @@ const ProfileSettings: React.FC = () => {
         changeCommunicationLanguage,
         deactivateProfile,
     } = useClientApi();
-    const [formError, setFormError] = useState<ApiError[] | null>(null);
     const [companies, setCompanies] = useState<Company[]>([]);
     const [loading, setLoading] = useState(false);
     const authContext = useContext(AuthContext);
     const [deactivateForm] = Form.useForm();
+    const [isPrivate, setIsPrivate] = useState<number | undefined>(undefined);
+    const [preferredLanguage, setPreferredLanguage] = useState<string | undefined>(undefined);
 
     useEffect(() => {
         const fetchCompanies = async () => {
@@ -131,6 +131,18 @@ const ProfileSettings: React.FC = () => {
         }
     }, [authContext]);
 
+    useEffect(() => {
+        if (authContext?.authData?.user?.is_private !== undefined) {
+            setIsPrivate(Number(authContext.authData.user.is_private));
+        }
+    }, [authContext?.authData?.user?.is_private]);
+
+    useEffect(() => {
+        if (authContext?.authData?.user?.preferred_language_id !== undefined) {
+            setPreferredLanguage(authContext.authData.user.preferred_language_id.toString());
+        }
+    }, [authContext?.authData?.user?.preferred_language_id]);
+
     const hiddenCompanies = authContext?.authData?.user?.hidden_companies;
     const timeZoneOptions: TimeZoneOption[] = [
         { label: 'UTC−08:00 Pacific Time (US & Canada)', value: 'PST' },
@@ -155,10 +167,10 @@ const ProfileSettings: React.FC = () => {
             await hideCompanies({ companies: companyIds });
             setSelectedCompanies([...tempSelectedCompanies]);
             setIsCompanyModalOpen(false);
-            message.success(t('companiesHidden'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to hide companies:', error);
-            message.error(t('failedToHideCompanies'));
+            message.error(t('error'));
         }
     };
 
@@ -170,16 +182,16 @@ const ProfileSettings: React.FC = () => {
 
     const handleDeactivate = async () => {
         try {
-            setFormError(null);
             const values = await deactivateForm.validateFields();
             await deactivateProfile({ password: values.password });
             setIsDeactivateModalOpen(false);
-            message.success(t('profileDeactivated'));
+            message.success(t('success'));
         } catch (error: any) {
             console.error('Failed to deactivate profile:', error);
             try {
                 const errorString = error.toString().replace('Error: ', '');
-                setFormError(JSON.parse(errorString));
+                const parsedError = JSON.parse(errorString);
+                message.error(parsedError[0]?.message || t('error'));
             } catch (parseError) {
                 console.error('Failed to parse error:', parseError);
             }
@@ -187,7 +199,6 @@ const ProfileSettings: React.FC = () => {
     };
 
     const handlePasswordChange = async (values: PasswordFormValues) => {
-        setFormError(null);
         try {
             await changePassword({
                 currentPassword: values.currentPassword,
@@ -198,18 +209,18 @@ const ProfileSettings: React.FC = () => {
             setShowPasswordForm(false);
             message.success(t('password_change_success'));
         } catch (error: any) {
-            message.error(t('Something went wrong'));
             try {
                 const errorString = error.toString().replace('Error: ', '');
-                setFormError(JSON.parse(errorString));
+                const parsedError = JSON.parse(errorString);
+                message.error(parsedError[0]?.message || t('error'));
             } catch (parseError) {
                 console.error('Failed to parse error:', parseError);
+                message.error(t('error'));
             }
         }
     };
 
     const handleEmailChange = async (values: EmailFormValues) => {
-        setFormError(null);
         try {
             await changeEmail({
                 password: values.currentPassword,
@@ -218,13 +229,15 @@ const ProfileSettings: React.FC = () => {
             });
             emailForm.resetFields();
             setShowEmailForm(false);
+            message.success(t('success'));
         } catch (error: any) {
             try {
                 const errorString = error.toString().replace('Error: ', '');
-                setFormError(JSON.parse(errorString));
+                const parsedError = JSON.parse(errorString);
+                message.error(parsedError[0]?.message || t('error'));
             } catch (parseError) {
                 console.error('Failed to parse error:', parseError);
-                message.error(t('email_change_failed'));
+                message.error(t('error'));
             }
         }
     };
@@ -251,14 +264,16 @@ const ProfileSettings: React.FC = () => {
 
                     <Form.Item className="mt-8">
                         <Radio.Group
-                            defaultValue="private"
-                            onChange={(e) =>
-                                changeProfilePrivancySettings({ isPrivate: Number(e.target.value) })
-                            }
+                            value={isPrivate}
+                            onChange={(e) => {
+                                const newValue = Number(e.target.value);
+                                setIsPrivate(newValue);
+                                changeProfilePrivancySettings({ isPrivate: newValue });
+                            }}
                         >
                             <Space>
-                                <Radio value="0">{t('public')}</Radio>
-                                <Radio value="1">{t('private')}</Radio>
+                                <Radio value={0}>{t('public')}</Radio>
+                                <Radio value={1}>{t('private')}</Radio>
                             </Space>
                         </Radio.Group>
                     </Form.Item>
@@ -344,10 +359,11 @@ const ProfileSettings: React.FC = () => {
                 <Form.Item>
                     <Space direction="vertical">
                         <Radio.Group
-                            value={authContext?.authData?.user?.preferred_language_id?.toString()}
+                            value={preferredLanguage}
                             onChange={(e) => {
-                                setLanguage(e.target.value as LanguageType);
-                                changeCommunicationLanguage({ langId: Number(e.target.value) });
+                                const newValue = e.target.value;
+                                setPreferredLanguage(newValue);
+                                changeCommunicationLanguage({ langId: Number(newValue) });
                             }}
                             options={[
                                 { label: 'English', value: '1' },
@@ -357,7 +373,7 @@ const ProfileSettings: React.FC = () => {
                         />
                     </Space>
                 </Form.Item>
-
+{/* 
                 <Text className="d-block mb-10" strong>
                     {t('profileHeading5')}
                 </Text>
@@ -373,7 +389,7 @@ const ProfileSettings: React.FC = () => {
                     <div className={styles.positionRight}>
                         <Button type="primary">{t('save')}</Button>
                     </div>
-                </Form.Item>
+                </Form.Item> */}
             </Form>
 
             <CustomTitle title={t('confidential')} />
@@ -460,7 +476,7 @@ const ProfileSettings: React.FC = () => {
                         label={t('currentPassword')}
                         rules={[{ required: true, message: t('required') }]}
                     >
-                        <Input.Password placeholder={t('type')} />
+                        <Input.Password />
                     </Form.Item>
                     <Form.Item
                         name="oldEmail"
@@ -470,7 +486,7 @@ const ProfileSettings: React.FC = () => {
                             { type: 'email', message: t('validEmail') },
                         ]}
                     >
-                        <Input placeholder={t('type')} />
+                        <Input />
                     </Form.Item>
                     <Form.Item
                         name="newEmail"
@@ -480,7 +496,7 @@ const ProfileSettings: React.FC = () => {
                             { type: 'email', message: t('validEmail') },
                         ]}
                     >
-                        <Input placeholder={t('type')} />
+                        <Input />
                     </Form.Item>
                     <Form.Item>
                         <Space>
@@ -490,7 +506,6 @@ const ProfileSettings: React.FC = () => {
                             <Button onClick={() => setShowEmailForm(false)}>{t('cancel')}</Button>
                         </Space>
                     </Form.Item>
-                    <FormError error={formError} />
                 </Form>
             )}
 
@@ -521,9 +536,7 @@ const ProfileSettings: React.FC = () => {
                 ]}
             >
                 <p>
-                    Are you sure you want to deactivate your profile? After you deactivate your
-                    profile you will no longer be able to sign in to your account. You will have to
-                    contact us to activate it again.
+                   {t('deactivateDescription')}
                 </p>
                 <Form form={deactivateForm} layout="vertical">
                     <Form.Item
@@ -531,10 +544,9 @@ const ProfileSettings: React.FC = () => {
                         label={t('currentPassword')}
                         rules={[{ required: true, message: t('required') }]}
                     >
-                        <Input.Password placeholder={t('type')} />
+                        <Input.Password />
                     </Form.Item>
                 </Form>
-                <FormError error={formError} />
             </Modal>
 
             <Text className="d-block mb-10" strong>

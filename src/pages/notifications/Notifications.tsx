@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Table,
-    Button,
-    Popconfirm,
-    message as messageApi,
-    Typography,
-    Grid,
-} from '@hkarapetyan/react-component';
+import { Table, Button, Popconfirm, Typography, Grid } from '@hkarapetyan/react-component';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -18,7 +11,7 @@ import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './Notifications.module.css';
 import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
-
+import message from '../../components/Message';
 interface ApiResponse {
     id: string;
     logo: string;
@@ -93,7 +86,7 @@ const Notifications: React.FC = () => {
                 }));
                 setData(formatted);
             } catch (error) {
-                messageApi.error(t('failedToLoad'));
+                message.error(t('error'));
             } finally {
                 setLoading(false);
             }
@@ -106,9 +99,9 @@ const Notifications: React.FC = () => {
         try {
             await removeNotifications(Number(id));
             setData((prev) => prev.filter((item) => item.id !== id));
-            messageApi.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
-            messageApi.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 

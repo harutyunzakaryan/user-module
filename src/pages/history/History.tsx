@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Button, message, Popconfirm, Table, Typography, Grid } from '@hkarapetyan/react-component';
+import { Button, Popconfirm, Table, Typography, Grid } from '@hkarapetyan/react-component';
+import message from '../../components/Message';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -42,7 +43,7 @@ const History: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const navigate = useNavigate();
     const token = useThemeToken();
-    const { getExternalUrl } = useLocalizedUrl();
+    const { getExternalUrl, getInternalUrl } = useLocalizedUrl();
     const { Text } = Typography;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
@@ -80,10 +81,10 @@ const History: React.FC = () => {
         try {
             setData((prev) => prev.filter((item) => item.key !== key));
             await removeApplicant(Number(key));
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -94,10 +95,10 @@ const History: React.FC = () => {
             await removeBulkApplicant(ids);
             setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.key)));
             setSelectedRowKeys([]);
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Failed to delete:', error);
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -118,7 +119,7 @@ const History: React.FC = () => {
             title: t('status'),
             dataIndex: 'status',
             key: 'status',
-            render: (status: string) => <Text>{status}</Text>,
+            render: (status: string) => <Text>{t(status.toLowerCase())}</Text>,
         },
         {
             title: t('date'),
@@ -138,8 +139,8 @@ const History: React.FC = () => {
             align: 'center',
             render: (_, record) => (
                 <>
-                    <Button className="mr-10 mb-10">
-                        <a href={getExternalUrl(`job/${record.slug}`)}>View more</a>
+                    <Button className="m-6">
+                        <a href={getExternalUrl(`job/${record.slug}`)}>{t('viewMore')}</a>
                     </Button>
                     <Popconfirm
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
@@ -180,7 +181,7 @@ const History: React.FC = () => {
                     icon={Images.historyOutlined}
                     message={t('noDataHistory')}
                     buttonText={t('goToJobs')}
-                    onButtonClick={() => navigate('/jobs')}
+                    onButtonClick={() => navigate(getInternalUrl('job-invitations'))}
                     showButton
                 />
             ) : (
@@ -188,7 +189,9 @@ const History: React.FC = () => {
                     <div className={styles.clearWrapper}>
                         <Popconfirm
                             title={
-                                <span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />
+                                <span
+                                    dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }}
+                                />
                             }
                             onConfirm={handleBulkDelete}
                             okText={t('ok')}
