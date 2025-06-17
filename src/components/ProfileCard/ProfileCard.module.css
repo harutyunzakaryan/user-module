@@ -123,6 +123,19 @@
     flex: 1;
 }
 
+@media (max-width: 768px) {
+    .threeColumns {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .firstColumn,
+    .secondColumn,
+    .thirdColumn {
+        width: 100%;
+    }
+}
+
 .moreIcon {
     font-size: 20px;
     cursor: pointer;

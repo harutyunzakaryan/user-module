@@ -41,8 +41,7 @@ export const useClientApi = () => {
         removeNotifications: (id: number) => del(`messages/${id}`),
         removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
         getCategories: (params?: Params) => get('categories', params),
-        getSkills: (params?: Params) =>
-            get('user-skills?expand=skillData,knowledgeData&type=2', params),
+        getSkills: (params?: Params) => get('inputs?type=skills', params),
 
         getWorkExperience: (params?: Params) => get('work-experiences', params),
         logOut: () => post('auths/logout'),

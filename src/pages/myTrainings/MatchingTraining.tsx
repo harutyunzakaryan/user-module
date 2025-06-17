@@ -88,7 +88,7 @@ const MatchingTraining: React.FC = () => {
                                 />
                             </Col>
                             <Col flex="auto">
-                                <Title className={styles.itemTitle} level={5}>
+                                <Title className={`${styles.itemTitle} fs-14`} level={5}>
                                     {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
@@ -142,7 +142,10 @@ const MatchingTraining: React.FC = () => {
                             </Col>
                             <Col>
                                 <Button>
-                                    <a href={getExternalUrl(`trainings/${training.slug}`)}>
+                                    <a
+                                        className="fs-12"
+                                        href={getExternalUrl(`trainings/${training.slug}`)}
+                                    >
                                         View more
                                     </a>
                                 </Button>

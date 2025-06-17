@@ -5,7 +5,6 @@ import {
     Form,
     Space,
     Typography,
-    message,
     List,
     Popconfirm,
     Collapse,
@@ -19,6 +18,7 @@ import { Images } from '../../assets/images';
 import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
+import message from '../../components/Message';
 
 const { TextArea } = Input;
 const { Text, Link } = Typography;
@@ -41,7 +41,6 @@ const Letters: React.FC = () => {
     const { t } = useTranslation();
     const token = useThemeToken();
     const [form] = Form.useForm();
-    const [messageApi] = message.useMessage();
     const [letters, setLetters] = useState<Letter[]>([]);
     const [loading, setLoading] = useState(false);
     const [showForm, setShowForm] = useState(false);
@@ -56,7 +55,7 @@ const Letters: React.FC = () => {
             const response = (await getCoverLetters()) as Letter[];
             setLetters(response);
         } catch (error) {
-            messageApi.error(t('failedToFetchLetters'));
+            message.error(t('error'));
         } finally {
             setLoading(false);
         }
@@ -69,7 +68,6 @@ const Letters: React.FC = () => {
     const handleCancel = () => {
         form.resetFields();
         setShowForm(false);
-        messageApi.info(t('formCleared'));
     };
 
     const handleSave = async () => {
@@ -88,11 +86,11 @@ const Letters: React.FC = () => {
             }
 
             await getLetters();
-            messageApi.success(t('coverLetterSaved'));
+            message.success(t('success'));
             setShowForm(false);
             form.resetFields();
         } catch (error) {
-            messageApi.error(t('validationFailed'));
+            message.error(t('error'));
             console.error('Form validation failed:', error);
         }
     };
@@ -101,10 +99,10 @@ const Letters: React.FC = () => {
         try {
             await removeCoverLetters(Number(id));
             await getLetters();
-            messageApi.success(t('letterDeleted'));
+            message.success(t('success'));
         } catch (error) {
             console.error('Delete error:', error);
-            messageApi.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -142,8 +140,11 @@ const Letters: React.FC = () => {
                                 }}
                             />
                             <Popconfirm
-                                title={t('deleteLetter')}
-                                description={t('deleteLetterConfirm')}
+                                title={
+                                    <span
+                                        dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                                    />
+                                }
                                 onConfirm={() => handleDelete(letter.id)}
                                 okText={t('yes')}
                                 cancelText={t('no')}

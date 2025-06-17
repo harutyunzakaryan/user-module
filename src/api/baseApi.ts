@@ -30,7 +30,7 @@ function buildUrl(
 export const useApi = (defaultHeaders: HeadersInit = {}) => {
     const { i18n } = useTranslation();
 
-    const baseUrl = `${import.meta.env.VITE_API_BASE_URL}/${i18n.language}/v4`;
+    const baseUrl = `${import.meta.env.VITE_API_BASE_URL}${i18n.language}/v4`;
 
     const request = useCallback(
         async <ResBody = unknown, ReqBody = unknown>(

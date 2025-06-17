@@ -42,7 +42,7 @@ const HtmlView = ({ html, customStyle = {} }) => {
         paddingVertical: '0px',
         letterSpacing: '1px',
         fontStyle: 'normal',
-        fontSize: '13px',
+        fontSize: '14px',
     };
 
     const tagsStyles = {

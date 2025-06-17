@@ -6,7 +6,7 @@ import styles from './Subscriptions.module.css';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useClientApi } from '../../api/clientApi';
-import { message } from '@hkarapetyan/react-component';
+import message from '../../components/Message';
 
 interface FormValues {
     categories?: number[];
@@ -47,12 +47,12 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel }) => {
                         : String(values.skills),
                 }),
             });
-            message.success(t('subscriptionCreated'));
+            message.success(t('success'));
             setActiveModal(null);
             onCancel();
         } catch (error) {
             console.error('Failed to create subscription:', error);
-            message.error(t('failedToCreate'));
+            message.error(t('error'));
         }
     };
 
