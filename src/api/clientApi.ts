@@ -48,12 +48,15 @@ export const useClientApi = () => {
         deactivateProfile:  (params?: Params) => post('user/deactivate-profile', params),
 
         changeEmail: (params?: Params) => post('user/change-email', params),
+
+        changeActiveSearch: (params?: Params) => post('user/change-active-search', params),
         changePassword: (params?: Params) => post('user/change-password', params),
         changeCommunicationLanguage: (params?: Params) =>
             post('user/change-communication-language', params),
 
         hideCompanies: (params: { companies: number[] }) => post<unknown, { companies: number[] }>('user/hide-companies', params),
         changeProfilePrivancySettings: (params?: Params) => post('user/profile-privancy-settings', params),
+        
       
     };
 };

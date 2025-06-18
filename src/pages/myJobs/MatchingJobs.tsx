@@ -99,7 +99,13 @@ const MatchingJobs: React.FC = () => {
             {loading ? (
                 <Loading />
             ) : data.length === 0 ? (
-                <NoData icon={Images.mailOutlined} message={t('noDataMatchingJobs')} />
+                <NoData
+                    icon={Images.mailOutlined}
+                    message={t('noDataMatchingJobs')}
+                    buttonText={t('goToJobs')}
+                    showButton
+                    onButtonClick={() => window.open(getExternalUrl('jobs'))}
+                />
             ) : (
                 <Table
                     columns={columns}

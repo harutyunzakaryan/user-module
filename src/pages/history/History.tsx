@@ -3,7 +3,6 @@ import { Button, Popconfirm, Table, Typography, Grid } from '@hkarapetyan/react-
 import message from '../../components/Message';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Images } from '../../assets/images';
 import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
@@ -41,9 +40,8 @@ const History: React.FC = () => {
     const [data, setData] = useState<HistoryRecord[]>([]);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
-    const navigate = useNavigate();
     const token = useThemeToken();
-    const { getExternalUrl, getInternalUrl } = useLocalizedUrl();
+    const { getExternalUrl } = useLocalizedUrl();
     const { Text } = Typography;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
@@ -181,7 +179,7 @@ const History: React.FC = () => {
                     icon={Images.historyOutlined}
                     message={t('noDataHistory')}
                     buttonText={t('goToJobs')}
-                    onButtonClick={() => navigate(getInternalUrl('job-invitations'))}
+                    onButtonClick={() => window.open(getExternalUrl('jobs'))}
                     showButton
                 />
             ) : (

@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { Row, Col, Typography, Button, Space } from '@hkarapetyan/react-component';
 
-import { useNavigate } from 'react-router-dom';
 import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
@@ -18,7 +17,6 @@ import { removeHtmlEntities } from '../../utils/helper';
 
 const MatchingTraining: React.FC = () => {
     const { t } = useTranslation();
-    const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false);
     const [data, setData] = useState<Record[]>([]);
     const { getTrainings } = useClientApi();
@@ -73,7 +71,7 @@ const MatchingTraining: React.FC = () => {
                     icon={Images.likeOutlined}
                     message={t('noDataMatchingTrainings')}
                     buttonText={t('goToTrainings')}
-                    onButtonClick={() => navigate('/jobs')}
+                    onButtonClick={() => window.open(getExternalUrl('trainings'))}
                     showButton
                 />
             ) : (

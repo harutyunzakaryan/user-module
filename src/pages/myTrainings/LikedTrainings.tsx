@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { Row, Col, Typography, Button, Space, Popconfirm } from '@hkarapetyan/react-component';
 import message from '../../components/Message';
-import { useNavigate } from 'react-router-dom';
 import NoData from '../../components/EmptyData';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
@@ -18,7 +17,6 @@ import { removeHtmlEntities } from '../../utils/helper';
 
 const LikedTrainings: React.FC = () => {
     const { t } = useTranslation();
-    const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false);
     const [data, setData] = useState<TrainingItem[]>([]);
     const { getLikedTrainings, removeLikedTrainings } = useClientApi();
@@ -84,7 +82,7 @@ const LikedTrainings: React.FC = () => {
                     icon={Images.likeOutlined}
                     message={t('noDataLikedTrainings')}
                     buttonText={t('goToTrainings')}
-                    onButtonClick={() => navigate('/jobs')}
+                    onButtonClick={() => window.open(getExternalUrl('trainings'))}
                     showButton
                 />
             ) : (

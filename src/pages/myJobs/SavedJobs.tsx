@@ -16,6 +16,7 @@ import { DeleteOutlined } from '@ant-design/icons';
 
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
+
 const SavedJobs: React.FC = () => {
     const { t } = useTranslation();
     const [loading, setLoading] = useState<boolean>(false);
@@ -27,7 +28,6 @@ const SavedJobs: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
-
     const handleDeleteRow = async (id: string) => {
         try {
             setData((prev) => prev.filter((item) => item.savedJobId !== id));
@@ -130,7 +130,13 @@ const SavedJobs: React.FC = () => {
             {loading ? (
                 <Loading />
             ) : data.length === 0 ? (
-                <NoData icon={Images.saveOutlined} message={t('noDataSavedJobs')} />
+                <NoData
+                    icon={Images.saveOutlined}
+                    message={t('noDataSavedJobs')}
+                    buttonText={t('goToJobs')}
+                    onButtonClick={() => window.open(getExternalUrl('jobs'))}
+                    showButton
+                />
             ) : (
                 <Table
                     columns={columns}

@@ -27,7 +27,6 @@ const LikedJobs: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
-
     const handleDeleteRow = async (id: number, like_id: number) => {
         try {
             setData((prev) => prev.filter((item) => item.id !== id));
@@ -120,7 +119,13 @@ const LikedJobs: React.FC = () => {
             {loading ? (
                 <Loading />
             ) : data.length === 0 ? (
-                <NoData icon={Images.likeOutlined} message={t('noDataLikedJobs')} />
+                <NoData
+                    icon={Images.likeOutlined}
+                    message={t('noDataLikedJobs')}
+                    buttonText={t('goToJobs')}
+                    onButtonClick={() => window.open(getExternalUrl('jobs'))}
+                    showButton
+                />
             ) : (
                 <Table
                     columns={columns}

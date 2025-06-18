@@ -6,14 +6,7 @@ import styles from './Subscriptions.module.css';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useClientApi } from '../../api/clientApi';
-import message from '../../components/Message';
-
-interface FormValues {
-    categories?: number[];
-    companies?: number[];
-    skills?: number[];
-    frequency: number;
-}
+import { message } from '@hkarapetyan/react-component';
 
 interface JobAlertModalProps {
     onCancel: () => void;
@@ -26,33 +19,31 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel }) => {
     const [activeModal, setActiveModal] = useState<string | null>(null);
     const { createFollows } = useClientApi();
 
-    const handleSubmit = async (values: FormValues & { type: number }) => {
+    const handleSubmit = async (values: any) => {
         try {
             await createFollows({
                 frequency: values.frequency,
                 parent: values.type,
-                ...(values.categories && {
-                    categories: Array.isArray(values.categories)
-                        ? values.categories.join(',')
-                        : String(values.categories),
+                ...(values.category && {
+                    categories: Array.isArray(values.category)
+                        ? values.category
+                        : [values.category],
                 }),
                 ...(values.companies && {
                     companies: Array.isArray(values.companies)
-                        ? values.companies.join(',')
-                        : String(values.companies),
+                        ? values.companies
+                        : [values.companies],
                 }),
                 ...(values.skills && {
-                    skills: Array.isArray(values.skills)
-                        ? values.skills.join(',')
-                        : String(values.skills),
+                    skills: Array.isArray(values.skills) ? values.skills : [values.skills],
                 }),
             });
-            message.success(t('success'));
+            message.success(t('subscriptionCreated'));
             setActiveModal(null);
             onCancel();
         } catch (error) {
             console.error('Failed to create subscription:', error);
-            message.error(t('error'));
+            message.error(t('failedToCreate'));
         }
     };
 
