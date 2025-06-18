@@ -198,6 +198,13 @@ const Notifications: React.FC = () => {
                             },
                             showSizeChanger: true,
                             pageSizeOptions: ['10', '20', '50'],
+                            style: isSmallScreen
+                                ? {
+                                      display: 'flex',
+                                      justifyContent: 'center',
+                                      marginTop: '16px',
+                                  }
+                                : undefined,
                         }}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />

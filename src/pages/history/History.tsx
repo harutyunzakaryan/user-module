@@ -178,7 +178,7 @@ const History: React.FC = () => {
                 <NoData
                     icon={Images.historyOutlined}
                     message={t('noDataHistory')}
-                    buttonText={t('goToJobs')}
+                    buttonText={t('applyForJob')}
                     onButtonClick={() => window.open(getExternalUrl('jobs'))}
                     showButton
                 />
@@ -204,17 +204,22 @@ const History: React.FC = () => {
                     </div>
 
                     <Table
-                        rowSelection={rowSelection}
-                        columns={columns}
-                        dataSource={data}
-                        components={components}
-                        scroll={isSmallScreen ? { x: 'max-content' } : undefined}
-                        pagination={{
-                            pageSize: 20,
-                            showSizeChanger: true,
-                            pageSizeOptions: ['50', '100'],
-                        }}
-                    />
+                            rowSelection={rowSelection}
+                            columns={columns}
+                            dataSource={data}
+                            components={components}
+                            scroll={isSmallScreen ? { x: 'max-content' } : undefined}
+                            pagination={{
+                                pageSize: 20,
+                                showSizeChanger: true,
+                                pageSizeOptions: ['50', '100'],
+                                style: isSmallScreen ? { 
+                                    display: 'flex', 
+                                    justifyContent: 'center',
+                                    marginTop: '16px'
+                                } : undefined
+                            }}
+                        />
                 </>
             )}
         </div>
