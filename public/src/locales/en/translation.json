@@ -190,5 +190,7 @@
     "rejection": "Rejection",
     "hire":"Hire",
     "viewed":"Viewed",
-    "archive":"Archive"
+    "archive":"Archive",
+    "offer": "Offer",
+    "assessment": "Assessment"
 }

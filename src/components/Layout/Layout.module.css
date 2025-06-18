@@ -105,8 +105,12 @@
 }
 
 .childMenu {
-    padding: 0 12px;
     background: rgba(0, 0, 0, 0.02);
+    margin: 12px;
+}
+
+.childMenu .sidebarItem{
+    padding: 0 18px !important;
 }
 
 .childMenu div[role='presentation'] {
@@ -229,7 +233,7 @@ main {
 
 .arrow {
     position: absolute;
-    top: 12px;
+    top: 14px;
     right: 10px;
     margin-left: 8px;
     transition: transform 0.3s ease;
@@ -263,6 +267,15 @@ main {
 
     .headerMobile {
         justify-content: space-between;
+    }
+}
+
+@media(max-width: 768px){
+    .footer{
+        padding-top: 24px;
+    }
+    .childMenu{
+        background: transparent;
     }
 }
 

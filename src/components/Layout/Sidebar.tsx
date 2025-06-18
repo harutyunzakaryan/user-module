@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Menu, Button } from '@hkarapetyan/react-component';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { DownOutlined } from '@ant-design/icons';
 import { Images } from '../../assets/images';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import InviteFriendsModal from '../InviteFriendsModal';
@@ -52,7 +51,9 @@ const Sidebar: React.FC<{ language: string }> = () => {
           >
             <span>
               <span>{t('myJobs')}</span>
-              <DownOutlined
+              <img
+                src={Images.arrow}
+                alt="Arrow"
                 className={`${styles.arrow} ${activeDropdown === 'jobs' ? styles.arrowOpen : ''}`}
               />
             </span>
@@ -81,7 +82,9 @@ const Sidebar: React.FC<{ language: string }> = () => {
           >
             <span>
               <span>{t('myTrainings')}</span>
-              <DownOutlined
+              <img
+                src={Images.arrow}
+                alt="Arrow"
                 className={`${styles.arrow} ${activeDropdown === 'trainings' ? styles.arrowOpen : ''}`}
               />
             </span>

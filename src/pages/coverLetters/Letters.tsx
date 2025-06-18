@@ -8,6 +8,7 @@ import {
     List,
     Popconfirm,
     Collapse,
+    Grid,
 } from '@hkarapetyan/react-component';
 import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
@@ -19,7 +20,7 @@ import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
 import message from '../../components/Message';
-
+const { useBreakpoint } = Grid;
 const { TextArea } = Input;
 const { Text, Link } = Typography;
 const { Panel } = Collapse;
@@ -41,6 +42,8 @@ const Letters: React.FC = () => {
     const { t } = useTranslation();
     const token = useThemeToken();
     const [form] = Form.useForm();
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
     const [letters, setLetters] = useState<Letter[]>([]);
     const [loading, setLoading] = useState(false);
     const [showForm, setShowForm] = useState(false);
@@ -125,6 +128,12 @@ const Letters: React.FC = () => {
                 },
                 showSizeChanger: true,
                 pageSizeOptions: ['10', '20', '50'],
+                style: isSmallScreen ? { 
+                    display: 'flex', 
+                    justifyContent: 'center',
+                    marginTop: '16px',
+                    marginBottom:'16px'
+                } : undefined
             }}
             renderItem={(letter) => (
                 <div className="mb-20">
