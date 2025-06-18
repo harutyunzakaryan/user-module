@@ -192,5 +192,7 @@
     "viewed":"Viewed",
     "archive":"Archive",
     "offer": "Offer",
-    "assessment": "Assessment"
+    "assessment": "Assessment",
+    "selectedCompanies":"Selected companies",
+    "maxCompaniesSelected":"You can select up to 10 companies"
 }

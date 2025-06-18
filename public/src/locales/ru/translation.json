@@ -192,5 +192,7 @@
   "viewed":"Рассмотренный",
   "archive":"Архив",
   "offer": "Предложение",
-  "assessment": "Ассессмент"
+  "assessment": "Ассессмент",
+"selectedCompanies": "Выбранные компании",
+"maxCompaniesSelected": "Вы можете выбрать до 10 компаний"
 }
