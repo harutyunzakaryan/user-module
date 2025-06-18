@@ -7,6 +7,7 @@ import {
     Table,
     Grid,
     Popconfirm,
+    message,
     Button,
     Space,
 } from '@hkarapetyan/react-component';
@@ -20,7 +21,7 @@ import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import JobAlertModal from './JobAlertModal';
 import { Loading } from '../../components/Loading';
-import message from '../../components/Message';
+
 import styles from './Subscriptions.module.css';
 
 const SUBSCRIPTION_TYPES = {
@@ -43,16 +44,6 @@ interface SubscriptionData {
     company: CategoryItem[];
     skills: CategoryItem[];
     createdAt?: string;
-}
-
-interface SubmitValues {
-    id?: string;
-    frequency: number;
-    type: number;
-    parent: number;
-    categories?: number[];
-    companies?: number[];
-    skills?: number[];
 }
 
 interface ApiResponse {
@@ -79,7 +70,7 @@ const Subscriptions: React.FC = () => {
             const response = (await getFollows()) as ApiResponse;
             setData(response.data);
         } catch (error) {
-            message.error(t('error'));
+            message.error(t('failedToLoad'));
         } finally {
             setLoading(false);
         }
@@ -93,58 +84,58 @@ const Subscriptions: React.FC = () => {
         try {
             await removeFollows(Number(id));
             await fetchFollows();
-            message.success(t('success'));
+            message.success(t('deletedSuccessfully'));
         } catch (error) {
-            message.error(t('error'));
+            message.error(t('deleteFailed'));
         }
     };
 
-    const handleSubmit = async (values: SubmitValues) => {
+    const handleSubmit = async (values: any) => {
         try {
             if (values.id) {
                 await updateFollows({
                     id: values.id,
                     frequency: values.frequency,
                     parent: values.type,
-                    ...(values.categories && {
-                        categories: Array.isArray(values.categories)
-                            ? values.categories.join(',')
-                            : String(values.categories),
+                    ...(values.category && {
+                        categories: Array.isArray(values.category)
+                            ? values.category
+                            : [values.category],
                     }),
                     ...(values.companies && {
                         companies: Array.isArray(values.companies)
-                            ? values.companies.join(',')
-                            : String(values.companies),
+                            ? values.companies
+                            : [values.companies],
                     }),
                     ...(values.skills && {
-                        skills: Array.isArray(values.skills)
-                            ? values.skills.join(',')
-                            : String(values.skills),
+                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
                     }),
                 });
-                message.success(t('success'));
+                message.success(t('subscriptionUpdated'));
             } else {
                 await createFollows({
                     frequency: values.frequency,
                     parent: values.type,
-                    ...(values.categories && {
-                        categories: values.categories,
+                    ...(values.category && {
+                        categories: Array.isArray(values.category)
+                            ? values.category
+                            : [values.category],
                     }),
                     ...(values.companies && {
-                        companies: values.companies,
+                        companies: Array.isArray(values.companies)
+                            ? values.companies
+                            : [values.companies],
                     }),
                     ...(values.skills && {
-                        skills: Array.isArray(values.skills)
-                            ? values.skills.join(',')
-                            : String(values.skills),
+                        skills: Array.isArray(values.skills) ? values.skills : [values.skills],
                     }),
                 });
-                message.success(t('success'));
+                message.success(t('subscriptionCreated'));
             }
             await fetchFollows();
             hideModal();
         } catch (error) {
-            message.error(t('error'));
+            message.error(t('updateFailed'));
         }
     };
 

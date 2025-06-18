@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
     Typography,
     Button,
@@ -29,12 +29,14 @@ import WorkExperience from '../../components/CVSections/WorkExperience';
 import SkillsForm from '../../components/SkillsForm';
 import LanguageForm from '../../components/LanguageForm';
 import RequestSkillModal from '../../components/RequestSkillModal';
+import SummarySection from '../../components/SummarySection';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
 import { useClientApi } from '../../api/clientApi';
 
 import styles from './CreateCV.module.css';
+import { AuthContext } from '../../context/AuthContext';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -140,7 +142,7 @@ const CreateCV: React.FC = () => {
     const [forms] = Form.useForm();
     const { t } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
-
+    const authContext = useContext(AuthContext);
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSection(expandedSection === sectionTitle ? null : sectionTitle);
         forms.resetFields();
@@ -151,7 +153,7 @@ const CreateCV: React.FC = () => {
         setExpandedSection(null);
         forms.resetFields();
     };
-    const { getWorkExperience } = useClientApi();
+    const { getWorkExperience, changeActiveSearch } = useClientApi();
 
     useEffect(() => {
         getWorkExperience().then((res) => {
@@ -217,13 +219,28 @@ const CreateCV: React.FC = () => {
         forms.resetFields();
     };
 
+    const handleSummarySave = (summary: string) => {
+        authContext?.setAuthData(prev => ({
+            ...prev,
+            user: { ...prev.user!, summary }
+        }));
+        setExpandedSection(null);
+    };
+
+    const handleSummaryCancel = () => {
+        setExpandedSection(null);
+    };
+
     const renderForm = (section: string) => {
         switch (section) {
             case 'Summary':
                 return (
-                    <Form.Item name="summary" rules={[{ required: true, message: t('required') }]}>
-                        <Input.TextArea rows={4} placeholder="Text area" />
-                    </Form.Item>
+                    <SummarySection
+                        summary={authContext?.authData.user?.summary}
+                        onEdit={() => {
+                            forms.setFieldsValue({ summary: authContext?.authData.user?.summary });
+                        }}
+                    />
                 );
             case 'Work experience':
                 return workExperience.length > 0 ? (
@@ -520,6 +537,11 @@ const CreateCV: React.FC = () => {
         setIsProfileModalOpen(false);
     };
 
+    const switchAction = () => {
+        setIsActivelySearching(!isActivelySearching);
+        changeActiveSearch({active: isActivelySearching ? 0 : 1});
+    };
+
     const addNewCVMenu = {
         items: [
             {
@@ -548,7 +570,7 @@ const CreateCV: React.FC = () => {
                     <div className={styles.activeStatus}>
                         <Switch
                             checked={isActivelySearching}
-                            onChange={setIsActivelySearching}
+                            onChange={switchAction}
                             style={{ backgroundColor: isActivelySearching ? '#52c41a' : undefined }}
                         />
                         <Text style={{ color: isActivelySearching ? '#52c41a' : undefined }}>

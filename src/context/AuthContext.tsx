@@ -17,6 +17,7 @@ interface User {
         };
     }>;
     preferred_language_id?: number;
+    summary?: string;
 }
 
 interface UserResponse {
