@@ -52,7 +52,7 @@ interface ApiResponse {
 
 const Subscriptions: React.FC = () => {
     const { t } = useTranslation();
-    const { getFollows, removeFollows, updateFollows, createFollows } = useClientApi();
+    const { getFollows, removeFollows, updateFollows, createFollows, removeBulkFollows } = useClientApi();
     const token = useThemeToken();
     const { Text } = Typography;
     const { showModal, hideModal } = useModal();
@@ -84,6 +84,19 @@ const Subscriptions: React.FC = () => {
         try {
             await removeFollows(Number(id));
             await fetchFollows();
+            message.success(t('deletedSuccessfully'));
+        } catch (error) {
+            message.error(t('deleteFailed'));
+        }
+    };
+
+    const handleBulkDelete = async () => {
+        if (selectedRowKeys.length === 0) return;
+        try {
+            const ids = selectedRowKeys.map((key) => Number(key));
+            await removeBulkFollows(ids);
+            setData((prev) => prev?.filter((item) => !selectedRowKeys.includes(item.id)) || []);
+            setSelectedRowKeys([]);
             message.success(t('deletedSuccessfully'));
         } catch (error) {
             message.error(t('deleteFailed'));
@@ -311,10 +324,18 @@ const Subscriptions: React.FC = () => {
             ) : data && data.length > 0 ? (
                 <div>
                     <div className={styles.clearWrapper}>
-                        <Button>
-                            <img src={Images.trashIcon} alt="Trash" />
-                            {t('clear')}
-                        </Button>
+                        <Popconfirm
+                            title={<span dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }} />}
+                            onConfirm={handleBulkDelete}
+                            okText={t('ok')}
+                            cancelText={t('cancel')}
+                            disabled={selectedRowKeys.length === 0}
+                        >
+                            <Button disabled={selectedRowKeys.length === 0}>
+                                <img src={Images.trashIcon} alt="Trash" />
+                                {t('clear')}
+                            </Button>
+                        </Popconfirm>
                         <Button type="primary" onClick={showJobAlertModal}>
                             + {t('addNewJobAlert')}
                         </Button>

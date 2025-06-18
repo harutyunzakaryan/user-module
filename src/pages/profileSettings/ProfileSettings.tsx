@@ -315,7 +315,7 @@ const ProfileSettings: React.FC = () => {
                     </Text>
                     <Text className="d-block mb-10">{t('profileHeading3Desc')}</Text>
                     <Form.Item>
-                        <Space direction="vertical">
+                      
                             <Checkbox.Group
                                 className="mt-8 mb-20"
                                 value={communicationMethod}
@@ -332,17 +332,24 @@ const ProfileSettings: React.FC = () => {
                                 ]}
                             />
 
-                            <Space align="start" className="mt-20">
-                                <div className={styles.minWidthLabel}>{t('email')}</div>
-                                <Input className={styles.minWidthInput} />
-                                <Button size="middle">{t('save')}</Button>
-                            </Space>
-                            <Space align="start">
-                                <div className={styles.minWidthLabel}>SMS</div>
-                                <Input className={styles.minWidthInput} />
-                                <Button size="middle">{t('save')}</Button>
-                            </Space>
-                        </Space>
+                        
+                                <div className="d-flex">
+                                        <div className={styles.minWidthLabel}>{t('email')}</div>
+                                        <Form.Item name="email" noStyle>
+                                            <Input className={styles.minWidthInput} />
+                                        </Form.Item>
+                                        <Button className='ml-8' size="middle">{t('save')}</Button>
+                                </div>
+                  
+                                <div className="d-flex">
+                                    <div className={styles.minWidthLabel}>SMS</div>
+                                    <Form.Item name="sms" noStyle>
+                                        <Input className={styles.minWidthInput} />
+                                    </Form.Item>
+                                    <Button className='ml-8' size="middle">{t('save')}</Button>
+                                </div>
+                     
+                      
                     </Form.Item>
                 </div>
 
