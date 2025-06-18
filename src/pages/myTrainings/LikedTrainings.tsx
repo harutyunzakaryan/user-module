@@ -163,7 +163,7 @@ const LikedTrainings: React.FC = () => {
                                         className="fs-12"
                                         href={getExternalUrl(`trainings/${training.slug}`)}
                                     >
-                                        View more
+                                        {t('viewMore')}
                                     </a>
                                 </Button>
                             </Col>

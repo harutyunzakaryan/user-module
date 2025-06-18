@@ -155,7 +155,7 @@ const Subscriptions: React.FC = () => {
                         id: record.id,
                         categories: record.category || [],
                         companies: record.company || [],
-                        skills: record.skills || [],
+                        skills: record.skill || [],
                         frequency: record.frequency,
                     }}
                 />,
@@ -171,7 +171,7 @@ const Subscriptions: React.FC = () => {
                         id: record.id,
                         companies: record.company || [],
                         categories: record.category || [],
-                        skills: record.skills || [],
+                        skills: record.skill || [],
                         frequency: record.frequency,
                     }}
                 />,
@@ -185,7 +185,7 @@ const Subscriptions: React.FC = () => {
                     }
                     initialValues={{
                         id: record.id,
-                        skills: record.skills || [],
+                        skills: record.skill || [],
                         categories: record.category || [],
                         companies: record.company || [],
                         frequency: record.frequency,
@@ -222,7 +222,7 @@ const Subscriptions: React.FC = () => {
             key: 'skills',
             render: (_, record) => (
                 <Text>
-                    {record.skills?.map((skill) => skill.title).join(', ') || t('allSkills')}
+                    {record.skill?.map((skill) => skill.title).join(', ') || t('allSkills')}
                 </Text>
             ),
         },
@@ -334,6 +334,13 @@ const Subscriptions: React.FC = () => {
                             },
                             showSizeChanger: true,
                             pageSizeOptions: ['10', '20', '50', '100'],
+                            style: isSmallScreen
+                                ? {
+                                      display: 'flex',
+                                      justifyContent: 'center',
+                                      marginTop: '16px',
+                                  }
+                                : undefined,
                         }}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />

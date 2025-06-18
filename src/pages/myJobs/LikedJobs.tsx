@@ -134,6 +134,13 @@ const LikedJobs: React.FC = () => {
                         pageSize: 20,
                         showSizeChanger: true,
                         pageSizeOptions: ['50', '100'],
+                        style: isSmallScreen
+                            ? {
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  marginTop: '16px',
+                              }
+                            : undefined,
                     }}
                     showHeader={false}
                     scroll={isSmallScreen ? { x: 'max-content' } : undefined}

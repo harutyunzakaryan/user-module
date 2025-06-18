@@ -77,17 +77,19 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
     const { getCategories, getCompanies, getSkills } = useClientApi();
     const [categories, setCategories] = useState<DataItem[]>([]);
     const [companies, setCompanies] = useState<DataItem[]>([]);
-    const [skills, setSkills] = useState<Array<{
-        id: number;
-        title: {
-            en: string;
-            am: string;
-            ru: string;
-        };
-        type: number;
-        categories: any[];
-        updated_at: number;
-    }>>([]);
+    const [skills, setSkills] = useState<
+        Array<{
+            id: number;
+            title: {
+                en: string;
+                am: string;
+                ru: string;
+            };
+            type: number;
+            categories: any[];
+            updated_at: number;
+        }>
+    >([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -98,17 +100,23 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                     getCategories(),
                     getCompanies(),
                     getSkills(),
-                ])) as [DataItem[], CompanyResponse, { skills: Array<{
-                    id: number;
-                    title: {
-                        en: string;
-                        am: string;
-                        ru: string;
-                    };
-                    type: number;
-                    categories: any[];
-                    updated_at: number;
-                }> }];
+                ])) as [
+                    DataItem[],
+                    CompanyResponse,
+                    {
+                        skills: Array<{
+                            id: number;
+                            title: {
+                                en: string;
+                                am: string;
+                                ru: string;
+                            };
+                            type: number;
+                            categories: any[];
+                            updated_at: number;
+                        }>;
+                    },
+                ];
 
                 setCategories(categoriesRes || []);
                 setCompanies(companiesRes.companies || []);
@@ -118,7 +126,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                     const formValues = {
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
-                        skills: initialValues.skills?.map((skill) => skill.id),
+                        skills: initialValues.skill?.map((skill) => skill.id),
                         frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
@@ -254,7 +262,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                     const formValues = {
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
-                        skills: initialValues.skills?.map((skill) => skill.id),
+                        skills: initialValues.skill?.map((skill) => skill.id),
                         frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
@@ -390,7 +398,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                     const formValues = {
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
-                        skills: initialValues.skills?.map((skill) => skill.id),
+                        skills: initialValues.skill?.map((skill) => skill.id),
                         frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
