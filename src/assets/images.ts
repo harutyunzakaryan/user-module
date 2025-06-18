@@ -89,6 +89,7 @@ import smallTwitter from './smallTwitter.svg';
 import smallInstagram from './smallInstagram.svg';
 import smallLinkedin from './smallLinkedin.svg';
 import smallFacebook from './smallFacebook.svg';
+import arrow from './arrow.svg';
 
 export const Images = {
     logo,
@@ -179,4 +180,5 @@ export const Images = {
     smallInstagram,
     smallLinkedin,
     smallFacebook,
+    arrow
 };

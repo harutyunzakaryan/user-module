@@ -135,7 +135,9 @@ const Header: React.FC = () => {
                     }}
                 >
                     {t('myJobs')}
-                    <DownOutlined
+                    <img
+                        src={Images.arrow}
+                        alt="Arrow"
                         className={mobileOpenSubmenu === 'jobs' ? styles.arrowRotated : ''}
                     />
                 </div>
@@ -171,7 +173,9 @@ const Header: React.FC = () => {
                     }}
                 >
                     {t('myTrainings')}
-                    <DownOutlined
+                    <img
+                        src={Images.arrow}
+                        alt="Arrow"
                         className={mobileOpenSubmenu === 'trainings' ? styles.arrowRotated : ''}
                     />
                 </div>
