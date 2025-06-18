@@ -175,9 +175,17 @@ const ProfileSettings: React.FC = () => {
     };
 
     const toggleCompanySelection = (companyId: string) => {
-        setTempSelectedCompanies((prev) =>
-            prev.includes(companyId) ? prev.filter((id) => id !== companyId) : [...prev, companyId],
-        );
+        setTempSelectedCompanies((prev) => {
+            if (prev.includes(companyId)) {
+                return prev.filter((id) => id !== companyId);
+            } else {
+                if (prev.length >= 10) {
+                    message.warning(t('maxCompaniesSelected'));
+                    return prev;
+                }
+                return [...prev, companyId];
+            }
+        });
     };
 
     const handleDeactivate = async () => {
@@ -333,7 +341,7 @@ const ProfileSettings: React.FC = () => {
                             />
 
                         
-                                <div className="d-flex">
+                                <div className="d-flex mb-10">
                                         <div className={styles.minWidthLabel}>{t('email')}</div>
                                         <Form.Item name="email" noStyle>
                                             <Input className={styles.minWidthInput} />
@@ -580,6 +588,11 @@ const ProfileSettings: React.FC = () => {
                 ]}
             >
                 <div className={styles.searchWrapper}>
+                    <div className="mb-16">
+                        <Text type="secondary">
+                            {t('selectedCompanies')}: {tempSelectedCompanies.length}/10
+                        </Text>
+                    </div>
                     <Input
                         prefix={<SearchOutlined />}
                         placeholder={t('searchCompanies')}

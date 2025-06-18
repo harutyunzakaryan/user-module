@@ -195,5 +195,7 @@
     "viewed":"Դիտված",
     "archive":"Արխիվ",
     "offer": "Առաջարկ",
-    "assessment": "Գնահատում"
+    "assessment": "Գնահատում",
+    "selectedCompanies": "Ընտրված ընկերություններ",
+    "maxCompaniesSelected": "Կարող եք ընտրել մինչև 10 ընկերություն"
 }
