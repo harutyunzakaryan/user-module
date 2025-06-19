@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Select, Radio, Form, Button, Spin } from '@hkarapetyan/react-component';
+import { Modal, Select, Radio, Form, Button, Spin, Tooltip } from '@hkarapetyan/react-component';
 import { useTranslation } from 'react-i18next';
 import { useClientApi } from '../../api/clientApi';
-
+import { InfoCircleOutlined } from '@ant-design/icons';
 interface FormValues {
     categories?: number[];
     companies?: number[];
@@ -148,7 +148,12 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
 
     return (
         <Modal
-            title={t('categorySubText')}
+            title={
+                <div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{t('subModalTitle')}</div>
+                    <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('categorySubText')}</div>
+                </div>
+            }
             open={true}
             onCancel={onCancel}
             footer={[
@@ -164,7 +169,14 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                 <Form form={form} layout="vertical">
                     <Form.Item
                         name="category"
-                        label={t('categories')}
+                        label={
+                            <span>
+                                {t('categories')}
+                                <Tooltip title={t('subCategoryTooltip')}>
+                                    <InfoCircleOutlined style={{ marginLeft: 6 }} />
+                                </Tooltip>
+                            </span>
+                        }
                         rules={
                             !initialValues?.id
                                 ? [{ required: true, message: t('required') }]
@@ -284,7 +296,12 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
 
     return (
         <Modal
-            title={t('companySubText')}
+            title={
+                <div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{t('subModalTitle')}</div>
+                    <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('companySubText')}</div>
+                </div>
+            }
             open={true}
             onCancel={onCancel}
             footer={[
@@ -300,7 +317,14 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                 <Form form={form} layout="vertical">
                     <Form.Item
                         name="companies"
-                        label={t('companies')}
+                        label={
+                            <span>
+                                {t('companies')}
+                                <Tooltip title={t('subCompanyTooltip')}>
+                                    <InfoCircleOutlined style={{ marginLeft: 6 }} />
+                                </Tooltip>
+                            </span>
+                        }
                         rules={
                             !initialValues?.id
                                 ? [{ required: true, message: t('required') }]
@@ -420,7 +444,12 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
 
     return (
         <Modal
-            title={t('skillSubText')}
+            title={
+                <div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{t('subModalTitle')}</div>
+                    <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('skillSubText')}</div>
+                </div>
+            }
             open={true}
             onCancel={onCancel}
             footer={[
@@ -436,7 +465,14 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                 <Form form={form} layout="vertical">
                     <Form.Item
                         name="skills"
-                        label={t('skills')}
+                        label={
+                            <span>
+                                {t('skills')}
+                                <Tooltip title={t('subSkillTooltip')}>
+                                    <InfoCircleOutlined style={{ marginLeft: 6 }} />
+                                </Tooltip>
+                            </span>
+                        }
                         rules={
                             !initialValues?.id
                                 ? [{ required: true, message: t('required') }]

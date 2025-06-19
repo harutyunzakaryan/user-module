@@ -24,6 +24,7 @@ import { Loading } from '../../components/Loading';
 
 import styles from './Subscriptions.module.css';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
+import { useThemeMode } from '../../context/ThemeContext';
 
 const SUBSCRIPTION_TYPES = {
     COMPANY: 1,
@@ -66,6 +67,7 @@ const Subscriptions: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
     const formatDate = useFormattedDate();
+    const { isDark } = useThemeMode();
     const fetchFollows = async () => {
         setLoading(true);
         try {
@@ -383,7 +385,10 @@ const Subscriptions: React.FC = () => {
                                 className={`${styles.subscriptionItem} mb-12`}
                                 onClick={showCategoryModal}
                             >
-                                <img src={Images.subCategories} alt="Categories" />
+                                <img
+                                    src={isDark() ? Images.subCategoriesDark : Images.subCategories}
+                                    alt="Categories"
+                                />
                                 <Text className={styles.itemDesc}>{t('categories')}</Text>
                             </Button>
                         </Col>
@@ -393,7 +398,10 @@ const Subscriptions: React.FC = () => {
                                 className={`${styles.subscriptionItem} mb-12`}
                                 onClick={showCompanyModal}
                             >
-                                <img src={Images.subCompanies} alt="Companies" />
+                                <img
+                                    src={isDark() ? Images.subCompaniesDark : Images.subCompanies}
+                                    alt="Companies"
+                                />
                                 <Text className={styles.itemDesc}>{t('companies')}</Text>
                             </Button>
                         </Col>
@@ -402,7 +410,10 @@ const Subscriptions: React.FC = () => {
                                 className={`${styles.subscriptionItem} mb-12`}
                                 onClick={showSkillModal}
                             >
-                                <img src={Images.subSkills} alt="Skills" />
+                                <img
+                                    src={isDark() ? Images.subSkillsDark : Images.subSkills}
+                                    alt="Skills"
+                                />
                                 <Text className={styles.itemDesc}>{t('skills')}</Text>
                             </Button>
                         </Col>

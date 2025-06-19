@@ -164,9 +164,9 @@
   "description" : "Description",
   "received": "Received",
   "addNewJobAlert": "Add new job alert",
-  "categorySubText": "Choose a job category to follow. You can narrow your subscriptions by choosing companies and/or skills within the category.",
-  "companySubText": "Choose a company to follow. You can narrow your subscriptions by choosing categories and/or skills within that company.",
-  "skillSubText": "Choose a skill to follow. You can narrow your subscriptions by choosing categories and/or companies.",
+  "categorySubText": "Choose a job category to subscribe. You can narrow your subscriptions by choosing companies and/or skills",
+  "companySubText": "Choose a company to subscribe. You can narrow your subscriptions by choosing categories and/or skills",
+  "skillSubText": "Choose a skill to subscribe. You can narrow your subscriptions by choosing categories and/or companies",
   "notificationFrequency": "Notification Frequency",
   "weekly": "Weekly",
   "biweekly": "Bi-weekly",
@@ -197,5 +197,13 @@
     "assessment": "Assessment",
     "selectedCompanies":"Selected companies",
     "maxCompaniesSelected":"You can select up to 10 companies",
-    "passwordDoNotMatch": "Passwords do not match!"
+    "passwordDoNotMatch": "Passwords do not match!",
+
+    "subCategoryTooltip": "You can choose only one job category to subscribe",
+    "subCompanyTooltip": "You can choose only one company to subscribe",
+    "subSkillTooltip": "You can choose only one skill to subscribe",
+
+    "subModalTitle": "Create a subscription"
+
+
 }
