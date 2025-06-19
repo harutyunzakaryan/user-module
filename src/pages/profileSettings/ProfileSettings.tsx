@@ -6,13 +6,11 @@ import {
     Input,
     Button,
     Space,
-    Select,
     Tooltip,
     Form,
     Checkbox,
     Typography,
     Modal,
-    Card,
 } from '@hkarapetyan/react-component';
 import {
     EditOutlined,
@@ -20,13 +18,13 @@ import {
     SearchOutlined,
     CheckOutlined,
 } from '@ant-design/icons';
+import { Images } from '../../assets/images';
 import Heading from '../../components/Heading';
 import styles from './ProfileSettings.module.css';
 import CustomTitle from '../../components/CustomTitle';
 import { useClientApi } from '../../api/clientApi';
 import { message } from '../../components/Message';
 import { AuthContext } from '../../context/AuthContext';
-import { current } from '@reduxjs/toolkit';
 interface TimeZoneOption {
     label: string;
     value: string;
@@ -257,15 +255,12 @@ const ProfileSettings: React.FC = () => {
     return (
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('profileSettings')}</Heading>
-            <CustomTitle title={t('profile')} />
+            <CustomTitle title={t('profileTitle')} />
 
             <Form form={form} layout="vertical">
                 <div>
                     <div className="mb-16">
                         <Typography.Text strong>{t('profileHeading1')}</Typography.Text>
-                        <Tooltip className="ml-4" title={t('profileHeading1Tooltip')}>
-                            <QuestionCircleOutlined />
-                        </Tooltip>
                     </div>
 
                     <Text>{t('profileHeading1Desc')}</Text>
@@ -288,7 +283,7 @@ const ProfileSettings: React.FC = () => {
                 </div>
 
                 <div className="mb-16">
-                    <div>
+                    <div className={styles.hideActivelyBlock}>
                         <Text strong className="mb-10 d-block">
                             {t('profileHeading2')}
                         </Text>
@@ -323,41 +318,41 @@ const ProfileSettings: React.FC = () => {
                     </Text>
                     <Text className="d-block mb-10">{t('profileHeading3Desc')}</Text>
                     <Form.Item>
-                      
-                            <Checkbox.Group
-                                className="mt-8 mb-20"
-                                value={communicationMethod}
-                                onChange={(values) =>
-                                    setCommunicationMethod(values as CommunicationMethodType[])
-                                }
-                                options={[
-                                    { label: 'Email', value: 'email' },
-                                    { label: 'SMS', value: 'sms' },
-                                    { label: 'Viber', value: 'viber' },
-                                    { label: 'WhatsApp', value: 'whatsapp' },
-                                    { label: 'Telegram', value: 'telegram' },
-                                    { label: t('noCommunication'), value: 'none' },
-                                ]}
-                            />
+                        <Checkbox.Group
+                            className="mt-8 mb-20"
+                            value={communicationMethod}
+                            onChange={(values) =>
+                                setCommunicationMethod(values as CommunicationMethodType[])
+                            }
+                            options={[
+                                { label: 'Email', value: 'email' },
+                                { label: 'SMS', value: 'sms' },
+                                { label: 'Viber', value: 'viber' },
+                                { label: 'WhatsApp', value: 'whatsapp' },
+                                { label: 'Telegram', value: 'telegram' },
+                                { label: t('noCommunication'), value: 'none' },
+                            ]}
+                        />
 
-                        
-                                <div className="d-flex mb-10">
-                                        <div className={styles.minWidthLabel}>{t('email')}</div>
-                                        <Form.Item name="email" noStyle>
-                                            <Input className={styles.minWidthInput} />
-                                        </Form.Item>
-                                        <Button className='ml-8' size="middle">{t('save')}</Button>
-                                </div>
-                  
-                                <div className="d-flex">
-                                    <div className={styles.minWidthLabel}>SMS</div>
-                                    <Form.Item name="sms" noStyle>
-                                        <Input className={styles.minWidthInput} />
-                                    </Form.Item>
-                                    <Button className='ml-8' size="middle">{t('save')}</Button>
-                                </div>
-                     
-                      
+                        <div className="d-flex mb-10">
+                            <div className={styles.minWidthLabel}>{t('email')}</div>
+                            <Form.Item name="email" noStyle>
+                                <Input className={styles.minWidthInput} />
+                            </Form.Item>
+                            <Button className="ml-8" size="middle">
+                                {t('save')}
+                            </Button>
+                        </div>
+
+                        <div className="d-flex">
+                            <div className={styles.minWidthLabel}>SMS</div>
+                            <Form.Item name="sms" noStyle>
+                                <Input className={styles.minWidthInput} />
+                            </Form.Item>
+                            <Button className="ml-8" size="middle">
+                                {t('save')}
+                            </Button>
+                        </div>
                     </Form.Item>
                 </div>
 
@@ -388,7 +383,7 @@ const ProfileSettings: React.FC = () => {
                         />
                     </Space>
                 </Form.Item>
-{/* 
+                {/* 
                 <Text className="d-block mb-10" strong>
                     {t('profileHeading5')}
                 </Text>
@@ -407,7 +402,7 @@ const ProfileSettings: React.FC = () => {
                 </Form.Item> */}
             </Form>
 
-            <CustomTitle title={t('confidential')} />
+            <CustomTitle title={t('confidentialTitle')} />
 
             <Text className="d-block mb-10" strong>
                 {t('profileHeading6')}
@@ -450,7 +445,7 @@ const ProfileSettings: React.FC = () => {
                                     if (!value || getFieldValue('newPassword') === value) {
                                         return Promise.resolve();
                                     }
-                                    return Promise.reject(new Error('Passwords do not match!'));
+                                    return Promise.reject(new Error(t('passwordDoNotMatch')));
                                 },
                             }),
                         ]}
@@ -528,9 +523,11 @@ const ProfileSettings: React.FC = () => {
                 {t('profileHeading8')}
             </Text>
             <Text className="d-block mb-10">
-                <Tooltip className="mr-4" title={t('profileHeading8Tooltip')}>
-                    <QuestionCircleOutlined />
-                </Tooltip>
+                <img
+                    className={styles.exclamation}
+                    src={Images.exclamationCircleOutlined}
+                    alt="exclamationCircleOutlined"
+                />
                 {t('profileHeading8Desc')}
             </Text>
             <Button danger className="mb-20" onClick={() => setIsDeactivateModalOpen(true)}>
@@ -550,9 +547,7 @@ const ProfileSettings: React.FC = () => {
                     </Button>,
                 ]}
             >
-                <p>
-                   {t('deactivateDescription')}
-                </p>
+                <p>{t('deactivateDescription')}</p>
                 <Form form={deactivateForm} layout="vertical">
                     <Form.Item
                         name="password"
@@ -568,10 +563,12 @@ const ProfileSettings: React.FC = () => {
                 {t('profileHeading9')}
             </Text>
             <Text className="d-block mb-10">
-                <Tooltip className="mr-4" title={t('profileHeading9Tooltip')}>
-                    <QuestionCircleOutlined />
-                </Tooltip>
-                {t('profileHeading9Desc')}
+                <img
+                    className={styles.exclamation}
+                    src={Images.exclamationCircleOutlined}
+                    alt="exclamationCircleOutlined"
+                />
+                <span dangerouslySetInnerHTML={{ __html: t('profileHeading9Desc') }} />
             </Text>
 
             <Modal

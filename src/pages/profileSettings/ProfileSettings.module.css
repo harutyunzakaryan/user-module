@@ -31,3 +31,13 @@
 .companyItem:hover {
     background-color: rgba(0, 0, 0, 0.04);
 }
+.hideActivelyBlock{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.exclamation{
+    margin-right: 6px;
+    position: relative;
+    bottom: 2px;
+}

@@ -24,6 +24,7 @@
   "status": "Status",
   "date": "Date",
   "deadline": "Deadline",
+  "profileTitle": "Profile preferences",
 
   "about": "About",
   "ourMission": "Our mission",
@@ -110,40 +111,41 @@
 
   "profileHeading1": "Change your profile privacy",
   "profileHeading1Tooltip": "Private profile is open to Employers only when you apply for a job, while Public profile can be searched and viewed by all Employers",
-  "profileHeading1Desc": " If your profile privacy is set to Private, then potential Employers will\n only see your profile when you apply for jobs. While Public profiles are\n accessible for all Employers. If you wish to get noticed by potential\n Employers when they search staff.am database, then you should keep your\n   profile Public.",
+  "profileHeading1Desc": "If your profile privacy is set to Private, then potential employers will only see your profile when you apply for jobs. Public profiles are accessible to all employers. If you wish to get noticed by potential employers when they search the staff.am database, then you should keep your profile Public.",
   "profileHeading2": "Hide My Actively Searching Badge from Selected Companies",
 
   "profileHeading3": "Change your preferred marketing communication method",
-  "profileHeading3Desc": "All notifications and messages with Employers on staff.loc will be sent through your preferred communication method, which can be changed at anytime.",
+  "profileHeading3Desc": "All notifications and messages with employers on staff.am will be sent through your preferred communication method, which can be changed at any time.",
   "noCommunication": "No communication",
 
   "profileHeading4": "Change your preferred language",
-  "profileHeading4Desc": "All notifications and emails received from staff.am will be in the preferred language, which can be changed at anytime",
+  "profileHeading4Desc": "All notifications and emails received from staff.am will be sent in your preferred language, which can be changed at any time.",
 
   "profileHeading5": "Time Zone",
   "profileHeading5Desc": "Please choose the time zone",
 
   "profileHeading6": "Change your current password",
-  "profileHeading6Desc": "If you are registered via social media websites, you can change your password by then signing in via your email and new password",
+  "profileHeading6Desc": "You can change your password. If you are registered via social media websites, you can create a password and then sign in using your email and new password.",
   "changePassword" : "Change password",
 
   "profileHeading7": "Change your current email",
-  "profileHeading7Desc": "If you want to change your email, you need to enter your password",
+  "profileHeading7Desc": "If you want to change your email, you need to enter your password.",
   "changeEmail": "Change email",
 
   "profileHeading8": "Deactivate your profile",
-  "profileHeading8Desc": "After deactivating your profile, it will not longer be available. You cannot log in,\n receive notification or job alerts from staff.am. After deactivation you can\n  activate your profile by contacting staff.am",
+  "profileHeading8Desc": "After deactivating your profile, it will no longer be available. You will not be able to log in, receive notifications, or job alerts from staff.am. After deactivation, you can reactivate your profile by contacting staff.am.",
   "profileHeading8Tooltip": "Some text",
   "deactivate": "Deactivate",
 
   "profileHeading9": "Deactivate and delete your profile",
-  "profileHeading9Desc": "If you want to delete your personal data, please send email to hello@staff.am with the following subject 'Delete personal data'. Your data will be deleted within 30 days of receiving the email.",
+  "profileHeading9Desc": "If you want to delete your personal data, please send an email to <span style=\"color: #46AF3A\">hello@staff.am</span> with the subject 'Delete personal data'. Your data will be deleted within 30 days of receiving the email.",
   "profileHeading9Tooltip": "Some text",
 
   "language": "Language",
   "confidential": "Confidential",
+  "confidentialTitle": "Privacy and account settings",
 
-  "hideActivelySearching": "Hide My Actively Searching Badge from Selected Companies.",
+  "hideActivelySearching": "Hide my \"Actively Searching\" badge from selected companies",
   "hide":"Hide",
   "searchCompanies": "Search Companies",
   "search": "Search",
@@ -194,5 +196,6 @@
     "offer": "Offer",
     "assessment": "Assessment",
     "selectedCompanies":"Selected companies",
-    "maxCompaniesSelected":"You can select up to 10 companies"
+    "maxCompaniesSelected":"You can select up to 10 companies",
+    "passwordDoNotMatch": "Passwords do not match!"
 }
