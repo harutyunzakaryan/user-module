@@ -167,6 +167,10 @@ const CreateCV: React.FC = () => {
         });
     }, []);
 
+    useEffect(() => {
+        setIsActivelySearching(authContext?.authData.user?.active_search === 1);
+    }, [authContext?.authData.user?.active_search]);
+
     const handleCancel = () => {
         setExpandedSection(null);
         forms.resetFields();
@@ -220,9 +224,9 @@ const CreateCV: React.FC = () => {
     };
 
     const handleSummarySave = (summary: string) => {
-        authContext?.setAuthData(prev => ({
+        authContext?.setAuthData((prev) => ({
             ...prev,
-            user: { ...prev.user!, summary }
+            user: { ...prev.user!, summary },
         }));
         setExpandedSection(null);
     };
@@ -539,7 +543,7 @@ const CreateCV: React.FC = () => {
 
     const switchAction = () => {
         setIsActivelySearching(!isActivelySearching);
-        changeActiveSearch({active: isActivelySearching ? 0 : 1});
+        changeActiveSearch({ active_search: isActivelySearching ? 0 : 1 });
     };
 
     const addNewCVMenu = {

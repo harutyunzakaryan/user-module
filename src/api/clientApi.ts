@@ -6,7 +6,8 @@ export const useClientApi = () => {
     const { get, del, put, post } = useApi();
 
     return {
-        getUser: (params?: Params) => get('user?expand=langInfo,skillData,knowledgeData,referenceData', params),
+        getUser: (params?: Params) =>
+            get('user?expand=langInfo,skillData,knowledgeData,referenceData', params),
         getApplicant: (params?: Params) => get('applicant', params),
         removeApplicant: (id: number) => del(`applicant/${id}`),
         removeBulkApplicant: (ids: number[]) => post('applicant/bulk-delete', { ids }),
@@ -45,18 +46,18 @@ export const useClientApi = () => {
 
         getWorkExperience: (params?: Params) => get('work-experiences', params),
         logOut: () => post('auths/logout'),
-        deactivateProfile:  (params?: Params) => post('user/deactivate-profile', params),
+        deactivateProfile: (params?: Params) => post('user/deactivate-profile', params),
 
         changeEmail: (params?: Params) => post('user/change-email', params),
 
-        changeActiveSearch: (params?: Params) => post('user/change-active-search', params),
+        changeActiveSearch: (params?: Params) => put('user/change-active-search', params),
         changePassword: (params?: Params) => post('user/change-password', params),
         changeCommunicationLanguage: (params?: Params) =>
             post('user/change-communication-language', params),
 
-        hideCompanies: (params: { companies: number[] }) => post<unknown, { companies: number[] }>('user/hide-companies', params),
-        changeProfilePrivancySettings: (params?: Params) => post('user/profile-privancy-settings', params),
-        
-      
+        hideCompanies: (params: { companies: number[] }) =>
+            post<unknown, { companies: number[] }>('user/hide-companies', params),
+        changeProfilePrivancySettings: (params?: Params) =>
+            post('user/profile-privancy-settings', params),
     };
 };

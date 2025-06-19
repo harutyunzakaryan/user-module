@@ -7,6 +7,7 @@ import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useClientApi } from '../../api/clientApi';
 import { message } from '@hkarapetyan/react-component';
+import { useThemeMode } from '../../context/ThemeContext';
 
 interface JobAlertModalProps {
     onCancel: () => void;
@@ -19,7 +20,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
     const token = useThemeToken();
     const [activeModal, setActiveModal] = useState<string | null>(null);
     const { createFollows } = useClientApi();
-
+    const { isDark } = useThemeMode();
     const handleSubmit = async (values: any) => {
         try {
             await createFollows({
@@ -72,7 +73,10 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             onClick={showCategoryModal}
                             style={{ background: token.colorBgBase }}
                         >
-                            <img src={Images.subCategories} alt="Categories" />
+                            <img
+                                src={isDark() ? Images.subCategoriesDark : Images.subCategories}
+                                alt="Categories"
+                            />
                             <Text className={styles.itemDesc}>{t('categories')}</Text>
                         </Button>
                     </Col>
@@ -82,7 +86,10 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             onClick={showCompanyModal}
                             style={{ background: token.colorBgBase }}
                         >
-                            <img src={Images.subCompanies} alt="Companies" />
+                            <img
+                                src={isDark() ? Images.subCompaniesDark : Images.subCompanies}
+                                alt="Companies"
+                            />
                             <Text className={styles.itemDesc}>{t('companies')}</Text>
                         </Button>
                     </Col>
@@ -92,7 +99,10 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             onClick={showSkillModal}
                             style={{ background: token.colorBgBase }}
                         >
-                            <img src={Images.subSkills} alt="Skills" />
+                            <img
+                                src={isDark() ? Images.subSkillsDark : Images.subSkills}
+                                alt="Skills"
+                            />
                             <Text className={styles.itemDesc}>{t('skills')}</Text>
                         </Button>
                     </Col>

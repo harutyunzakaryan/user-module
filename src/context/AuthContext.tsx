@@ -18,6 +18,7 @@ interface User {
     }>;
     preferred_language_id?: number;
     summary?: string;
+    active_search?: boolean;
 }
 
 interface UserResponse {

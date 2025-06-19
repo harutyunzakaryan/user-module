@@ -91,6 +91,9 @@ import smallLinkedin from './smallLinkedin.svg';
 import smallFacebook from './smallFacebook.svg';
 import arrow from './arrow.svg';
 import exclamationCircleOutlined from './exclamationCircleOutlined.svg';
+import subCompaniesDark from './subCompaniesDark.svg';
+import subCategoriesDark from './subCategoriesDark.svg';
+import subSkillsDark from './subSkillsDark.svg';
 export const Images = {
     logo,
     logoDark,
@@ -101,6 +104,9 @@ export const Images = {
     headerUserDark,
     moonIcon,
     sunIcon,
+    subCompaniesDark,
+    subCategoriesDark,
+    subSkillsDark,
     notificationOutlined,
     trashIcon,
     bookOutlined,
