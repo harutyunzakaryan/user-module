@@ -50,7 +50,7 @@ const Notifications: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
-    const { getNotifications, removeNotifications } = useClientApi();
+    const { getNotifications, removeNotifications, removeBulkNotifications } = useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
 
@@ -156,13 +156,15 @@ const Notifications: React.FC = () => {
         },
     };
 
-    const handleClearAll = async () => {
+    const handleBulkDelete = async () => {
+        if (selectedRowKeys.length === 0) return;
         try {
-            await removeNotifications(data.map((item) => Number(item.id))[0]);
-            setData([]);
-            messageApi.success(t('deletedSuccessfully'));
+            await removeBulkNotifications(selectedRowKeys.map(Number));
+            setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.id)));
+            setSelectedRowKeys([]);
+            message.success(t('deletedSuccessfully'));
         } catch (error) {
-            messageApi.error(t('deleteFailed'));
+            message.error(t('deleteFailed'));
         }
     };
 
@@ -177,13 +179,22 @@ const Notifications: React.FC = () => {
             ) : (
                 <>
                     <div className={styles.clearWrapper}>
-                        <Button className="mb-16" onClick={handleClearAll}>
-                            <img src={Images.trashIcon} alt="Trash" />
-                            {t('clear')}
-                        </Button>
+                        <Popconfirm
+                            title={<span dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }} />}
+                            onConfirm={handleBulkDelete}
+                            okText={t('ok')}
+                            cancelText={t('cancel')}
+                            disabled={selectedRowKeys.length === 0}
+                        >
+                            <Button disabled={selectedRowKeys.length === 0} className="mb-16">
+                                <img src={Images.trashIcon} alt="Trash" />
+                                {t('clear')}
+                            </Button>
+                        </Popconfirm>
                     </div>
 
                     <Table
+                        rowKey="id"
                         rowSelection={rowSelection}
                         columns={columns}
                         dataSource={data}
