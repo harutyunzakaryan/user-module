@@ -33,8 +33,10 @@
 
 .subscriptionBlock {
     margin-top: 24px;
-    gap: 32px;
+    display: flex;
+    justify-content: space-around;
 }
+
 
 .itemDesc {
     font-size: 16px;
@@ -51,5 +53,4 @@
 .subCol {
     display: flex;
     justify-content: center;
-    width: 152px;
 }
