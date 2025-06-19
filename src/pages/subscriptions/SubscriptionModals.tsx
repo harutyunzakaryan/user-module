@@ -150,7 +150,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
         <Modal
             title={
                 <div>
-                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{t('subModalTitle')}</div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}</div>
                     <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('categorySubText')}</div>
                 </div>
             }
@@ -192,6 +192,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 label: cat.title?.en,
                                 value: cat.id,
                             }))}
+                            placeholder={t('allCategories')}
                         />
                     </Form.Item>
 
@@ -206,6 +207,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 label: comp.title?.en,
                                 value: comp.id,
                             }))}
+                            placeholder={t('allCompanies')}
                         />
                     </Form.Item>
 
@@ -220,6 +222,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 label: skill.title?.en || '',
                                 value: skill.id,
                             }))}
+                            placeholder={t('allSkills')}
                         />
                     </Form.Item>
 
@@ -298,7 +301,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
         <Modal
             title={
                 <div>
-                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{t('subModalTitle')}</div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}</div>
                     <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('companySubText')}</div>
                 </div>
             }
@@ -340,6 +343,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 label: comp.title?.en,
                                 value: comp.id,
                             }))}
+                            placeholder={t('allCompanies')}
                         />
                     </Form.Item>
 
@@ -354,6 +358,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 label: cat.title?.en,
                                 value: cat.id,
                             }))}
+                            placeholder={t('allCategories')}
                         />
                     </Form.Item>
 
@@ -368,6 +373,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 label: skill.title?.en || '',
                                 value: skill.id,
                             }))}
+                            placeholder={t('allSkills')}
                         />
                     </Form.Item>
 
@@ -446,7 +452,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
         <Modal
             title={
                 <div>
-                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{t('subModalTitle')}</div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}</div>
                     <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('skillSubText')}</div>
                 </div>
             }
@@ -488,6 +494,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 label: skill.title?.en || '',
                                 value: skill.id,
                             }))}
+                            placeholder={t('allSkills')}
                         />
                     </Form.Item>
 
@@ -502,6 +509,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 label: cat.title?.en,
                                 value: cat.id,
                             }))}
+                            placeholder={t('allCategories')}
                         />
                     </Form.Item>
 
@@ -516,6 +524,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 label: comp.title?.en,
                                 value: comp.id,
                             }))}
+                            placeholder={t('allCompanies')}
                         />
                     </Form.Item>
 

@@ -7,7 +7,6 @@ import {
     Table,
     Grid,
     Popconfirm,
-    message,
     Button,
     Space,
 } from '@hkarapetyan/react-component';
@@ -21,6 +20,7 @@ import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import JobAlertModal from './JobAlertModal';
 import { Loading } from '../../components/Loading';
+import message from '../../components/Message';
 
 import styles from './Subscriptions.module.css';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
@@ -68,13 +68,14 @@ const Subscriptions: React.FC = () => {
     const [pageSize, setPageSize] = useState(10);
     const formatDate = useFormattedDate();
     const { isDark } = useThemeMode();
+    const { i18n } = useTranslation();
     const fetchFollows = async () => {
         setLoading(true);
         try {
             const response = (await getFollows()) as ApiResponse;
             setData(response.data);
         } catch (error) {
-            message.error(t('failedToLoad'));
+            message.error(t('error'));
         } finally {
             setLoading(false);
         }
@@ -88,9 +89,9 @@ const Subscriptions: React.FC = () => {
         try {
             await removeFollows(Number(id));
             await fetchFollows();
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -101,15 +102,15 @@ const Subscriptions: React.FC = () => {
             await removeBulkFollows(ids);
             setData((prev) => prev?.filter((item) => !selectedRowKeys.includes(item.id)) || []);
             setSelectedRowKeys([]);
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
     const handleSubmit = async (values: any) => {
-        try {
-            if (values.id) {
+        if (values.id) {
+            try {
                 await updateFollows({
                     id: values.id,
                     frequency: values.frequency,
@@ -128,8 +129,18 @@ const Subscriptions: React.FC = () => {
                         skills: Array.isArray(values.skills) ? values.skills : [values.skills],
                     }),
                 });
-                message.success(t('subscriptionUpdated'));
-            } else {
+                message.success(t('success'));
+                await fetchFollows();
+                hideModal();
+            } catch (error: any) {
+                try {
+                    const errorString = error.toString().replace('Error: ', '');
+                    const parsedError = JSON.parse(errorString);
+                    message.error(parsedError[0]?.message);
+                } catch (parseError) {}
+            }
+        } else {
+            try {
                 await createFollows({
                     frequency: values.frequency,
                     parent: values.type,
@@ -147,12 +158,16 @@ const Subscriptions: React.FC = () => {
                         skills: Array.isArray(values.skills) ? values.skills : [values.skills],
                     }),
                 });
-                message.success(t('subscriptionCreated'));
+                message.success(t('success'));
+                await fetchFollows();
+                hideModal();
+            } catch (error: any) {
+                try {
+                    const errorString = error.toString().replace('Error: ', '');
+                    const parsedError = JSON.parse(errorString);
+                    message.error(parsedError[0]?.message);
+                } catch (parseError) {}
             }
-            await fetchFollows();
-            hideModal();
-        } catch (error) {
-            message.error(t('updateFailed'));
         }
     };
 
@@ -355,23 +370,7 @@ const Subscriptions: React.FC = () => {
                         columns={columns}
                         dataSource={data}
                         loading={loading}
-                        pagination={{
-                            current: currentPage,
-                            pageSize: pageSize,
-                            onChange: (page, size) => {
-                                setCurrentPage(page);
-                                setPageSize(size);
-                            },
-                            showSizeChanger: true,
-                            pageSizeOptions: ['10', '20', '50', '100'],
-                            style: isSmallScreen
-                                ? {
-                                      display: 'flex',
-                                      justifyContent: 'center',
-                                      marginTop: '16px',
-                                  }
-                                : undefined,
-                        }}
+                        pagination={false}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                     />
                 </div>

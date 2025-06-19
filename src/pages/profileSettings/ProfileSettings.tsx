@@ -213,7 +213,7 @@ const ProfileSettings: React.FC = () => {
             });
             passwordForm.resetFields();
             setShowPasswordForm(false);
-            message.success(t('password_change_success'));
+            message.success(t('success'));
         } catch (error: any) {
             try {
                 const errorString = error.toString().replace('Error: ', '');

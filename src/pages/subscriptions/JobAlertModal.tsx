@@ -6,7 +6,7 @@ import styles from './Subscriptions.module.css';
 import { CategoryModal, CompanyModal, SkillModal } from './SubscriptionModals';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { useClientApi } from '../../api/clientApi';
-import { message } from '@hkarapetyan/react-component';
+import message from '../../components/Message';
 import { useThemeMode } from '../../context/ThemeContext';
 
 interface JobAlertModalProps {
@@ -40,13 +40,16 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                     skills: Array.isArray(values.skills) ? values.skills : [values.skills],
                 }),
             });
-            message.success(t('subscriptionCreated'));
+            message.success(t('success'));
             setActiveModal(null);
             onSuccess?.();
             onCancel();
-        } catch (error) {
-            console.error('Failed to create subscription:', error);
-            message.error(t('failedToCreate'));
+        }  catch (error: any) {
+            try {
+                const errorString = error.toString().replace('Error: ', '');
+                const parsedError = JSON.parse(errorString);
+                message.error(parsedError[0]?.message);
+            } catch (parseError) {}
         }
     };
 
