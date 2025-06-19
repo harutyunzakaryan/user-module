@@ -162,9 +162,9 @@ const Notifications: React.FC = () => {
             await removeBulkNotifications(selectedRowKeys.map(Number));
             setData((prev) => prev.filter((item) => !selectedRowKeys.includes(item.id)));
             setSelectedRowKeys([]);
-            message.success(t('deletedSuccessfully'));
+            message.success(t('success'));
         } catch (error) {
-            message.error(t('deleteFailed'));
+            message.error(t('error'));
         }
     };
 
@@ -180,7 +180,11 @@ const Notifications: React.FC = () => {
                 <>
                     <div className={styles.clearWrapper}>
                         <Popconfirm
-                            title={<span dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }} />}
+                            title={
+                                <span
+                                    dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }}
+                                />
+                            }
                             onConfirm={handleBulkDelete}
                             okText={t('ok')}
                             cancelText={t('cancel')}

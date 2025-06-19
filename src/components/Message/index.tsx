@@ -40,14 +40,15 @@ const MessageComponent: React.FC<MessageProps> = ({ content, type, onClose }) =>
 
         return () => clearTimeout(timer);
     }, [onClose]);
-   console.log(isDark());
     return (
-        <div 
+        <div
             className={`${styles.message} ${styles[type]}`}
-            style={{ background: isDark() ? token.colorBgMask : '#FFF'  }}
+            style={{ background: isDark() ? token.colorBgMask : '#FFF' }}
         >
             {icons[type]}
-            <Typography.Text style={{color: isDark() ? '#FFF'  : 'token.colorBgBase'}}>{content}</Typography.Text>
+            <Typography.Text style={{ color: isDark() ? '#FFF' : 'token.colorBgBase' }}>
+                {content}
+            </Typography.Text>
         </div>
     );
 };
@@ -81,12 +82,8 @@ const createMessage = (): MessageInstance => {
 
         root.render(
             <ThemeProvider>
-                <MessageComponent
-                    content={content}
-                    type={type}
-                    onClose={onClose}
-                />
-            </ThemeProvider>
+                <MessageComponent content={content} type={type} onClose={onClose} />
+            </ThemeProvider>,
         );
     };
 
@@ -99,4 +96,4 @@ const createMessage = (): MessageInstance => {
 };
 
 export const message = createMessage();
-export default message; 
+export default message;

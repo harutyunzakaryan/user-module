@@ -203,7 +203,8 @@
     "subCompanyTooltip": "You can choose only one company to subscribe",
     "subSkillTooltip": "You can choose only one skill to subscribe",
 
-    "subModalTitle": "Create a subscription"
+    "subModalTitle": "Create a subscription",
+    "subEditModalTitle": "Edit a subscription"
 
 
 }
