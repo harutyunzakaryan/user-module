@@ -10,9 +10,10 @@ import { message } from '@hkarapetyan/react-component';
 
 interface JobAlertModalProps {
     onCancel: () => void;
+    onSuccess?: () => void;
 }
 
-const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel }) => {
+const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) => {
     const { t } = useTranslation();
     const { Text } = Typography;
     const token = useThemeToken();
@@ -40,6 +41,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel }) => {
             });
             message.success(t('subscriptionCreated'));
             setActiveModal(null);
+            onSuccess?.();
             onCancel();
         } catch (error) {
             console.error('Failed to create subscription:', error);

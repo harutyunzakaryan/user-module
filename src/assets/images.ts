@@ -90,7 +90,7 @@ import smallInstagram from './smallInstagram.svg';
 import smallLinkedin from './smallLinkedin.svg';
 import smallFacebook from './smallFacebook.svg';
 import arrow from './arrow.svg';
-
+import exclamationCircleOutlined from './exclamationCircleOutlined.svg';
 export const Images = {
     logo,
     logoDark,
@@ -180,5 +180,6 @@ export const Images = {
     smallInstagram,
     smallLinkedin,
     smallFacebook,
-    arrow
+    arrow,
+    exclamationCircleOutlined,
 };

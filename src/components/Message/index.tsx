@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Typography } from '@hkarapetyan/react-component';
+import { theme, Typography } from '@hkarapetyan/react-component';
 import {
     CheckCircleFilled,
     ExclamationCircleFilled,
@@ -8,6 +8,7 @@ import {
     CloseCircleFilled,
 } from '@ant-design/icons';
 import styles from './Message.module.css';
+import { useThemeMode, ThemeProvider } from '../../context/ThemeContext';
 
 interface MessageInstance {
     success: (content: string) => void;
@@ -30,6 +31,8 @@ const icons = {
 };
 
 const MessageComponent: React.FC<MessageProps> = ({ content, type, onClose }) => {
+    const { token } = theme.useToken();
+    const { isDark } = useThemeMode();
     React.useEffect(() => {
         const timer = setTimeout(() => {
             onClose();
@@ -37,11 +40,14 @@ const MessageComponent: React.FC<MessageProps> = ({ content, type, onClose }) =>
 
         return () => clearTimeout(timer);
     }, [onClose]);
-
+   console.log(isDark());
     return (
-        <div className={`${styles.message} ${styles[type]}`}>
+        <div 
+            className={`${styles.message} ${styles[type]}`}
+            style={{ background: isDark() ? token.colorBgMask : '#FFF'  }}
+        >
             {icons[type]}
-            <Typography.Text>{content}</Typography.Text>
+            <Typography.Text style={{color: isDark() ? '#FFF'  : 'token.colorBgBase'}}>{content}</Typography.Text>
         </div>
     );
 };
@@ -74,11 +80,13 @@ const createMessage = (): MessageInstance => {
         };
 
         root.render(
-            <MessageComponent
-                content={content}
-                type={type}
-                onClose={onClose}
-            />
+            <ThemeProvider>
+                <MessageComponent
+                    content={content}
+                    type={type}
+                    onClose={onClose}
+                />
+            </ThemeProvider>
         );
     };
 

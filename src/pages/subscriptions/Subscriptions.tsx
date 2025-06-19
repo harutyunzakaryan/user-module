@@ -23,6 +23,7 @@ import JobAlertModal from './JobAlertModal';
 import { Loading } from '../../components/Loading';
 
 import styles from './Subscriptions.module.css';
+import { useFormattedDate } from '../../hooks/useFormattedDate';
 
 const SUBSCRIPTION_TYPES = {
     COMPANY: 1,
@@ -43,7 +44,7 @@ interface SubscriptionData {
     category: CategoryItem[];
     company: CategoryItem[];
     skills: CategoryItem[];
-    createdAt?: string;
+    created_at?: string;
 }
 
 interface ApiResponse {
@@ -52,7 +53,8 @@ interface ApiResponse {
 
 const Subscriptions: React.FC = () => {
     const { t } = useTranslation();
-    const { getFollows, removeFollows, updateFollows, createFollows, removeBulkFollows } = useClientApi();
+    const { getFollows, removeFollows, updateFollows, createFollows, removeBulkFollows } =
+        useClientApi();
     const token = useThemeToken();
     const { Text } = Typography;
     const { showModal, hideModal } = useModal();
@@ -63,7 +65,7 @@ const Subscriptions: React.FC = () => {
     const [data, setData] = useState<SubscriptionData[]>();
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
-
+    const formatDate = useFormattedDate();
     const fetchFollows = async () => {
         setLoading(true);
         try {
@@ -243,7 +245,7 @@ const Subscriptions: React.FC = () => {
             title: t('createdAt'),
             dataIndex: 'createdAt',
             key: 'createdAt',
-            render: (_, record) => <Text>{record.createdAt}</Text>,
+            render: (_, record) => <Text>{formatDate(record.created_at)}</Text>,
         },
         {
             title: t('frequency'),
@@ -283,7 +285,7 @@ const Subscriptions: React.FC = () => {
     };
 
     const showJobAlertModal = () => {
-        showModal(<JobAlertModal onCancel={hideModal} />);
+        showModal(<JobAlertModal onCancel={hideModal} onSuccess={fetchFollows} />);
     };
 
     const showCategoryModal = () => {
@@ -325,7 +327,11 @@ const Subscriptions: React.FC = () => {
                 <div>
                     <div className={styles.clearWrapper}>
                         <Popconfirm
-                            title={<span dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }} />}
+                            title={
+                                <span
+                                    dangerouslySetInnerHTML={{ __html: t('confirmDeleteBulk') }}
+                                />
+                            }
                             onConfirm={handleBulkDelete}
                             okText={t('ok')}
                             cancelText={t('cancel')}
@@ -342,6 +348,7 @@ const Subscriptions: React.FC = () => {
                     </div>
 
                     <Table
+                        rowKey="id"
                         rowSelection={rowSelection}
                         columns={columns}
                         dataSource={data}
