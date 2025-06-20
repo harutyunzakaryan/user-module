@@ -94,6 +94,7 @@ import exclamationCircleOutlined from './exclamationCircleOutlined.svg';
 import subCompaniesDark from './subCompaniesDark.svg';
 import subCategoriesDark from './subCategoriesDark.svg';
 import subSkillsDark from './subSkillsDark.svg';
+import warningOutlined from './warningOutlined.svg';
 export const Images = {
     logo,
     logoDark,
@@ -188,4 +189,5 @@ export const Images = {
     smallFacebook,
     arrow,
     exclamationCircleOutlined,
+    warningOutlined,
 };

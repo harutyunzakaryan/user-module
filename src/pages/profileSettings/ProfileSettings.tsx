@@ -289,9 +289,9 @@ const ProfileSettings: React.FC = () => {
                         </Text>
                         <Button
                             type="link"
-                            style={{ float: 'right' }}
                             icon={<EditOutlined />}
                             onClick={handleCompanyModalOpen}
+                            className={styles.activelyButton}
                         >
                             {t('edit')}
                         </Button>
@@ -597,19 +597,37 @@ const ProfileSettings: React.FC = () => {
                         onChange={(e) => setSearchCompany(e.target.value)}
                         className="mb-16"
                     />
-                    <div className={styles.companiesList}>
-                        {filteredCompanies.map((company) => (
-                            <div
-                                key={company.id}
-                                className={styles.companyItem}
-                                onClick={() => toggleCompanySelection(company.id)}
-                            >
-                                <span>{company.name}</span>
-                                {tempSelectedCompanies.includes(company.id) && (
-                                    <CheckOutlined color="green" />
-                                )}
+                    <div
+                        className={
+                            filteredCompanies.length === 0
+                                ? `${styles.companiesList} ${styles.emptyCompaniesList}`
+                                : styles.companiesList
+                        }
+                    >
+                        {filteredCompanies.length === 0 ? (
+                            <div className={styles.emptySearchResult}>
+                                <img
+                                    src={Images.warningOutlined}
+                                    alt="warningOutlined"
+                                />
+                                <div>
+                                    <Text type='secondary'>{t('emptySearchResult')}</Text>
+                                </div>
                             </div>
-                        ))}
+                        ) : (
+                            filteredCompanies.map((company) => (
+                                <div
+                                    key={company.id}
+                                    className={styles.companyItem}
+                                    onClick={() => toggleCompanySelection(company.id)}
+                                >
+                                    <span>{company.name}</span>
+                                    {tempSelectedCompanies.includes(company.id) && (
+                                        <CheckOutlined color="green" />
+                                    )}
+                                </div>
+                            ))
+                        )}
                     </div>
                 </div>
             </Modal>

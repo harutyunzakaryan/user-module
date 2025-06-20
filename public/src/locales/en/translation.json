@@ -163,14 +163,15 @@
   "frequency" : "Frequency",
   "description" : "Description",
   "received": "Received",
-  "addNewJobAlert": "Add new job alert",
+  "addNewJobAlert": "Create a new subscription",
   "categorySubText": "Choose a job category to subscribe. You can narrow your subscriptions by choosing companies and/or skills",
   "companySubText": "Choose a company to subscribe. You can narrow your subscriptions by choosing categories and/or skills",
   "skillSubText": "Choose a skill to subscribe. You can narrow your subscriptions by choosing categories and/or companies",
   "notificationFrequency": "Notification Frequency",
   "weekly": "Weekly",
   "biweekly": "Bi-weekly",
-  "jobAlertDescription": "Create subscriptions based on job categories, companies or skills. Narrow down your subscription by providing more filters.",
+  "jobAlertTitle": "Create subscriptions",
+  "jobAlertDescription": "Create subscriptions based on job categories, companies or skills. Narrow down your subscription by providing more filters",
   "allCategories": "All Categories",
   "allCompanies": "All Companies",
   "allSkills": "All Skills",
@@ -204,7 +205,8 @@
     "subSkillTooltip": "You can choose only one skill to subscribe",
 
     "subModalTitle": "Create a subscription",
-    "subEditModalTitle": "Edit a subscription"
+    "subEditModalTitle": "Edit a subscription",
+    "emptySearchResult": "Your search returned no results"
 
 
 }
