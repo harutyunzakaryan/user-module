@@ -14,6 +14,7 @@ const { useBreakpoint } = Grid;
 import { useFormattedDate } from '../../hooks/useFormattedDate';
 import styles from './History.module.css';
 import { Loading } from '../../components/Loading';
+import { useScrollToTop } from '../../hooks/useScrollToTop';
 
 interface ApplicantResponseItem {
     id: number;
@@ -46,7 +47,7 @@ const History: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
-
+    const scrollToTop = useScrollToTop();
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -204,22 +205,27 @@ const History: React.FC = () => {
                     </div>
 
                     <Table
-                            rowSelection={rowSelection}
-                            columns={columns}
-                            dataSource={data}
-                            components={components}
-                            scroll={isSmallScreen ? { x: 'max-content' } : undefined}
-                            pagination={{
-                                pageSize: 20,
-                                showSizeChanger: true,
-                                pageSizeOptions: ['50', '100'],
-                                style: isSmallScreen ? { 
-                                    display: 'flex', 
-                                    justifyContent: 'center',
-                                    marginTop: '16px'
-                                } : undefined
-                            }}
-                        />
+                        rowSelection={rowSelection}
+                        columns={columns}
+                        dataSource={data}
+                        components={components}
+                        scroll={isSmallScreen ? { x: 'max-content' } : undefined}
+                        pagination={{
+                            pageSize: 20,
+                            showSizeChanger: true,
+                            pageSizeOptions: ['50', '100'],
+                            onChange: () => {
+                                scrollToTop();
+                            },
+                            style: isSmallScreen
+                                ? {
+                                      display: 'flex',
+                                      justifyContent: 'center',
+                                      marginTop: '16px',
+                                  }
+                                : undefined,
+                        }}
+                    />
                 </>
             )}
         </div>

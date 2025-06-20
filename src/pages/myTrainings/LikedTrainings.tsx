@@ -97,7 +97,7 @@ const LikedTrainings: React.FC = () => {
                                 />
                             </Col>
                             <Col flex="auto">
-                                <Title className={`${styles.itemTitle} fs-14`} level={5}>
+                                <Title className={`${styles.itemTitle} fs-14 ${styles.companyEllipsis}`} level={5}>
                                     {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
@@ -119,31 +119,37 @@ const LikedTrainings: React.FC = () => {
                         </Row>
 
                         <Row justify="space-between" align="middle" className="mt-10">
-                            <Col>
-                                <Space>
-                                    <div className="d-flex">
-                                        <img src={Images.bookOutlined} alt={'Book'} />
+                            <Col span={24} md={12}>
+                                <Space className={styles.responsiveStack} direction="horizontal">
+                                    <div className={styles.responsiveStackRow}>
+                                        <div className="d-flex">
+                                            <img src={Images.bookOutlined} alt={'Book'} />
+                                        </div>
+                                        <span className={styles.tabs}>
+                                            {t(`trainingType${training.training_type_id}`)}
+                                        </span>
                                     </div>
-                                    <span className={styles.tabs}>
-                                        {t(`trainingType${training.training_type_id}`)}
-                                    </span>
-                                    <div className="d-flex">
-                                        <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                    <div className={styles.responsiveStackRow}>
+                                        <div className="d-flex">
+                                            <img src={Images.calendarOutlined} alt={'Calendar'} />
+                                        </div>
+                                        <span className={styles.tabs}>
+                                            {training.date_on_request ? t('onRequest') : training.date}
+                                        </span>
                                     </div>
-                                    <span className={styles.tabs}>
-                                        {training.date_on_request ? t('onRequest') : training.date}
-                                    </span>
-                                    <div className="d-flex">
-                                        <img src={Images.dollarOutlined} alt={'Dollar'} />
+                                    <div className={styles.responsiveStackRow}>
+                                        <div className="d-flex">
+                                            <img src={Images.dollarOutlined} alt={'Dollar'} />
+                                        </div>
+                                        <span className={styles.tabs}>
+                                            {training.is_free
+                                                ? t('free')
+                                                : training.fee + ' ' + training.currencyInfoName}
+                                        </span>
                                     </div>
-                                    <span className={styles.tabs}>
-                                        {training.is_free
-                                            ? t('free')
-                                            : training.fee + ' ' + training.currencyInfoName}
-                                    </span>
                                 </Space>
                             </Col>
-                            <Col>
+                            <Col span={24} md={12} className={styles.responsiveButtons}>
                                 <Popconfirm
                                     title={
                                         <span

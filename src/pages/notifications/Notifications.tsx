@@ -12,6 +12,7 @@ import styles from './Notifications.module.css';
 import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
 import message from '../../components/Message';
+import { useScrollToTop } from '../../hooks/useScrollToTop';
 interface ApiResponse {
     id: string;
     logo: string;
@@ -49,7 +50,7 @@ const Notifications: React.FC = () => {
     const formatDate = useFormattedDate();
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
-
+    const scrollToTop = useScrollToTop();
     const { getNotifications, removeNotifications, removeBulkNotifications } = useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
@@ -209,7 +210,7 @@ const Notifications: React.FC = () => {
                             onChange: (page, size) => {
                                 setCurrentPage(page);
                                 setPageSize(size || 10);
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                scrollToTop();
                             },
                             showSizeChanger: true,
                             pageSizeOptions: ['10', '20', '50'],
