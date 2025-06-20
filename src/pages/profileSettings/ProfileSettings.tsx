@@ -325,7 +325,7 @@ const ProfileSettings: React.FC = () => {
                                 setCommunicationMethod(values as CommunicationMethodType[])
                             }
                             options={[
-                                { label: 'Email', value: 'email' },
+                                { label: t('email'), value: 'email' },
                                 { label: 'SMS', value: 'sms' },
                                 { label: 'Viber', value: 'viber' },
                                 { label: 'WhatsApp', value: 'whatsapp' },
@@ -606,12 +606,9 @@ const ProfileSettings: React.FC = () => {
                     >
                         {filteredCompanies.length === 0 ? (
                             <div className={styles.emptySearchResult}>
-                                <img
-                                    src={Images.warningOutlined}
-                                    alt="warningOutlined"
-                                />
+                                <img src={Images.warningOutlined} alt="warningOutlined" />
                                 <div>
-                                    <Text type='secondary'>{t('emptySearchResult')}</Text>
+                                    <Text type="secondary">{t('emptySearchResult')}</Text>
                                 </div>
                             </div>
                         ) : (
