@@ -203,6 +203,7 @@
   "subCompanyTooltip": "Вы можете выбрать только одну компанию для подписки",
   "subSkillTooltip": "Вы можете выбрать только один навык для подписки",
   "subModalTitle": "Создайте подписку",
-  "subEditModalTitle": "Изменить подписку"
+  "subEditModalTitle": "Изменить подписку",
+  "emptySearchResult": "Ваш поиск не дал результатов"
 
 }
