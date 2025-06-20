@@ -68,7 +68,7 @@ const MatchingTraining: React.FC = () => {
                 <Loading />
             ) : data.length === 0 ? (
                 <NoData
-                    icon={Images.likeOutlined}
+                    icon={Images.readOutlined}
                     message={t('noDataMatchingTrainings')}
                     buttonText={t('goToTrainings')}
                     onButtonClick={() => window.open(getExternalUrl('trainings'))}

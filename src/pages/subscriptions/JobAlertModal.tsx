@@ -44,7 +44,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
             setActiveModal(null);
             onSuccess?.();
             onCancel();
-        }  catch (error: any) {
+        } catch (error: any) {
             try {
                 const errorString = error.toString().replace('Error: ', '');
                 const parsedError = JSON.parse(errorString);
@@ -62,13 +62,21 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
     return (
         <>
             <Modal
-                title={t('jobAlertDescription')}
+                title={
+                    <div>
+                        <div style={{ fontSize: 16, fontWeight: 600, marginBottom: '8px' }}>
+                            {t('jobAlertTitle')}
+                        </div>
+                        <div style={{ fontSize: 14, color: '#888', marginBottom: '12px' }}>
+                            {t('jobAlertDescription')}
+                        </div>
+                    </div>
+                }
                 open={true}
                 onCancel={onCancel}
                 footer={null}
                 width={800}
             >
-                <Text>{t('jobAlertDescription')}</Text>
                 <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
                     <Col xs={24} sm={12} md={8}>
                         <Button
