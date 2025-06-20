@@ -40,3 +40,49 @@
 .deleteButton{
     margin-right: 10px;
 }
+
+.responsiveStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.responsiveButtons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.companyEllipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.responsiveStackRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .responsiveStack {
+    flex-direction: column !important;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .responsiveButtons {
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .companyEllipsis {
+    max-width: 100%;
+    width: 100%;
+  }
+  .responsiveStackRow {
+    width: 100%;
+    justify-content: flex-start;
+    margin-bottom: 8px;
+  }
+}

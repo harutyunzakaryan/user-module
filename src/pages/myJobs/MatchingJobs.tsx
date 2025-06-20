@@ -13,6 +13,7 @@ import { useFormattedDate } from '../../hooks/useFormattedDate';
 import { JobItem, JobResponseItem } from '../../types/api';
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
+import { useScrollToTop } from '../../hooks/useScrollToTop';
 
 const MatchingJobs: React.FC = () => {
     const { t } = useTranslation();
@@ -25,6 +26,7 @@ const MatchingJobs: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
+    const scrollToTop = useScrollToTop();
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -114,6 +116,9 @@ const MatchingJobs: React.FC = () => {
                         pageSize: 20,
                         showSizeChanger: true,
                         pageSizeOptions: ['50', '100'],
+                        onChange: () => {
+                            scrollToTop();
+                        },
                         style: isSmallScreen
                             ? {
                                   display: 'flex',

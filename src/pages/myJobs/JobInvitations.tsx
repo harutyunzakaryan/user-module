@@ -13,6 +13,7 @@ import message from '../../components/Message';
 
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
+import { useScrollToTop } from '../../hooks/useScrollToTop';
 
 const JobInvitations: React.FC = () => {
     const USER_STATUS = {
@@ -30,7 +31,7 @@ const JobInvitations: React.FC = () => {
     const [data, setData] = useState<JobItem[]>([]);
     const { updateInvitationJobAction, removeInvitationJob } = useClientApi();
     const { Text } = Typography;
-
+    const scrollToTop = useScrollToTop();
     const fetchData = async () => {
         setLoading(true);
         try {
@@ -197,6 +198,9 @@ const JobInvitations: React.FC = () => {
                         pageSize: 20,
                         showSizeChanger: true,
                         pageSizeOptions: ['50', '100'],
+                        onChange: () => {
+                            scrollToTop();
+                        },
                         style: isSmallScreen
                             ? {
                                   display: 'flex',

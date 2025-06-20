@@ -20,6 +20,7 @@ import styles from './Letters.module.css';
 import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
 import message from '../../components/Message';
+import { useScrollToTop } from '../../hooks/useScrollToTop';
 const { useBreakpoint } = Grid;
 const { TextArea } = Input;
 const { Text, Link } = Typography;
@@ -52,6 +53,8 @@ const Letters: React.FC = () => {
     const [pageSize, setPageSize] = useState(10);
     const { getCoverLetters, removeCoverLetters, updateCoverLetters, createCoverLetters } =
         useClientApi();
+    const scrollToTop = useScrollToTop();
+    const scrollToForm = useScrollToTop('#coverLetterForm');
     const getLetters = async () => {
         setLoading(true);
         try {
@@ -124,7 +127,7 @@ const Letters: React.FC = () => {
                 onChange: (page, size) => {
                     setCurrentPage(page);
                     setPageSize(size || 10);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollToTop();
                 },
                 showSizeChanger: true,
                 pageSizeOptions: ['10', '20', '50'],
@@ -146,6 +149,7 @@ const Letters: React.FC = () => {
                                 onClick={() => {
                                     form.setFieldsValue(letter);
                                     setShowForm(true);
+                                    scrollToForm();
                                 }}
                             />
                             <Popconfirm
@@ -207,7 +211,7 @@ const Letters: React.FC = () => {
         if (showForm) {
             return (
                 <div>
-                    <Form form={form} layout="vertical" validateTrigger={['onChange', 'onBlur']}>
+                    <Form id="coverLetterForm" form={form} layout="vertical" validateTrigger={['onChange', 'onBlur']}>
                         <Form.Item name="id" hidden>
                             <Input />
                         </Form.Item>
@@ -271,7 +275,10 @@ const Letters: React.FC = () => {
                         type="default"
                         icon={<PlusOutlined />}
                         className={`${styles.addButton}`}
-                        onClick={() => setShowForm(true)}
+                        onClick={() => {
+                            setShowForm(true);
+                            scrollToForm();
+                        }}
                     >
                         {t('addCoverLetter')}
                     </Button>

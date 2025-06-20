@@ -16,6 +16,7 @@ import { DeleteOutlined } from '@ant-design/icons';
 
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
+import { useScrollToTop } from '../../hooks/useScrollToTop';
 
 const SavedJobs: React.FC = () => {
     const { t } = useTranslation();
@@ -28,6 +29,7 @@ const SavedJobs: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
+    const scrollToTop = useScrollToTop();
     const handleDeleteRow = async (id: string) => {
         try {
             setData((prev) => prev.filter((item) => item.savedJobId !== id));
@@ -145,6 +147,9 @@ const SavedJobs: React.FC = () => {
                         pageSize: 20,
                         showSizeChanger: true,
                         pageSizeOptions: ['50', '100'],
+                        onChange: () => {
+                            scrollToTop();
+                        },
                         style: isSmallScreen
                             ? {
                                   display: 'flex',
