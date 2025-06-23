@@ -149,7 +149,7 @@
   "hide":"Hide",
   "searchCompanies": "Search Companies",
   "search": "Search",
-  "noCompaniesSelected": "No companies selected",
+  "noCompaniesSelected": "There are no selected companies",
   "currentPassword": "Current password",
   "newPassword": "New password",
   "newEmail": "New email",
@@ -206,7 +206,12 @@
 
     "subModalTitle": "Create a subscription",
     "subEditModalTitle": "Edit a subscription",
-    "emptySearchResult": "Your search returned no results"
+    "emptySearchResult": "Your search returned no results",
 
+    "errLeastChars":"Password must be at least 8 characters",
+    "errCapitalLetter":"Password must contain a capital letter",
+    "errSmallLetter":"Password must contain a small letter",
+    "errContainSymbol":"Password must contain a symbol (!@#$%^...)",
+    "tablePageSelect":"/ page"
 
 }

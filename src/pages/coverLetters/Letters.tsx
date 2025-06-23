@@ -129,14 +129,17 @@ const Letters: React.FC = () => {
                     setPageSize(size || 10);
                     scrollToTop();
                 },
+                locale: { items_per_page: t('tablePageSelect') },
                 showSizeChanger: true,
                 pageSizeOptions: ['10', '20', '50'],
-                style: isSmallScreen ? { 
-                    display: 'flex', 
-                    justifyContent: 'center',
-                    marginTop: '16px',
-                    marginBottom:'16px'
-                } : undefined
+                style: isSmallScreen
+                    ? {
+                          display: 'flex',
+                          justifyContent: 'center',
+                          marginTop: '16px',
+                          marginBottom: '16px',
+                      }
+                    : undefined,
             }}
             renderItem={(letter) => (
                 <div className="mb-20">
@@ -211,7 +214,12 @@ const Letters: React.FC = () => {
         if (showForm) {
             return (
                 <div>
-                    <Form id="coverLetterForm" form={form} layout="vertical" validateTrigger={['onChange', 'onBlur']}>
+                    <Form
+                        id="coverLetterForm"
+                        form={form}
+                        layout="vertical"
+                        validateTrigger={['onChange', 'onBlur']}
+                    >
                         <Form.Item name="id" hidden>
                             <Input />
                         </Form.Item>

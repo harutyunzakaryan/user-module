@@ -115,6 +115,7 @@ const MatchingJobs: React.FC = () => {
                     pagination={{
                         pageSize: 20,
                         showSizeChanger: true,
+                        locale: { items_per_page: t('tablePageSelect') },
                         pageSizeOptions: ['50', '100'],
                         onChange: () => {
                             scrollToTop();

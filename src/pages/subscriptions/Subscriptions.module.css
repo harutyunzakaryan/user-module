@@ -29,6 +29,11 @@
     font-style: normal;
     font-weight: 600;
     line-height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+    display: block;
 }
 
 .subscriptionBlock {
@@ -53,4 +58,14 @@
 .subCol {
     display: flex;
     justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .subscriptionItem {
+        height: 200px;
+        padding: 10px 30px;
+    }
+    .subscriptionItem img{
+        max-height: 110px;
+    }
 }

@@ -62,6 +62,10 @@ const Notifications: React.FC = () => {
             const position = messageData.position?.[1] || '';
 
             switch (messageData.messageKey) {
+                case '2':
+                    return `${companyName} action 2: ${position}`;
+                case '4':
+                    return `${companyName} action 4 : ${position}`;
                 case '6':
                     return `${companyName} posted a new job: ${position}`;
                 default:
@@ -207,6 +211,7 @@ const Notifications: React.FC = () => {
                         pagination={{
                             current: currentPage,
                             pageSize: pageSize,
+                            locale: { items_per_page: t('tablePageSelect') },
                             onChange: (page, size) => {
                                 setCurrentPage(page);
                                 setPageSize(size || 10);

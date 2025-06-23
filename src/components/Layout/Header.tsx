@@ -56,6 +56,15 @@ const Header: React.FC = () => {
 
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
+    
+        const pathParts = window.location.pathname.split('/');
+        if (['en', 'ru', 'am'].includes(pathParts[1])) {
+            pathParts[1] = lang;
+        } else {
+            pathParts.splice(1, 0, lang);
+        }
+        const newPath = pathParts.join('/') + window.location.search + window.location.hash;
+        window.location.replace(newPath);
     };
 
     const handleMenuClick = (event: MenuClickEvent) => {
@@ -105,7 +114,6 @@ const Header: React.FC = () => {
         <Menu
             mode="vertical"
             onClick={(info) => {
-                // Only close drawer for non-submenu items
                 if (info.key !== 'jobs' && info.key !== 'trainings') {
                     setLeftDrawerVisible(false);
                 }

@@ -148,7 +148,7 @@
   "hide":"Скрыть",
   "searchCompanies": "Поиск компаний",
   "search": "Поиск",
-  "noCompaniesSelected": "Не выбраны компании",
+  "noCompaniesSelected": "Нет выбранных компаний",
   "currentPassword": "Текущий пароль",
   "newPassword": "Новый пароль",
   "newEmail": "Новый электронный адрес",
@@ -204,6 +204,12 @@
   "subSkillTooltip": "Вы можете выбрать только один навык для подписки",
   "subModalTitle": "Создайте подписку",
   "subEditModalTitle": "Изменить подписку",
-  "emptySearchResult": "Ваш поиск не дал результатов"
+  "emptySearchResult": "Ваш поиск не дал результатов",
+
+"errLeastChars": "Пароль должен содержать не менее 8 символов",
+"errCapitalLetter": "Пароль должен содержать заглавную букву",
+"errSmallLetter": "Пароль должен содержать строчную букву",
+"errContainSymbol": "Пароль должен содержать специальный символ (!@#$%^...)",
+"tablePageSelect":"/ на странице"
 
 }

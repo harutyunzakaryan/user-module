@@ -147,6 +147,7 @@ const SavedJobs: React.FC = () => {
                         pageSize: 20,
                         showSizeChanger: true,
                         pageSizeOptions: ['50', '100'],
+                        locale: { items_per_page: t('tablePageSelect') },
                         onChange: () => {
                             scrollToTop();
                         },

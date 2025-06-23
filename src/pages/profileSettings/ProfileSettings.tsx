@@ -11,6 +11,7 @@ import {
     Checkbox,
     Typography,
     Modal,
+    Grid,
 } from '@hkarapetyan/react-component';
 import {
     EditOutlined,
@@ -98,6 +99,9 @@ const ProfileSettings: React.FC = () => {
     const [deactivateForm] = Form.useForm();
     const [isPrivate, setIsPrivate] = useState<number | undefined>(undefined);
     const [preferredLanguage, setPreferredLanguage] = useState<string | undefined>(undefined);
+    const { useBreakpoint } = Grid;
+    const screens = useBreakpoint();
+    const isSmallScreen = !screens.md;
 
     useEffect(() => {
         const fetchCompanies = async () => {
@@ -252,6 +256,24 @@ const ProfileSettings: React.FC = () => {
         company.name.toLowerCase().includes(searchCompany.toLowerCase()),
     );
 
+    const passwordRules = [
+        { required: true, message: t('required') },
+        {
+            validator: (_: any, value: string) => {
+                if (!value) return Promise.resolve();
+                if (value.length < 8)
+                    return Promise.reject(new Error(t('errLeastChars')));
+                if (!/[A-Z]/.test(value))
+                    return Promise.reject(new Error(t('errCapitalLetter')));
+                if (!/[a-z]/.test(value))
+                    return Promise.reject(new Error(t('errSmallLetter')));
+                if (!/[^A-Za-z0-9]/.test(value))
+                    return Promise.reject(new Error(t('errContainSymbol')));
+                return Promise.resolve();
+            },
+        },
+    ];
+
     return (
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('profileSettings')}</Heading>
@@ -272,6 +294,7 @@ const ProfileSettings: React.FC = () => {
                                 const newValue = Number(e.target.value);
                                 setIsPrivate(newValue);
                                 changeProfilePrivancySettings({ isPrivate: newValue });
+                                message.success(t('success'));
                             }}
                         >
                             <Space>
@@ -334,7 +357,7 @@ const ProfileSettings: React.FC = () => {
                             ]}
                         />
 
-                        <div className="d-flex mb-10">
+                        <div className={styles.communicationBlock}>
                             <div className={styles.minWidthLabel}>{t('email')}</div>
                             <Form.Item name="email" noStyle>
                                 <Input className={styles.minWidthInput} />
@@ -344,7 +367,7 @@ const ProfileSettings: React.FC = () => {
                             </Button>
                         </div>
 
-                        <div className="d-flex">
+                        <div className={styles.communicationBlock}>
                             <div className={styles.minWidthLabel}>SMS</div>
                             <Form.Item name="sms" noStyle>
                                 <Input className={styles.minWidthInput} />
@@ -374,6 +397,7 @@ const ProfileSettings: React.FC = () => {
                                 const newValue = e.target.value;
                                 setPreferredLanguage(newValue);
                                 changeCommunicationLanguage({ langId: Number(newValue) });
+                                message.success(t('success'));
                             }}
                             options={[
                                 { label: 'English', value: '1' },
@@ -430,7 +454,7 @@ const ProfileSettings: React.FC = () => {
                     <Form.Item
                         name="newPassword"
                         label={t('newPassword')}
-                        rules={[{ required: true, message: t('required') }]}
+                        rules={passwordRules}
                     >
                         <Input.Password />
                     </Form.Item>
@@ -439,7 +463,7 @@ const ProfileSettings: React.FC = () => {
                         label={t('confirmPassword')}
                         dependencies={['newPassword']}
                         rules={[
-                            { required: true, message: t('required') },
+                            ...passwordRules,
                             ({ getFieldValue }) => ({
                                 validator(_, value) {
                                     if (!value || getFieldValue('newPassword') === value) {
@@ -539,9 +563,11 @@ const ProfileSettings: React.FC = () => {
                 open={isDeactivateModalOpen}
                 onCancel={() => setIsDeactivateModalOpen(false)}
                 footer={[
-                    <Button key="cancel" onClick={() => setIsDeactivateModalOpen(false)}>
-                        {t('cancel')}
-                    </Button>,
+                    ...(!isSmallScreen ? [
+                        <Button key="cancel" onClick={() => setIsDeactivateModalOpen(false)}>
+                            {t('cancel')}
+                        </Button>
+                    ] : []),
                     <Button key="deactivate" type="primary" danger onClick={handleDeactivate}>
                         {t('deactivate')}
                     </Button>,
