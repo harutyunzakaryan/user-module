@@ -61,3 +61,13 @@
     align-items: center;
     justify-content: center;
   }
+  .communicationBlock{
+    display: flex;
+    margin-bottom: 10px;
+  }
+  
+  @media (max-width: 768px) {
+    .communicationBlock{
+        display: block !important;
+    }
+  }

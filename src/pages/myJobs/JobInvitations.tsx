@@ -14,6 +14,7 @@ import message from '../../components/Message';
 import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
+import { useFormattedDate } from '../../hooks/useFormattedDate';
 
 const JobInvitations: React.FC = () => {
     const USER_STATUS = {
@@ -32,10 +33,12 @@ const JobInvitations: React.FC = () => {
     const { updateInvitationJobAction, removeInvitationJob } = useClientApi();
     const { Text } = Typography;
     const scrollToTop = useScrollToTop();
+    const formatDate = useFormattedDate();
     const fetchData = async () => {
         setLoading(true);
         try {
             const response = await getInvitationJob();
+
             const fetchedData: JobItem[] = (response as JobResponseItem[]).map(
                 (item: JobResponseItem) => ({
                     id: item.id.toString(),
@@ -101,6 +104,25 @@ const JobInvitations: React.FC = () => {
             ),
         },
         {
+            title: t('Date'),
+            dataIndex: 'date',
+            key: 'date',
+            render: (_, record: JobItem) => (
+                <div className={styles.companyCell}>
+                    <div>
+                        {record.deadline ? (
+                            <div className='d-flex gap-4'>
+                                <img src={Images.calendarOutlined} alt="calendar" className='mr-2'/>
+                                <Text>{formatDate(record.deadline)}</Text>
+                            </div>
+                        ) : (
+                            <Text type="danger" className='fw-600'>{t('expired')}</Text>
+                        )}
+                    </div>
+                </div>
+            ),
+        },
+        {
             title: '',
             dataIndex: 'buttons',
             key: 'buttons',
@@ -159,7 +181,7 @@ const JobInvitations: React.FC = () => {
                 }
 
                 if (record.actionTitle !== null) {
-                    return <Text className="fs-14 fw-600">{record.actionTitle}</Text>;
+                    return <Text type="success" className="fs-14 ">{record.actionTitle}</Text>;
                 }
 
                 return null;
@@ -198,6 +220,7 @@ const JobInvitations: React.FC = () => {
                         pageSize: 20,
                         showSizeChanger: true,
                         pageSizeOptions: ['50', '100'],
+                        locale: { items_per_page: t('tablePageSelect') },
                         onChange: () => {
                             scrollToTop();
                         },
