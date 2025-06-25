@@ -16,8 +16,8 @@ const Footer: React.FC<{ language: string }> = () => {
     const { isDark } = useThemeMode();
     return (
         <footer className={`${styles.footer}`} style={{ background: token.colorBgBase }}>
-            <Row gutter={[16, 16]} justify="space-between">
-                <Col xs={24} sm={12} md={5} lg={7}>
+            <div className={styles.footerFlexContainer} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 }}>
+                <div className={styles.footerFlexItem} >
                     <h4 className={styles.footerTitle}>
                         <img src={isDark() ? Images.logoDark : Images.logoSmall} alt="Logo" />
                     </h4>
@@ -67,11 +67,11 @@ const Footer: React.FC<{ language: string }> = () => {
                         <img src={isDark() ? Images.appleDark : Images.apple} alt="apple" />
                         <img src={isDark() ? Images.googleDark : Images.google} alt="google" />
                     </div>
-                </Col>
+                </div>
 
-                <Col xs={24} sm={8} md={5} lg={4}>
+                <div className={styles.footerFlexItem} >
                     <h4 className={styles.footerTitle}>
-                        <Text>{t('about')}</Text>
+                        <Text className='fs-16'>{t('about')}</Text>
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
@@ -95,11 +95,11 @@ const Footer: React.FC<{ language: string }> = () => {
                             </Link>
                         </li>
                     </ul>
-                </Col>
+                </div>
 
-                <Col xs={24} sm={8} md={5} lg={5}>
+                <div className={styles.footerFlexItem} >
                     <h4 className={styles.footerTitle}>
-                        <Text>{t('individuals')}</Text>
+                        <Text className='fs-16'>{t('individuals')}</Text>
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
@@ -123,11 +123,11 @@ const Footer: React.FC<{ language: string }> = () => {
                             </Link>
                         </li>
                     </ul>
-                </Col>
+                </div>
 
-                <Col xs={24} sm={8} md={5} lg={4}>
+                <div className={styles.footerFlexItem} >
                     <h4 className={styles.footerTitle}>
-                        <Text>{t('companies')}</Text>
+                        <Text className='fs-16'>{t('companies')}</Text>
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
@@ -151,12 +151,12 @@ const Footer: React.FC<{ language: string }> = () => {
                             </Link>
                         </li>
                     </ul>
-                </Col>
+                </div>
 
                 {screens.xl && (
-                    <Col xs={24} sm={8} md={8} lg={4}>
+                    <div className={styles.footerFlexItem} >
                         <h4 className={styles.footerTitleLast}>
-                            <Text>{t('paymentMethods')}</Text>
+                            <Text className='fs-16'>{t('paymentMethods')}</Text>
                         </h4>
                         <img
                             className={styles.footerImg}
@@ -171,9 +171,9 @@ const Footer: React.FC<{ language: string }> = () => {
                             src={Images.reviewSites}
                             alt="Review Sites"
                         />
-                    </Col>
+                    </div>
                 )}
-            </Row>
+            </div>
 
             <Row
                 className={styles.footerBottomRow}

@@ -132,7 +132,7 @@ interface WorkExperienceType {
 }
 
 const CreateCV: React.FC = () => {
-    const [expandedSection, setExpandedSection] = useState<string | null>(null);
+    const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({});
     const [isActivelySearching, setIsActivelySearching] = useState(false);
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
     const [workExperience, setWorkExperience] = useState<WorkExperienceType[]>([]);
@@ -143,36 +143,49 @@ const CreateCV: React.FC = () => {
     const { t } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
+    const { getWorkExperience, changeActiveSearch, updateUserInfo } = useClientApi();
     const handleToggleSection = (sectionTitle: string) => {
-        setExpandedSection(expandedSection === sectionTitle ? null : sectionTitle);
+        setExpandedSections((prev) => ({ ...prev, [sectionTitle]: !prev[sectionTitle] }));
         forms.resetFields();
     };
 
     const handleSubmit = (values: any) => {
-        console.log(`${expandedSection} values:`, values);
-        setExpandedSection(null);
+        console.log(
+            `${Object.keys(expandedSections).find((key) => expandedSections[key])} values:`,
+            values,
+        );
+        setExpandedSections((prev) => ({
+            ...prev,
+            ...Object.fromEntries(Object.keys(prev).map((key) => [key, false])),
+        }));
         forms.resetFields();
     };
-    const { getWorkExperience, changeActiveSearch } = useClientApi();
 
     useEffect(() => {
         getWorkExperience().then((res) => {
             if (Array.isArray(res)) {
                 const typedRes = res as WorkExperienceType[];
                 setWorkExperience(typedRes);
-                if (typedRes.length > 0) {
-                    setExpandedSection('Work experience');
-                }
             }
         });
     }, []);
 
     useEffect(() => {
+        const summary = authContext?.authData.user?.summary;
+        setExpandedSections((prev) => {
+            let newState = { ...prev };
+            if (summary) newState['Summary'] = true;
+            if (workExperience.length > 0) newState['Work experience'] = true;
+            return newState;
+        });
+    }, [authContext?.authData.user?.summary, workExperience]);
+
+    useEffect(() => {
         setIsActivelySearching(authContext?.authData.user?.active_search === 1);
     }, [authContext?.authData.user?.active_search]);
 
-    const handleCancel = () => {
-        setExpandedSection(null);
+    const handleCancel = (sectionTitle: string) => {
+        setExpandedSections((prev) => ({ ...prev, [sectionTitle]: false }));
         forms.resetFields();
     };
 
@@ -183,7 +196,7 @@ const CreateCV: React.FC = () => {
 
     const handleWorkExperienceEdit = (index: number) => {
         setEditingWorkExpIndex(index);
-        setExpandedSection('Work experience');
+        setExpandedSections((prev) => ({ ...prev, ['Work experience']: true }));
         const exp = workExperience[index];
         forms.setFieldsValue({
             company: exp.company,
@@ -196,7 +209,7 @@ const CreateCV: React.FC = () => {
 
     const handleWorkExperienceAdd = () => {
         setEditingWorkExpIndex(null);
-        setExpandedSection('Work experience');
+        setExpandedSections((prev) => ({ ...prev, ['Work experience']: true }));
         forms.resetFields();
     };
 
@@ -218,22 +231,19 @@ const CreateCV: React.FC = () => {
             setWorkExperience([...workExperience, formattedExp]);
         }
 
-        setExpandedSection(null);
         setEditingWorkExpIndex(null);
         forms.resetFields();
     };
 
-    const handleSummarySave = (summary: string) => {
+    const handleSummarySave = async (summary: string) => {
+        await updateUserInfo({ summary });
         authContext?.setAuthData((prev) => ({
             ...prev,
             user: { ...prev.user!, summary },
         }));
-        setExpandedSection(null);
     };
 
-    const handleSummaryCancel = () => {
-        setExpandedSection(null);
-    };
+    const handleSummaryCancel = () => {};
 
     const renderForm = (section: string) => {
         switch (section) {
@@ -244,6 +254,7 @@ const CreateCV: React.FC = () => {
                         onEdit={() => {
                             forms.setFieldsValue({ summary: authContext?.authData.user?.summary });
                         }}
+                        onSave={handleSummarySave}
                     />
                 );
             case 'Work experience':
@@ -365,9 +376,17 @@ const CreateCV: React.FC = () => {
                     <SkillsForm
                         onSave={(skills) => {
                             forms.setFieldsValue({ skills });
-                            setExpandedSection(null);
+                            setExpandedSections((prev) => ({
+                                ...prev,
+                                ['Professional skills']: false,
+                            }));
                         }}
-                        onCancel={() => setExpandedSection(null)}
+                        onCancel={() =>
+                            setExpandedSections((prev) => ({
+                                ...prev,
+                                ['Professional skills']: false,
+                            }))
+                        }
                     />
                 );
             case 'Personal skills':
@@ -443,9 +462,11 @@ const CreateCV: React.FC = () => {
                     <LanguageForm
                         onSave={(languages) => {
                             forms.setFieldsValue({ languages });
-                            setExpandedSection(null);
+                            setExpandedSections((prev) => ({ ...prev, ['Languages']: false }));
                         }}
-                        onCancel={() => setExpandedSection(null)}
+                        onCancel={() =>
+                            setExpandedSections((prev) => ({ ...prev, ['Languages']: false }))
+                        }
                     />
                 );
             case 'Video':
@@ -578,7 +599,7 @@ const CreateCV: React.FC = () => {
                             style={{ backgroundColor: isActivelySearching ? '#52c41a' : undefined }}
                         />
                         <Text style={{ color: isActivelySearching ? '#52c41a' : undefined }}>
-                            Actively Searching
+                            {t('activelySearching')}
                         </Text>
                     </div>
                     <Dropdown menu={addNewCVMenu} trigger={['click']}>
@@ -619,7 +640,7 @@ const CreateCV: React.FC = () => {
                     <Col xs={24} key={index}>
                         <CustomTitle title={section.title} />
                         <Card className={styles.sectionCard}>
-                            {expandedSection != section.title && (
+                            {!expandedSections[section.title] && (
                                 <>
                                     <div className={styles.sectionIcon}>{section.icon}</div>
                                     <div className={`${styles.sectionContent} mb-16`}>
@@ -637,19 +658,29 @@ const CreateCV: React.FC = () => {
                                 </>
                             )}
 
-                            {expandedSection === section.title && (
+                            {expandedSections[section.title] && (
                                 <Form form={forms} layout="vertical" onFinish={handleSubmit}>
                                     {renderForm(section.title)}
-                                    <Form.Item>
-                                        <Space className={styles.formButtons}>
-                                            <Button type="default" onClick={handleCancel}>
-                                                Cancel
-                                            </Button>
-                                            <Button type="primary" htmlType="submit">
-                                                Save
-                                            </Button>
-                                        </Space>
-                                    </Form.Item>
+                                    {((section.title === 'Summary' &&
+                                        !authContext?.authData.user?.summary) ||
+                                        (section.title === 'Work experience' &&
+                                            workExperience.length === 0) ||
+                                        (section.title !== 'Summary' &&
+                                            section.title !== 'Work experience')) && (
+                                        <Form.Item>
+                                            <Space className={styles.formButtons}>
+                                                <Button
+                                                    type="default"
+                                                    onClick={() => handleCancel(section.title)}
+                                                >
+                                                    Cancel
+                                                </Button>
+                                                <Button type="primary" htmlType="submit">
+                                                    Save
+                                                </Button>
+                                            </Space>
+                                        </Form.Item>
+                                    )}
                                 </Form>
                             )}
                         </Card>

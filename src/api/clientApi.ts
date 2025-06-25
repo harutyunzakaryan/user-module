@@ -59,5 +59,8 @@ export const useClientApi = () => {
             post<unknown, { companies: number[] }>('user/hide-companies', params),
         changeProfilePrivancySettings: (params?: Params) =>
             post('user/profile-privancy-settings', params),
+        
+        updateUserInfo: (params?: Params) =>
+            put('user', params),
     };
 };
