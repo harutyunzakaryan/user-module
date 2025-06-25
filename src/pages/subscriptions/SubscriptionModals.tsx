@@ -26,6 +26,7 @@ interface Title {
     en: string;
     am: string;
     ru: string;
+    [key: string]: string;
 }
 
 interface SkillData {
@@ -72,7 +73,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
     onSubmit,
     initialValues,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [form] = Form.useForm();
     const { getCategories, getCompanies, getSkills } = useClientApi();
     const [categories, setCategories] = useState<DataItem[]>([]);
@@ -126,7 +127,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                     const formValues = {
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
-                        skills: initialValues.skill?.map((skill) => skill.id),
+                        skills: initialValues.skills?.map((skill: { id: number }) => skill.id),
                         frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
@@ -189,7 +190,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={categories.map((cat) => ({
-                                label: cat.title?.en,
+                                label: cat.title?.[i18n.language as keyof Title] || cat.title?.en,
                                 value: cat.id,
                             }))}
                             placeholder={t('allCategories')}
@@ -204,7 +205,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={companies.map((comp) => ({
-                                label: comp.title?.en,
+                                label: comp.title?.[i18n.language as keyof Title] || comp.title?.en,
                                 value: comp.id,
                             }))}
                             placeholder={t('allCompanies')}
@@ -219,7 +220,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.title?.en || '',
+                                label: skill.title ? (skill.title[i18n.language as string] || skill.title.en) : '',
                                 value: skill.id,
                             }))}
                             placeholder={t('allSkills')}
@@ -251,7 +252,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
     onSubmit,
     initialValues,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [form] = Form.useForm();
     const { getCategories, getCompanies, getSkills } = useClientApi();
     const [categories, setCategories] = useState<DataItem[]>([]);
@@ -277,7 +278,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                     const formValues = {
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
-                        skills: initialValues.skill?.map((skill) => skill.id),
+                        skills: initialValues.skills?.map((skill: { id: number }) => skill.id),
                         frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
@@ -340,7 +341,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={companies.map((comp) => ({
-                                label: comp.title?.en,
+                                label: comp.title?.[i18n.language as keyof Title] || comp.title?.en,
                                 value: comp.id,
                             }))}
                             placeholder={t('allCompanies')}
@@ -355,7 +356,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={categories.map((cat) => ({
-                                label: cat.title?.en,
+                                label: cat.title?.[i18n.language as keyof Title] || cat.title?.en,
                                 value: cat.id,
                             }))}
                             placeholder={t('allCategories')}
@@ -370,7 +371,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.title?.en || '',
+                                label: skill.title ? (skill.title[i18n.language as string] || skill.title.en) : '',
                                 value: skill.id,
                             }))}
                             placeholder={t('allSkills')}
@@ -402,7 +403,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
     onSubmit,
     initialValues,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [form] = Form.useForm();
     const { getCategories, getCompanies, getSkills } = useClientApi();
     const [categories, setCategories] = useState<DataItem[]>([]);
@@ -428,7 +429,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                     const formValues = {
                         category: initialValues.categories?.map((cat) => cat.id),
                         companies: initialValues.companies?.map((comp) => comp.id),
-                        skills: initialValues.skill?.map((skill) => skill.id),
+                        skills: initialValues.skills?.map((skill: { id: number }) => skill.id),
                         frequency: initialValues.frequency || 1,
                     };
                     form.setFieldsValue(formValues);
@@ -491,7 +492,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.title?.en || '',
+                                label: skill.title ? (skill.title[i18n.language as string] || skill.title.en) : '',
                                 value: skill.id,
                             }))}
                             placeholder={t('allSkills')}
@@ -506,7 +507,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={categories.map((cat) => ({
-                                label: cat.title?.en,
+                                label: cat.title?.[i18n.language as keyof Title] || cat.title?.en,
                                 value: cat.id,
                             }))}
                             placeholder={t('allCategories')}
@@ -521,7 +522,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={companies.map((comp) => ({
-                                label: comp.title?.en,
+                                label: comp.title?.[i18n.language as keyof Title] || comp.title?.en,
                                 value: comp.id,
                             }))}
                             placeholder={t('allCompanies')}

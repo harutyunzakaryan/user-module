@@ -103,8 +103,8 @@ const LikedJobs: React.FC = () => {
                     </Button>
                     <Popconfirm
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
-                        okText={t('ok')}
-                        cancelText={t('cancel')}
+                        okText={t('yes')}
+                        cancelText={t('no')}
                         onConfirm={() => handleDeleteRow(record.id, record.like_id)}
                     >
                         <DeleteOutlined className={styles.deleteBtn} />

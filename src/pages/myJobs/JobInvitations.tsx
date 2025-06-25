@@ -48,7 +48,7 @@ const JobInvitations: React.FC = () => {
                     deadline: item.deadline,
                     image: item.image,
                     actionTitle: item.actionTitle,
-                    userAction: item.user_action,
+                    user_action: item.user_action,
                     isActive: item.isActive,
                     title: item.title,
                 }),
@@ -140,8 +140,8 @@ const JobInvitations: React.FC = () => {
                                         dangerouslySetInnerHTML={{ __html: t('confirmReject') }}
                                     />
                                 }
-                                okText={t('ok')}
-                                cancelText={t('cancel')}
+                                okText={t('yes')}
+                                cancelText={t('no')}
                                 onConfirm={() => handleAction(record.id, USER_STATUS.REJECT_ACTION)}
                             >
                                 <Button type="primary" color="danger" variant="outlined">
@@ -153,8 +153,8 @@ const JobInvitations: React.FC = () => {
                                 title={
                                     <span dangerouslySetInnerHTML={{ __html: t('confirmSkip') }} />
                                 }
-                                okText={t('ok')}
-                                cancelText={t('cancel')}
+                                okText={t('yes')}
+                                cancelText={t('no')}
                                 onConfirm={() => handleAction(record.id, USER_STATUS.SKIP_ACTION)}
                             >
                                 <Button
@@ -171,8 +171,8 @@ const JobInvitations: React.FC = () => {
                                 title={
                                     <span dangerouslySetInnerHTML={{ __html: t('confirmApply') }} />
                                 }
-                                okText={t('ok')}
-                                cancelText={t('cancel')}
+                                okText={t('yes')}
+                                cancelText={t('no')}
                                 onConfirm={() => handleAction(record.id, USER_STATUS.APPLY_ACTION)}
                             >
                                 <Button type="primary" color="green" variant="outlined">
@@ -187,13 +187,13 @@ const JobInvitations: React.FC = () => {
                 if (record.actionTitle) {
                     let color = '';
                     let icon = null;
-                    if (/applied/i.test(record.actionTitle)) {
+                    if (record.user_action == 1) {
                         color = '#49aa19';
                         icon = <img className="mr-8" src={Images.apply} alt="applied" />;
-                    } else if (/skipped/i.test(record.actionTitle)) {
+                    } else if (record.user_action == 2) {
                         color = '#fc8130';
                         icon = <img className="mr-8" src={Images.skip} alt="skipped" />;
-                    } else if (/rejected/i.test(record.actionTitle)) {
+                    } else if (record.user_action == 3) {
                         color = '#e85550';
                         icon = <img className="mr-8" src={Images.reject} alt="rejected" />;
                     }
@@ -234,8 +234,8 @@ const JobInvitations: React.FC = () => {
             render: (_, record) => (
                 <Popconfirm
                     title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
-                    okText={t('ok')}
-                    cancelText={t('cancel')}
+                    okText={t('yes')}
+                    cancelText={t('no')}
                     onConfirm={() => handleDeleteRow(record.id)}
                 >
                     <DeleteOutlined className={styles.deleteBtn} />

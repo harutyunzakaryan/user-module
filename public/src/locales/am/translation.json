@@ -256,5 +256,8 @@
     "partTime": "Կես դրույք",
     "fixedTermContract": "Ժամկետային պայմանագիր",
     "other": "Այլ",
-    "tender": "Տենդեր"
+    "tender": "Տենդեր",
+    "english": "Անգլերեն",
+    "armenian": "Հայերեն",
+    "russian": "Ռուսերեն"
 }
