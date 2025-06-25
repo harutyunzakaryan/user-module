@@ -253,6 +253,9 @@
   "partTime": "Работа на полставки",
   "fixedTermContract": "Временный контракт",
   "other": "Другое",
-  "tender": "Тендер"
+  "tender": "Тендер",
+  "english": "Английский",
+  "armenian": "Армянский",
+  "russian": "Русский"
 
 }

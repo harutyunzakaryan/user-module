@@ -400,9 +400,9 @@ const ProfileSettings: React.FC = () => {
                                 message.success(t('success'));
                             }}
                             options={[
-                                { label: 'English', value: '1' },
-                                { label: 'Armenian', value: '3' },
-                                { label: 'Russian', value: '2' },
+                                { label: t('english'), value: '1' },
+                                { label: t('armenian'), value: '3' },
+                                { label: t('russian'), value: '2' },
                             ]}
                         />
                     </Space>

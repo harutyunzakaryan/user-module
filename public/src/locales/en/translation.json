@@ -256,7 +256,10 @@
     "partTime": "Part time",
     "fixedTermContract": "Fixed term contract",
     "other": "Other",
-    "tender": "Tender"
+    "tender": "Tender",
+    "english": "English",
+    "armenian": "Armenian",
+    "russian": "Russian"
 
 
 }
