@@ -130,7 +130,7 @@ const Letters: React.FC = () => {
                     scrollToTop();
                 },
                 locale: { items_per_page: t('tablePageSelect') },
-                showSizeChanger: true,
+                showSizeChanger: false,
                 pageSizeOptions: ['10', '20', '50'],
                 style: isSmallScreen
                     ? {
