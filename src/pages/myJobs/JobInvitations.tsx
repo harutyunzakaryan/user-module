@@ -184,13 +184,13 @@ const JobInvitations: React.FC = () => {
                     let color = '';
                     let icon = null;
                     if (/applied/i.test(record.actionTitle)) {
-                        color = '#52c41a'; 
+                        color = '#49aa19'; 
                         icon = <img className="mr-8" src={Images.apply} alt="applied" />;
                     } else if (/skipped/i.test(record.actionTitle)) {
-                        color = '#FF6500'; 
+                        color = '#fc8130'; 
                         icon = <img className="mr-8" src={Images.skip} alt="skipped" />;
                     } else if (/rejected/i.test(record.actionTitle)) {
-                        color = '#ff4d4f'; 
+                        color = '#e85550'; 
                         icon = <img className="mr-8" src={Images.reject} alt="rejected" />;
                     }
                     if (color && icon) {
