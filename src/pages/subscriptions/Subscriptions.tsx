@@ -284,8 +284,8 @@ const Subscriptions: React.FC = () => {
                     <Popconfirm
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                         onConfirm={() => handleDeleteRow(record.id)}
-                        okText={t('ok')}
-                        cancelText={t('cancel')}
+                        okText={t('yes')}
+                        cancelText={t('no')}
                     >
                         <Button type="text" icon={<DeleteOutlined />} />
                     </Popconfirm>
@@ -350,8 +350,8 @@ const Subscriptions: React.FC = () => {
                                 />
                             }
                             onConfirm={handleBulkDelete}
-                            okText={t('ok')}
-                            cancelText={t('cancel')}
+                            okText={t('yes')}
+                            cancelText={t('no')}
                             disabled={selectedRowKeys.length === 0}
                         >
                             <Button disabled={selectedRowKeys.length === 0}>
@@ -365,7 +365,7 @@ const Subscriptions: React.FC = () => {
                     </div>
 
                     <Table
-                        className='mb-20'
+                        className="mb-20"
                         rowKey="id"
                         rowSelection={rowSelection}
                         columns={columns}

@@ -145,8 +145,8 @@ const Notifications: React.FC = () => {
                 <Popconfirm
                     title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                     onConfirm={() => handleDeleteRow(record.id)}
-                    okText={t('ok')}
-                    cancelText={t('cancel')}
+                    okText={t('yes')}
+                    cancelText={t('no')}
                 >
                     <DeleteOutlined className="cursor-pointer fs-16" />
                 </Popconfirm>
@@ -191,8 +191,8 @@ const Notifications: React.FC = () => {
                                 />
                             }
                             onConfirm={handleBulkDelete}
-                            okText={t('ok')}
-                            cancelText={t('cancel')}
+                            okText={t('yes')}
+                            cancelText={t('no')}
                             disabled={selectedRowKeys.length === 0}
                         >
                             <Button disabled={selectedRowKeys.length === 0} className="mb-16">

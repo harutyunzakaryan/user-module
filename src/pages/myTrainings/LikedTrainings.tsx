@@ -97,7 +97,10 @@ const LikedTrainings: React.FC = () => {
                                 />
                             </Col>
                             <Col flex="auto">
-                                <Title className={`${styles.itemTitle} fs-14 ${styles.companyEllipsis}`} level={5}>
+                                <Title
+                                    className={`${styles.itemTitle} fs-14 ${styles.companyEllipsis}`}
+                                    level={5}
+                                >
                                     {removeHtmlEntities(training.company)}
                                 </Title>
                                 <Text className={styles.shortDescription} type="secondary">
@@ -108,17 +111,17 @@ const LikedTrainings: React.FC = () => {
 
                         <Row className="mt-16">
                             <Col span={24}>
-                                <Paragraph className={styles.fullDescription}>
+                                <div className={styles.fullDescription}>
                                     {' '}
                                     <HtmlView
                                         customStyle={{ color: token.colorText }}
                                         html={training.fullDescription}
                                     />
-                                </Paragraph>
+                                </div>
                             </Col>
                         </Row>
 
-                        <Row justify="space-between" align="middle" className="mt-10">
+                        <Row justify="space-between" align="middle">
                             <Col span={24} md={12}>
                                 <Space className={styles.responsiveStack} direction="horizontal">
                                     <div className={styles.responsiveStackRow}>
@@ -134,7 +137,9 @@ const LikedTrainings: React.FC = () => {
                                             <img src={Images.calendarOutlined} alt={'Calendar'} />
                                         </div>
                                         <span className={styles.tabs}>
-                                            {training.date_on_request ? t('onRequest') : training.date}
+                                            {training.date_on_request
+                                                ? t('onRequest')
+                                                : training.date}
                                         </span>
                                     </div>
                                     <div className={styles.responsiveStackRow}>
@@ -149,7 +154,9 @@ const LikedTrainings: React.FC = () => {
                                     </div>
                                 </Space>
                             </Col>
-                            <Col span={24} md={12} className={styles.responsiveButtons}>
+                        </Row>
+                        <Row>
+                            <Col span={24} md={24} className={styles.responsiveButtons}>
                                 <Popconfirm
                                     title={
                                         <span
@@ -157,8 +164,8 @@ const LikedTrainings: React.FC = () => {
                                         />
                                     }
                                     onConfirm={() => handleDeleteRow(training.id, training.like_id)}
-                                    okText={t('ok')}
-                                    cancelText={t('cancel')}
+                                    okText={t('yes')}
+                                    cancelText={t('no')}
                                 >
                                     <Button className={`${styles.deleteButton} fs-12`}>
                                         {t('delete')}

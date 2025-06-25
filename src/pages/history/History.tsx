@@ -144,8 +144,8 @@ const History: React.FC = () => {
                     <Popconfirm
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                         onConfirm={() => handleDeleteRow(record.key)}
-                        okText={t('ok')}
-                        cancelText={t('cancel')}
+                        okText={t('yes')}
+                        cancelText={t('no')}
                     >
                         <DeleteOutlined className={styles.deleteBtn} />
                     </Popconfirm>
@@ -193,8 +193,8 @@ const History: React.FC = () => {
                                 />
                             }
                             onConfirm={handleBulkDelete}
-                            okText={t('ok')}
-                            cancelText={t('cancel')}
+                            okText={t('yes')}
+                            cancelText={t('no')}
                             disabled={selectedRowKeys.length === 0}
                         >
                             <Button disabled={selectedRowKeys.length === 0} className="mb-16">
@@ -213,9 +213,9 @@ const History: React.FC = () => {
                         pagination={{
                             pageSize: 10,
                             showSizeChanger: false,
-                            locale: { items_per_page: t('tablePageSelect')},
+                            locale: { items_per_page: t('tablePageSelect') },
                             pageSizeOptions: ['10', '20'],
-                            onChange: ()  => {
+                            onChange: () => {
                                 scrollToTop();
                             },
                             style: isSmallScreen

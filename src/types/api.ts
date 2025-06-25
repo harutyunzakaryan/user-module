@@ -28,6 +28,7 @@ export interface JobItem {
     company_title?: string;
     like_id?: number;
     company_id?: number;
+    user_action?: number;
 }
 
 export interface TrainingResponseItem {

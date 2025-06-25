@@ -47,7 +47,7 @@
 .exclamation{
     margin-right: 6px;
     position: relative;
-    bottom: 2px;
+    top: 4px;
 }
 .emptySearchResult{
     display: flex;

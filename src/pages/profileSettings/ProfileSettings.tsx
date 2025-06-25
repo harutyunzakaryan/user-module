@@ -463,7 +463,6 @@ const ProfileSettings: React.FC = () => {
                         label={t('confirmPassword')}
                         dependencies={['newPassword']}
                         rules={[
-                            ...passwordRules,
                             ({ getFieldValue }) => ({
                                 validator(_, value) {
                                     if (!value || getFieldValue('newPassword') === value) {
@@ -546,7 +545,7 @@ const ProfileSettings: React.FC = () => {
             <Text className="d-block mb-10" strong>
                 {t('profileHeading8')}
             </Text>
-            <Text className="d-block mb-10">
+            <Text className="d-flex mb-10" style={{alignItems:'start'}}>
                 <img
                     className={styles.exclamation}
                     src={Images.exclamationCircleOutlined}
@@ -588,13 +587,13 @@ const ProfileSettings: React.FC = () => {
             <Text className="d-block mb-10" strong>
                 {t('profileHeading9')}
             </Text>
-            <Text className="d-block mb-10">
+            <Text className="d-flex mb-10" style={{alignItems:'start'}}>
                 <img
                     className={styles.exclamation}
                     src={Images.exclamationCircleOutlined}
                     alt="exclamationCircleOutlined"
                 />
-                <span dangerouslySetInnerHTML={{ __html: t('profileHeading9Desc') }} />
+                <div dangerouslySetInnerHTML={{ __html: t('profileHeading9Desc') }} />
             </Text>
 
             <Modal
