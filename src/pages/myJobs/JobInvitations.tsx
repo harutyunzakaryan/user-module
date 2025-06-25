@@ -111,12 +111,16 @@ const JobInvitations: React.FC = () => {
                 <div className={styles.companyCell}>
                     <div>
                         {record.deadline ? (
-                            <div className='d-flex gap-4'>
-                                <img src={Images.calendarOutlined} alt="calendar" className='mr-2'/>
+                            <div className="d-flex gap-4">
+                                <img
+                                    src={Images.calendarOutlined}
+                                    alt="calendar"
+                                    className="mr-2"
+                                />
                                 <Text>{formatDate(record.deadline)}</Text>
                             </div>
                         ) : (
-                            <Text type="danger" >{t('expired')}</Text>
+                            <Text type="danger">{t('expired')}</Text>
                         )}
                     </div>
                 </div>
@@ -129,7 +133,7 @@ const JobInvitations: React.FC = () => {
             render: (_, record) => {
                 if (record.userAction === null && record.isActive) {
                     return (
-                        <div className="d-flex gap-8" style={{justifyContent:'end'}}>
+                        <div className="d-flex gap-8" style={{ justifyContent: 'end' }}>
                             <Popconfirm
                                 title={
                                     <span
@@ -184,25 +188,40 @@ const JobInvitations: React.FC = () => {
                     let color = '';
                     let icon = null;
                     if (/applied/i.test(record.actionTitle)) {
-                        color = '#49aa19'; 
+                        color = '#49aa19';
                         icon = <img className="mr-8" src={Images.apply} alt="applied" />;
                     } else if (/skipped/i.test(record.actionTitle)) {
-                        color = '#fc8130'; 
+                        color = '#fc8130';
                         icon = <img className="mr-8" src={Images.skip} alt="skipped" />;
                     } else if (/rejected/i.test(record.actionTitle)) {
-                        color = '#e85550'; 
+                        color = '#e85550';
                         icon = <img className="mr-8" src={Images.reject} alt="rejected" />;
                     }
                     if (color && icon) {
                         return (
-                            <span className="fs-14" style={{ color, display: 'flex', alignItems: 'center', justifyContent:'end' }}>
+                            <span
+                                className="fs-14"
+                                style={{
+                                    color,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'end',
+                                }}
+                            >
                                 {icon}
                                 {record.actionTitle}
                             </span>
                         );
                     }
-        
-                    return <span className="fs-14" style={{ display: 'flex', alignItems: 'center', justifyContent:'end' }}>{record.actionTitle}</span>;
+
+                    return (
+                        <span
+                            className="fs-14"
+                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'end' }}
+                        >
+                            {record.actionTitle}
+                        </span>
+                    );
                 }
 
                 return null;
@@ -239,7 +258,7 @@ const JobInvitations: React.FC = () => {
                     dataSource={data}
                     pagination={{
                         pageSize: 20,
-                        showSizeChanger: true,
+                        showSizeChanger: false,
                         pageSizeOptions: ['50', '100'],
                         locale: { items_per_page: t('tablePageSelect') },
                         onChange: () => {

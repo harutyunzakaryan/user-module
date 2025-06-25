@@ -134,7 +134,7 @@ const LikedJobs: React.FC = () => {
                     dataSource={data}
                     pagination={{
                         pageSize: 20,
-                        showSizeChanger: true,
+                        showSizeChanger: false,
                         pageSizeOptions: ['50', '100'],
                         locale: { items_per_page: t('tablePageSelect') },
                         onChange: () => {

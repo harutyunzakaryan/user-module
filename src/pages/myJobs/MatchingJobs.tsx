@@ -114,7 +114,7 @@ const MatchingJobs: React.FC = () => {
                     dataSource={data}
                     pagination={{
                         pageSize: 20,
-                        showSizeChanger: true,
+                        showSizeChanger: false,
                         locale: { items_per_page: t('tablePageSelect') },
                         pageSizeOptions: ['50', '100'],
                         onChange: () => {

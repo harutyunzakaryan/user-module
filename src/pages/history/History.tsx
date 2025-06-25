@@ -118,7 +118,7 @@ const History: React.FC = () => {
             title: t('status'),
             dataIndex: 'status',
             key: 'status',
-            render: (status: string) => <Text>{t(status.toLowerCase())}</Text>,
+            render: (status: string) => <Text>{t(status)}</Text>,
         },
         {
             title: t('date'),
@@ -211,11 +211,11 @@ const History: React.FC = () => {
                         components={components}
                         scroll={isSmallScreen ? { x: 'max-content' } : undefined}
                         pagination={{
-                            pageSize: 20,
-                            showSizeChanger: true,
+                            pageSize: 10,
+                            showSizeChanger: false,
                             locale: { items_per_page: t('tablePageSelect')},
-                            pageSizeOptions: ['50', '100'],
-                            onChange: () => {
+                            pageSizeOptions: ['10', '20'],
+                            onChange: ()  => {
                                 scrollToTop();
                             },
                             style: isSmallScreen

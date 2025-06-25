@@ -217,7 +217,7 @@ const Notifications: React.FC = () => {
                                 setPageSize(size || 10);
                                 scrollToTop();
                             },
-                            showSizeChanger: true,
+                            showSizeChanger: false,
                             pageSizeOptions: ['10', '20', '50'],
                             style: isSmallScreen
                                 ? {

@@ -124,8 +124,8 @@ const Header: React.FC = () => {
                 </a>
             </Menu.Item>
 
-            <Menu.Item key="lang-row">
-                <div className="gap-8 d-flex mt-10">
+            <div key="lang-row">
+                <div className="gap-8 d-flex " style={{alignItems : 'center', padding: '16px 24px'}}>
                     <span
                         className="fs-16"
                         onClick={() => handleLanguageChange('en')}
@@ -157,7 +157,7 @@ const Header: React.FC = () => {
                         />
                     </div>
                 </div>
-            </Menu.Item>
+            </div>
         </Menu>
     );
 
@@ -532,6 +532,7 @@ const Header: React.FC = () => {
                                 onClick={() => setDrawerVisible(true)}
                             />
                             <Drawer
+                                style={{ background: token.colorBgBase }}
                                 title={<Text className="fs-18">{t('menu')}</Text>}
                                 placement="right"
                                 onClose={() => setDrawerVisible(false)}
@@ -540,6 +541,7 @@ const Header: React.FC = () => {
                                 <div>{mobileMenuLinks}</div>
                             </Drawer>
                             <Drawer
+                                style={{ background: token.colorBgBase }}
                                 title={<Text className="fs-18">{t('profile')}</Text>}
                                 placement="left"
                                 onClose={() => setLeftDrawerVisible(false)}
