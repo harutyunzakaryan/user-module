@@ -129,7 +129,7 @@ const JobInvitations: React.FC = () => {
             render: (_, record) => {
                 if (record.userAction === null && record.isActive) {
                     return (
-                        <div className="d-flex gap-8">
+                        <div className="d-flex gap-8" style={{justifyContent:'end'}}>
                             <Popconfirm
                                 title={
                                     <span
@@ -185,13 +185,13 @@ const JobInvitations: React.FC = () => {
                     let icon = null;
                     if (/applied/i.test(record.actionTitle)) {
                         color = '#52c41a'; 
-                        icon = <img className="mr-2" src={Images.apply} alt="applied" />;
+                        icon = <img className="mr-8" src={Images.apply} alt="applied" />;
                     } else if (/skipped/i.test(record.actionTitle)) {
                         color = '#FF6500'; 
-                        icon = <img className="mr-2" src={Images.skip} alt="skipped" />;
+                        icon = <img className="mr-8" src={Images.skip} alt="skipped" />;
                     } else if (/rejected/i.test(record.actionTitle)) {
                         color = '#ff4d4f'; 
-                        icon = <img className="mr-2" src={Images.reject} alt="rejected" />;
+                        icon = <img className="mr-8" src={Images.reject} alt="rejected" />;
                     }
                     if (color && icon) {
                         return (
