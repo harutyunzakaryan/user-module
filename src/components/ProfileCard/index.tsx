@@ -6,6 +6,7 @@ import AvatarEditModal from '../AvatarEditModal';
 import { AuthContext } from '../../context/AuthContext';
 import { getImagePathFromString } from '../../utils/helper';
 import { Images } from '../../assets/images';
+import { useTranslation } from 'react-i18next';
 
 const { Text, Title } = Typography;
 
@@ -20,6 +21,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
     const authContext = useContext(AuthContext);
     const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
     const [avatarUrl, setAvatarUrl] = useState<any>('');
+    const { t } = useTranslation();
 
     useEffect(() => {
         const profileImage = authContext?.authData?.user?.profile_image;
@@ -49,11 +51,11 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                             items: [
                                 {
                                     key: '1',
-                                    label: 'Personal information',
+                                    label: t('personalInformation'),
                                 },
                                 {
                                     key: '2',
-                                    label: 'Contact information',
+                                    label: t('contactInformation'),
                                 },
                             ],
                         }}
@@ -113,12 +115,12 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                             <div className={styles.secondColumn}>
                                 <Text>
                                     <img className="mr-6" src={Images.smallUserOutlined} />
-                                    <Text strong>Age: </Text>
+                                    <Text strong>{t('age')}: </Text>
                                     {authContext?.authData?.user?.age || 20}
                                 </Text>
                                 <Text>
                                     <img className="mr-6" src={Images.smallClockCircleOutlined} />
-                                    <Text strong>Job type: </Text>
+                                    <Text strong>{t('jobType')}: </Text>
                                     {authContext?.authData?.user?.job_type || 'Part time'}
                                 </Text>
                                 <Text>
@@ -184,4 +186,4 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
     );
 };
 
-export default ProfileCard; 
+export default ProfileCard;
