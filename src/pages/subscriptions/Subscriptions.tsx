@@ -365,6 +365,7 @@ const Subscriptions: React.FC = () => {
                     </div>
 
                     <Table
+                        className='mb-20'
                         rowKey="id"
                         rowSelection={rowSelection}
                         columns={columns}

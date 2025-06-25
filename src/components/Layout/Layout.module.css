@@ -133,7 +133,6 @@ main {
     margin: 0 auto;
     margin-top: 40px;
     padding-top: 40px;
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .dark .footer {
@@ -300,4 +299,16 @@ main {
     top: 100% !important;
     left: 0 !important;
     transform: none !important;
+}
+.darkSwitcher{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 18px;
+    position: relative;
+    bottom: 2px;
+}
+.toggleTitle{
+    font-weight: 600;
+    font-size: 18px;
 }

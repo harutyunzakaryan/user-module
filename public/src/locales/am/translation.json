@@ -181,7 +181,7 @@
   "inviteFriendsOrCopyLink": "Or copy the link and send via other channels",
   "copied": "Copied",
   "copy": "Copy",
-  "createCV": "Create CV",
+  "createCV": "Ստեղծել CV",
   "importPdf": "Import PDF",
   "type": "Type...",
   "deactivateProfile":"Ապաակտիվացնել էջը",
@@ -213,5 +213,7 @@
     "errCapitalLetter": "Գաղտնաբառը պետք է պարունակի մեծատառ",
     "errSmallLetter": "Գաղտնաբառը պետք է պարունակի փոքրատառ",
     "errContainSymbol": "Գաղտնաբառը պետք է պարունակի հատուկ նշան (!@#$%^...)",
-    "tablePageSelect":"/ էջում"
+    "tablePageSelect":"/ էջում",
+    "activelySearching": "Ակտիվ փնտրում եմ",
+    "age": "Տարիքը"
 }

@@ -1,6 +1,14 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Grid, Button, Drawer, Menu, Typography, Container, Space } from '@hkarapetyan/react-component';
+import {
+    Grid,
+    Button,
+    Drawer,
+    Menu,
+    Typography,
+    Container,
+    Space,
+} from '@hkarapetyan/react-component';
 import { MenuOutlined, DownOutlined, UserOutlined, LogoutOutlined } from '@ant-design/icons';
 import { AuthContext } from '../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
@@ -56,7 +64,7 @@ const Header: React.FC = () => {
 
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
-    
+
         const pathParts = window.location.pathname.split('/');
         if (['en', 'ru', 'am'].includes(pathParts[1])) {
             pathParts[1] = lang;
@@ -88,24 +96,67 @@ const Header: React.FC = () => {
     const mobileMenuLinks = (
         <Menu mode="vertical">
             <Menu.Item key="1">
-                <a href={getExternalUrl('jobs')} className="fs-16">
-                    <Text>{t('jobs')}</Text>
+                <a href={getExternalUrl('jobs')}>
+                    <Text strong className="fs-18 fw-600">
+                        {t('jobs')}
+                    </Text>
                 </a>
             </Menu.Item>
             <Menu.Item key="2">
-                <a href={getExternalUrl('trainings')} className="fs-16">
-                    <Text>{t('trainings')}</Text>
+                <a href={getExternalUrl('trainings')}>
+                    <Text strong className="fs-18 fw-600">
+                        {t('trainings')}
+                    </Text>
                 </a>
             </Menu.Item>
             <Menu.Item key="3">
-                <a href={getExternalUrl('staffmedia')} className="fs-16">
-                    <Text>{t('StaffMedia')}</Text>
+                <a href={getExternalUrl('staffmedia')}>
+                    <Text strong className="fs-18 fw-600">
+                        {t('StaffMedia')}
+                    </Text>
                 </a>
             </Menu.Item>
-            <Menu.Item key="3">
-                <a href={'https://careerfactory.am/'} className="fs-16">
-                    <Text>{t('Career Factory')}</Text>
+            <Menu.Item key="4">
+                <a href={'https://careerfactory.am/'}>
+                    <Text strong className="fs-18 fw-600">
+                        {t('Career Factory')}
+                    </Text>
                 </a>
+            </Menu.Item>
+
+            <Menu.Item key="lang-row">
+                <div className="gap-8 d-flex mt-10">
+                    <span
+                        className="fs-16"
+                        onClick={() => handleLanguageChange('en')}
+                        style={{ cursor: 'pointer' }}
+                    >
+                        ENG
+                    </span>
+                    <span
+                        className="fs-16"
+                        onClick={() => handleLanguageChange('ru')}
+                        style={{ cursor: 'pointer' }}
+                    >
+                        РУС
+                    </span>
+                    <span
+                        className="fs-16"
+                        onClick={() => handleLanguageChange('am')}
+                        style={{ cursor: 'pointer' }}
+                    >
+                        ՀԱՅ
+                    </span>
+                    <div className={styles.darkSwitcher}>
+                        <img
+                            onClick={() => setAlgorithm(isDark() ? 'light' : 'dark')}
+                            src={isDark() ? Images.sunIcon : Images.moonIcon}
+                            alt={isDark() ? 'Sun' : 'Moon'}
+                            width={20}
+                            height={20}
+                        />
+                    </div>
+                </div>
             </Menu.Item>
         </Menu>
     );
@@ -120,13 +171,28 @@ const Header: React.FC = () => {
             }}
         >
             <Menu.Item key="cv">
-                <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
+                <Link to={getInternalUrl('my-cv')}>
+                    {' '}
+                    <Text strong className="fs-18">
+                        {t('myCv')}
+                    </Text>
+                </Link>
             </Menu.Item>
             <Menu.Item key="history">
-                <Link to={getInternalUrl('history')}>{t('applicationHistory')}</Link>
+                <Link to={getInternalUrl('history')}>
+                    {' '}
+                    <Text strong className="fs-18">
+                        {t('applicationHistory')}
+                    </Text>
+                </Link>
             </Menu.Item>
             <Menu.Item key="letters">
-                <Link to={getInternalUrl('letters')}>{t('myCoverLetters')}</Link>
+                <Link to={getInternalUrl('letters')}>
+                    {' '}
+                    <Text strong className="fs-18">
+                        {t('myCoverLetters')}
+                    </Text>
+                </Link>
             </Menu.Item>
             <Menu.Item
                 key="jobs"
@@ -142,7 +208,7 @@ const Header: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                    {t('myJobs')}
+                    <span className={styles.toggleTitle}>{t('myJobs')}</span>
                     <img
                         src={Images.arrow}
                         alt="Arrow"
@@ -153,16 +219,36 @@ const Header: React.FC = () => {
             {mobileOpenSubmenu === 'jobs' && (
                 <div className={styles.childMenu}>
                     <Menu.Item key="job_invitations" onClick={(e) => e.domEvent.stopPropagation()}>
-                        <Link to={getInternalUrl('job-invitations')}>{t('jobInvitations')}</Link>
+                        <Link to={getInternalUrl('job-invitations')}>
+                            {' '}
+                            <Text strong className="fs-16 ml-6">
+                                {t('jobInvitations')}
+                            </Text>
+                        </Link>
                     </Menu.Item>
                     <Menu.Item key="matching_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
-                        <Link to={getInternalUrl('matching-jobs')}>{t('matchingJobs')}</Link>
+                        <Link to={getInternalUrl('matching-jobs')}>
+                            {' '}
+                            <Text strong className="fs-16 ml-6">
+                                {t('matchingJobs')}
+                            </Text>
+                        </Link>
                     </Menu.Item>
                     <Menu.Item key="saved_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
-                        <Link to={getInternalUrl('saved-jobs')}>{t('savedJobs')}</Link>
+                        <Link to={getInternalUrl('saved-jobs')}>
+                            {' '}
+                            <Text strong className="fs-16 ml-6">
+                                {t('savedJobs')}
+                            </Text>
+                        </Link>
                     </Menu.Item>
                     <Menu.Item key="liked_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
-                        <Link to={getInternalUrl('liked-jobs')}>{t('likedJobs')}</Link>
+                        <Link to={getInternalUrl('liked-jobs')}>
+                            {' '}
+                            <Text strong className="fs-16 ml-6">
+                                {t('likedJobs')}
+                            </Text>
+                        </Link>
                     </Menu.Item>
                 </div>
             )}
@@ -180,7 +266,7 @@ const Header: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                    {t('myTrainings')}
+                    <span className={styles.toggleTitle}>{t('myTrainings')}</span>
                     <img
                         src={Images.arrow}
                         alt="Arrow"
@@ -195,25 +281,50 @@ const Header: React.FC = () => {
                         onClick={(e) => e.domEvent.stopPropagation()}
                     >
                         <Link to={getInternalUrl('matching-trainings')}>
-                            {t('matchingTrainings')}
+                            {' '}
+                            <Text strong className="fs-16 ml-6">
+                                {t('matchingTrainings')}
+                            </Text>
                         </Link>
                     </Menu.Item>
                     <Menu.Item key="liked_trainings" onClick={(e) => e.domEvent.stopPropagation()}>
-                        <Link to={getInternalUrl('liked-trainings')}>{t('likedTrainings')}</Link>
+                        <Link to={getInternalUrl('liked-trainings')}>
+                            {' '}
+                            <Text strong className="fs-16 ml-6">
+                                {t('likedTrainings')}
+                            </Text>
+                        </Link>
                     </Menu.Item>
                 </div>
             )}
             <Menu.Item key="subscriptions">
-                <Link to={getInternalUrl('subscriptions')}>{t('subscriptions')}</Link>
+                <Link to={getInternalUrl('subscriptions')}>
+                    {' '}
+                    <Text strong className="fs-18">
+                        {t('subscriptions')}
+                    </Text>
+                </Link>
             </Menu.Item>
             <Menu.Item key="notifications">
-                <Link to={getInternalUrl('notifications')}>{t('notifications')}</Link>
+                <Link to={getInternalUrl('notifications')}>
+                    {' '}
+                    <Text strong className="fs-18">
+                        {t('notifications')}
+                    </Text>
+                </Link>
             </Menu.Item>
             <Menu.Item key="settings">
-                <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
+                <Link to={getInternalUrl('settings')}>
+                    {' '}
+                    <Text strong className="fs-18">
+                        {t('profileSettings')}
+                    </Text>
+                </Link>
             </Menu.Item>
             <Menu.Item key="logout">
-                <Text onClick={handleLogout} className="cursor-pointer">{t('logout')}</Text>
+                <Text strong onClick={handleLogout} className="cursor-pointer fs-18">
+                    {t('logout')}
+                </Text>
             </Menu.Item>
         </Menu>
     );
@@ -229,13 +340,13 @@ const Header: React.FC = () => {
         {
             key: 'profile',
             label: 'Profile',
-            icon: <UserOutlined />
+            icon: <UserOutlined />,
         },
         {
             key: 'logout',
             label: 'Logout',
-            icon: <LogoutOutlined />
-        }
+            icon: <LogoutOutlined />,
+        },
     ];
 
     return (
@@ -421,7 +532,7 @@ const Header: React.FC = () => {
                                 onClick={() => setDrawerVisible(true)}
                             />
                             <Drawer
-                                title={<Text>{t('menu')}</Text>}
+                                title={<Text className="fs-18">{t('menu')}</Text>}
                                 placement="right"
                                 onClose={() => setDrawerVisible(false)}
                                 open={drawerVisible}
@@ -429,7 +540,7 @@ const Header: React.FC = () => {
                                 <div>{mobileMenuLinks}</div>
                             </Drawer>
                             <Drawer
-                                title={<Text>{t('profile')}</Text>}
+                                title={<Text className="fs-18">{t('profile')}</Text>}
                                 placement="left"
                                 onClose={() => setLeftDrawerVisible(false)}
                                 open={leftDrawerVisible}

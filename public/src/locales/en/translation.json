@@ -212,6 +212,8 @@
     "errCapitalLetter":"Password must contain a capital letter",
     "errSmallLetter":"Password must contain a small letter",
     "errContainSymbol":"Password must contain a symbol (!@#$%^...)",
-    "tablePageSelect":"/ page"
+    "tablePageSelect":"/ page",
+    "activelySearching": "Actively searching",
+    "age": "Age"
 
 }
