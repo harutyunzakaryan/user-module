@@ -116,7 +116,7 @@ const JobInvitations: React.FC = () => {
                                 <Text>{formatDate(record.deadline)}</Text>
                             </div>
                         ) : (
-                            <Text type="danger" className='fw-600'>{t('expired')}</Text>
+                            <Text type="danger" >{t('expired')}</Text>
                         )}
                     </div>
                 </div>
@@ -180,8 +180,29 @@ const JobInvitations: React.FC = () => {
                     );
                 }
 
-                if (record.actionTitle !== null) {
-                    return <Text type="success" className="fs-14 ">{record.actionTitle}</Text>;
+                if (record.actionTitle) {
+                    let color = '';
+                    let icon = null;
+                    if (/applied/i.test(record.actionTitle)) {
+                        color = '#52c41a'; 
+                        icon = <img className="mr-2" src={Images.apply} alt="applied" />;
+                    } else if (/skipped/i.test(record.actionTitle)) {
+                        color = '#FF6500'; 
+                        icon = <img className="mr-2" src={Images.skip} alt="skipped" />;
+                    } else if (/rejected/i.test(record.actionTitle)) {
+                        color = '#ff4d4f'; 
+                        icon = <img className="mr-2" src={Images.reject} alt="rejected" />;
+                    }
+                    if (color && icon) {
+                        return (
+                            <span className="fs-14" style={{ color, display: 'flex', alignItems: 'center', justifyContent:'end' }}>
+                                {icon}
+                                {record.actionTitle}
+                            </span>
+                        );
+                    }
+        
+                    return <span className="fs-14" style={{ display: 'flex', alignItems: 'center', justifyContent:'end' }}>{record.actionTitle}</span>;
                 }
 
                 return null;
