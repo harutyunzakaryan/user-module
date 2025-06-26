@@ -60,6 +60,10 @@
     display: flex;
     justify-content: center;
 }
+.subCatImg{
+    width: 152px;
+    height: 152px;
+}
 
 @media (max-width: 768px) {
     .subscriptionItem {

@@ -463,6 +463,7 @@ const ProfileSettings: React.FC = () => {
                         label={t('confirmPassword')}
                         dependencies={['newPassword']}
                         rules={[
+                            { required: true, message: t('required') },
                             ({ getFieldValue }) => ({
                                 validator(_, value) {
                                     if (!value || getFieldValue('newPassword') === value) {

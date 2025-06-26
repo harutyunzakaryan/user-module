@@ -388,6 +388,7 @@ const Subscriptions: React.FC = () => {
                                 <img
                                     src={isDark() ? Images.subCategoriesDark : Images.subCategories}
                                     alt="Categories"
+                                    className={styles.subCatImg}
                                 />
                                 <Text className={styles.itemDesc}>{t('categories')}</Text>
                             </Button>
@@ -401,6 +402,7 @@ const Subscriptions: React.FC = () => {
                                 <img
                                     src={isDark() ? Images.subCompaniesDark : Images.subCompanies}
                                     alt="Companies"
+                                    className={styles.subCatImg}
                                 />
                                 <Text className={styles.itemDesc}>{t('companies')}</Text>
                             </Button>
@@ -413,6 +415,7 @@ const Subscriptions: React.FC = () => {
                                 <img
                                     src={isDark() ? Images.subSkillsDark : Images.subSkills}
                                     alt="Skills"
+                                    className={styles.subCatImg}
                                 />
                                 <Text className={styles.itemDesc}>{t('skills')}</Text>
                             </Button>
