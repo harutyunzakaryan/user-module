@@ -54,6 +54,7 @@ const LikedJobs: React.FC = () => {
                     feature_image: item.company_image,
                     company_id: item.company_id,
                     like_id: item.like_id,
+                    job_status: item.job_status,
                 }));
                 setData(fetchedData);
                 setLoading(false);
@@ -85,10 +86,20 @@ const LikedJobs: React.FC = () => {
             title: t('Deadline'),
             dataIndex: 'deadline',
             key: 'deadline',
-            render: (deadline: string) => (
+            render: (_, record: JobItem) => (
                 <div className={styles.companyCell}>
-                    <img src={Images.calendarOutlined} alt="calendar" />
-                    <Text>{formatDate(deadline)}</Text>
+                    {!record.job_status ? (
+                        <Text type="danger">{t('expired')}</Text>
+                    ) : (
+                        <div className="d-flex gap-4">
+                            <img src={Images.calendarOutlined} alt="calendar" className="mr-2" />
+                            <Text>
+                                {record.deadline
+                                    ? formatDate(record.deadline)
+                                    : formatDate(record?.created_at)}
+                            </Text>
+                        </div>
+                    )}
                 </div>
             ),
         },

@@ -10,7 +10,9 @@ export interface JobResponseItem {
     image?: string;
     actionTitle?: string;
     savedJobId: string;
+    created_at: string;
     title?: string;
+    job_status?: number;
 }
 export interface JobItem {
     id: number | string;
@@ -29,6 +31,8 @@ export interface JobItem {
     like_id?: number;
     company_id?: number;
     user_action?: number;
+    job_status?: number;
+    created_at: string;
 }
 
 export interface TrainingResponseItem {

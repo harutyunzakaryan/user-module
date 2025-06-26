@@ -170,7 +170,7 @@ const Header: React.FC = () => {
                 }
             }}
         >
-            <Menu.Item key="cv">
+            <Menu.Item key="cv" icon={<img src={Images.myCv} alt="CV" />}>
                 <Link to={getInternalUrl('my-cv')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -178,7 +178,7 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="history">
+            <Menu.Item key="history" icon={<img src={Images.history} alt="history" />}>
                 <Link to={getInternalUrl('history')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -186,7 +186,7 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="letters">
+            <Menu.Item key="letters" icon={<img src={Images.letters} alt="letters" />}>
                 <Link to={getInternalUrl('letters')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -196,6 +196,7 @@ const Header: React.FC = () => {
             </Menu.Item>
             <Menu.Item
                 key="jobs"
+        
                 onClick={(e) => {
                     e.domEvent.stopPropagation();
                     setMobileOpenSubmenu((prev) => (prev === 'jobs' ? null : 'jobs'));
@@ -208,7 +209,10 @@ const Header: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                    <span className={styles.toggleTitle}>{t('myJobs')}</span>
+                    <div className='d-flex'>
+                        <img className={styles.linkImage} src={Images.myJobs} alt="myJobs" />
+                        <span className={styles.toggleTitle}>{t('myJobs')}</span>
+                    </div>
                     <img
                         src={Images.arrow}
                         alt="Arrow"
@@ -266,7 +270,10 @@ const Header: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                    <span className={styles.toggleTitle}>{t('myTrainings')}</span>
+                   <div className='d-flex'>
+                        <img className={styles.linkImage} src={Images.myTrainings} alt="myTrainings" />
+                        <span className={styles.toggleTitle}>{t('myTrainings')}</span>
+                   </div>
                     <img
                         src={Images.arrow}
                         alt="Arrow"
@@ -297,7 +304,7 @@ const Header: React.FC = () => {
                     </Menu.Item>
                 </div>
             )}
-            <Menu.Item key="subscriptions">
+            <Menu.Item key="subscriptions" icon={<img src={Images.heart} alt="heart" />}>
                 <Link to={getInternalUrl('subscriptions')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -305,7 +312,7 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="notifications">
+            <Menu.Item key="notifications" icon={<img src={Images.notification} alt="notification" />}>
                 <Link to={getInternalUrl('notifications')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -313,7 +320,7 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="settings">
+            <Menu.Item key="settings" icon={<img src={Images.profileSettings} alt="profileSettings" />}>
                 <Link to={getInternalUrl('settings')}>
                     {' '}
                     <Text strong className="fs-18">

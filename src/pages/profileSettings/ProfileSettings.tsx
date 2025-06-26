@@ -261,12 +261,9 @@ const ProfileSettings: React.FC = () => {
         {
             validator: (_: any, value: string) => {
                 if (!value) return Promise.resolve();
-                if (value.length < 8)
-                    return Promise.reject(new Error(t('errLeastChars')));
-                if (!/[A-Z]/.test(value))
-                    return Promise.reject(new Error(t('errCapitalLetter')));
-                if (!/[a-z]/.test(value))
-                    return Promise.reject(new Error(t('errSmallLetter')));
+                if (value.length < 8) return Promise.reject(new Error(t('errLeastChars')));
+                if (!/[A-Z]/.test(value)) return Promise.reject(new Error(t('errCapitalLetter')));
+                if (!/[a-z]/.test(value)) return Promise.reject(new Error(t('errSmallLetter')));
                 if (!/[^A-Za-z0-9]/.test(value))
                     return Promise.reject(new Error(t('errContainSymbol')));
                 return Promise.resolve();
@@ -328,7 +325,7 @@ const ProfileSettings: React.FC = () => {
                                 ) : null;
                             })
                         ) : (
-                            <Text className="fs-16" type="secondary">
+                            <Text className="fs-14" type="secondary">
                                 {t('noCompaniesSelected')}
                             </Text>
                         )}
@@ -379,12 +376,6 @@ const ProfileSettings: React.FC = () => {
                     </Form.Item>
                 </div>
 
-                <div className={styles.positionRight}>
-                    <Button type="primary">{t('save')}</Button>
-                </div>
-            </Form>
-            <CustomTitle title={t('language')} />
-            <Form>
                 <Text className="d-block mb-10" strong>
                     {t('profileHeading4')}
                 </Text>
@@ -407,23 +398,10 @@ const ProfileSettings: React.FC = () => {
                         />
                     </Space>
                 </Form.Item>
-                {/* 
-                <Text className="d-block mb-10" strong>
-                    {t('profileHeading5')}
-                </Text>
-                <Text className="d-block mb-10">{t('profileHeading5Desc')}</Text>
-                <Form.Item>
-                    <Select
-                        className={`${styles.minWidthInput} mb-20`}
-                        options={timeZoneOptions}
-                        value={timeZone}
-                        onChange={(value) => setTimeZone(value)}
-                    />
 
-                    <div className={styles.positionRight}>
-                        <Button type="primary">{t('save')}</Button>
-                    </div>
-                </Form.Item> */}
+                <div className={styles.positionRight}>
+                    <Button type="primary">{t('save')}</Button>
+                </div>
             </Form>
 
             <CustomTitle title={t('confidentialTitle')} />
@@ -451,11 +429,7 @@ const ProfileSettings: React.FC = () => {
                     >
                         <Input.Password />
                     </Form.Item>
-                    <Form.Item
-                        name="newPassword"
-                        label={t('newPassword')}
-                        rules={passwordRules}
-                    >
+                    <Form.Item name="newPassword" label={t('newPassword')} rules={passwordRules}>
                         <Input.Password />
                     </Form.Item>
                     <Form.Item
@@ -477,14 +451,16 @@ const ProfileSettings: React.FC = () => {
                         <Input.Password />
                     </Form.Item>
                     <Form.Item>
-                        <Space>
-                            <Button type="primary" htmlType="submit">
-                                {t('save')}
-                            </Button>
-                            <Button onClick={() => setShowPasswordForm(false)}>
-                                {t('cancel')}
-                            </Button>
-                        </Space>
+                        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                            <Space>
+                                <Button onClick={() => setShowPasswordForm(false)}>
+                                    {t('cancel')}
+                                </Button>
+                                <Button type="primary" htmlType="submit">
+                                    {t('save')}
+                                </Button>
+                            </Space>
+                        </div>
                     </Form.Item>
                 </Form>
             )}
@@ -533,12 +509,16 @@ const ProfileSettings: React.FC = () => {
                         <Input />
                     </Form.Item>
                     <Form.Item>
-                        <Space>
-                            <Button type="primary" htmlType="submit">
-                                {t('save')}
-                            </Button>
-                            <Button onClick={() => setShowEmailForm(false)}>{t('cancel')}</Button>
-                        </Space>
+                        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                            <Space>
+                                <Button onClick={() => setShowEmailForm(false)}>
+                                    {t('cancel')}
+                                </Button>
+                                <Button type="primary" htmlType="submit">
+                                    {t('save')}
+                                </Button>
+                            </Space>
+                        </div>
                     </Form.Item>
                 </Form>
             )}
@@ -546,7 +526,7 @@ const ProfileSettings: React.FC = () => {
             <Text className="d-block mb-10" strong>
                 {t('profileHeading8')}
             </Text>
-            <Text className="d-flex mb-10" style={{alignItems:'start'}}>
+            <Text className="d-flex mb-10" style={{ alignItems: 'start' }}>
                 <img
                     className={styles.exclamation}
                     src={Images.exclamationCircleOutlined}
@@ -563,11 +543,13 @@ const ProfileSettings: React.FC = () => {
                 open={isDeactivateModalOpen}
                 onCancel={() => setIsDeactivateModalOpen(false)}
                 footer={[
-                    ...(!isSmallScreen ? [
-                        <Button key="cancel" onClick={() => setIsDeactivateModalOpen(false)}>
-                            {t('cancel')}
-                        </Button>
-                    ] : []),
+                    ...(!isSmallScreen
+                        ? [
+                              <Button key="cancel" onClick={() => setIsDeactivateModalOpen(false)}>
+                                  {t('cancel')}
+                              </Button>,
+                          ]
+                        : []),
                     <Button key="deactivate" type="primary" danger onClick={handleDeactivate}>
                         {t('deactivate')}
                     </Button>,
@@ -588,7 +570,7 @@ const ProfileSettings: React.FC = () => {
             <Text className="d-block mb-10" strong>
                 {t('profileHeading9')}
             </Text>
-            <Text className="d-flex mb-10" style={{alignItems:'start'}}>
+            <Text className="d-flex mb-10" style={{ alignItems: 'start' }}>
                 <img
                     className={styles.exclamation}
                     src={Images.exclamationCircleOutlined}

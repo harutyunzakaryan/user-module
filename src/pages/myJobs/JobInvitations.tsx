@@ -51,6 +51,7 @@ const JobInvitations: React.FC = () => {
                     user_action: item.user_action,
                     isActive: item.isActive,
                     title: item.title,
+                    created_at: item.created_at,
                 }),
             );
             setData(fetchedData);
@@ -110,17 +111,21 @@ const JobInvitations: React.FC = () => {
             render: (_, record: JobItem) => (
                 <div className={styles.companyCell}>
                     <div>
-                        {record.deadline ? (
+                        {!record.isActive ? (
+                            <Text type="danger">{t('expired')}</Text>
+                        ) : (
                             <div className="d-flex gap-4">
                                 <img
                                     src={Images.calendarOutlined}
                                     alt="calendar"
                                     className="mr-2"
                                 />
-                                <Text>{formatDate(record.deadline)}</Text>
+                                <Text>
+                                    {record.deadline
+                                        ? formatDate(record.deadline)
+                                        : formatDate(record.created_at)}
+                                </Text>
                             </div>
-                        ) : (
-                            <Text type="danger">{t('expired')}</Text>
                         )}
                     </div>
                 </div>
