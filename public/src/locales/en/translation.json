@@ -24,7 +24,7 @@
   "status": "Status",
   "date": "Date",
   "deadline": "Deadline",
-  "profileTitle": "Profile preferences",
+  "profileTitle": "Profile preferences and privacy settings",
 
   "about": "About",
   "ourMission": "Our mission",
@@ -143,7 +143,7 @@
 
   "language": "Language",
   "confidential": "Confidential",
-  "confidentialTitle": "Privacy and account settings",
+  "confidentialTitle": "Account security and deactivation options",
 
   "hideActivelySearching": "Hide my \"Actively Searching\" badge from selected companies",
   "hide":"Hide",
