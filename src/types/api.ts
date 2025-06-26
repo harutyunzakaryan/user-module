@@ -40,6 +40,7 @@ export interface TrainingResponseItem {
     };
     companyInfo: {
         title: string;
+        company_type?: number;
     };
     status_title: string;
     date: string;
@@ -64,6 +65,10 @@ export interface TrainingItem {
     jobTitle: string;
     shortDescription: string;
     fullDescription: string;
+    companyInfo: {
+        title: string;
+        company_type: number;
+    };
     status: string;
     date: string;
     date_on_request: boolean;
