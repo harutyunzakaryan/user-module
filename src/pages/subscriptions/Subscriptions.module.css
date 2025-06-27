@@ -19,6 +19,11 @@
     height: 100%;
 }
 
+.subscriptionItem:hover {
+  border-color: #46AF3A !important;
+}
+
+
 .itemDesc {
     display: flex;
     padding: 8px;
@@ -55,7 +60,10 @@
     gap: 16px;
     margin-bottom: 16px;
 }
-
+.subModalCol{
+    justify-content: center;
+    display: flex;
+}
 .subCol {
     display: flex;
     justify-content: center;
