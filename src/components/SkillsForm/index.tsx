@@ -22,6 +22,7 @@ interface SkillsFormProps {
     options?: Option[];
     proficiencyLevels?: string[];
     placeholder?: string;
+    form?: any;
 }
 
 const defaultOptions = [
@@ -40,9 +41,9 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     options = defaultOptions,
     proficiencyLevels = defaultProficiencyLevels,
     placeholder = 'Choose your skill...',
+    form,
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
-    const [form] = Form.useForm();
     const { Text } = Typography;
     const { t } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
@@ -82,7 +83,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                 skills, including requested, cannot exceed 10.
             </Text>
 
-            <Form form={form} layout="vertical">
+            <>
                 {skills.map((skill, index) => (
                     <Row key={skill.id} gutter={16} align="middle" className={styles.skillRow}>
                         <Col flex="360px">
@@ -179,7 +180,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                         </a>
                     </div>
                 </div>
-            </Form>
+            </>
 
             <RequestSkillModal
                 open={isRequestModalOpen}

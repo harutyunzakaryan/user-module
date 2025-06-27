@@ -21,8 +21,9 @@ import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
 import message from '../../components/Message';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 const { useBreakpoint } = Grid;
-const { TextArea } = Input;
 const { Text, Link } = Typography;
 const { Panel } = Collapse;
 
@@ -171,9 +172,7 @@ const Letters: React.FC = () => {
                     </div>
                     <div className={styles.letterContent}>
                         <Text style={{ color: token.colorTextSecondary }}>
-                            {expandedLetter === letter.id
-                                ? letter.description
-                                : truncateContent(letter.description)}
+                            {<span dangerouslySetInnerHTML={{ __html: truncateContent(letter.description) }} />}
                         </Text>
                         {letter.description.length > 200 && (
                             <Link
@@ -228,8 +227,6 @@ const Letters: React.FC = () => {
                             name="name"
                             rules={[
                                 { required: true, message: t('required') },
-                                { min: 3, message: t('tooShort') },
-                                { max: 100, message: t('tooLong') },
                                 { whitespace: true, message: t('notEmpty') },
                             ]}
                             validateFirst
@@ -242,8 +239,6 @@ const Letters: React.FC = () => {
                             name="description"
                             rules={[
                                 { required: true, message: t('required') },
-                                { min: 50, message: t('tooShort') },
-                                { max: 5000, message: t('tooLong') },
                                 { whitespace: true, message: t('notEmpty') },
                                 {
                                     validator: async (_, value) => {
@@ -255,11 +250,16 @@ const Letters: React.FC = () => {
                             ]}
                             validateFirst
                         >
-                            <TextArea
-                                autoSize={{ minRows: 8, maxRows: 16 }}
-                                maxLength={5000}
-                                showCount
-                            />
+    
+                                <CKEditor
+                                    editor={ClassicEditor}
+                                    data={form.getFieldValue('description')}
+                                    onChange={(event, editor) => {
+                                        const data = editor.getData();
+                                        form.setFieldValue('description', data);
+                                    }}
+                            
+                                />
                         </Form.Item>
 
                         <Form.Item>

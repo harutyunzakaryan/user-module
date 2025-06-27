@@ -34,7 +34,8 @@ import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
 import { useClientApi } from '../../api/clientApi';
-
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './CreateCV.module.css';
 import { AuthContext } from '../../context/AuthContext';
 
@@ -265,7 +266,7 @@ const CreateCV: React.FC = () => {
                         onAdd={handleWorkExperienceAdd}
                     />
                 ) : (
-                    <Form form={forms} layout="vertical" onFinish={handleWorkExperienceSubmit}>
+                    <>
                         <Form.Item
                             name="company"
                             label="Company name"
@@ -295,9 +296,16 @@ const CreateCV: React.FC = () => {
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Job details">
-                            <Input.TextArea rows={4} placeholder="Text Area" />
+                            <CKEditor
+                                editor={ClassicEditor}
+                                data={forms.getFieldValue('description')}
+                                onChange={(event, editor) => {
+                                    const data = editor.getData();
+                                    forms.setFieldValue('description', data);
+                                }}
+                            />
                         </Form.Item>
-                    </Form>
+                    </>
                 );
             case 'Education and training':
                 return (
@@ -331,7 +339,14 @@ const CreateCV: React.FC = () => {
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Education Details">
-                            <Input.TextArea rows={4} placeholder="Text Area" />
+                            <CKEditor
+                                editor={ClassicEditor}
+                                data={forms.getFieldValue('description')}
+                                onChange={(event, editor) => {
+                                    const data = editor.getData();
+                                    forms.setFieldValue('description', data);
+                                }}
+                            />
                         </Form.Item>
                     </>
                 );
@@ -367,7 +382,14 @@ const CreateCV: React.FC = () => {
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Volunteering Details">
-                            <Input.TextArea rows={4} placeholder="Text Area" />
+                            <CKEditor
+                                editor={ClassicEditor}
+                                data={forms.getFieldValue('description')}
+                                onChange={(event, editor) => {
+                                    const data = editor.getData();
+                                    forms.setFieldValue('description', data);
+                                }}
+                            />
                         </Form.Item>
                     </>
                 );
@@ -532,7 +554,14 @@ const CreateCV: React.FC = () => {
                         name="additionalInfo"
                         label="Any other useful information that will help you stand out from the crowd and provide more information on your background"
                     >
-                        <Input.TextArea rows={4} placeholder="Text Area" />
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={forms.getFieldValue('description')}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                forms.setFieldValue('description', data);
+                            }}
+                        />
                     </Form.Item>
                 );
             case 'Interests and hobbies':
@@ -541,7 +570,14 @@ const CreateCV: React.FC = () => {
                         name="hobbies"
                         label="Hobbies and interests represent what you love to do, try to include hobbies and interests that describe you"
                     >
-                        <Input.TextArea rows={4} placeholder="Text Area" />
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={forms.getFieldValue('description')}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                forms.setFieldValue('description', data);
+                            }}
+                        />
                     </Form.Item>
                 );
             default:

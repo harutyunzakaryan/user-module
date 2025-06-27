@@ -30,7 +30,6 @@ const proficiencyLevels = ['Beginner', 'Advanced', 'Full Proficiency', 'Native']
 
 const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
     const [languages, setLanguages] = useState<Language[]>([]);
-    const [form] = Form.useForm();
     const { Text } = Typography;
     const { t } = useTranslation();
 
@@ -58,7 +57,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
         <div className={styles.languageForm}>
             <Text className={styles.headerText}>Choose the level for your languages</Text>
 
-            <Form form={form} layout="vertical">
+            <>
                 {languages.map((lang, index) => (
                     <Row key={lang.id} gutter={16} align="middle" className={styles.languageRow}>
                         <Col flex="360px">
@@ -144,7 +143,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
                         Add new language
                     </Button>
                 </div>
-            </Form>
+            </>
         </div>
     );
 };

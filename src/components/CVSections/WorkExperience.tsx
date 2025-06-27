@@ -4,7 +4,8 @@ import { EditOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import styles from './WorkExperience.module.css';
-
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
@@ -29,6 +30,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [isCreating, setIsCreating] = useState(false);
     const [form] = Form.useForm();
+    const [description, setDescription] = useState('');
 
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
@@ -48,6 +50,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
             period: [dayjs(exp.start_date), dayjs(exp.end_date)],
             description: exp.description
         });
+        setDescription(exp.description);
     };
 
     const handleSubmit = (values: any) => {
@@ -71,36 +74,27 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
     const renderForm = () => (
         <Card>
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
-                <Form.Item
-                    name="company"
-                    label="Company name"
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="company" label="Company name" rules={[{ required: true, message: t('required') }]}>
                     <Input placeholder="Type..." />
                 </Form.Item>
-                <Form.Item
-                    name="job_title"
-                    label="Job title"
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="job_title" label="Job title" rules={[{ required: true, message: t('required') }]}>
                     <Input placeholder="Type..." />
                 </Form.Item>
-                <Form.Item
-                    name="location"
-                    label="Location"
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="location" label="Location" rules={[{ required: true, message: t('required') }]}>
                     <Input placeholder="Type..." />
                 </Form.Item>
-                <Form.Item
-                    name="period"
-                    label="Date"
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="period" label="Date" rules={[{ required: true, message: t('required') }]}>
                     <RangePicker style={{ width: '100%' }} />
                 </Form.Item>
                 <Form.Item name="description" label="Job details">
-                    <Input.TextArea rows={4} placeholder="Text Area" />
+                    <CKEditor
+                        editor={ClassicEditor}
+                        data={description}
+                        onChange={(event, editor) => {
+                            const data = editor.getData();
+                            setDescription(data);
+                        }}
+                    />
                 </Form.Item>
                 <Form.Item>
                     <Space>
