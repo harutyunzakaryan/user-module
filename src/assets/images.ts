@@ -36,7 +36,7 @@ import youtube from './youtube.svg';
 import apple from './apple.svg';
 import google from './google.svg';
 import subCategories from './subCategories.png';
-import subCompanies from './subCompanies.png';
+import subCompanies from './subCompanies.svg';
 import subSkills from './subSkills.png';
 import logoDark from './logoDark.svg';
 import googleDark from './googleDark.png';

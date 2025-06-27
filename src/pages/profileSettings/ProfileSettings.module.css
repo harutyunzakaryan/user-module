@@ -65,9 +65,24 @@
     display: flex;
     margin-bottom: 10px;
   }
+  .communicationBlockBtn{
+      margin-left: 8px;
+  }
   
   @media (max-width: 768px) {
     .communicationBlock{
         display: block !important;
     }
+      .minWidthInput {
+          width: auto;
+      }
+    .communicationBlockBtn{
+        margin-top: 6px;
+    }
   }
+
+@media (max-width: 320px) {
+    .communicationBlockBtn{
+        margin-left: 0;
+    }
+}
