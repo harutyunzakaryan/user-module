@@ -26,6 +26,7 @@ import CustomTitle from '../../components/CustomTitle';
 import { useClientApi } from '../../api/clientApi';
 import { message } from '../../components/Message';
 import { AuthContext } from '../../context/AuthContext';
+import Title from 'antd/es/typography/Title';
 interface TimeZoneOption {
     label: string;
     value: string;
@@ -274,7 +275,14 @@ const ProfileSettings: React.FC = () => {
     return (
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('profileSettings')}</Heading>
-            <CustomTitle title={t('profileTitle')} />
+
+            {isSmallScreen ? (
+                <Title className="my-6 fw-600" level={5}>
+                    {t('profileTitle')}
+                </Title>
+            ) : (
+                <CustomTitle title={t('profileTitle')} />
+            )}
 
             <Form form={form} layout="vertical">
                 <div>
@@ -359,7 +367,7 @@ const ProfileSettings: React.FC = () => {
                             <Form.Item name="email" noStyle>
                                 <Input className={styles.minWidthInput} />
                             </Form.Item>
-                            <Button className="ml-8" size="middle">
+                            <Button className={styles.communicationBlockBtn} size="middle">
                                 {t('save')}
                             </Button>
                         </div>
@@ -369,7 +377,7 @@ const ProfileSettings: React.FC = () => {
                             <Form.Item name="sms" noStyle>
                                 <Input className={styles.minWidthInput} />
                             </Form.Item>
-                            <Button className="ml-8" size="middle">
+                            <Button className={styles.communicationBlockBtn} size="middle">
                                 {t('save')}
                             </Button>
                         </div>
@@ -404,7 +412,13 @@ const ProfileSettings: React.FC = () => {
                 </div>
             </Form>
 
-            <CustomTitle title={t('confidentialTitle')} />
+            {isSmallScreen ? (
+                <Title className="my-6 fw-600" level={5}>
+                    {t('confidentialTitle')}
+                </Title>
+            ) : (
+                <CustomTitle title={t('confidentialTitle')} />
+            )}
 
             <Text className="d-block mb-10" strong>
                 {t('profileHeading6')}

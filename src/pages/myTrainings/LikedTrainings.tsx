@@ -88,11 +88,11 @@ const LikedTrainings: React.FC = () => {
             ) : (
                 data.map((training) => (
                     <div key={training.id} className="p-16">
-                                 {[5, 1, 0].includes(training?.training_type_id) ? (
-                                <div className={styles.labelOnline}>Online</div>
-                                ) : [2, 1, 0].includes(training?.companyInfo?.company_type) ? (
-                                <div className={styles.labelPackage}>Partner</div>
-                                ) : null}
+                        {[5, 1, 0].includes(training?.training_type_id) ? (
+                            <div className={styles.labelOnline}>Online</div>
+                        ) : [2, 1, 0].includes(training?.companyInfo?.company_type) ? (
+                            <div className={styles.labelPackage}>Partner</div>
+                        ) : null}
                         <Row gutter={16} align="top">
                             <Col>
                                 <img
@@ -112,7 +112,7 @@ const LikedTrainings: React.FC = () => {
                                     {training.shortDescription}
                                 </Text>
                                 <Text color="success" className={styles.priceBlock}>
-                                    {t('Price')}:{' '}
+                                    {t('price')}:{' '}
                                     {training.is_free
                                         ? t('free')
                                         : training.fee + ' ' + training.currencyInfoName}
@@ -151,16 +151,6 @@ const LikedTrainings: React.FC = () => {
                                             {training.date_on_request
                                                 ? t('onRequest')
                                                 : training.date}
-                                        </span>
-                                    </div>
-                                    <div className={styles.responsiveStackRow}>
-                                        <div className="d-flex">
-                                            <img src={Images.dollarOutlined} alt={'Dollar'} />
-                                        </div>
-                                        <span className={styles.tabs}>
-                                            {training.is_free
-                                                ? t('free')
-                                                : training.fee + ' ' + training.currencyInfoName}
                                         </span>
                                     </div>
                                 </Space>
