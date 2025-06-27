@@ -46,6 +46,7 @@ interface SubscriptionData {
     company: CategoryItem[];
     skills: CategoryItem[];
     created_at?: string;
+    parent: number;
 }
 
 interface ApiResponse {
@@ -172,7 +173,7 @@ const Subscriptions: React.FC = () => {
     };
 
     const handleEdit = (record: SubscriptionData) => {
-        if (record.category !== undefined) {
+        if (record.parent === 2) {
             showModal(
                 <CategoryModal
                     onCancel={hideModal}
@@ -192,7 +193,7 @@ const Subscriptions: React.FC = () => {
                     }}
                 />,
             );
-        } else if (record.company !== undefined) {
+        } else if (record.parent === 1) {
             showModal(
                 <CompanyModal
                     onCancel={hideModal}
@@ -208,7 +209,7 @@ const Subscriptions: React.FC = () => {
                     }}
                 />,
             );
-        } else if (record.skills !== undefined) {
+        } else if (record.parent === 3) {
             showModal(
                 <SkillModal
                     onCancel={hideModal}
