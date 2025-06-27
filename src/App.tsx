@@ -6,6 +6,7 @@ import { ModalProvider } from './context/ModalContext';
 import { ThemeProvider, useThemeMode } from './context/ThemeContext';
 import { ConfigProvider, App as AntApp } from '@hkarapetyan/react-component';
 import '@hkarapetyan/react-component/dist/esm/index.css';
+import './global.css'
 
 const AppWithTheme: React.FC = () => {
     const { algorithm } = useThemeMode();

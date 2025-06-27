@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Form, Input } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './SummarySection.module.css';
 
 interface SummarySectionProps {
@@ -27,11 +29,13 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
         return (
             <div>
                 <Form.Item name="summary" rules={[{ required: true, message: 'Required' }]}> 
-                    <Input.TextArea
-                        rows={4}
-                        placeholder="Text area"
-                        value={value}
-                        onChange={e => setValue(e.target.value)}
+                    <CKEditor
+                        editor={ClassicEditor}
+                        data={value}
+                        onChange={(event, editor) => {
+                            const data = editor.getData();
+                            setValue(data);
+                        }}
                     />
                 </Form.Item>
                 {onSave && (
@@ -45,11 +49,13 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
         return (
             <div>
                 <Form.Item name="summary" rules={[{ required: true, message: 'Required' }]}> 
-                    <Input.TextArea
-                        rows={4}
-                        placeholder="Text area"
-                        value={value}
-                        onChange={e => setValue(e.target.value)}
+                    <CKEditor
+                        editor={ClassicEditor}
+                        data={value}
+                        onChange={(event, editor) => {
+                            const data = editor.getData();
+                            setValue(data);
+                        }}
                     />
                 </Form.Item>
                 {onSave && (
@@ -61,7 +67,9 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
 
     return (
         <div className={styles.summaryContainer}>
-            <div className={styles.summaryText}>{summary}</div>
+            <div className={styles.summaryText}>
+            <span dangerouslySetInnerHTML={{ __html: summary }} />
+            </div>
             <EditOutlined className={styles.editIcon} onClick={handleEdit} />
         </div>
     );
