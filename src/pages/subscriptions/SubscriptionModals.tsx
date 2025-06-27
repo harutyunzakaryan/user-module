@@ -151,8 +151,19 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
         <Modal
             title={
                 <div>
-                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}</div>
-                    <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('categorySubText')}</div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom: '8px' }}>
+                        {initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}
+                    </div>
+                    <div
+                        style={{
+                            fontSize: 14,
+                            color: '#888',
+                            marginBottom: '12px',
+                            fontWeight: '200',
+                        }}
+                    >
+                        {t('categorySubText')}
+                    </div>
                 </div>
             }
             open={true}
@@ -220,7 +231,9 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.title ? (skill.title[i18n.language as string] || skill.title.en) : '',
+                                label: skill.title
+                                    ? skill.title[i18n.language as string] || skill.title.en
+                                    : '',
                                 value: skill.id,
                             }))}
                             placeholder={t('allSkills')}
@@ -302,8 +315,19 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
         <Modal
             title={
                 <div>
-                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}</div>
-                    <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('companySubText')}</div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom: '8px' }}>
+                        {initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}
+                    </div>
+                    <div
+                        style={{
+                            fontSize: 14,
+                            color: '#888',
+                            marginBottom: '12px',
+                            fontWeight: 200,
+                        }}
+                    >
+                        {t('companySubText')}
+                    </div>
                 </div>
             }
             open={true}
@@ -371,7 +395,9 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.title ? (skill.title[i18n.language as string] || skill.title.en) : '',
+                                label: skill.title
+                                    ? skill.title[i18n.language as string] || skill.title.en
+                                    : '',
                                 value: skill.id,
                             }))}
                             placeholder={t('allSkills')}
@@ -453,8 +479,19 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
         <Modal
             title={
                 <div>
-                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom:'8px' }}>{initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}</div>
-                    <div style={{ fontSize: 14, color: '#888', marginBottom:'12px'  }}>{t('skillSubText')}</div>
+                    <div style={{ fontSize: 16, fontWeight: 600, marginBottom: '8px' }}>
+                        {initialValues?.id ? t('subEditModalTitle') : t('subModalTitle')}
+                    </div>
+                    <div
+                        style={{
+                            fontSize: 14,
+                            color: '#888',
+                            marginBottom: '12px',
+                            fontWeight: 200,
+                        }}
+                    >
+                        {t('skillSubText')}
+                    </div>
                 </div>
             }
             open={true}
@@ -492,7 +529,9 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                                 (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
                             }
                             options={skills.map((skill) => ({
-                                label: skill.title ? (skill.title[i18n.language as string] || skill.title.en) : '',
+                                label: skill.title
+                                    ? skill.title[i18n.language as string] || skill.title.en
+                                    : '',
                                 value: skill.id,
                             }))}
                             placeholder={t('allSkills')}

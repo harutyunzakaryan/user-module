@@ -67,7 +67,14 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                         <div style={{ fontSize: 16, fontWeight: 600, marginBottom: '8px' }}>
                             {t('jobAlertTitle')}
                         </div>
-                        <div style={{ fontSize: 14, color: '#888', marginBottom: '12px' }}>
+                        <div
+                            style={{
+                                fontSize: 14,
+                                color: '#888',
+                                marginBottom: '12px',
+                                fontWeight: '200',
+                            }}
+                        >
                             {t('jobAlertDescription')}
                         </div>
                     </div>
@@ -77,8 +84,8 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                 footer={null}
                 width={800}
             >
-                <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
-                    <Col xs={24} sm={12} md={8}>
+                <Row justify="center" className={styles.subscriptionBlock}>
+                    <Col xs={24} sm={12} md={8} className={styles.subModalCol}>
                         <Button
                             className={styles.subscriptionItem}
                             onClick={showCategoryModal}
@@ -92,7 +99,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             <Text className={styles.itemDesc}>{t('categories')}</Text>
                         </Button>
                     </Col>
-                    <Col xs={24} sm={12} md={8}>
+                    <Col xs={24} sm={12} md={8} className={styles.subModalCol}>
                         <Button
                             className={styles.subscriptionItem}
                             onClick={showCompanyModal}
@@ -106,7 +113,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             <Text className={styles.itemDesc}>{t('companies')}</Text>
                         </Button>
                     </Col>
-                    <Col xs={24} sm={12} md={8}>
+                    <Col xs={24} sm={12} md={8} className={styles.subModalCol}>
                         <Button
                             className={styles.subscriptionItem}
                             onClick={showSkillModal}
