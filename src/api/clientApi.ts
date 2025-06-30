@@ -1,66 +1,75 @@
 import { useApi } from './baseApi';
 
-type Params = Record<string, string | number | boolean | undefined | number[]>;
+type BaseParams = Record<string, string | number | boolean>;
 
 export const useClientApi = () => {
     const { get, del, put, post } = useApi();
 
     return {
-        getUser: (params?: Params) =>
+        getUser: (params?: BaseParams) =>
             get('user?expand=langInfo,skillData,knowledgeData,referenceData', params),
-        getApplicant: (params?: Params) => get('applicant', params),
+        getApplicant: (params?: BaseParams) => get('applicant', params),
         removeApplicant: (id: number) => del(`applicant/${id}`),
         removeBulkApplicant: (ids: number[]) => post('applicant/bulk-delete', { ids }),
 
-        getTrainings: (params?: Params) =>
+        getTrainings: (params?: BaseParams) =>
             get('trainings/get-matching?expand=companyInfo,dataInfo,currencyInfo,city', params),
-        getMatchingJob: (params?: Params) => get('jobs/get-matching', params),
-        getLikedTrainings: (params?: Params) =>
+        getMatchingJob: (params?: BaseParams) => get('jobs/get-matching', params),
+        getLikedTrainings: (params?: BaseParams) =>
             get('likes?expand=companyInfo,dataInfo,currencyInfo,city', params),
         removeLikedTrainings: (id: number) => del(`likes/${id}`),
         removeLikedJobs: (id: number) => del(`likes/${id}`),
-        getSavedJob: (params?: Params) => get('saved-jobs', params),
+        getSavedJob: (params?: BaseParams) => get('saved-jobs', params),
         removeSavedJob: (id: number) => del(`saved-jobs/${id}`),
-        getInvitationJob: (params?: Params) => get('job-invites', params),
+        getInvitationJob: (params?: BaseParams) => get('job-invites', params),
 
-        updateInvitationJobAction: (params?: Params) => put(`job-invites/${params.id}`, params),
+        updateInvitationJobAction: (params: BaseParams & { id: number }) =>
+            put(`job-invites/${params.id}`, params),
         removeInvitationJob: (id: number) => del(`job-invites/${id}`),
 
-        getCoverLetters: (params?: Params) => get('cover-letters', params),
+        getCoverLetters: (params?: BaseParams) => get('cover-letters', params),
         removeCoverLetters: (id: number) => del(`cover-letters/${id}`),
-        updateCoverLetters: (params?: Params) => put(`cover-letters/${params.id}`, params),
-        createCoverLetters: (params?: Params) => post(`cover-letters`, params),
+        updateCoverLetters: (params: BaseParams & { id: number }) =>
+            put(`cover-letters/${params.id}`, params),
+        createCoverLetters: (params: BaseParams) => post(`cover-letters`, params),
 
-        getFollows: (params?: Params) => get('follows?expand=category,skill,company', params),
+        getFollows: (params?: BaseParams) => get('follows?expand=category,skill,company', params),
         removeFollows: (id: number) => del(`follows/${id}`),
         removeBulkFollows: (ids: number[]) => post('follows/bulk-delete', { ids }),
-        updateFollows: (params?: Params) => put(`follows/${params.id}`, params),
-        createFollows: (params?: Params) => post(`follows`, params),
+        updateFollows: (params: BaseParams & { id: number }) => put(`follows/${params.id}`, params),
+        createFollows: (params: BaseParams) => post(`follows`, params),
 
-        getCompanies: (params?: Params) => get('inputs?type=companies', params),
-        getNotifications: (params?: Params) => get('messages', params),
+        getCompanies: (params?: BaseParams) => get('inputs?type=companies', params),
+        getNotifications: (params?: BaseParams) => get('messages', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
         removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
-        getCategories: (params?: Params) => get('categories', params),
-        getSkills: (params?: Params) => get('inputs?type=skills', params),
+        getCategories: (params?: BaseParams) => get('categories', params),
+        getSkills: (params?: BaseParams) => get('inputs?type=skills', params),
 
-        getWorkExperience: (params?: Params) => get('work-experiences', params),
+        getWorkExperience: (params?: BaseParams) => get('work-experiences', params),
+        getEducation: (params?: BaseParams) => get('educations', params),
+        getUserSkills: (params?: BaseParams) =>
+            get(`get-skills?expand=skillData,knowledgeData&type=1`),
+        createEducation: (params: BaseParams) => post('educations', params),
+        updateEducation: (params: BaseParams & { id: number }) =>
+            put(`educations/${params.id}`, params),
+        deleteEducation: (id: number) => del(`educations/${id}`),
+
         logOut: () => post('auths/logout'),
-        deactivateProfile: (params?: Params) => post('user/deactivate-profile', params),
+        deactivateProfile: (params?: BaseParams) => post('user/deactivate-profile', params),
 
-        changeEmail: (params?: Params) => post('user/change-email', params),
+        changeEmail: (params?: BaseParams) => post('user/change-email', params),
 
-        changeActiveSearch: (params?: Params) => put('user/change-active-search', params),
-        changePassword: (params?: Params) => post('user/change-password', params),
-        changeCommunicationLanguage: (params?: Params) =>
+        changeActiveSearch: (params?: BaseParams) => put('user/change-active-search', params),
+        changePassword: (params?: BaseParams) => post('user/change-password', params),
+        changeCommunicationLanguage: (params?: BaseParams) =>
             post('user/change-communication-language', params),
 
         hideCompanies: (params: { companies: number[] }) =>
             post<unknown, { companies: number[] }>('user/hide-companies', params),
-        changeProfilePrivancySettings: (params?: Params) =>
+        changeProfilePrivancySettings: (params?: BaseParams) =>
             post('user/profile-privancy-settings', params),
-        
-        updateUserInfo: (params?: Params) =>
-            put('user', params),
+
+        updateUserInfo: (params?: BaseParams) => put('user', params),
     };
 };

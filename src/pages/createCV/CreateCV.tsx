@@ -39,6 +39,7 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './CreateCV.module.css';
 import { AuthContext } from '../../context/AuthContext';
 import { useThemeMode } from '../../context/ThemeContext';
+import EducationSection from '../../components/CVSections/EducationSection';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -133,24 +134,50 @@ interface WorkExperienceType {
     description: string;
 }
 
+interface EducationType {
+    id: number;
+    university_title: string;
+    degree: string;
+    location: string;
+    start_date: string;
+    end_date: string;
+    still_working: number;
+    education_details: string;
+}
+
+interface ApiResponse {
+    id: number;
+    [key: string]: any;
+}
+
 const CreateCV: React.FC = () => {
     const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({});
     const [isActivelySearching, setIsActivelySearching] = useState(false);
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
     const [workExperience, setWorkExperience] = useState<WorkExperienceType[]>([]);
+    const [education, setEducation] = useState<EducationType[]>([]);
     const [editingWorkExpIndex, setEditingWorkExpIndex] = useState<number | null>(null);
+    const [editingEducationIndex, setEditingEducationIndex] = useState<number | null>(null);
     const { Text } = Typography;
     const { RangePicker } = DatePicker;
     const [forms] = Form.useForm();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
-    const { getWorkExperience, changeActiveSearch, updateUserInfo } = useClientApi();
+    const { getWorkExperience, changeActiveSearch, updateUserInfo, getUserSkills, getEducation, updateEducation, createEducation, deleteEducation, getSkills } = useClientApi();
     const { isDark } = useThemeMode();
+    const [skills, setSkills] = useState<any[]>([]);
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: !prev[sectionTitle] }));
         forms.resetFields();
     };
+
+    useEffect(() => {
+        if (authContext?.authData?.user?.personal_skills) {
+            const personalSkillIds = authContext.authData.user.personal_skills.map((s: any) => s.skill_id);
+            forms.setFieldsValue({ personalSkills: personalSkillIds });
+        }
+    }, [authContext]);
 
     const handleSubmit = (values: any) => {
         console.log(
@@ -165,10 +192,21 @@ const CreateCV: React.FC = () => {
     };
 
     useEffect(() => {
+        getSkills().then((res: any) => {
+            const skillArr = Array.isArray(res) ? res : res.skills;
+            setSkills(skillArr?.filter((s: any) => s.type === 1) || []);
+        });
+
         getWorkExperience().then((res) => {
             if (Array.isArray(res)) {
                 const typedRes = res as WorkExperienceType[];
                 setWorkExperience(typedRes);
+            }
+        });
+        getEducation().then((res) => {
+            if (Array.isArray(res)) {
+                const typedRes = res as EducationType[];
+                setEducation(typedRes);
             }
         });
     }, []);
@@ -179,9 +217,10 @@ const CreateCV: React.FC = () => {
             let newState = { ...prev };
             if (summary) newState['Summary'] = true;
             if (workExperience.length > 0) newState['Work experience'] = true;
+            if (education.length > 0) newState['Education and training'] = true;
             return newState;
         });
-    }, [authContext?.authData.user?.summary, workExperience]);
+    }, [authContext?.authData.user?.summary, workExperience, education]);
 
     useEffect(() => {
         setIsActivelySearching(authContext?.authData.user?.active_search === 1);
@@ -248,6 +287,67 @@ const CreateCV: React.FC = () => {
 
     const handleSummaryCancel = () => {};
 
+    const handleEducationEdit = (index: number) => {
+        setEditingEducationIndex(index);
+        setExpandedSections((prev) => ({ ...prev, ['Education and training']: true }));
+        const edu = education[index];
+        forms.setFieldsValue({
+            university_title: edu.university_title,
+            degree: edu.degree,
+            location: edu.location,
+            period: [dayjs(edu.start_date), dayjs(edu.end_date)],
+            still_working: edu.still_working === 1,
+            education_details: edu.education_details,
+        });
+    };
+
+    const handleEducationAdd = () => {
+        setEditingEducationIndex(null);
+        setExpandedSections((prev) => ({ ...prev, ['Education and training']: true }));
+        forms.resetFields();
+    };
+
+    const handleEducationSubmit = async (values: any) => {
+        const formattedEdu = {
+            id: editingEducationIndex !== null ? education[editingEducationIndex].id : undefined,
+            university_title: values.university_title,
+            degree: values.degree,
+            location: values.location,
+            start_date: values.period[0].format('YYYY-MM-DD'),
+            end_date: values.period[1].format('YYYY-MM-DD'),
+            still_working: values.still_working ? 1 : 0,
+            education_details: values.education_details,
+        };
+
+        try {
+            if (editingEducationIndex !== null) {
+                await updateEducation({ ...formattedEdu, id: formattedEdu.id! });
+                const newEducation = [...education];
+                newEducation[editingEducationIndex] = { ...formattedEdu, id: formattedEdu.id! };
+                setEducation(newEducation);
+            } else {
+                const response = await createEducation(formattedEdu) as ApiResponse;
+                if (response?.id) {
+                    setEducation([...education, { ...formattedEdu, id: response.id }]);
+                }
+            }
+
+            setEditingEducationIndex(null);
+            forms.resetFields();
+        } catch (error) {
+            console.error('Failed to save education:', error);
+        }
+    };
+
+    const handleEducationDelete = async (id: number) => {
+        try {
+            await deleteEducation(id);
+            setEducation(education.filter(edu => edu.id !== id));
+        } catch (error) {
+            console.error('Failed to delete education:', error);
+        }
+    };
+
     const renderForm = (section: string) => {
         switch (section) {
             case 'Summary':
@@ -269,6 +369,7 @@ const CreateCV: React.FC = () => {
                     />
                 ) : (
                     <>
+                          <Form form={forms} layout="vertical" onFinish={handleSubmit}>
                         <Form.Item
                             name="company"
                             label="Company name"
@@ -309,13 +410,20 @@ const CreateCV: React.FC = () => {
                                 />
                             </div>
                         </Form.Item>
+                        </Form>
                     </>
                 );
             case 'Education and training':
-                return (
-                    <>
+                return education.length > 0 ? (
+                    <EducationSection
+                        education={education}
+                        onEdit={handleEducationEdit}
+                        onAdd={handleEducationAdd}
+                    />
+                ) : (
+                    <Form form={forms} layout="vertical" onFinish={handleEducationSubmit}>
                         <Form.Item
-                            name="institution"
+                            name="university_title"
                             label="University/Organization name"
                             rules={[{ required: true, message: t('required') }]}
                         >
@@ -342,23 +450,37 @@ const CreateCV: React.FC = () => {
                         >
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
-                        <Form.Item name="description" label="Education Details">
+                        <Form.Item name="still_working" valuePropName="checked">
+                            <Switch /> {t('stillStudying') || 'Still studying'}
+                        </Form.Item>
+                        <Form.Item name="education_details" label="Education Details">
                             <div className={isDark() ? 'ckeditor-dark' : ''}>
                                 <CKEditor
                                     editor={ClassicEditor as any}
-                                    data={forms.getFieldValue('description')}
-                                    onChange={(event, editor) => {
+                                    data={forms.getFieldValue('education_details')}
+                                    onChange={(event: any, editor: any) => {
                                         const data = editor.getData();
-                                        forms.setFieldValue('description', data);
+                                        forms.setFieldValue('education_details', data);
                                     }}
                                 />
                             </div>
                         </Form.Item>
-                    </>
+                        <Form.Item>
+                            <Space>
+                                <Button type="default" onClick={() => handleCancel('Education and training')}>
+                                    Cancel
+                                </Button>
+                                <Button type="primary" htmlType="submit">
+                                    Add Education
+                                </Button>
+                            </Space>
+                        </Form.Item>
+                    </Form>
                 );
             case 'Volunteer experience':
                 return (
                     <>
+                      <Form form={forms} layout="vertical" onFinish={handleEducationSubmit}>
                         <Form.Item
                             name="organization"
                             label="Organization"
@@ -399,6 +521,7 @@ const CreateCV: React.FC = () => {
                                 />
                             </div>
                         </Form.Item>
+                        </Form>
                     </>
                 );
             case 'Professional skills':
@@ -421,7 +544,7 @@ const CreateCV: React.FC = () => {
                 );
             case 'Personal skills':
                 return (
-                    <>
+                    <Form form={forms} layout="vertical">
                         <Form.Item
                             name="personalSkills"
                             label="Please add up to 10 soft skills that best describe you from professional perspective. If you can't find required skill, you can Request below. Please note that total number of skills, including requested, cannot exceed 10."
@@ -434,37 +557,11 @@ const CreateCV: React.FC = () => {
                                 style={{ width: '100%' }}
                                 className="mt-16"
                             >
-                                <Select.Option value="communication">Communication</Select.Option>
-                                <Select.Option value="teamwork">Teamwork</Select.Option>
-                                <Select.Option value="leadership">Leadership</Select.Option>
-                                <Select.Option value="problem-solving">
-                                    Problem Solving
-                                </Select.Option>
-                                <Select.Option value="adaptability">Adaptability</Select.Option>
-                                <Select.Option value="creativity">Creativity</Select.Option>
-                                <Select.Option value="time-management">
-                                    Time Management
-                                </Select.Option>
-                                <Select.Option value="critical-thinking">
-                                    Critical Thinking
-                                </Select.Option>
-                                <Select.Option value="emotional-intelligence">
-                                    Emotional Intelligence
-                                </Select.Option>
-                                <Select.Option value="decision-making">
-                                    Decision Making
-                                </Select.Option>
-                                <Select.Option value="conflict-resolution">
-                                    Conflict Resolution
-                                </Select.Option>
-                                <Select.Option value="flexibility">Flexibility</Select.Option>
-                                <Select.Option value="organization">Organization</Select.Option>
-                                <Select.Option value="attention-to-detail">
-                                    Attention to Detail
-                                </Select.Option>
-                                <Select.Option value="interpersonal-skills">
-                                    Interpersonal Skills
-                                </Select.Option>
+                                {skills.map(skill => (
+                                    <Select.Option key={skill.id} value={skill.id}>
+                                        {skill.title?.[i18n.language] || skill.title?.en || ''}
+                                    </Select.Option>
+                                ))}
                             </Select>
                         </Form.Item>
                         <div className={styles.requestSkill}>
@@ -479,13 +576,12 @@ const CreateCV: React.FC = () => {
                                 Request a new skill
                             </a>
                         </div>
-
                         <RequestSkillModal
                             open={isRequestModalOpen}
                             onCancel={() => setIsRequestModalOpen(false)}
                             onSave={handleRequestSkill}
                         />
-                    </>
+                    </Form>
                 );
             case 'Languages':
                 return (
@@ -518,6 +614,7 @@ const CreateCV: React.FC = () => {
             case 'References':
                 return (
                     <>
+                                  <Form form={forms} layout="vertical" onFinish={handleSubmit}>
                         <Text>Add information and contacts about your referrers</Text>
                         <Form.Item
                             name="institution"
@@ -554,6 +651,7 @@ const CreateCV: React.FC = () => {
                         >
                             <Input placeholder="Type..." />
                         </Form.Item>
+                        </Form>
                     </>
                 );
             case 'Additional information':
@@ -629,7 +727,7 @@ const CreateCV: React.FC = () => {
     };
 
     return (
-        <div>
+        <div className={styles.container}>
             <ProfileCard onAddClick={handleProfileAdd} />
 
             <ProfileEditModal
@@ -707,7 +805,7 @@ const CreateCV: React.FC = () => {
                             )}
 
                             {expandedSections[section.title] && (
-                                <Form form={forms} layout="vertical" onFinish={handleSubmit}>
+                       <>
                                     {renderForm(section.title)}
                                     {((section.title === 'Summary' &&
                                         !authContext?.authData.user?.summary) ||
@@ -715,7 +813,7 @@ const CreateCV: React.FC = () => {
                                             workExperience.length === 0) ||
                                         (section.title !== 'Summary' &&
                                             section.title !== 'Work experience')) && (
-                                        <Form.Item>
+                                    
                                             <Space className={styles.formButtons}>
                                                 <Button
                                                     type="default"
@@ -727,9 +825,9 @@ const CreateCV: React.FC = () => {
                                                     Save
                                                 </Button>
                                             </Space>
-                                        </Form.Item>
+                                      
                                     )}
-                                </Form>
+                                    </>
                             )}
                         </Card>
                     </Col>
