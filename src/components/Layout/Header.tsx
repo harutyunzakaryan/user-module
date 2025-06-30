@@ -125,7 +125,10 @@ const Header: React.FC = () => {
             </Menu.Item>
 
             <div key="lang-row">
-                <div className="gap-8 d-flex " style={{alignItems : 'center', padding: '16px 24px'}}>
+                <div
+                    className="gap-8 d-flex "
+                    style={{ alignItems: 'center', padding: '16px 24px' }}
+                >
                     <span
                         className="fs-16"
                         onClick={() => handleLanguageChange('en')}
@@ -170,7 +173,10 @@ const Header: React.FC = () => {
                 }
             }}
         >
-            <Menu.Item key="cv" icon={<img src={Images.myCv} alt="CV" />}>
+            <Menu.Item
+                key="cv"
+                icon={<img src={isDark() ? Images.myCvDark : Images.myCv} alt="CV" />}
+            >
                 <Link to={getInternalUrl('my-cv')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -178,7 +184,10 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="history" icon={<img src={Images.history} alt="history" />}>
+            <Menu.Item
+                key="history"
+                icon={<img src={isDark() ? Images.historyDark : Images.history} alt="history" />}
+            >
                 <Link to={getInternalUrl('history')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -186,7 +195,10 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="letters" icon={<img src={Images.letters} alt="letters" />}>
+            <Menu.Item
+                key="letters"
+                icon={<img src={isDark() ? Images.lettersDark : Images.letters} alt="letters" />}
+            >
                 <Link to={getInternalUrl('letters')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -196,7 +208,6 @@ const Header: React.FC = () => {
             </Menu.Item>
             <Menu.Item
                 key="jobs"
-        
                 onClick={(e) => {
                     e.domEvent.stopPropagation();
                     setMobileOpenSubmenu((prev) => (prev === 'jobs' ? null : 'jobs'));
@@ -209,8 +220,12 @@ const Header: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                    <div className='d-flex'>
-                        <img className={styles.linkImage} src={Images.myJobs} alt="myJobs" />
+                    <div className="d-flex">
+                        <img
+                            className={styles.linkImage}
+                            src={isDark() ? Images.myJobsDark : Images.myJobs}
+                            alt="myJobs"
+                        />
                         <span className={styles.toggleTitle}>{t('myJobs')}</span>
                     </div>
                     <img
@@ -270,10 +285,14 @@ const Header: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                   <div className='d-flex'>
-                        <img className={styles.linkImage} src={Images.myTrainings} alt="myTrainings" />
+                    <div className="d-flex">
+                        <img
+                            className={styles.linkImage}
+                            src={isDark() ? Images.myTrainingsDark : Images.myTrainings}
+                            alt="myTrainings"
+                        />
                         <span className={styles.toggleTitle}>{t('myTrainings')}</span>
-                   </div>
+                    </div>
                     <img
                         src={Images.arrow}
                         alt="Arrow"
@@ -304,7 +323,10 @@ const Header: React.FC = () => {
                     </Menu.Item>
                 </div>
             )}
-            <Menu.Item key="subscriptions" icon={<img src={Images.heart} alt="heart" />}>
+            <Menu.Item
+                key="subscriptions"
+                icon={<img src={isDark() ? Images.heartDark : Images.heart} alt="heart" />}
+            >
                 <Link to={getInternalUrl('subscriptions')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -312,7 +334,15 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="notifications" icon={<img src={Images.notification} alt="notification" />}>
+            <Menu.Item
+                key="notifications"
+                icon={
+                    <img
+                        src={isDark() ? Images.notificationDark : Images.notification}
+                        alt="notification"
+                    />
+                }
+            >
                 <Link to={getInternalUrl('notifications')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -320,7 +350,15 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="settings" icon={<img src={Images.profileSettings} alt="profileSettings" />}>
+            <Menu.Item
+                key="settings"
+                icon={
+                    <img
+                        src={isDark() ? Images.profileSettingsDark : Images.profileSettings}
+                        alt="profileSettings"
+                    />
+                }
+            >
                 <Link to={getInternalUrl('settings')}>
                     {' '}
                     <Text strong className="fs-18">
@@ -328,7 +366,12 @@ const Header: React.FC = () => {
                     </Text>
                 </Link>
             </Menu.Item>
-            <Menu.Item key="logout">
+            <Menu.Item
+                icon={
+                    <img src={isDark() ? Images.logoutDark : Images.logout} alt="profileSettings" />
+                }
+                key="logout"
+            >
                 <Text strong onClick={handleLogout} className="cursor-pointer fs-18">
                     {t('logout')}
                 </Text>

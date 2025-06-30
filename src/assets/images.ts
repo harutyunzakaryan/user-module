@@ -12,14 +12,24 @@ import historyOutlined from './historyOutlined.svg';
 import likeOutlined from './likeOutlined.svg';
 import readOutlined from './readOutlined.svg';
 import notification from './notification.svg';
+import notificationDark from './notificationDark.svg';
 import profileSettings from './settings.svg';
+import profileSettingsDark from './settingsDark.svg';
 import heart from './heart.svg';
+import heartDark from './heartDark.svg';
+import logout from './logout.svg';
+import logoutDark from './logoutDark.svg';
 import udemy from './udemy.png';
 import history from './history.svg';
+import historyDark from './historyDark.svg';
 import myCv from './myCv.svg';
+import myCvDark from './myCvDark.svg';
 import letters from './letters.svg';
+import lettersDark from './lettersDark.svg';
 import myJobs from './myJobs.svg';
+import myJobsDark from './myJobsDark.svg';
 import myTrainings from './myTrainings.svg';
+import myTrainingsDark from './myTrainingsDark.svg';
 import logoSmall from './logoSmall.png';
 import reviewSites from './reviewSites.png';
 import paymentMethods from './paymentMethods.png';
@@ -117,14 +127,22 @@ export const Images = {
     likeOutlined,
     readOutlined,
     notification,
+    notificationDark,
     profileSettings,
+    profileSettingsDark,
     heart,
+    heartDark,
     udemy,
     history,
+    historyDark,
     myCv,
+    myCvDark,
     letters,
+    lettersDark,
     myJobs,
+    myJobsDark,
     myTrainings,
+    myTrainingsDark,
     reviewSites,
     paymentMethods,
     location,
@@ -190,4 +208,6 @@ export const Images = {
     arrow,
     exclamationCircleOutlined,
     warningOutlined,
+    logout,
+    logoutDark,
 };

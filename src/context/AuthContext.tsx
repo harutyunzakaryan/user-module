@@ -19,6 +19,7 @@ interface User {
     preferred_language_id?: number;
     summary?: string;
     active_search?: boolean;
+    personal_skills?: any;
 }
 
 interface UserResponse {
@@ -55,7 +56,10 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 const response = await getUser() as UserResponse;
                 setAuthData({
                     isAuthenticated: true,
-                    user: response.user,
+                    user: {
+                        ...response.user,
+                        personal_skills: response.personal_skills
+                    },
                 });
             } catch (error) {
                 setAuthData({
