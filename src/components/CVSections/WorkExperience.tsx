@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 import styles from './WorkExperience.module.css';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import { useThemeMode } from '../../context/ThemeContext';
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
@@ -31,6 +32,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
     const [isCreating, setIsCreating] = useState(false);
     const [form] = Form.useForm();
     const [description, setDescription] = useState('');
+    const { isDark } = useThemeMode();
 
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
@@ -87,14 +89,16 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
                     <RangePicker style={{ width: '100%' }} />
                 </Form.Item>
                 <Form.Item name="description" label="Job details">
-                    <CKEditor
-                        editor={ClassicEditor}
-                        data={description}
-                        onChange={(event, editor) => {
-                            const data = editor.getData();
-                            setDescription(data);
-                        }}
-                    />
+                    <div className={isDark() ? 'ckeditor-dark' : ''}>
+                        <CKEditor
+                            editor={ClassicEditor as any}
+                            data={description}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setDescription(data);
+                            }}
+                        />
+                    </div>
                 </Form.Item>
                 <Form.Item>
                     <Space>
