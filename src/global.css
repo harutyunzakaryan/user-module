@@ -1,3 +1,69 @@
 .ck.ck-editor__main>.ck-editor__editable{
     min-height: 250px;
 }
+
+.ckeditor-dark .ck.ck-editor__main > .ck-editor__editable {
+    background: #18191a !important;
+    color: #f5f6fa !important;
+}
+.ckeditor-dark .ck.ck-editor__editable {
+    border-color: #23272f !important;
+}
+
+.ckeditor-dark .ck.ck-toolbar {
+    background: #23272f !important;
+    border-color: #23272f !important;
+    color: #f5f6fa !important;
+}
+.ckeditor-dark .ck-sticky-panel__content{
+    border-color: #23272f !important;
+}
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button .ck.ck-icon,
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button {
+    color: #f5f6fa !important;
+    fill: #f5f6fa !important;
+}
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button.ck-on,
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button:active,
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button:focus {
+    background: #444950 !important;
+    color: #fff !important;
+}
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button:hover,
+.ckeditor-dark .ck.ck-toolbar .ck.ck-button:focus {
+    background: #353a40 !important;
+    color: #fff !important;
+    fill: #fff !important;
+}
+.ckeditor-dark .ck.ck-dropdown__panel,
+.ckeditor-dark .ck.ck-list {
+    background: #23272f !important;
+    color: #f5f6fa !important;
+    border-color: #23272f !important;
+}
+.ckeditor-dark .ck.ck-list__item {
+    background: #23272f !important;
+    color: #f5f6fa !important;
+}
+.ckeditor-dark .ck.ck-list__item:hover,
+.ckeditor-dark .ck.ck-list__item.ck-on {
+    background: #353a40 !important;
+    color: #fff !important;
+}
+.ckeditor-dark .ck.ck-button.ck-on .ck.ck-icon,
+.ckeditor-dark .ck.ck-button.ck-on {
+    color: #fff !important;
+    fill: #fff !important;
+}
+.ckeditor-dark .ck.ck-dropdown__arrow {
+    border-top-color: #f5f6fa !important;
+}
+.ckeditor-dark .ck.ck-input,
+.ckeditor-dark .ck.ck-input-text {
+    background: #23272f !important;
+    color: #f5f6fa !important;
+    border-color: #444950 !important;
+}
+.ckeditor-dark .ck.ck-label {
+    color: #f5f6fa !important;
+}

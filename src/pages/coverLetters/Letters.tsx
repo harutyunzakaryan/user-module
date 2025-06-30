@@ -12,6 +12,7 @@ import {
 } from '@hkarapetyan/react-component';
 import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
+import { useThemeMode } from '../../context/ThemeContext';
 import Heading from '../../components/Heading';
 import { EditOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 import NoData from '../../components/EmptyData';
@@ -43,6 +44,7 @@ type CoverLetterParams = {
 const Letters: React.FC = () => {
     const { t } = useTranslation();
     const token = useThemeToken();
+    const { algorithm, isDark } = useThemeMode();
     const [form] = Form.useForm();
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
@@ -96,7 +98,8 @@ const Letters: React.FC = () => {
             message.success(t('success'));
             setShowForm(false);
             form.resetFields();
-        } catch (error) {
+        } catch (error: any) {
+            if (error && error.errorFields) return;
             message.error(t('error'));
             console.error('Form validation failed:', error);
         }
@@ -172,7 +175,11 @@ const Letters: React.FC = () => {
                     </div>
                     <div className={styles.letterContent}>
                         <Text style={{ color: token.colorTextSecondary }}>
-                            {<span dangerouslySetInnerHTML={{ __html: truncateContent(letter.description) }} />}
+                            {
+                                expandedLetter === letter.id
+                                    ? <span dangerouslySetInnerHTML={{ __html: letter.description }} />
+                                    : <span dangerouslySetInnerHTML={{ __html: truncateContent(letter.description) }} />
+                            }
                         </Text>
                         {letter.description.length > 200 && (
                             <Link
@@ -237,29 +244,20 @@ const Letters: React.FC = () => {
                         <Form.Item
                             label={t('coverLetterContent')}
                             name="description"
-                            rules={[
-                                { required: true, message: t('required') },
-                                { whitespace: true, message: t('notEmpty') },
-                                {
-                                    validator: async (_, value) => {
-                                        if (value && value.split(/\s+/).length < 10) {
-                                            throw new Error(t('coverLetterNeedMoreWords'));
-                                        }
-                                    },
-                                },
-                            ]}
+                            rules={[{ required: true, message: t('required') }]}
                             validateFirst
                         >
-    
+                            <div className={isDark() ? 'ckeditor-dark' : ''}>
                                 <CKEditor
-                                    editor={ClassicEditor}
+                                    editor={ClassicEditor as any}
                                     data={form.getFieldValue('description')}
                                     onChange={(event, editor) => {
                                         const data = editor.getData();
                                         form.setFieldValue('description', data);
+                                        form.validateFields(['description']);
                                     }}
-                            
                                 />
+                            </div>
                         </Form.Item>
 
                         <Form.Item>

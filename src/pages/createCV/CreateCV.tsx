@@ -38,6 +38,7 @@ import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './CreateCV.module.css';
 import { AuthContext } from '../../context/AuthContext';
+import { useThemeMode } from '../../context/ThemeContext';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -145,6 +146,7 @@ const CreateCV: React.FC = () => {
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
     const { getWorkExperience, changeActiveSearch, updateUserInfo } = useClientApi();
+    const { isDark } = useThemeMode();
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: !prev[sectionTitle] }));
         forms.resetFields();
@@ -296,14 +298,16 @@ const CreateCV: React.FC = () => {
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Job details">
-                            <CKEditor
-                                editor={ClassicEditor}
-                                data={forms.getFieldValue('description')}
-                                onChange={(event, editor) => {
-                                    const data = editor.getData();
-                                    forms.setFieldValue('description', data);
-                                }}
-                            />
+                            <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                <CKEditor
+                                    editor={ClassicEditor as any}
+                                    data={forms.getFieldValue('description')}
+                                    onChange={(event, editor) => {
+                                        const data = editor.getData();
+                                        forms.setFieldValue('description', data);
+                                    }}
+                                />
+                            </div>
                         </Form.Item>
                     </>
                 );
@@ -339,14 +343,16 @@ const CreateCV: React.FC = () => {
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Education Details">
-                            <CKEditor
-                                editor={ClassicEditor}
-                                data={forms.getFieldValue('description')}
-                                onChange={(event, editor) => {
-                                    const data = editor.getData();
-                                    forms.setFieldValue('description', data);
-                                }}
-                            />
+                            <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                <CKEditor
+                                    editor={ClassicEditor as any}
+                                    data={forms.getFieldValue('description')}
+                                    onChange={(event, editor) => {
+                                        const data = editor.getData();
+                                        forms.setFieldValue('description', data);
+                                    }}
+                                />
+                            </div>
                         </Form.Item>
                     </>
                 );
@@ -382,14 +388,16 @@ const CreateCV: React.FC = () => {
                             <RangePicker style={{ width: '100%' }} />
                         </Form.Item>
                         <Form.Item name="description" label="Volunteering Details">
-                            <CKEditor
-                                editor={ClassicEditor}
-                                data={forms.getFieldValue('description')}
-                                onChange={(event, editor) => {
-                                    const data = editor.getData();
-                                    forms.setFieldValue('description', data);
-                                }}
-                            />
+                            <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                <CKEditor
+                                    editor={ClassicEditor as any}
+                                    data={forms.getFieldValue('description')}
+                                    onChange={(event, editor) => {
+                                        const data = editor.getData();
+                                        forms.setFieldValue('description', data);
+                                    }}
+                                />
+                            </div>
                         </Form.Item>
                     </>
                 );
@@ -554,14 +562,16 @@ const CreateCV: React.FC = () => {
                         name="additionalInfo"
                         label="Any other useful information that will help you stand out from the crowd and provide more information on your background"
                     >
-                        <CKEditor
-                            editor={ClassicEditor}
-                            data={forms.getFieldValue('description')}
-                            onChange={(event, editor) => {
-                                const data = editor.getData();
-                                forms.setFieldValue('description', data);
-                            }}
-                        />
+                        <div className={isDark() ? 'ckeditor-dark' : ''}>
+                            <CKEditor
+                                editor={ClassicEditor as any}
+                                data={forms.getFieldValue('description')}
+                                onChange={(event, editor) => {
+                                    const data = editor.getData();
+                                    forms.setFieldValue('description', data);
+                                }}
+                            />
+                        </div>
                     </Form.Item>
                 );
             case 'Interests and hobbies':
@@ -570,14 +580,16 @@ const CreateCV: React.FC = () => {
                         name="hobbies"
                         label="Hobbies and interests represent what you love to do, try to include hobbies and interests that describe you"
                     >
-                        <CKEditor
-                            editor={ClassicEditor}
-                            data={forms.getFieldValue('description')}
-                            onChange={(event, editor) => {
-                                const data = editor.getData();
-                                forms.setFieldValue('description', data);
-                            }}
-                        />
+                        <div className={isDark() ? 'ckeditor-dark' : ''}>
+                            <CKEditor
+                                editor={ClassicEditor as any}
+                                data={forms.getFieldValue('description')}
+                                onChange={(event, editor) => {
+                                    const data = editor.getData();
+                                    forms.setFieldValue('description', data);
+                                }}
+                            />
+                        </div>
                     </Form.Item>
                 );
             default:
