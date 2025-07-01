@@ -164,7 +164,16 @@ const CreateCV: React.FC = () => {
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
-    const { getWorkExperience, changeActiveSearch, updateUserInfo, getUserSkills, getEducation, updateEducation, createEducation, deleteEducation, getSkills } = useClientApi();
+    const {
+        getWorkExperience,
+        changeActiveSearch,
+        updateUserInfo,
+        getEducation,
+        updateEducation,
+        createEducation,
+        deleteEducation,
+        getSkills,
+    } = useClientApi();
     const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
     const handleToggleSection = (sectionTitle: string) => {
@@ -174,7 +183,9 @@ const CreateCV: React.FC = () => {
 
     useEffect(() => {
         if (authContext?.authData?.user?.personal_skills) {
-            const personalSkillIds = authContext.authData.user.personal_skills.map((s: any) => s.skill_id);
+            const personalSkillIds = authContext.authData.user.personal_skills.map(
+                (s: any) => s.skill_id,
+            );
             forms.setFieldsValue({ personalSkills: personalSkillIds });
         }
     }, [authContext]);
@@ -326,7 +337,7 @@ const CreateCV: React.FC = () => {
                 newEducation[editingEducationIndex] = { ...formattedEdu, id: formattedEdu.id! };
                 setEducation(newEducation);
             } else {
-                const response = await createEducation(formattedEdu) as ApiResponse;
+                const response = (await createEducation(formattedEdu)) as ApiResponse;
                 if (response?.id) {
                     setEducation([...education, { ...formattedEdu, id: response.id }]);
                 }
@@ -342,7 +353,7 @@ const CreateCV: React.FC = () => {
     const handleEducationDelete = async (id: number) => {
         try {
             await deleteEducation(id);
-            setEducation(education.filter(edu => edu.id !== id));
+            setEducation(education.filter((edu) => edu.id !== id));
         } catch (error) {
             console.error('Failed to delete education:', error);
         }
@@ -369,47 +380,47 @@ const CreateCV: React.FC = () => {
                     />
                 ) : (
                     <>
-                          <Form form={forms} layout="vertical" onFinish={handleSubmit}>
-                        <Form.Item
-                            name="company"
-                            label="Company name"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="job_title"
-                            label="Job title"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="location"
-                            label="Location"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="period"
-                            label="Date"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <RangePicker style={{ width: '100%' }} />
-                        </Form.Item>
-                        <Form.Item name="description" label="Job details">
-                            <div className={isDark() ? 'ckeditor-dark' : ''}>
-                                <CKEditor
-                                    editor={ClassicEditor as any}
-                                    data={forms.getFieldValue('description')}
-                                    onChange={(event, editor) => {
-                                        const data = editor.getData();
-                                        forms.setFieldValue('description', data);
-                                    }}
-                                />
-                            </div>
-                        </Form.Item>
+                        <Form form={forms} layout="vertical" onFinish={handleSubmit}>
+                            <Form.Item
+                                name="company"
+                                label="Company name"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="job_title"
+                                label="Job title"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="location"
+                                label="Location"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="period"
+                                label="Date"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <RangePicker style={{ width: '100%' }} />
+                            </Form.Item>
+                            <Form.Item name="description" label="Job details">
+                                <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                    <CKEditor
+                                        editor={ClassicEditor as any}
+                                        data={forms.getFieldValue('description')}
+                                        onChange={(event, editor) => {
+                                            const data = editor.getData();
+                                            forms.setFieldValue('description', data);
+                                        }}
+                                    />
+                                </div>
+                            </Form.Item>
                         </Form>
                     </>
                 );
@@ -467,7 +478,10 @@ const CreateCV: React.FC = () => {
                         </Form.Item>
                         <Form.Item>
                             <Space>
-                                <Button type="default" onClick={() => handleCancel('Education and training')}>
+                                <Button
+                                    type="default"
+                                    onClick={() => handleCancel('Education and training')}
+                                >
                                     Cancel
                                 </Button>
                                 <Button type="primary" htmlType="submit">
@@ -480,47 +494,47 @@ const CreateCV: React.FC = () => {
             case 'Volunteer experience':
                 return (
                     <>
-                      <Form form={forms} layout="vertical" onFinish={handleEducationSubmit}>
-                        <Form.Item
-                            name="organization"
-                            label="Organization"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type" />
-                        </Form.Item>
-                        <Form.Item
-                            name="job_title"
-                            label="Job Title"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type" />
-                        </Form.Item>
-                        <Form.Item
-                            name="location"
-                            label="Location"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="period"
-                            label="Date"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <RangePicker style={{ width: '100%' }} />
-                        </Form.Item>
-                        <Form.Item name="description" label="Volunteering Details">
-                            <div className={isDark() ? 'ckeditor-dark' : ''}>
-                                <CKEditor
-                                    editor={ClassicEditor as any}
-                                    data={forms.getFieldValue('description')}
-                                    onChange={(event, editor) => {
-                                        const data = editor.getData();
-                                        forms.setFieldValue('description', data);
-                                    }}
-                                />
-                            </div>
-                        </Form.Item>
+                        <Form form={forms} layout="vertical" onFinish={handleEducationSubmit}>
+                            <Form.Item
+                                name="organization"
+                                label="Organization"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type" />
+                            </Form.Item>
+                            <Form.Item
+                                name="job_title"
+                                label="Job Title"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type" />
+                            </Form.Item>
+                            <Form.Item
+                                name="location"
+                                label="Location"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="period"
+                                label="Date"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <RangePicker style={{ width: '100%' }} />
+                            </Form.Item>
+                            <Form.Item name="description" label="Volunteering Details">
+                                <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                    <CKEditor
+                                        editor={ClassicEditor as any}
+                                        data={forms.getFieldValue('description')}
+                                        onChange={(event, editor) => {
+                                            const data = editor.getData();
+                                            forms.setFieldValue('description', data);
+                                        }}
+                                    />
+                                </div>
+                            </Form.Item>
                         </Form>
                     </>
                 );
@@ -557,7 +571,7 @@ const CreateCV: React.FC = () => {
                                 style={{ width: '100%' }}
                                 className="mt-16"
                             >
-                                {skills.map(skill => (
+                                {skills.map((skill) => (
                                     <Select.Option key={skill.id} value={skill.id}>
                                         {skill.title?.[i18n.language] || skill.title?.en || ''}
                                     </Select.Option>
@@ -614,43 +628,43 @@ const CreateCV: React.FC = () => {
             case 'References':
                 return (
                     <>
-                                  <Form form={forms} layout="vertical" onFinish={handleSubmit}>
-                        <Text>Add information and contacts about your referrers</Text>
-                        <Form.Item
-                            name="institution"
-                            label="First name"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="last_name"
-                            label="Last name"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="company_name"
-                            label="Company name"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="email"
-                            label="Email"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input type="email" placeholder="Type..." />
-                        </Form.Item>
-                        <Form.Item
-                            name="phone"
-                            label="Phone number"
-                            rules={[{ required: true, message: t('required') }]}
-                        >
-                            <Input placeholder="Type..." />
-                        </Form.Item>
+                        <Form form={forms} layout="vertical" onFinish={handleSubmit}>
+                            <Text>Add information and contacts about your referrers</Text>
+                            <Form.Item
+                                name="institution"
+                                label="First name"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="last_name"
+                                label="Last name"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="company_name"
+                                label="Company name"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="email"
+                                label="Email"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input type="email" placeholder="Type..." />
+                            </Form.Item>
+                            <Form.Item
+                                name="phone"
+                                label="Phone number"
+                                rules={[{ required: true, message: t('required') }]}
+                            >
+                                <Input placeholder="Type..." />
+                            </Form.Item>
                         </Form>
                     </>
                 );
@@ -805,7 +819,7 @@ const CreateCV: React.FC = () => {
                             )}
 
                             {expandedSections[section.title] && (
-                       <>
+                                <>
                                     {renderForm(section.title)}
                                     {((section.title === 'Summary' &&
                                         !authContext?.authData.user?.summary) ||
@@ -813,21 +827,19 @@ const CreateCV: React.FC = () => {
                                             workExperience.length === 0) ||
                                         (section.title !== 'Summary' &&
                                             section.title !== 'Work experience')) && (
-                                    
-                                            <Space className={styles.formButtons}>
-                                                <Button
-                                                    type="default"
-                                                    onClick={() => handleCancel(section.title)}
-                                                >
-                                                    Cancel
-                                                </Button>
-                                                <Button type="primary" htmlType="submit">
-                                                    Save
-                                                </Button>
-                                            </Space>
-                                      
+                                        <Space className={styles.formButtons}>
+                                            <Button
+                                                type="default"
+                                                onClick={() => handleCancel(section.title)}
+                                            >
+                                                Cancel
+                                            </Button>
+                                            <Button type="primary" htmlType="submit">
+                                                Save
+                                            </Button>
+                                        </Space>
                                     )}
-                                    </>
+                                </>
                             )}
                         </Card>
                     </Col>
