@@ -125,26 +125,6 @@ const Letters: React.FC = () => {
         <List
             itemLayout="vertical"
             dataSource={letters}
-            pagination={{
-                current: currentPage,
-                pageSize: pageSize,
-                onChange: (page, size) => {
-                    setCurrentPage(page);
-                    setPageSize(size || 10);
-                    scrollToTop();
-                },
-                locale: { items_per_page: t('tablePageSelect') },
-                showSizeChanger: false,
-                pageSizeOptions: ['10', '20', '50'],
-                style: isSmallScreen
-                    ? {
-                          display: 'flex',
-                          justifyContent: 'center',
-                          marginTop: '16px',
-                          marginBottom: '16px',
-                      }
-                    : undefined,
-            }}
             renderItem={(letter) => (
                 <div className="mb-20">
                     <div className={styles.letterHead}>
@@ -282,6 +262,10 @@ const Letters: React.FC = () => {
                         icon={<PlusOutlined />}
                         className={`${styles.addButton}`}
                         onClick={() => {
+                            if (letters.length >= 3) {
+                                message.error(t("coverLetterCreateError"));
+                                return;
+                            }
                             setShowForm(true);
                             scrollToForm();
                         }}

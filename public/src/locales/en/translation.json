@@ -259,7 +259,8 @@
     "tender": "Tender",
     "english": "English",
     "armenian": "Armenian",
-    "russian": "Russian"
+    "russian": "Russian",
+    "coverLetterCreateError":"You can create up to 3 cover letters. To add a new one, please delete one of the existing cover letters"
 
 
 }
