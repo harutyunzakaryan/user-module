@@ -105,6 +105,8 @@ import subCompaniesDark from './subCompaniesDark.svg';
 import subCategoriesDark from './subCategoriesDark.svg';
 import subSkillsDark from './subSkillsDark.svg';
 import warningOutlined from './warningOutlined.svg';
+import education from './education.png';
+import educationDark from './educationDark.png';
 export const Images = {
     logo,
     logoDark,
@@ -210,4 +212,6 @@ export const Images = {
     warningOutlined,
     logout,
     logoutDark,
+    education,
+    educationDark,
 };

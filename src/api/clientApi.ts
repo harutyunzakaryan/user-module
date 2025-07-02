@@ -47,13 +47,28 @@ export const useClientApi = () => {
         getSkills: (params?: BaseParams) => get('inputs?type=skills', params),
 
         getWorkExperience: (params?: BaseParams) => get('work-experiences', params),
+        createWorkExperience: (params: BaseParams) => post('work-experiences', params),
+        updateWorkExperience: (params: BaseParams & { id: number }) =>
+            put(`work-experiences/${params.id}`, params),
+        deleteWorkExperience: (id: number) => del(`work-experiences/${id}`),
+
+
+        getVolunteer: (params?: BaseParams) => get('work-experiences', params),
+        createVolunteer: (params: BaseParams) => post('work-experiences', params),
+        updateVolunteer: (params: BaseParams & { id: number }) =>
+            put(`work-experiences/${params.id}`, params),
+        deleteVolunteer: (id: number) => del(`work-experiences/${id}`),
+
+
+
         getEducation: (params?: BaseParams) => get('educations', params),
-        getUserSkills: (params?: BaseParams) =>
-            get(`get-skills?expand=skillData,knowledgeData&type=1`),
         createEducation: (params: BaseParams) => post('educations', params),
         updateEducation: (params: BaseParams & { id: number }) =>
             put(`educations/${params.id}`, params),
         deleteEducation: (id: number) => del(`educations/${id}`),
+        
+        getUserSkills: (params?: BaseParams) =>
+            get(`get-skills?expand=skillData,knowledgeData&type=1`),
 
         logOut: () => post('auths/logout'),
         deactivateProfile: (params?: BaseParams) => post('user/deactivate-profile', params),
