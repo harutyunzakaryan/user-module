@@ -12,6 +12,7 @@
 
 .imageContainer {
     flex-shrink: 0;
+    margin-right: 30px;
 }
 
 .placeholder {
@@ -47,12 +48,12 @@
 
 .companyName {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 .location {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
     text-align: start;
 }
 

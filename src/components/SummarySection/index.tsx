@@ -5,6 +5,7 @@ import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './SummarySection.module.css';
 import { useThemeMode } from '../../context/ThemeContext';
+import { t } from 'i18next';
 
 interface SummarySectionProps {
     summary: string | undefined;
@@ -44,7 +45,7 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                 </Form.Item>
                 {onSave && (
                     <Button size="small" onClick={handleSave} className={styles.saveBtn}>
-                        Save
+                        {t('save')}
                     </Button>
                 )}
             </div>
@@ -68,7 +69,7 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                 </Form.Item>
                 {onSave && (
                     <Button size="small" onClick={handleSave} className={styles.saveBtn}>
-                        Save
+                        {t('save')}
                     </Button>
                 )}
             </div>

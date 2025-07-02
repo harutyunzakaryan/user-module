@@ -1,13 +1,13 @@
 .container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     width: 100%;
     margin-bottom: 24px;
 }
 .educationItem {
     display: flex;
-    align-items: flex-start;
-    margin-bottom: 16px;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    gap: 16px;
     padding: 16px;
 }
 .content {
@@ -26,22 +26,41 @@
 }
 .university {
     font-size: 14px;
-    color: #888;
     margin-right: 8px;
 }
 .duration {
-    font-size: 13px;
-    color: #aaa;
+    font-size: 14px;
 }
 .location {
     font-size: 14px;
-    color: #888;
     margin-bottom: 4px;
 }
 .details {
     font-size: 14px;
-    color: #444;
 }
 .addButton {
     margin-top: 16px;
 } 
+.educationBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.imageContainer {
+    flex-shrink: 0;
+    margin-right: 30px;
+}
+
+.placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 4px;
+    display: flex;
+}
+
+.placeholder img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}

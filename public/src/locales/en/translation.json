@@ -260,7 +260,18 @@
     "english": "English",
     "armenian": "Armenian",
     "russian": "Russian",
-    "coverLetterCreateError":"You can create up to 3 cover letters. To add a new one, please delete one of the existing cover letters"
-
-
+    "coverLetterCreateError":"You can create up to 3 cover letters. To add a new one, please delete one of the existing cover letters",
+    "stillWorking": "Still working",
+    "stillStudying": "Still studying",
+    "addVolunteerExperience" : "Add volunteer experience",
+    "companyName": "Company name",
+    "location":"Location",
+    "jobDetails": "Job details",
+    "addEducation": "Add Education",
+    "addExperience": "Add Experience",
+    "addVideo":"Add video",
+    "addWorkExperience":"Add work experience",
+    "saveChanges":"Save changes",
+    "university":"University",
+    "degree": "Degree"
 }
