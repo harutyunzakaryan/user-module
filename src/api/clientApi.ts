@@ -52,21 +52,18 @@ export const useClientApi = () => {
             put(`work-experiences/${params.id}`, params),
         deleteWorkExperience: (id: number) => del(`work-experiences/${id}`),
 
-
         getVolunteer: (params?: BaseParams) => get('work-experiences', params),
         createVolunteer: (params: BaseParams) => post('work-experiences', params),
         updateVolunteer: (params: BaseParams & { id: number }) =>
             put(`work-experiences/${params.id}`, params),
         deleteVolunteer: (id: number) => del(`work-experiences/${id}`),
 
-
-
         getEducation: (params?: BaseParams) => get('educations', params),
         createEducation: (params: BaseParams) => post('educations', params),
         updateEducation: (params: BaseParams & { id: number }) =>
             put(`educations/${params.id}`, params),
         deleteEducation: (id: number) => del(`educations/${id}`),
-        
+
         getUserSkills: (params?: BaseParams) =>
             get(`get-skills?expand=skillData,knowledgeData&type=1`),
 
