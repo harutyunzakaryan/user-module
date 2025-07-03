@@ -102,13 +102,13 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, 
         <>
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
                 <Form.Item name="university_title" label={t('university')} rules={[{ required: true, message: t('required') }]}> 
-                    <Input placeholder="Type..." />
+                    <Input  />
                 </Form.Item>
                 <Form.Item name="degree" label={t('degree')}> 
-                    <Input placeholder="Type..." />
+                    <Input  />
                 </Form.Item>
                 <Form.Item name="location" label={t('location')}> 
-                    <Input placeholder="Type..." />
+                    <Input  />
                 </Form.Item>
                 <Form.Item name="period" label={t('date')} rules={[{ required: true, message: t('required') }]}> 
                     <RangePicker style={{ width: '100%' }} disabled={[false, !!stillWorking]} />
@@ -143,13 +143,13 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, 
                     </div>
                 </Form.Item>
                 <Form.Item>
-                    <Space>
+                    <Space className={styles.buttons}>
                         <Button type="default" onClick={() => {
                             setEditingIndex(null);
                             setIsCreating(false);
                             form.resetFields();
                         }}>
-                            Cancel
+                            {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
                             {editingIndex !== null ? t('saveChanges') : t('addEducation')}

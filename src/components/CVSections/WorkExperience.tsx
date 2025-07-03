@@ -184,7 +184,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
                     </div>
                 </Form.Item>
                 <Form.Item>
-                    <Space>
+                    <Space className={styles.buttons}>
                         <Button
                             type="default"
                             onClick={() => {
@@ -255,7 +255,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
                                     />
                                 </Text>
                             </div>
-                            <Space>
+                            <Space >
                             <Popconfirm
                             title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                                     onConfirm={() => handleDelete(index)}

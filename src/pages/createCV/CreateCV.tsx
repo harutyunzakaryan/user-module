@@ -42,6 +42,8 @@ import { AuthContext } from '../../context/AuthContext';
 import { useThemeMode } from '../../context/ThemeContext';
 import EducationSection from '../../components/CVSections/EducationSection';
 import VolunteerExperience from '../../components/CVSections/VolunteerExperience';
+import HobbieSection from '../../components/HobbieSection';
+import AdditionalSection from '../../components/AdditionalSection';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -262,15 +264,19 @@ const CreateCV: React.FC = () => {
 
     useEffect(() => {
         const summary = authContext?.authData.user?.summary;
+        const hobbies = authContext?.authData.user?.hobbies;
+        const additional_info = authContext?.authData.user?.additional_info;
         setExpandedSections((prev) => {
             let newState = { ...prev };
             if (summary) newState['Summary'] = true;
+            if (hobbies) newState['Interests and hobbies'] = true;
+            if (additional_info) newState['Additional information'] = true;
             if (workExperience.length > 0) newState['Work experience'] = true;
             if (volunteerExperience.length > 0) newState['Volunteer experience'] = true;
             if (education.length > 0) newState['Education and training'] = true;
             return newState;
         });
-    }, [authContext?.authData.user?.summary, workExperience, education]);
+    }, [authContext?.authData.user, workExperience, education, volunteerExperience]);
 
     useEffect(() => {
         setIsActivelySearching(authContext?.authData.user?.active_search === 1);
@@ -370,6 +376,26 @@ const CreateCV: React.FC = () => {
         }));
     };
 
+    const handleAdditionalSave = async (additional_info: string) => {
+        await updateUserInfo({ additional_info });
+        authContext?.setAuthData((prev) => ({
+            ...prev,
+            user: { ...prev.user!, additional_info },
+        }));
+    };
+
+    const handleHobbieSave = async (hobbies: string) => {
+        await updateUserInfo({ hobbies });
+        authContext?.setAuthData((prev) => ({
+            ...prev,
+            user: { ...prev.user!, hobbies },
+        }));
+    };
+
+    const handleSectionCancel = (sectionTitle: string) => {
+        setExpandedSections((prev) => ({ ...prev, [sectionTitle]: false }));
+    };
+
     const handleSummaryCancel = () => {};
 
     const handleEducationEdit = (index: number) => {
@@ -391,11 +417,9 @@ const CreateCV: React.FC = () => {
         setExpandedSections((prev) => ({ ...prev, ['Education and training']: true }));
         educationForm.resetFields();
 
-        
         const fresh = await getEducation();
         if (Array.isArray(fresh)) setEducation(fresh);
     };
-
 
     const handleEducationSubmit = async (values: any) => {
         const formattedEdu = {
@@ -440,20 +464,6 @@ const CreateCV: React.FC = () => {
         }
     };
 
-    const isSectionEmpty = (section: { title: string }) => {
-        switch (section.title) {
-            case 'Summary':
-                return !authContext?.authData.user?.summary;
-            case 'Work experience':
-                return workExperience.length === 0;
-            case 'Education and training':
-                return education.length === 0;
-            // Add more cases as needed
-            default:
-                return true;
-        }
-    };
-
     const renderForm = (section: string) => {
         switch (section) {
             case 'Summary':
@@ -466,6 +476,7 @@ const CreateCV: React.FC = () => {
                             });
                         }}
                         onSave={handleSummarySave}
+                        onCancel={() => handleSectionCancel('Summary')}
                     />
                 );
             case 'Work experience':
@@ -475,30 +486,35 @@ const CreateCV: React.FC = () => {
                         onEdit={handleWorkExperienceEdit}
                         onAdd={handleWorkExperienceAdd}
                         onDelete={handleWorkExperienceDelete}
+                        onCancel={() => handleSectionCancel('Work experience')}
                     />
                 ) : (
                     <>
-                        <Form form={workExpForm} layout="vertical" onFinish={handleWorkExperienceSubmit}>
+                        <Form
+                            form={workExpForm}
+                            layout="vertical"
+                            onFinish={handleWorkExperienceSubmit}
+                        >
                             <Form.Item
                                 name="company_title"
                                 label={t('companyName')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="job_title"
                                 label={t('jobTitle')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="location"
                                 label={t('location')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="period"
@@ -510,15 +526,21 @@ const CreateCV: React.FC = () => {
                                     disabled={[false, !!stillWorking]}
                                 />
                             </Form.Item>
-                            <Form.Item name="still_working" valuePropName="checked" className='mb-18'>
+                            <Form.Item
+                                name="still_working"
+                                valuePropName="checked"
+                                className="mb-18"
+                            >
                                 <div style={{ display: 'flex', alignItems: 'center' }}>
                                     <Checkbox
                                         checked={Boolean(stillWorking)}
-                                        onChange={e => {
+                                        onChange={(e) => {
                                             setStillWorking(e.target.checked ? 1 : 0);
                                             if (e.target.checked) {
                                                 const period = workExpForm.getFieldValue('period');
-                                                workExpForm.setFieldsValue({ period: [period?.[0], null] });
+                                                workExpForm.setFieldsValue({
+                                                    period: [period?.[0], null],
+                                                });
                                             }
                                         }}
                                         style={{ marginRight: 8 }}
@@ -539,9 +561,17 @@ const CreateCV: React.FC = () => {
                                 </div>
                             </Form.Item>
                             <Form.Item>
-                                <Button type="primary" htmlType="submit">
-                                    {t('addExperience')}
-                                </Button>
+                                <Space className={styles.buttons}>
+                                    <Button
+                                        type="default"
+                                        onClick={() => handleCancel('Work experience')}
+                                    >
+                                        {t('cancel')}
+                                    </Button>
+                                    <Button type="primary" htmlType="submit">
+                                        {t('addExperience')}
+                                    </Button>
+                                </Space>
                             </Form.Item>
                         </Form>
                     </>
@@ -561,21 +591,21 @@ const CreateCV: React.FC = () => {
                             label="University/Organization name"
                             rules={[{ required: true, message: t('required') }]}
                         >
-                            <Input  />
+                            <Input />
                         </Form.Item>
                         <Form.Item
                             name="degree"
                             label="Degree/certificate"
                             rules={[{ required: true, message: t('required') }]}
                         >
-                            <Input  />
+                            <Input />
                         </Form.Item>
                         <Form.Item
                             name="location"
                             label={t('location')}
                             rules={[{ required: true, message: t('required') }]}
                         >
-                            <Input  />
+                            <Input />
                         </Form.Item>
                         <Form.Item
                             name="period"
@@ -587,15 +617,17 @@ const CreateCV: React.FC = () => {
                                 disabled={[false, Boolean(stillStudying)]}
                             />
                         </Form.Item>
-                        <Form.Item name="still_working" valuePropName="checked" className='mb-18'>
+                        <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                             <div style={{ display: 'flex', alignItems: 'center' }}>
                                 <Checkbox
                                     checked={Boolean(stillStudying)}
-                                    onChange={e => {
+                                    onChange={(e) => {
                                         setStillStudying(e.target.checked ? 1 : 0);
                                         if (e.target.checked) {
                                             const period = educationForm.getFieldValue('period');
-                                            educationForm.setFieldsValue({ period: [period?.[0], null] });
+                                            educationForm.setFieldsValue({
+                                                period: [period?.[0], null],
+                                            });
                                         }
                                     }}
                                     style={{ marginRight: 8 }}
@@ -616,12 +648,12 @@ const CreateCV: React.FC = () => {
                             </div>
                         </Form.Item>
                         <Form.Item>
-                            <Space>
+                            <Space className={styles.buttons}>
                                 <Button
                                     type="default"
                                     onClick={() => handleCancel('Education and training')}
                                 >
-                                     {t('cancel')}
+                                    {t('cancel')}
                                 </Button>
                                 <Button type="primary" htmlType="submit">
                                     {t('addEducation')}
@@ -639,28 +671,32 @@ const CreateCV: React.FC = () => {
                         onDelete={handleVolunteerExperienceDelete}
                     />
                 ) : (
-              <>
-                        <Form form={volunteerForm} layout="vertical" onFinish={handleVolunteerExperienceSubmit}>
+                    <>
+                        <Form
+                            form={volunteerForm}
+                            layout="vertical"
+                            onFinish={handleVolunteerExperienceSubmit}
+                        >
                             <Form.Item
                                 name="company_title"
                                 label={t('companyName')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="job_title"
                                 label={t('jobTitle')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="location"
                                 label={t('location')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="period"
@@ -672,15 +708,22 @@ const CreateCV: React.FC = () => {
                                     disabled={[false, !!stillWorking]}
                                 />
                             </Form.Item>
-                            <Form.Item name="still_working" valuePropName="checked" className='mb-18'>
+                            <Form.Item
+                                name="still_working"
+                                valuePropName="checked"
+                                className="mb-18"
+                            >
                                 <div style={{ display: 'flex', alignItems: 'center' }}>
                                     <Checkbox
                                         checked={Boolean(stillWorking)}
-                                        onChange={e => {
+                                        onChange={(e) => {
                                             setStillWorking(e.target.checked ? 1 : 0);
                                             if (e.target.checked) {
-                                                const period = volunteerForm.getFieldValue('period');
-                                                volunteerForm.setFieldsValue({ period: [period?.[0], null] });
+                                                const period =
+                                                    volunteerForm.getFieldValue('period');
+                                                volunteerForm.setFieldsValue({
+                                                    period: [period?.[0], null],
+                                                });
                                             }
                                         }}
                                         style={{ marginRight: 8 }}
@@ -701,9 +744,17 @@ const CreateCV: React.FC = () => {
                                 </div>
                             </Form.Item>
                             <Form.Item>
-                                <Button type="primary" htmlType="submit">
-                                    {t('addExperience')}
-                                </Button>
+                                <Space className={styles.buttons}>
+                                    <Button
+                                        type="default"
+                                        onClick={() => handleCancel('Volunteer experience')}
+                                    >
+                                        {t('cancel')}
+                                    </Button>
+                                    <Button type="primary" htmlType="submit">
+                                        {t('addExperience')}
+                                    </Button>
+                                </Space>
                             </Form.Item>
                         </Form>
                     </>
@@ -748,6 +799,19 @@ const CreateCV: React.FC = () => {
                                 ))}
                             </Select>
                         </Form.Item>
+                        <Form.Item>
+                            <Space className={styles.buttons}>
+                                <Button
+                                    type="default"
+                                    onClick={() => handleCancel('Personal skills')}
+                                >
+                                    {t('cancel')}
+                                </Button>
+                                <Button type="primary" htmlType="submit">
+                                    {t('save')}
+                                </Button>
+                            </Space>
+                        </Form.Item>
                         <div className={styles.requestSkill}>
                             Can't find what you're looking for?{' '}
                             <a
@@ -782,17 +846,29 @@ const CreateCV: React.FC = () => {
             case 'Video':
                 return (
                     <>
-                        <Form.Item
-                            name="videoUrl"
-                            label="Here you can place a link to your Youtube or Vimeo video. Along with the video, also provide an appropriate description to complete your CV."
-                            rules={[
-                                { required: true, message: t('required') },
-                                { type: 'url', message: 'Please enter a valid URL' },
-                            ]}
-                        >
-                            <Input placeholder="Youtube or Vimeo video link" />
-                        </Form.Item>
-                        <Button>+{t('addVideo')}</Button>
+                        <Form layout="vertical">
+                            <Form.Item
+                                name="videoUrl"
+                                label="Here you can place a link to your Youtube or Vimeo video. Along with the video, also provide an appropriate description to complete your CV."
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { type: 'url', message: 'Please enter a valid URL' },
+                                ]}
+                            >
+                                <Input placeholder="Youtube or Vimeo video link" />
+                            </Form.Item>
+                            <Button>+ {t('addVideo')}</Button>
+                            <Form.Item>
+                                <Space className={styles.buttons}>
+                                    <Button type="default" onClick={() => handleCancel('Video')}>
+                                        {t('cancel')}
+                                    </Button>
+                                    <Button type="primary" htmlType="submit">
+                                        {t('save')}
+                                    </Button>
+                                </Space>
+                            </Form.Item>
+                        </Form>
                     </>
                 );
             case 'References':
@@ -805,74 +881,77 @@ const CreateCV: React.FC = () => {
                                 label={t('firstName')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="last_name"
                                 label={t('lastName')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="company_name"
                                 label={t('companyName')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="email"
                                 label={t('email')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input type="email"  />
+                                <Input type="email" />
                             </Form.Item>
                             <Form.Item
                                 name="phone"
                                 label={t('phoneNumber')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <Input  />
+                                <Input />
+                            </Form.Item>
+                            <Form.Item>
+                                <Space className={styles.buttons}>
+                                    <Button
+                                        type="default"
+                                        onClick={() => handleCancel('References')}
+                                    >
+                                        {t('cancel')}
+                                    </Button>
+                                    <Button type="primary" htmlType="submit">
+                                        {t('save')}
+                                    </Button>
+                                </Space>
                             </Form.Item>
                         </Form>
                     </>
                 );
             case 'Additional information':
                 return (
-                    <Form.Item
-                        name="additionalInfo"
-                        label="Any other useful information that will help you stand out from the crowd and provide more information on your background"
-                    >
-                        <div className={isDark() ? 'ckeditor-dark' : ''}>
-                            <CKEditor
-                                editor={ClassicEditor as any}
-                                data={workExpForm.getFieldValue('description')}
-                                onChange={(event, editor) => {
-                                    const data = editor.getData();
-                                    workExpForm.setFieldValue('description', data);
-                                }}
-                            />
-                        </div>
-                    </Form.Item>
+                    <AdditionalSection
+                        additional_info={authContext?.authData.user?.additional_info}
+                        onEdit={() => {
+                            workExpForm.setFieldsValue({
+                                additional_info: authContext?.authData.user?.additional_info,
+                            });
+                        }}
+                        onSave={handleAdditionalSave}
+                        onCancel={() => handleSectionCancel('Additional information')}
+                    />
                 );
             case 'Interests and hobbies':
                 return (
-                    <Form.Item
-                        name="hobbies"
-                        label="Hobbies and interests represent what you love to do, try to include hobbies and interests that describe you"
-                    >
-                        <div className={isDark() ? 'ckeditor-dark' : ''}>
-                            <CKEditor
-                                editor={ClassicEditor as any}
-                                data={workExpForm.getFieldValue('description')}
-                                onChange={(event, editor) => {
-                                    const data = editor.getData();
-                                    workExpForm.setFieldValue('description', data);
-                                }}
-                            />
-                        </div>
-                    </Form.Item>
+                    <HobbieSection
+                        hobbies={authContext?.authData.user?.hobbies}
+                        onEdit={() => {
+                            workExpForm.setFieldsValue({
+                                hobbies: authContext?.authData.user?.hobbies,
+                            });
+                        }}
+                        onSave={handleHobbieSave}
+                        onCancel={() => handleSectionCancel('Interests and hobbies')}
+                    />
                 );
             default:
                 return null;
@@ -1040,24 +1119,7 @@ const CreateCV: React.FC = () => {
                                 </>
                             )}
 
-                            {expandedSections[section.title] && (
-                                <>
-                                    {renderForm(section.title)}
-                                    {isSectionEmpty(section) && (
-                                        <Space className={styles.formButtons}>
-                                            <Button
-                                                type="default"
-                                                onClick={() => handleCancel(section.title)}
-                                            >
-                                             {t('cancel')}
-                                            </Button>
-                                            <Button type="primary" htmlType="submit">
-                                                {t('save')}
-                                            </Button>
-                                        </Space>
-                                    )}
-                                </>
-                            )}
+                            {expandedSections[section.title] && <>{renderForm(section.title)}</>}
                         </Card>
                     </Col>
                 ))}

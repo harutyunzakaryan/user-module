@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Form, Input } from '@hkarapetyan/react-component';
+import { Button, Form, Input, Space, Typography } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -11,9 +11,10 @@ interface SummarySectionProps {
     summary: string | undefined;
     onEdit: () => void;
     onSave?: (summary: string) => void;
+    onCancel?: () => void;
 }
 
-const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave }) => {
+const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave, onCancel }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(summary || '');
     const { isDark } = useThemeMode();
@@ -31,6 +32,9 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     if (!summary && !isEditing) {
         return (
             <div>
+                <Typography.Text className="d-flex mb-18">
+                    Add summary to highlight your experience
+                </Typography.Text>
                 <Form.Item name="summary">
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor
@@ -44,9 +48,12 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                     </div>
                 </Form.Item>
                 {onSave && (
-                    <Button size="small" onClick={handleSave} className={styles.saveBtn}>
+                <Space className={styles.buttons}>
+                    <Button onClick={onCancel}>{t('cancel')}</Button>
+                    <Button type="primary" onClick={handleSave}>
                         {t('save')}
                     </Button>
+                </Space>
                 )}
             </div>
         );
@@ -68,9 +75,12 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                     </div>
                 </Form.Item>
                 {onSave && (
-                    <Button size="small" onClick={handleSave} className={styles.saveBtn}>
-                        {t('save')}
-                    </Button>
+                    <Space className={styles.buttons}>
+                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button type="primary" onClick={handleSave}>
+                            {t('save')}
+                        </Button>
+                    </Space>
                 )}
             </div>
         );
