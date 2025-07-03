@@ -64,3 +64,8 @@
     height: 110px;
     object-fit: contain;
 }
+
+.buttons{
+    display: flex;
+    justify-content: flex-end;
+}

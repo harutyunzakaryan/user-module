@@ -1,0 +1,100 @@
+import React, { useState } from 'react';
+import { Button, Form, Input, Space, Typography } from '@hkarapetyan/react-component';
+import { EditOutlined } from '@ant-design/icons';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import styles from './HobbieSection.module.css';
+import { useThemeMode } from '../../context/ThemeContext';
+import { t } from 'i18next';
+
+interface HobbieSectionProps {
+    hobbies: string | undefined;
+    onEdit: () => void;
+    onSave?: (hobbies: string) => void;
+    onCancel?: () => void;
+}
+
+const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, onCancel }) => {
+    const [isEditing, setIsEditing] = useState(false);
+    const [value, setValue] = useState(hobbies || '');
+    const { isDark } = useThemeMode();
+
+    const handleEdit = () => {
+        setIsEditing(true);
+        onEdit();
+    };
+
+    const handleSave = () => {
+        if (onSave) onSave(value);
+        setIsEditing(false);
+    };
+
+    if (!hobbies && !isEditing) {
+        return (
+            <div>
+                <Typography.Text className="d-flex mb-18">
+                    Hobbies and interests represent what you love to do, try to include hobbies and
+                    interests that describe you
+                </Typography.Text>
+                <Form.Item name="hobbies">
+                    <div className={isDark() ? 'ckeditor-dark' : ''}>
+                        <CKEditor
+                            editor={ClassicEditor as any}
+                            data={value}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setValue(data);
+                            }}
+                        />
+                    </div>
+                </Form.Item>
+                {onSave && (
+                    <Space className={styles.buttons}>
+                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button type="primary" onClick={handleSave}>
+                            {t('save')}
+                        </Button>
+                    </Space>
+                )}
+            </div>
+        );
+    }
+
+    if (isEditing) {
+        return (
+            <div>
+                <Form.Item name="hobbies" rules={[{ required: true, message: 'Required' }]}>
+                    <div className={isDark() ? 'ckeditor-dark' : ''}>
+                        <CKEditor
+                            editor={ClassicEditor as any}
+                            data={value}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setValue(data);
+                            }}
+                        />
+                    </div>
+                </Form.Item>
+                {onSave && (
+                    <Space className={styles.buttons}>
+                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button type="primary" onClick={handleSave}>
+                            {t('save')}
+                        </Button>
+                    </Space>
+                )}
+            </div>
+        );
+    }
+
+    return (
+        <div className={styles.hobbieContainer}>
+            <div className={styles.hobbieText}>
+                <span dangerouslySetInnerHTML={{ __html: hobbies || '' }} />
+            </div>
+            <EditOutlined className={styles.editIcon} onClick={handleEdit} />
+        </div>
+    );
+};
+
+export default HobbieSection;

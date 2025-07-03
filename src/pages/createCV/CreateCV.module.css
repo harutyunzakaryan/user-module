@@ -94,3 +94,8 @@
 .requestSkill a {
     color: green;
 }
+
+.buttons{
+    display: flex;
+    justify-content: flex-end;
+}

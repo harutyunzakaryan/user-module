@@ -152,7 +152,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
                     </div>
                 </Form.Item>
                 <Form.Item>
-                    <Space>
+                    <Space className={styles.buttons}>
                         <Button
                             type="default"
                             onClick={() => {

@@ -18,6 +18,8 @@ interface User {
     }>;
     preferred_language_id?: number;
     summary?: string;
+    hobbies?: string;
+    additional_info?: string;
     active_search?: boolean;
     personal_skills?: any;
 }
@@ -53,12 +55,12 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     useEffect(() => {
         const loadUser = async () => {
             try {
-                const response = await getUser() as UserResponse;
+                const response = (await getUser()) as UserResponse;
                 setAuthData({
                     isAuthenticated: true,
                     user: {
                         ...response.user,
-                        personal_skills: response.personal_skills
+                        personal_skills: response.personal_skills,
                     },
                 });
             } catch (error) {
