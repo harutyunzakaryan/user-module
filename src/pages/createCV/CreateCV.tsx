@@ -193,6 +193,7 @@ const CreateCV: React.FC = () => {
     const [volunteerExperience, setVolunteerExperience] = useState<any[]>([]);
     const [editingVolunteerExpIndex, setEditingVolunteerExpIndex] = useState<number | null>(null);
     const [volunteerExpForm] = Form.useForm();
+    const [referencesForm] = Form.useForm();
 
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: !prev[sectionTitle] }));
@@ -206,9 +207,6 @@ const CreateCV: React.FC = () => {
             case 'Volunteer experience':
                 volunteerExpForm.resetFields();
                 break;
-            case 'Personal skills':
-                personalSkillsForm.resetFields();
-                break;
             default:
                 break;
         }
@@ -221,19 +219,17 @@ const CreateCV: React.FC = () => {
             );
             personalSkillsForm.setFieldsValue({ personalSkills: personalSkillIds });
         }
-    }, [authContext]);
+    }, [authContext, skills]);
 
-    const handleSubmit = (values: any) => {
-        console.log(
-            `${Object.keys(expandedSections).find((key) => expandedSections[key])} values:`,
-            values,
-        );
-        setExpandedSections((prev) => ({
-            ...prev,
-            ...Object.fromEntries(Object.keys(prev).map((key) => [key, false])),
-        }));
-        workExpForm.resetFields();
-    };
+    useEffect(() => {
+        const userPersonalSkillIds = authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+        if (userPersonalSkillIds.length && skills.length) {
+            const allPresent = userPersonalSkillIds.every(id => skills.some(s => s.id === id));
+            if (allPresent) {
+                personalSkillsForm.setFieldsValue({ personalSkills: userPersonalSkillIds });
+            }
+        }
+    }, [authContext?.authData?.user?.personal_skills, skills]);
 
     useEffect(() => {
         getSkills().then((res: any) => {
@@ -263,6 +259,20 @@ const CreateCV: React.FC = () => {
     }, []);
 
     useEffect(() => {
+        const userPersonalSkills = authContext?.authData?.user?.personal_skills || [];
+        setSkills(prevSkills => {
+            const missing = userPersonalSkills.filter(
+                ps => !prevSkills.some(s => s.id === ps.skill_id)
+            ).map(ps => ({
+                id: ps.skill_id,
+                title: { en: ps.skillData?.title || '', am: ps.skillData?.title || '', ru: ps.skillData?.title || '' },
+            }));
+            return [...prevSkills, ...missing];
+        });
+    }, [authContext?.authData?.user?.personal_skills]);
+
+    // AutoToggle sections if not empty
+    useEffect(() => {
         const summary = authContext?.authData.user?.summary;
         const hobbies = authContext?.authData.user?.hobbies;
         const additional_info = authContext?.authData.user?.additional_info;
@@ -274,6 +284,7 @@ const CreateCV: React.FC = () => {
             if (workExperience.length > 0) newState['Work experience'] = true;
             if (volunteerExperience.length > 0) newState['Volunteer experience'] = true;
             if (education.length > 0) newState['Education and training'] = true;
+            if (authContext?.authData.user?.personal_skills?.length > 0) newState['Personal skills'] = true;
             return newState;
         });
     }, [authContext?.authData.user, workExperience, education, volunteerExperience]);
@@ -295,7 +306,7 @@ const CreateCV: React.FC = () => {
                 volunteerExpForm.resetFields();
                 break;
             case 'Personal skills':
-                personalSkillsForm.resetFields();
+                // Do nothing here, let the form keep its state
                 break;
             default:
                 break;
@@ -769,12 +780,13 @@ const CreateCV: React.FC = () => {
                                 ['Professional skills']: false,
                             }));
                         }}
-                        onCancel={() =>
+                        onCancel={() => {
+                            handleSectionCancel('Professional skills');
                             setExpandedSections((prev) => ({
                                 ...prev,
                                 ['Professional skills']: false,
-                            }))
-                        }
+                            }));
+                        }}
                     />
                 );
             case 'Personal skills':
@@ -838,9 +850,13 @@ const CreateCV: React.FC = () => {
                             personalSkillsForm.setFieldsValue({ languages });
                             setExpandedSections((prev) => ({ ...prev, ['Languages']: false }));
                         }}
-                        onCancel={() =>
-                            setExpandedSections((prev) => ({ ...prev, ['Languages']: false }))
-                        }
+                        onCancel={() => {
+                            handleSectionCancel('Languages');
+                            setExpandedSections((prev) => ({
+                                ...prev,
+                                ['Languages']: false,
+                            }));
+                        }}
                     />
                 );
             case 'Video':
@@ -874,7 +890,7 @@ const CreateCV: React.FC = () => {
             case 'References':
                 return (
                     <>
-                        <Form form={personalSkillsForm} layout="vertical">
+                        <Form form={referencesForm} layout="vertical">
                             <Text>Add information and contacts about your referrers</Text>
                             <Form.Item
                                 name="institution"

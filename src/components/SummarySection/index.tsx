@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Form, Input, Space, Typography } from '@hkarapetyan/react-component';
+import { Button, Form, Input, Space, theme, Typography } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -18,7 +18,7 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(summary || '');
     const { isDark } = useThemeMode();
-
+    const { token } = theme.useToken();
     const handleEdit = () => {
         setIsEditing(true);
         onEdit();
@@ -48,12 +48,12 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                     </div>
                 </Form.Item>
                 {onSave && (
-                <Space className={styles.buttons}>
-                    <Button onClick={onCancel}>{t('cancel')}</Button>
-                    <Button type="primary" onClick={handleSave}>
-                        {t('save')}
-                    </Button>
-                </Space>
+                    <Space className={styles.buttons}>
+                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button type="primary" onClick={handleSave}>
+                            {t('save')}
+                        </Button>
+                    </Space>
                 )}
             </div>
         );
@@ -87,12 +87,18 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     }
 
     return (
-        <div className={styles.summaryContainer}>
-            <div className={styles.summaryText}>
-                <span dangerouslySetInnerHTML={{ __html: summary || '' }} />
+        <>
+            <EditOutlined
+                className={styles.editIcon}
+                style={{ background: token.colorBgBase }}
+                onClick={handleEdit}
+            />
+            <div className={styles.summaryContainer}>
+                <div className={styles.summaryText}>
+                    <span dangerouslySetInnerHTML={{ __html: summary || '' }} />
+                </div>
             </div>
-            <EditOutlined className={styles.editIcon} onClick={handleEdit} />
-        </div>
+        </>
     );
 };
 

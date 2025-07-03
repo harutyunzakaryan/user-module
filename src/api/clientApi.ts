@@ -65,7 +65,8 @@ export const useClientApi = () => {
         deleteEducation: (id: number) => del(`educations/${id}`),
 
         getUserSkills: (params?: BaseParams) =>
-            get(`get-skills?expand=skillData,knowledgeData&type=1`),
+            get(`user-skills?expand=skillData,knowledgeData&type=1`),
+        updateUserSkills: (params: BaseParams & { id: number }) => post(`user-skills`, params),
 
         logOut: () => post('auths/logout'),
         deactivateProfile: (params?: BaseParams) => post('user/deactivate-profile', params),

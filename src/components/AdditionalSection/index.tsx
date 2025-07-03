@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Form, Input, Space, Typography } from '@hkarapetyan/react-component';
+import { Button, Form, Input, Space, theme, Typography } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -18,11 +18,12 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
     additional_info,
     onEdit,
     onSave,
-    onCancel
+    onCancel,
 }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(additional_info || '');
     const { isDark } = useThemeMode();
+    const { token } = theme.useToken();
 
     const handleEdit = () => {
         setIsEditing(true);
@@ -55,11 +56,11 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
                 </Form.Item>
                 {onSave && (
                     <Space className={styles.buttons}>
-                    <Button onClick={onCancel}>{t('cancel')}</Button>
-                    <Button type="primary" onClick={handleSave}>
-                        {t('save')}
-                    </Button>
-                </Space>
+                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button type="primary" onClick={handleSave}>
+                            {t('save')}
+                        </Button>
+                    </Space>
                 )}
             </div>
         );
@@ -81,24 +82,30 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
                     </div>
                 </Form.Item>
                 {onSave && (
-                     <Space className={styles.buttons}>
-                     <Button onClick={onCancel}>{t('cancel')}</Button>
-                     <Button type="primary" onClick={handleSave}>
-                         {t('save')}
-                     </Button>
-                 </Space>
+                    <Space className={styles.buttons}>
+                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button type="primary" onClick={handleSave}>
+                            {t('save')}
+                        </Button>
+                    </Space>
                 )}
             </div>
         );
     }
 
     return (
-        <div className={styles.additionalContainer}>
-            <div className={styles.additionalText}>
-                <span dangerouslySetInnerHTML={{ __html: additional_info || '' }} />
+        <>
+            <EditOutlined
+                className={styles.editIcon}
+                onClick={handleEdit}
+                style={{ background: token.colorBgBase }}
+            />
+            <div className={styles.additionalContainer}>
+                <div className={styles.additionalText}>
+                    <span dangerouslySetInnerHTML={{ __html: additional_info || '' }} />
+                </div>
             </div>
-            <EditOutlined className={styles.editIcon} onClick={handleEdit} />
-        </div>
+        </>
     );
 };
 
