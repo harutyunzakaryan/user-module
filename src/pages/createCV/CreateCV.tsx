@@ -57,80 +57,6 @@ Additional information - 5%
 Profile picture - 10%
 Interests and Hobbies - 5%`;
 
-const sections = [
-    {
-        title: 'Summary',
-        icon: <img src={Images.solutionOutlined} alt="Work experience" />,
-        description:
-            'Add a short proffessional introduction by highlighing your most valuable skils and experiences in a few sentences',
-        buttonText: 'Add summary',
-    },
-    {
-        title: 'Work experience',
-        icon: <img src={Images.goldOutlined} alt="Work experience" />,
-        description: 'Add your work experience and significant accomplishments',
-        buttonText: 'Add work experience',
-    },
-    {
-        title: 'Education and training',
-        icon: <img src={Images.readOutlined} alt="Education and training" />,
-        description: 'Add your education and professional training',
-        buttonText: 'Add education and training',
-    },
-    {
-        title: 'Volunteer experience',
-        icon: <img src={Images.heartOutlined} alt="Volunteer experience" />,
-        description: 'Add your volunteer experience',
-        buttonText: 'Add volunteer experience',
-    },
-    {
-        title: 'Professional skills',
-        icon: <img src={Images.bulbOutlined} alt="Professional skills" />,
-        description:
-            'Professional skills are the skill set often required in the job or through education and training. Be easy to measure.',
-        buttonText: 'Add professional skills',
-    },
-    {
-        title: 'Personal skills',
-        icon: <img src={Images.userOutlined} alt="Personal skills" />,
-        description:
-            "Personal skills are soft skills that characterize a person's attitude with others and harder to quantify",
-        buttonText: 'Add personal skills',
-    },
-    {
-        title: 'Languages',
-        icon: <img src={Images.globalOutlined} alt="Languages" />,
-        description: 'Add levels of language proficiency',
-        buttonText: 'Add language levels',
-    },
-    {
-        title: 'Video',
-        icon: <img src={Images.videoCameraOutlined} alt="Video" />,
-        description: 'Here you can place a link to your Youtube or Vimeo video',
-        buttonText: 'Add video',
-    },
-    {
-        title: 'References',
-        icon: <img src={Images.booksOutlined} alt="References" />,
-        description:
-            'Hiring managers prefer candidates with references. Ask a former co-worker, manager, teacher or friend to write a reference for you',
-        buttonText: 'Add references',
-    },
-    {
-        title: 'Additional information',
-        icon: <img src={Images.infoCircleOutlined} alt="Additional information" />,
-        description: 'Add information that you may consider important and may help you get the job',
-        buttonText: 'Add information',
-    },
-    {
-        title: 'Interests and hobbies',
-        icon: <img src={Images.likeOutlined} alt="Interests and hobbies" />,
-        description:
-            'Adding hobbies and interests can help provide additional support and personalize your CV',
-        buttonText: 'Add interests and hobbies',
-    },
-];
-
 interface WorkExperienceType {
     company_title: string;
     job_title: string;
@@ -138,6 +64,8 @@ interface WorkExperienceType {
     start_date: string;
     end_date: string | null;
     responsibilities: string;
+    is_volunteer?: number;
+    company_image?: string;
 }
 
 interface EducationType {
@@ -156,6 +84,22 @@ interface ApiResponse {
     [key: string]: any;
 }
 
+interface ReferenceExperienceItem {
+    id: number;
+    first_name: string;
+    last_name: string;
+    company: string;
+    position: string;
+    email: string;
+    phone: string;
+    referenceData?: {
+        first_name: string;
+        last_name: string;
+        company: string;
+        position: string;
+    };
+}
+
 const CreateCV: React.FC = () => {
     const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({});
     const [isActivelySearching, setIsActivelySearching] = useState(false);
@@ -168,6 +112,7 @@ const CreateCV: React.FC = () => {
     const { RangePicker } = DatePicker;
     const [workExpForm] = Form.useForm();
     const [educationForm] = Form.useForm();
+    const [referenceForm] = Form.useForm();
     const [volunteerForm] = Form.useForm();
     const [personalSkillsForm] = Form.useForm();
     const { t, i18n } = useTranslation();
@@ -188,17 +133,97 @@ const CreateCV: React.FC = () => {
         createVolunteer,
         deleteVolunteer,
         getReference,
-        updateReference
+        createReference,
+        deleteReference,
     } = useClientApi();
     const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
-    const [references, setReferences] = useState<any[]>([]);
+    const [referenceExperience, setReferenceExperience] = useState<ReferenceExperienceItem[]>([]);
     const [stillWorking, setStillWorking] = useState(0);
     const [stillStudying, setStillStudying] = useState(0);
     const [volunteerExperience, setVolunteerExperience] = useState<any[]>([]);
     const [editingVolunteerExpIndex, setEditingVolunteerExpIndex] = useState<number | null>(null);
     const [volunteerExpForm] = Form.useForm();
-    const [referencesForm] = Form.useForm();
+
+    const sections = [
+        {
+            title: 'Summary',
+            text: t('summary'),
+            icon: <img src={Images.solutionOutlined} alt="Summary" />,
+            description: t('summaryDesc'),
+            buttonText: 'Add summary',
+        },
+        {
+            title: 'Work experience',
+            text: t('workExperience'),
+            icon: <img src={Images.goldOutlined} alt="Work experience" />,
+            description: t('workExperienceDesc'),
+            buttonText: 'Add work experience',
+        },
+        {
+            title: 'Education and training',
+            text: t('educationTraining'),
+            icon: <img src={Images.readOutlined} alt="Education and training" />,
+            description: t('educationTrainingDesc'),
+            buttonText: 'Add education and training',
+        },
+        {
+            title: 'Volunteer experience',
+            text: t('volunteerExperience'),
+            icon: <img src={Images.heartOutlined} alt="Volunteer experience" />,
+            description: t('volunteerExperienceDesc'),
+            buttonText: 'Add volunteer experience',
+        },
+        {
+            title: 'Professional skills',
+            text: t('professionalSkills'),
+            icon: <img src={Images.bulbOutlined} alt="Professional skills" />,
+            description: t('professionalSkillsDesc'),
+            buttonText: 'Add professional skills',
+        },
+        {
+            title: 'Personal skills',
+            text: t('personalSkills'),
+            icon: <img src={Images.userOutlined} alt="Personal skills" />,
+            description: t('personalSkillsDesc'),
+            buttonText: 'Add personal skills',
+        },
+        {
+            title: 'Languages',
+            text: t('languages'),
+            icon: <img src={Images.globalOutlined} alt="Languages" />,
+            description: t('languagesDesc'),
+            buttonText: 'Add language levels',
+        },
+        {
+            title: 'Video',
+            text: t('video'),
+            icon: <img src={Images.videoCameraOutlined} alt="Video" />,
+            description: t('videoDesc'),
+            buttonText: 'Add video',
+        },
+        {
+            title: 'References',
+            text: t('references'),
+            icon: <img src={Images.booksOutlined} alt="References" />,
+            description: t('referencesDesc'),
+            buttonText: 'Add references',
+        },
+        {
+            title: 'Additional information',
+            text: t('additionalInformation'),
+            icon: <img src={Images.infoCircleOutlined} alt="Additional information" />,
+            description: t('additionalInformationDesc'),
+            buttonText: 'Add information',
+        },
+        {
+            title: 'Interests and hobbies',
+            text: t('interestsHobbies'),
+            icon: <img src={Images.likeOutlined} alt="Interests and hobbies" />,
+            description: t('interestsHobbiesDesc'),
+            buttonText: 'Add interests and hobbies',
+        },
+    ];
 
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: !prev[sectionTitle] }));
@@ -227,9 +252,12 @@ const CreateCV: React.FC = () => {
     }, [authContext, skills]);
 
     useEffect(() => {
-        const userPersonalSkillIds = authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+        const userPersonalSkillIds =
+            authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
         if (userPersonalSkillIds.length && skills.length) {
-            const allPresent: boolean = userPersonalSkillIds.every((id: number) => skills.some((s: any) => s.id === id));
+            const allPresent: boolean = userPersonalSkillIds.every((id: number) =>
+                skills.some((s: any) => s.id === id),
+            );
             if (allPresent) {
                 personalSkillsForm.setFieldsValue({ personalSkills: userPersonalSkillIds });
             }
@@ -237,9 +265,8 @@ const CreateCV: React.FC = () => {
     }, [authContext?.authData?.user?.personal_skills, skills]);
 
     useEffect(() => {
-
         getReference().then((res: any) => {
-            setReferences(res|| []);
+            setReferenceExperience(res || []);
         });
 
         getSkills().then((res: any) => {
@@ -260,6 +287,7 @@ const CreateCV: React.FC = () => {
                 setVolunteerExperience(typedRes);
             }
         });
+
         getEducation().then((res) => {
             if (Array.isArray(res)) {
                 const typedRes = res as EducationType[];
@@ -271,10 +299,15 @@ const CreateCV: React.FC = () => {
     useEffect(() => {
         const userPersonalSkills: any[] = authContext?.authData?.user?.personal_skills || [];
         setSkills((prevSkills: any[]) => {
-            const missing: any[] = userPersonalSkills.filter((ps: any) => !prevSkills.some((s: any) => s.id === ps.skill_id))
+            const missing: any[] = userPersonalSkills
+                .filter((ps: any) => !prevSkills.some((s: any) => s.id === ps.skill_id))
                 .map((ps: any) => ({
                     id: ps.skill_id,
-                    title: { en: ps.skillData?.title || '', am: ps.skillData?.title || '', ru: ps.skillData?.title || '' },
+                    title: {
+                        en: ps.skillData?.title || '',
+                        am: ps.skillData?.title || '',
+                        ru: ps.skillData?.title || '',
+                    },
                 }));
             return [...prevSkills, ...missing];
         });
@@ -293,11 +326,12 @@ const CreateCV: React.FC = () => {
             if (workExperience.length > 0) newState['Work experience'] = true;
             if (volunteerExperience.length > 0) newState['Volunteer experience'] = true;
             if (education.length > 0) newState['Education and training'] = true;
-            if (authContext?.authData.user?.personal_skills?.length > 0) newState['Personal skills'] = true;
-            if (references.length > 0) newState['References'] = true;
+            if (authContext?.authData.user?.personal_skills?.length > 0)
+                newState['Personal skills'] = true;
+            if (referenceExperience.length > 0) newState['References'] = true;
             return newState;
         });
-    }, [authContext?.authData.user, workExperience, education, volunteerExperience, references]);
+    }, [authContext?.authData.user, workExperience, education, volunteerExperience, referenceExperience]);
 
     useEffect(() => {
         setIsActivelySearching(!!authContext?.authData.user?.active_search);
@@ -316,7 +350,6 @@ const CreateCV: React.FC = () => {
                 volunteerExpForm.resetFields();
                 break;
             case 'Personal skills':
-                // Do nothing here, let the form keep its state
                 break;
             default:
                 break;
@@ -328,7 +361,7 @@ const CreateCV: React.FC = () => {
         setIsRequestModalOpen(false);
     };
 
-    const handleWorkExperienceEdit = (index: number) => {
+    const handleWorkExperienceEdit = async (index: number) => {
         setEditingWorkExpIndex(index);
         setExpandedSections((prev) => ({ ...prev, ['Work experience']: true }));
         const exp = workExperience[index];
@@ -339,6 +372,9 @@ const CreateCV: React.FC = () => {
             period: [dayjs(exp.start_date), dayjs(exp.end_date)],
             description: exp.responsibilities,
         });
+
+        const fresh = await getWorkExperience();
+        if (Array.isArray(fresh)) setWorkExperience(fresh);
     };
 
     const handleWorkExperienceAdd = async () => {
@@ -419,7 +455,7 @@ const CreateCV: React.FC = () => {
 
     const handleSummaryCancel = () => {};
 
-    const handleEducationEdit = (index: number) => {
+    const handleEducationEdit = async (index: number) => {
         setEditingEducationIndex(index);
         setExpandedSections((prev) => ({ ...prev, ['Education and training']: true }));
         const edu = education[index];
@@ -431,6 +467,9 @@ const CreateCV: React.FC = () => {
             still_working: !!Number(edu.still_working),
             education_details: edu.education_details,
         });
+
+        const fresh = await getEducation();
+        if (Array.isArray(fresh)) setEducation(fresh);
     };
 
     const handleEducationAdd = async () => {
@@ -855,12 +894,75 @@ const CreateCV: React.FC = () => {
                     </>
                 );
             case 'References':
-                return (
+                return referenceExperience.length > 0 ? (
                     <ReferenceForm
-                        referencesForm={referencesForm}
-                        references={references}
-                        handleCancel={handleCancel}
+                    referenceExperience={referenceExperience}
+                        onEdit={handleReferenceExperienceEdit}
+                        onAdd={handleReferenceExperienceAdd}
+                        onDelete={handleReferenceExperienceDelete}
                     />
+                ) : (
+                    <Form
+                        form={referenceForm}
+                        layout="vertical"
+                        onFinish={handleReferenceExperienceSubmit}
+                    >
+                        <Form.Item
+                            name="first_name"
+                            label={t('firstName')}
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item
+                            name="last_name"
+                            label={t('lastName')}
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item
+                            name="company"
+                            label={t('companyName')}
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item
+                            name="position"
+                            label={t('position')}
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item 
+                            name="email"
+                            label={t('email')}
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input type="email" />
+                        </Form.Item>
+                        <Form.Item
+                            name="phone"
+                            label={t('phoneNumber')}
+                            rules={[{ required: true, message: t('required') }]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item>
+                            <Space className={styles.buttons}>
+                                <Button
+                                    type="default"
+                                    onClick={() => handleCancel('References')}
+                                >
+                                    {t('cancel')}
+                                </Button>
+                                <Button type="primary" htmlType="submit">
+                                    {t('addReference')}
+                                </Button>
+                            </Space>
+                        </Form.Item>
+                    </Form>
                 );
             case 'Additional information':
                 return (
@@ -932,7 +1034,7 @@ const CreateCV: React.FC = () => {
         if (Array.isArray(fresh)) setVolunteerExperience(fresh);
     };
 
-    const handleVolunteerExperienceEdit = (index: number) => {
+    const handleVolunteerExperienceEdit = async (index: number) => {
         setEditingVolunteerExpIndex(index);
         setExpandedSections((prev) => ({ ...prev, ['Volunteer experience']: true }));
         const exp = volunteerExperience[index];
@@ -943,6 +1045,9 @@ const CreateCV: React.FC = () => {
             period: [dayjs(exp.start_date), dayjs(exp.end_date)],
             description: exp.responsibilities,
         });
+
+        const fresh = await getVolunteer();
+        if (Array.isArray(fresh)) setVolunteerExperience(fresh);
     };
 
     const handleVolunteerExperienceDelete = async (id: number) => {
@@ -955,6 +1060,25 @@ const CreateCV: React.FC = () => {
         }
     };
 
+    const handleReferenceExperienceSubmit = async (values: any) => {
+        const formattedExp = {
+            first_name: values.first_name,
+            last_name: values.last_name,
+            company: values.company,
+            position: values.position,
+            email: values.email,
+            phone: values.phone,
+        };
+        try {
+            await createReference(formattedExp);
+            const fresh = await getReference();
+            if (Array.isArray(fresh)) setReferenceExperience(fresh);
+        } catch (e) {
+            console.error('Failed to create reference', e);
+        }
+        referenceForm.resetFields();
+    };
+
     const handleVolunteerExperienceSubmit = async (values: any) => {
         const formattedExp = {
             company_title: values.company_title,
@@ -964,16 +1088,43 @@ const CreateCV: React.FC = () => {
             end_date: values.period[1] ? values.period[1].format('YYYY-MM-DD') : null,
             responsibilities: values.description,
             still_working: values.still_working ? 1 : 0,
-            isVolunteer: true,
+            is_volunteer: 1,
         };
         try {
-            await createVolunteer(formattedExp);
+            await createVolunteer({ ...formattedExp, isVolunteer: 1 });
             const fresh = await getVolunteer();
             if (Array.isArray(fresh)) setVolunteerExperience(fresh);
         } catch (e) {
             console.error('Failed to create volunteer experience', e);
         }
         volunteerForm.resetFields();
+    };
+
+    const handleReferenceExperienceAdd = async () => {
+        setExpandedSections((prev) => ({ ...prev, ['References']: true }));
+        referenceForm.resetFields();
+        const fresh = await getReference();
+        if (Array.isArray(fresh)) setReferenceExperience(fresh);
+    };
+
+    const handleReferenceExperienceEdit = async (index: number) => {
+        setExpandedSections((prev) => ({ ...prev, ['References']: true }));
+        const exp = referenceExperience[index];
+        referenceForm.setFieldsValue({
+            first_name: exp.first_name,
+            last_name: exp.last_name,
+            company: exp.company,
+            email: exp.email,
+            phone: exp.phone,
+        });
+
+        const fresh = await getReference();
+        if (Array.isArray(fresh)) setReferenceExperience(fresh);
+    };
+
+    const handleReferenceExperienceDelete = async (id: number) => {
+        await deleteReference(id);
+        setReferenceExperience(referenceExperience.filter(ref => ref.id !== id));
     };
 
     return (
@@ -1034,7 +1185,7 @@ const CreateCV: React.FC = () => {
             <Row gutter={[16, 16]} className={styles.sections}>
                 {sections.map((section, index) => (
                     <Col xs={24} key={index}>
-                        <CustomTitle title={section.title} />
+                        <CustomTitle title={section.text} />
                         <Card className={styles.sectionCard}>
                             {!expandedSections[section.title] && (
                                 <>

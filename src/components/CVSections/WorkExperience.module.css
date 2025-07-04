@@ -57,6 +57,18 @@
     text-align: start;
 }
 
+.details{
+    margin-bottom: 8px;
+    text-align: start;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+    text-align: start;
+}
+
 .jobDetails{
     display: block;
     margin-bottom: 4px;

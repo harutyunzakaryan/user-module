@@ -73,7 +73,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
             responsibilities: description,
             job_responsibilities: description,
             still_working: stillWorking,
-            isVolunteer: true,
+            isVolunteer: 1,
         };
         if (editingIndex !== null && onEdit) {
             try {
@@ -203,7 +203,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
                                 <Text type="secondary" strong className={styles.location}>
                                     {t('jobDetails')} :
                                 </Text>
-                                <Text type="secondary" className={styles.location}>
+                                <Text type="secondary" className={styles.details}>
                                     <span dangerouslySetInnerHTML={{ __html: exp.responsibilities || '' }} />
                                 </Text>
                             </div>

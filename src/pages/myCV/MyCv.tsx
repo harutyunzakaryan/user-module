@@ -73,8 +73,10 @@ const MyCV: React.FC = () => {
                             <Text strong className={styles.cardTitle}>
                                 {t('createCV')}
                             </Text>
-                            <Text type="secondary">Lorem ipsum dolor sit amet, consectetur</Text>
-                            <Button onClick={() => navigate(getInternalUrl('create-cv'))}>Create</Button>
+                            <Text type="secondary">{t('createCVdesc')}</Text>
+                            <Button onClick={() => navigate(getInternalUrl('create-cv'))}>
+                                {t('create')}
+                            </Button>
                         </div>
                     </Card>
                 </Col>
