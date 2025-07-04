@@ -46,3 +46,8 @@
 .footer {
   margin: 24px 0;
 }
+
+.buttons{
+  display: flex;
+  justify-content: flex-end;
+}

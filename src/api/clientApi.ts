@@ -65,7 +65,8 @@ export const useClientApi = () => {
         deleteEducation: (id: number) => del(`educations/${id}`),
 
         getUserSkills: (params?: BaseParams) =>
-            get(`get-skills?expand=skillData,knowledgeData&type=1`),
+            get(`user-skills?expand=skillData,knowledgeData&type=1`),
+        updateUserSkills: (params: BaseParams & { id: number }) => post(`user-skills`, params),
 
         logOut: () => post('auths/logout'),
         deactivateProfile: (params?: BaseParams) => post('user/deactivate-profile', params),
@@ -83,5 +84,11 @@ export const useClientApi = () => {
             post('user/profile-privancy-settings', params),
 
         updateUserInfo: (params?: BaseParams) => put('user', params),
+
+        getReference: (params?: BaseParams) => get('user-references', params),
+        createReference: (params: BaseParams) => post('user-references', params),
+        updateReference: (params: BaseParams & { id: number }) =>
+            put(`user-references/${params.id}`, params),
+        deleteReference: (id: number) => del(`user-references/${id}`),
     };
 };

@@ -40,7 +40,12 @@ interface WorkExperienceProps {
     onDelete?: (id: number) => void;
 }
 
-const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit, onAdd, onDelete }) => {
+const WorkExperience: React.FC<WorkExperienceProps> = ({
+    workExperience,
+    onEdit,
+    onAdd,
+    onDelete,
+}) => {
     const { t } = useTranslation();
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [isCreating, setIsCreating] = useState(false);
@@ -82,7 +87,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
             start_date: values.period[0].format('YYYY-MM-DD'),
             end_date: stillWorking ? null : values.period[1].format('YYYY-MM-DD'),
             responsibilities: description,
-            job_responsibilities: description,     
+            job_responsibilities: description,
             still_working: stillWorking,
         };
         if (editingIndex !== null && onEdit) {
@@ -124,37 +129,34 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
                     label={t('companyName')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <Input  />
+                    <Input />
                 </Form.Item>
                 <Form.Item
                     name="job_title"
                     label={t('jobTitle')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <Input  />
+                    <Input />
                 </Form.Item>
                 <Form.Item
                     name="location"
                     label={t('location')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <Input  />
+                    <Input />
                 </Form.Item>
                 <Form.Item
                     name="period"
                     label={t('date')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <RangePicker
-                        style={{ width: '100%' }}
-                        disabled={[false, !!stillWorking]}
-                    />
+                    <RangePicker style={{ width: '100%' }} disabled={[false, !!stillWorking]} />
                 </Form.Item>
-                <Form.Item name="still_working" valuePropName="checked" className='mb-18'>
+                <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                     <div style={{ display: 'flex', alignItems: 'center' }}>
                         <Checkbox
                             checked={!!stillWorking}
-                            onChange={e => {
+                            onChange={(e) => {
                                 setStillWorking(e.target.checked ? 1 : 0);
                                 if (e.target.checked) {
                                     const period = form.getFieldValue('period');
@@ -238,13 +240,18 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
                                     -{' '}
                                     {exp.end_date
                                         ? new Date(exp.end_date).toLocaleDateString('en-US', {
-                                            month: 'long',
-                                            year: 'numeric',
-                                        })
+                                              month: 'long',
+                                              year: 'numeric',
+                                          })
                                         : 'Present'}{' '}
-                                    ( {calculateDuration(exp.start_date, exp.end_date ? exp.end_date : new Date().toISOString())} )
+                                    ({' '}
+                                    {calculateDuration(
+                                        exp.start_date,
+                                        exp.end_date ? exp.end_date : new Date().toISOString(),
+                                    )}{' '}
+                                    )
                                 </Text>
-                                <Text type="secondary" strong className={styles.location}>
+                                <Text type="secondary" strong className={styles.jobDetails}>
                                     {t('jobDetails')} :
                                 </Text>
                                 <Text type="secondary" className={styles.location}>
@@ -255,24 +262,24 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({ workExperience, onEdit,
                                     />
                                 </Text>
                             </div>
-                            <Space >
-                            <Popconfirm
-                            title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                            <Space>
+                                <Popconfirm
+                                    title={
+                                        <span
+                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                                        />
+                                    }
                                     onConfirm={() => handleDelete(index)}
                                     okText={t('yes')}
                                     cancelText={t('no')}
                                 >
-                                    <Button
-                                        type="text"
-                                        icon={<DeleteOutlined />}
-                                    />
+                                    <Button type="text" icon={<DeleteOutlined />} />
                                 </Popconfirm>
                                 <Button
                                     type="text"
                                     icon={<EditOutlined />}
                                     onClick={() => handleEdit(index)}
                                 />
-                         
                             </Space>
                         </div>
                     </div>

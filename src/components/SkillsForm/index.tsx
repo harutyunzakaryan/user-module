@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Select, Button, Row, Col, Progress, Typography } from '@hkarapetyan/react-component';
+import { Form, Select, Button, Row, Col, Progress, Typography, Space } from '@hkarapetyan/react-component';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import RequestSkillModal from '../RequestSkillModal';
@@ -18,7 +18,7 @@ interface Skill {
 
 interface SkillsFormProps {
     onSave: (skills: Skill[]) => void;
-    onCancel?: () => void;
+    onCancel: () => void;
     options?: Option[];
     proficiencyLevels?: string[];
     placeholder?: string;
@@ -179,6 +179,19 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                             Request a new skill
                         </a>
                     </div>
+                </div>
+                <div>
+                    <Space className={styles.buttons}>
+                        <Button
+                            type="default"
+                            onClick={() => onCancel()}
+                        >
+                            {t('cancel')}
+                        </Button>
+                        <Button type="primary" htmlType="submit">
+                            {t('save')}
+                        </Button>
+                    </Space>
                 </div>
             </>
 

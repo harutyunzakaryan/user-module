@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { Button, Typography, Space, Form, Input, DatePicker, Card, Popconfirm, Checkbox } from '@hkarapetyan/react-component';
+import {
+    Button,
+    Typography,
+    Space,
+    Form,
+    Input,
+    DatePicker,
+    Card,
+    Popconfirm,
+    Checkbox,
+} from '@hkarapetyan/react-component';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
@@ -30,7 +40,12 @@ interface EducationSectionProps {
     onDelete?: (id: number) => void;
 }
 
-const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, onAdd, onDelete }) => {
+const EducationSection: React.FC<EducationSectionProps> = ({
+    education,
+    onEdit,
+    onAdd,
+    onDelete,
+}) => {
     const { t } = useTranslation();
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [isCreating, setIsCreating] = useState(false);
@@ -101,23 +116,31 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, 
     const renderForm = () => (
         <>
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
-                <Form.Item name="university_title" label={t('university')} rules={[{ required: true, message: t('required') }]}> 
-                    <Input  />
+                <Form.Item
+                    name="university_title"
+                    label={t('university')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
+                    <Input />
                 </Form.Item>
-                <Form.Item name="degree" label={t('degree')}> 
-                    <Input  />
+                <Form.Item name="degree" label={t('degree')}>
+                    <Input />
                 </Form.Item>
-                <Form.Item name="location" label={t('location')}> 
-                    <Input  />
+                <Form.Item name="location" label={t('location')}>
+                    <Input />
                 </Form.Item>
-                <Form.Item name="period" label={t('date')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="period"
+                    label={t('date')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <RangePicker style={{ width: '100%' }} disabled={[false, !!stillWorking]} />
                 </Form.Item>
-                <Form.Item name="still_working" valuePropName="checked" className='mb-18'>
+                <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                     <div style={{ display: 'flex', alignItems: 'center' }}>
                         <Checkbox
                             checked={!!stillWorking}
-                            onChange={e => {
+                            onChange={(e) => {
                                 setStillWorking(e.target.checked ? 1 : 0);
                                 if (e.target.checked) {
                                     const period = form.getFieldValue('period');
@@ -144,11 +167,14 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, 
                 </Form.Item>
                 <Form.Item>
                     <Space className={styles.buttons}>
-                        <Button type="default" onClick={() => {
-                            setEditingIndex(null);
-                            setIsCreating(false);
-                            form.resetFields();
-                        }}>
+                        <Button
+                            type="default"
+                            onClick={() => {
+                                setEditingIndex(null);
+                                setIsCreating(false);
+                                form.resetFields();
+                            }}
+                        >
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
@@ -168,48 +194,69 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, 
         <div className={styles.container}>
             {education.map((edu, index) => (
                 <div key={edu.id} className={styles.educationItem}>
-                         <div className={styles.imageContainer}>
+                    <div className={styles.imageContainer}>
                         <div className={styles.placeholder}>
-                            <img src={isDark() ? Images.educationDark : Images.education} alt="Company" />
+                            <img
+                                src={isDark() ? Images.educationDark : Images.education}
+                                alt="Company"
+                            />
                         </div>
                     </div>
                     <div className={styles.content}>
                         <div className={styles.header}>
                             <div className={styles.educationBlock}>
-                                <Text strong className={styles.degree}>{edu.degree}</Text>
-                                <Text type="secondary" className={styles.university}>{edu.university_title}</Text>
-                                <Text type="secondary" className={styles.location}>{edu.location}</Text>
+                                <Text strong className={styles.degree}>
+                                    {edu.degree}
+                                </Text>
+                                <Text type="secondary" className={styles.university}>
+                                    {edu.university_title}
+                                </Text>
+                                <Text type="secondary" className={styles.location}>
+                                    {edu.location}
+                                </Text>
                                 <Text type="secondary" className={styles.duration}>
-                                    {new Date(edu.start_date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} - {' '}
+                                    {new Date(edu.start_date).toLocaleDateString('en-US', {
+                                        month: 'long',
+                                        year: 'numeric',
+                                    })}{' '}
+                                    -{' '}
                                     {edu.end_date
-                                        ? new Date(edu.end_date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+                                        ? new Date(edu.end_date).toLocaleDateString('en-US', {
+                                              month: 'long',
+                                              year: 'numeric',
+                                          })
                                         : t('present')}
                                 </Text>
-                                <Text type="secondary" strong className={styles.location}>
+                                <Text type="secondary" strong>
                                     {t('educationDetails')} :
                                 </Text>
                                 <Text type="secondary" className={styles.details}>
-                                    <span dangerouslySetInnerHTML={{ __html: edu.education_details || '' }} />
+                                    <span
+                                        dangerouslySetInnerHTML={{
+                                            __html: edu.education_details || '',
+                                        }}
+                                    />
                                 </Text>
                             </div>
-                       <Space>
-                       <Popconfirm
-                    title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
-                                onConfirm={() => handleDelete(index)}
-                                okText={t('yes')}
-                                cancelText={t('no')}
-                            >
+                            <Space>
+                                <Popconfirm
+                                    title={
+                                        <span
+                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                                        />
+                                    }
+                                    onConfirm={() => handleDelete(index)}
+                                    okText={t('yes')}
+                                    cancelText={t('no')}
+                                >
+                                    <Button type="text" icon={<DeleteOutlined />} />
+                                </Popconfirm>
                                 <Button
                                     type="text"
-                                    icon={<DeleteOutlined />}
+                                    icon={<EditOutlined />}
+                                    onClick={() => handleEdit(index)}
                                 />
-                            </Popconfirm>
-                            <Button
-                                type="text"
-                                icon={<EditOutlined />}
-                                onClick={() => handleEdit(index)}
-                            />               
-                       </Space>
+                            </Space>
                         </div>
                     </div>
                 </div>
@@ -226,4 +273,4 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, onEdit, 
     );
 };
 
-export default EducationSection; 
+export default EducationSection;

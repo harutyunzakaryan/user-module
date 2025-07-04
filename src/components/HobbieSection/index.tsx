@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Form, Input, Space, Typography } from '@hkarapetyan/react-component';
+import { Button, Form, Input, Space, theme, Typography } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -18,6 +18,7 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(hobbies || '');
     const { isDark } = useThemeMode();
+    const { token } = theme.useToken();
 
     const handleEdit = () => {
         setIsEditing(true);
@@ -77,7 +78,7 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
                 </Form.Item>
                 {onSave && (
                     <Space className={styles.buttons}>
-                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button onClick={()=> {setIsEditing(false)}}>{t('cancel')}</Button>
                         <Button type="primary" onClick={handleSave}>
                             {t('save')}
                         </Button>
@@ -88,12 +89,18 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
     }
 
     return (
-        <div className={styles.hobbieContainer}>
-            <div className={styles.hobbieText}>
-                <span dangerouslySetInnerHTML={{ __html: hobbies || '' }} />
+        <>
+            <EditOutlined
+                className={styles.editIcon}
+                onClick={handleEdit}
+                style={{ background: token.colorBgBase }}
+            />
+            <div className={styles.hobbieContainer}>
+                <div className={styles.hobbieText}>
+                    <span dangerouslySetInnerHTML={{ __html: hobbies || '' }} />
+                </div>
             </div>
-            <EditOutlined className={styles.editIcon} onClick={handleEdit} />
-        </div>
+        </>
     );
 };
 

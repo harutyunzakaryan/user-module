@@ -57,6 +57,12 @@
     text-align: start;
 }
 
+.jobDetails{
+    display: block;
+    margin-bottom: 4px;
+    text-align: start;
+}
+
 .duration {
     display: block;
     margin-bottom: 8px;
