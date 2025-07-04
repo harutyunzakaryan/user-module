@@ -1,201 +1,201 @@
-import React, { useState, useEffect } from 'react';
-import { Form, Input, Button, Space, Typography, Card } from '@hkarapetyan/react-component';
+import React, { useState } from 'react';
+import { Button, Typography, Space, Form, Input, Card, Popconfirm } from '@hkarapetyan/react-component';
+import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { EditOutlined } from '@ant-design/icons';
-import { useClientApi } from '../../api/clientApi';
 import styles from './ReferenceForm.module.css';
-import { useThemeToken } from '../../hooks/useThemeToken';
+import { useThemeMode } from '../../context/ThemeContext';
+import { useClientApi } from '../../api/clientApi';
+const { Text } = Typography;
 
-interface ReferenceData {
-    id?: number;
-    email: string;
-    phone: string;
+interface ReferenceExperienceItem {
+    id: number;
     first_name: string;
     last_name: string;
-    position: string;
     company: string;
+    position: string;
+    email: string;
+    phone: string;
+    referenceData?: {
+        first_name: string;
+        last_name: string;
+        company: string;
+        position: string;
+    };
 }
 
-interface ReferenceFormProps {
-    referencesForm: any;
-    handleCancel: (sectionTitle: string) => void;
-    references: ReferenceData[];
+interface ReferenceExperienceProps {
+    referenceExperience: ReferenceExperienceItem[];
+    onEdit?: (index: number) => void;
+    onAdd?: () => void;
+    onDelete?: (id: number) => void;
 }
 
-const ReferenceForm: React.FC<ReferenceFormProps> = ({
-    referencesForm,
-    handleCancel,
-    references,
-}) => {
+const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({ referenceExperience, onEdit, onAdd, onDelete }) => {
     const { t } = useTranslation();
-    const { updateReference, getReference, createReference } = useClientApi();
-    const [editingId, setEditingId] = useState<number | null>(null);
-    const [adding, setAdding] = useState(false);
-    const [currentReferences, setCurrentReferences] = useState<ReferenceData[]>(references || []);
-    const [isEditing, setIsEditing] = useState(false);
-    const token = useThemeToken();
+    const [editingIndex, setEditingIndex] = useState<number | null>(null);
+    const [isCreating, setIsCreating] = useState(false);
+    const [form] = Form.useForm();
+    const { isDark } = useThemeMode();
+    const { createReference, updateReference, deleteReference } = useClientApi();
 
-    useEffect(() => {
-        setCurrentReferences(references || []);
-    }, [references]);
-
-    const handleEdit = (id?: number) => {
-        if (typeof id !== 'number') return;
-        setEditingId(id);
-        setAdding(false);
-        setIsEditing(true);
-        const ref = currentReferences.find((r) => r.id === id);
-        if (ref) {
-            referencesForm.setFieldsValue({
-                first_name: ref.first_name,
-                last_name: ref.last_name,
-                company_name: ref.company,
-                position: ref.position,
-                email: ref.email,
-                phone: ref.phone,
-            });
-        }
+    const handleEdit = (index: number) => {
+        const exp = referenceExperience[index];
+        setEditingIndex(index);
+        setIsCreating(false);
+        form.setFieldsValue({
+            first_name: exp.referenceData?.first_name ?? exp.first_name,
+            last_name: exp.referenceData?.last_name ?? exp.last_name,
+            company: exp.referenceData?.company ?? exp.company,
+            position: exp.referenceData?.position ?? exp.position,
+            email: exp.email,
+            phone: exp.phone,
+        });
     };
 
-    const handleAdd = () => {
-        setAdding(true);
-        setEditingId(null);
-        setIsEditing(true);
-        referencesForm.resetFields();
-    };
-
-    const handleSave = async () => {
-        try {
-            const values = await referencesForm.validateFields();
-            const payload = {
-                first_name: values.first_name,
-                last_name: values.last_name,
-                position: values.position,
-                company: values.company_name,
-                email: values.email,
-                phone: values.phone,
-            };
-            if (editingId) {
-                await updateReference({ ...payload, id: editingId });
-            } else if (adding) {
-                await createReference(payload);
+    const handleSubmit = async (values: any) => {
+        const formattedExp = {
+            first_name: values.first_name,
+            last_name: values.last_name,
+            company: values.company,
+            position: values.position,
+            email: values.email,
+            phone: values.phone,
+        };
+        if (editingIndex !== null && onEdit) {
+            try {
+                const id = referenceExperience[editingIndex]?.id;
+                if (id) {
+                    await updateReference({ ...formattedExp, id });
+                }
+                onEdit(editingIndex);
+            } catch (e) {
+                console.log('Failed to update reference experience', e);
             }
-            const fresh = await getReference();
-            setCurrentReferences(Array.isArray(fresh) ? fresh : []);
-            setEditingId(null);
-            setAdding(false);
-            setIsEditing(false);
-            referencesForm.resetFields();
-        } catch (err) {
-            console.log(err);
+        } else {
+            try {
+                await createReference(formattedExp);
+                if (onAdd) onAdd();
+            } catch (e) {
+                console.log('Failed to create reference experience', e);
+            }
+        }
+        setEditingIndex(null);
+        setIsCreating(false);
+        form.resetFields();
+    };
+
+    const handleDelete = (index: number) => {
+        const id = referenceExperience[index]?.id;
+        if (id && onDelete) {
+            onDelete(id);
         }
     };
 
-    const handleCancelEdit = () => {
-        setIsEditing(false);
-        setEditingId(null);
-        setAdding(false);
-        if (currentReferences.length === 0) {
-            handleCancel('References');
-        }
-        referencesForm.resetFields();
-    };
-
-    if (isEditing || currentReferences.length === 0) {
-        return (
-            <Form form={referencesForm} layout="vertical">
-                <Typography.Text className="d-flex mb-18">
-                    {t('Add information and contacts about your referrers')}
-                </Typography.Text>
-                <Form.Item
-                    name="first_name"
-                    label={t('firstName')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
+    const renderForm = () => (
+        <>
+            <Form form={form} layout="vertical" onFinish={handleSubmit}>
+                <Form.Item name="first_name" label={t('firstName')} rules={[{ required: true, message: t('required') }]}> 
                     <Input />
                 </Form.Item>
-                <Form.Item
-                    name="last_name"
-                    label={t('lastName')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="last_name" label={t('lastName')} rules={[{ required: true, message: t('required') }]}> 
                     <Input />
                 </Form.Item>
-                <Form.Item
-                    name="company_name"
-                    label={t('companyName')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="company" label={t('companyName')} rules={[{ required: true, message: t('required') }]}> 
                     <Input />
                 </Form.Item>
-                <Form.Item
-                    name="position"
-                    label={t('position') || 'Position'}
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="position" label={t('position')} rules={[{ required: true, message: t('required') }]}> 
                     <Input />
                 </Form.Item>
-                <Form.Item
-                    name="email"
-                    label={t('email')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="email" label={t('email')} rules={[{ required: true, message: t('required') }]}> 
                     <Input type="email" />
                 </Form.Item>
-                <Form.Item
-                    name="phone"
-                    label={t('phoneNumber')}
-                    rules={[{ required: true, message: t('required') }]}
-                >
+                <Form.Item name="phone" label={t('phoneNumber')} rules={[{ required: true, message: t('required') }]}> 
                     <Input />
                 </Form.Item>
                 <Form.Item>
                     <Space className={styles.buttons}>
-                        <Button type="default" onClick={handleCancelEdit}>
+                        <Button
+                            type="default"
+                            onClick={() => {
+                                setEditingIndex(null);
+                                setIsCreating(false);
+                                form.resetFields();
+                            }}
+                        >
                             {t('cancel')}
                         </Button>
-                        <Button type="primary" htmlType="button" onClick={handleSave}>
-                            {t('save')}
+                        <Button type="primary" htmlType="submit">
+                            {editingIndex !== null ? t('save') : t('addExperience')}
                         </Button>
                     </Space>
                 </Form.Item>
             </Form>
-        );
+        </>
+    );
+
+    if (editingIndex !== null || isCreating) {
+        return renderForm();
     }
 
     return (
-        <>
-            {currentReferences
-                .filter((ref) => typeof ref.id === 'number')
-                .map((ref) => (
-                    <div key={ref.id} style={{ textAlign: 'start' }}>
-                        <EditOutlined
-                            className={styles.editIcon}
-                            onClick={() => handleEdit(ref.id)}
-                            style={{ background: token.colorBgBase }}
-                        />
-                        <div className="mb-8">
-                            <b>{t('firstName')}:</b> {ref.first_name}
-                        </div>
-                        <div className="mb-8">
-                            <b>{t('lastName')}:</b> {ref.last_name}
-                        </div>
-                        <div className="mb-8">
-                            <b>{t('companyName')}:</b> {ref.company}
-                        </div>
-                        <div className="mb-8">
-                            <b>{t('position') || 'Position'}:</b> {ref.position}
-                        </div>
-                        <div className="mb-8">
-                            <b>{t('email')}:</b> {ref.email}
-                        </div>
-                        <div className="mb-8">
-                            <b>{t('phoneNumber')}:</b> {ref.phone}
+        <div className={styles.container}>
+            {referenceExperience.map((exp, index) => (
+                <div key={index} className={styles.experienceItem}>
+                    <div className={styles.content}>
+                        <div className={styles.header}>
+                            <div>
+                                <div className="mb-8 d-flex">
+                                    <b className='mr-8'>{t('firstName')}: </b> {exp.referenceData?.first_name ?? exp.first_name}
+                                </div>
+                                <div className="mb-8 d-flex">
+                                    <b className='mr-8'>{t('lastName')}: </b> {exp.referenceData?.last_name ?? exp.last_name}
+                                </div>
+                                <div className="mb-8 d-flex">
+                                    <b className='mr-8'>{t('companyName')}: </b> {exp.referenceData?.company ?? exp.company}
+                                </div>
+                                <div className="mb-8 d-flex">
+                                    <b className='mr-8'>{t('position')}: </b> {exp.referenceData?.position ?? exp.position}
+                                </div>
+                                <div className="mb-8 d-flex">
+                                    <b className='mr-8'>{t('email')}: </b> {exp.email}
+                                </div>
+                                <div className="mb-8 d-flex">
+                                    <b className='mr-8'>{t('phoneNumber')}: </b> {exp.phone}
+                                </div>
+                            </div>
+                            <Space>
+                                <Popconfirm
+                                    title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                                    onConfirm={() => handleDelete(index)}
+                                    okText={t('yes')}
+                                    cancelText={t('no')}
+                                >
+                                    <Button
+                                        type="text"
+                                        icon={<DeleteOutlined />}
+                                        style={{ marginLeft: 8 }}
+                                    />
+                                </Popconfirm>
+                                <Button
+                                    type="text"
+                                    icon={<EditOutlined />}
+                                    onClick={() => handleEdit(index)}
+                                />
+                            </Space>
                         </div>
                     </div>
-                ))}
-        </>
+                </div>
+            ))}
+            <Button
+                type="dashed"
+                block
+                onClick={() => setIsCreating(true)}
+                className={styles.addButton}
+            >
+                + Add Reference
+            </Button>
+        </div>
     );
 };
 
-export default ReferenceForm;
+export default ReferenceExperience; 

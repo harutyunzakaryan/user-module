@@ -254,7 +254,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                                 <Text type="secondary" strong className={styles.jobDetails}>
                                     {t('jobDetails')} :
                                 </Text>
-                                <Text type="secondary" className={styles.location}>
+                                <Text type="secondary" className={styles.details}>
                                     <span
                                         dangerouslySetInnerHTML={{
                                             __html: exp.responsibilities || '',

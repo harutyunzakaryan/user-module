@@ -52,8 +52,8 @@ export const useClientApi = () => {
             put(`work-experiences/${params.id}`, params),
         deleteWorkExperience: (id: number) => del(`work-experiences/${id}`),
 
-        getVolunteer: (params?: BaseParams) => get('work-experiences', params),
-        createVolunteer: (params: BaseParams) => post('work-experiences', params),
+        getVolunteer: (params?: BaseParams) => get('work-experiences?isVolunteer=1', params),
+        createVolunteer: (params: BaseParams) => post('work-experiences?isVolunteer=1', params),
         updateVolunteer: (params: BaseParams & { id: number }) =>
             put(`work-experiences/${params.id}`, params),
         deleteVolunteer: (id: number) => del(`work-experiences/${id}`),
@@ -85,7 +85,7 @@ export const useClientApi = () => {
 
         updateUserInfo: (params?: BaseParams) => put('user', params),
 
-        getReference: (params?: BaseParams) => get('user-references', params),
+        getReference: (params?: BaseParams) => get('user-references?expand=referenceData', params),
         createReference: (params: BaseParams) => post('user-references', params),
         updateReference: (params: BaseParams & { id: number }) =>
             put(`user-references/${params.id}`, params),
