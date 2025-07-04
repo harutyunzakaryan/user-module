@@ -76,7 +76,7 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                 </Form.Item>
                 {onSave && (
                     <Space className={styles.buttons}>
-                        <Button onClick={onCancel}>{t('cancel')}</Button>
+                        <Button onClick={()=> {setIsEditing(false)}}>{t('cancel')}</Button>
                         <Button type="primary" onClick={handleSave}>
                             {t('save')}
                         </Button>

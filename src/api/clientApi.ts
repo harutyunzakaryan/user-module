@@ -84,5 +84,11 @@ export const useClientApi = () => {
             post('user/profile-privancy-settings', params),
 
         updateUserInfo: (params?: BaseParams) => put('user', params),
+
+        getReference: (params?: BaseParams) => get('user-references', params),
+        createReference: (params: BaseParams) => post('user-references', params),
+        updateReference: (params: BaseParams & { id: number }) =>
+            put(`user-references/${params.id}`, params),
+        deleteReference: (id: number) => del(`user-references/${id}`),
     };
 };

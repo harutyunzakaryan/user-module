@@ -273,5 +273,6 @@
     "addWorkExperience":"Add work experience",
     "saveChanges":"Save changes",
     "university":"University",
-    "degree": "Degree"
+    "degree": "Degree",
+    "position":"Position"
 }
