@@ -35,13 +35,11 @@ const languageOptions = [
     { value: 'arabic', label: 'Arabic' },
 ];
 
-const proficiencyLevels = ['Beginner', 'Advanced', 'Full Proficiency', 'Native'];
-
 const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
     const [languages, setLanguages] = useState<Language[]>([]);
     const { Text } = Typography;
     const { t } = useTranslation();
-
+    const proficiencyLevels = [t('beginner'), t('advanced'), t('fullProficiency'), t('native')];
     const handleAddLanguage = () => {
         if (languages.length < 10) {
             setLanguages([...languages, { id: Date.now(), name: '', proficiency: 1 }]);
@@ -64,7 +62,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
 
     return (
         <div className={styles.languageForm}>
-            <Text className={styles.headerText}>Choose the level for your languages</Text>
+            <Text className={styles.headerText}>{t('languageTitle')}</Text>
 
             <>
                 {languages.map((lang, index) => (
@@ -76,7 +74,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
                                     onChange={(value) =>
                                         handleLanguageChange(lang.id, 'name', value)
                                     }
-                                    placeholder="Choose language..."
+                                    placeholder={t('pleaseSelectLanguage')}
                                 >
                                     {languageOptions.map((option) => (
                                         <Select.Option key={option.value} value={option.value}>
@@ -149,15 +147,12 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
                         disabled={languages.length >= 10}
                         icon={<span>+</span>}
                     >
-                        Add new language
+                        {t('add')}
                     </Button>
                 </div>
                 <div>
                     <Space className={styles.buttons}>
-                        <Button
-                            type="default"
-                            onClick={() => onCancel()}
-                        >
+                        <Button type="default" onClick={() => onCancel()}>
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">

@@ -38,9 +38,8 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
     if (!additional_info && !isEditing) {
         return (
             <div>
-                <Typography.Text className="d-flex mb-18">
-                    Any other useful information that will help you stand out from the crowd and
-                    provide more information on your background
+                <Typography.Text className="d-flex mb-18" style={{ textAlign: 'left' }}>
+                    {t('additionalTitle')}
                 </Typography.Text>
                 <Form.Item name="additional_info">
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
@@ -83,7 +82,13 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
                 </Form.Item>
                 {onSave && (
                     <Space className={styles.buttons}>
-                        <Button onClick={()=> {setIsEditing(false)}}>{t('cancel')}</Button>
+                        <Button
+                            onClick={() => {
+                                setIsEditing(false);
+                            }}
+                        >
+                            {t('cancel')}
+                        </Button>
                         <Button type="primary" onClick={handleSave}>
                             {t('save')}
                         </Button>

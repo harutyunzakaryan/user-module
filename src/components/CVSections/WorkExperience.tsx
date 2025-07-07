@@ -133,7 +133,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                 </Form.Item>
                 <Form.Item
                     name="job_title"
-                    label={t('jobTitle')}
+                    label={t('position')}
                     rules={[{ required: true, message: t('required') }]}
                 >
                     <Input />
@@ -150,7 +150,11 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                     label={t('date')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <RangePicker style={{ width: '100%' }} disabled={[false, !!stillWorking]} />
+                    <RangePicker
+                        style={{ width: '100%' }}
+                        disabled={[false, !!stillWorking]}
+                        placeholder={[t('startDate'), t('endDate')]}
+                    />
                 </Form.Item>
                 <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                     <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -199,7 +203,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
-                            {editingIndex !== null ? t('saveChanges') : t('addExperience')}
+                            {editingIndex !== null ? t('saveChanges') : t('add')}
                         </Button>
                     </Space>
                 </Form.Item>

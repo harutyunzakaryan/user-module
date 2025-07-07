@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { Button, Typography, Space, Form, Input, Card, Popconfirm } from '@hkarapetyan/react-component';
+import {
+    Button,
+    Typography,
+    Space,
+    Form,
+    Input,
+    Card,
+    Popconfirm,
+} from '@hkarapetyan/react-component';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import styles from './ReferenceForm.module.css';
@@ -30,7 +38,12 @@ interface ReferenceExperienceProps {
     onDelete?: (id: number) => void;
 }
 
-const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({ referenceExperience, onEdit, onAdd, onDelete }) => {
+const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
+    referenceExperience,
+    onEdit,
+    onAdd,
+    onDelete,
+}) => {
     const { t } = useTranslation();
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [isCreating, setIsCreating] = useState(false);
@@ -93,23 +106,48 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({ referenceExpe
 
     const renderForm = () => (
         <>
+            <Text className="d-flex mb-18">{t('referenceTitle')}</Text>
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
-                <Form.Item name="first_name" label={t('firstName')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="first_name"
+                    label={t('firstName')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <Input />
                 </Form.Item>
-                <Form.Item name="last_name" label={t('lastName')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="last_name"
+                    label={t('lastName')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <Input />
                 </Form.Item>
-                <Form.Item name="company" label={t('companyName')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="company"
+                    label={t('companyName')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <Input />
                 </Form.Item>
-                <Form.Item name="position" label={t('position')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="position"
+                    label={t('position')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <Input />
                 </Form.Item>
-                <Form.Item name="email" label={t('email')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="email"
+                    label={t('email')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <Input type="email" />
                 </Form.Item>
-                <Form.Item name="phone" label={t('phoneNumber')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="phone"
+                    label={t('phoneNumber')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <Input />
                 </Form.Item>
                 <Form.Item>
@@ -125,7 +163,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({ referenceExpe
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
-                            {editingIndex !== null ? t('save') : t('addExperience')}
+                            {editingIndex !== null ? t('save') : t('add')}
                         </Button>
                     </Space>
                 </Form.Item>
@@ -145,27 +183,35 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({ referenceExpe
                         <div className={styles.header}>
                             <div>
                                 <div className="mb-8 d-flex">
-                                    <b className='mr-8'>{t('firstName')}: </b> {exp.referenceData?.first_name ?? exp.first_name}
+                                    <b className="mr-8">{t('firstName')}: </b>{' '}
+                                    {exp.referenceData?.first_name ?? exp.first_name}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className='mr-8'>{t('lastName')}: </b> {exp.referenceData?.last_name ?? exp.last_name}
+                                    <b className="mr-8">{t('lastName')}: </b>{' '}
+                                    {exp.referenceData?.last_name ?? exp.last_name}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className='mr-8'>{t('companyName')}: </b> {exp.referenceData?.company ?? exp.company}
+                                    <b className="mr-8">{t('companyName')}: </b>{' '}
+                                    {exp.referenceData?.company ?? exp.company}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className='mr-8'>{t('position')}: </b> {exp.referenceData?.position ?? exp.position}
+                                    <b className="mr-8">{t('position')}: </b>{' '}
+                                    {exp.referenceData?.position ?? exp.position}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className='mr-8'>{t('email')}: </b> {exp.email}
+                                    <b className="mr-8">{t('email')}: </b> {exp.email}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className='mr-8'>{t('phoneNumber')}: </b> {exp.phone}
+                                    <b className="mr-8">{t('phoneNumber')}: </b> {exp.phone}
                                 </div>
                             </div>
                             <Space>
                                 <Popconfirm
-                                    title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                                    title={
+                                        <span
+                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                                        />
+                                    }
                                     onConfirm={() => handleDelete(index)}
                                     okText={t('yes')}
                                     cancelText={t('no')}
@@ -198,4 +244,4 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({ referenceExpe
     );
 };
 
-export default ReferenceExperience; 
+export default ReferenceExperience;

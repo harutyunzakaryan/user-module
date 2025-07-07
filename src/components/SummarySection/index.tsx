@@ -32,9 +32,7 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     if (!summary && !isEditing) {
         return (
             <div>
-                <Typography.Text className="d-flex mb-18">
-                    Add summary to highlight your experience
-                </Typography.Text>
+                <Typography.Text className="d-flex mb-18">{t('summaryCkTitle')}</Typography.Text>
                 <Form.Item name="summary">
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor
@@ -76,7 +74,13 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                 </Form.Item>
                 {onSave && (
                     <Space className={styles.buttons}>
-                        <Button onClick={()=> {setIsEditing(false)}}>{t('cancel')}</Button>
+                        <Button
+                            onClick={() => {
+                                setIsEditing(false);
+                            }}
+                        >
+                            {t('cancel')}
+                        </Button>
                         <Button type="primary" onClick={handleSave}>
                             {t('save')}
                         </Button>

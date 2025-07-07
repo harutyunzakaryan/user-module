@@ -6,6 +6,7 @@
 .headerText {
   display: block;
   margin-bottom: 24px;
+  text-align: left;
 }
 
 .skillRow {
@@ -53,7 +54,7 @@
 }
 
 .requestSkill a {
-  color: #1890ff;
+  color: #52c41a;
 }
 .buttons{
   display: flex;
