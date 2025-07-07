@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Form, Select, Button, Row, Col, Progress, Typography, Space } from '@hkarapetyan/react-component';
+import {
+    Form,
+    Select,
+    Button,
+    Row,
+    Col,
+    Progress,
+    Typography,
+    Space,
+} from '@hkarapetyan/react-component';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import RequestSkillModal from '../RequestSkillModal';
@@ -20,7 +29,6 @@ interface SkillsFormProps {
     onSave: (skills: Skill[]) => void;
     onCancel: () => void;
     options?: Option[];
-    proficiencyLevels?: string[];
     placeholder?: string;
     form?: any;
 }
@@ -33,13 +41,10 @@ const defaultOptions = [
     { value: 'python', label: 'Python' },
 ];
 
-const defaultProficiencyLevels = ['Beginner', 'Mid', 'Good', 'Excellent'];
-
 const SkillsForm: React.FC<SkillsFormProps> = ({
     onSave,
     onCancel,
     options = defaultOptions,
-    proficiencyLevels = defaultProficiencyLevels,
     placeholder = 'Choose your skill...',
     form,
 }) => {
@@ -47,7 +52,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     const { Text } = Typography;
     const { t } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
-
+    const defaultProficiencyLevels = [t('beginner'), t('mid'), t('good'), t('excellent')];
     const handleAddSkill = () => {
         if (skills.length < 10) {
             setSkills([...skills, { id: Date.now(), name: '', proficiency: 2 }]);
@@ -77,11 +82,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
 
     return (
         <div className={styles.skillsForm}>
-            <Text className={styles.headerText}>
-                You can add up to 10 skills and provide level of proficiency for each one. If you
-                can't find required skill, you can Request below. Please note that total number of
-                skills, including requested, cannot exceed 10.
-            </Text>
+            <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>
 
             <>
                 {skills.map((skill, index) => (
@@ -109,21 +110,22 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                         const x = e.clientX - rect.left;
                                         const width = rect.width;
                                         const level = Math.floor(
-                                            (x / width) * proficiencyLevels.length,
+                                            (x / width) * defaultProficiencyLevels.length,
                                         );
                                         handleSkillChange(
                                             skill.id,
                                             'proficiency',
                                             Math.min(
                                                 Math.max(level, 0),
-                                                proficiencyLevels.length - 1,
+                                                defaultProficiencyLevels.length - 1,
                                             ),
                                         );
                                     }}
                                 >
                                     <Progress
                                         percent={
-                                            ((skill.proficiency + 1) / proficiencyLevels.length) *
+                                            ((skill.proficiency + 1) /
+                                                defaultProficiencyLevels.length) *
                                             100
                                         }
                                         showInfo={false}
@@ -132,7 +134,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                     />
                                 </div>
                                 <div className={styles.proficiencyLabels}>
-                                    {proficiencyLevels.map((level, i) => (
+                                    {defaultProficiencyLevels.map((level, i) => (
                                         <Text
                                             key={level}
                                             className={`${styles.proficiencyLabel} ${skill.proficiency === i ? styles.active : ''}`}
@@ -164,11 +166,11 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                         disabled={skills.length >= 10}
                         icon={<span>+</span>}
                     >
-                        Add new skill
+                        {t('addNewSkill')}
                     </Button>
 
                     <div className={styles.requestSkill}>
-                        Can't find what you're looking for?{' '}
+                        {t('requestNewSkillLeft')}{' '}
                         <a
                             href="#"
                             onClick={(e) => {
@@ -176,16 +178,13 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                 setIsRequestModalOpen(true);
                             }}
                         >
-                            Request a new skill
+                            {t('requestNewSkillRight')}
                         </a>
                     </div>
                 </div>
                 <div>
                     <Space className={styles.buttons}>
-                        <Button
-                            type="default"
-                            onClick={() => onCancel()}
-                        >
+                        <Button type="default" onClick={() => onCancel()}>
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">

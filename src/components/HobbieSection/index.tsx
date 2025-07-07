@@ -33,9 +33,8 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
     if (!hobbies && !isEditing) {
         return (
             <div>
-                <Typography.Text className="d-flex mb-18">
-                    Hobbies and interests represent what you love to do, try to include hobbies and
-                    interests that describe you
+                <Typography.Text className="d-flex mb-18" style={{ textAlign: 'left' }}>
+                    {t('hobbiesTitle')}
                 </Typography.Text>
                 <Form.Item name="hobbies">
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
@@ -78,7 +77,13 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
                 </Form.Item>
                 {onSave && (
                     <Space className={styles.buttons}>
-                        <Button onClick={()=> {setIsEditing(false)}}>{t('cancel')}</Button>
+                        <Button
+                            onClick={() => {
+                                setIsEditing(false);
+                            }}
+                        >
+                            {t('cancel')}
+                        </Button>
                         <Button type="primary" onClick={handleSave}>
                             {t('save')}
                         </Button>

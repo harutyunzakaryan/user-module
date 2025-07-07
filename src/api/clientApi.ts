@@ -90,5 +90,11 @@ export const useClientApi = () => {
         updateReference: (params: BaseParams & { id: number }) =>
             put(`user-references/${params.id}`, params),
         deleteReference: (id: number) => del(`user-references/${id}`),
+
+        getUserLanguages: (params?: BaseParams) => get('user-languages?expand=langInfo', params),
+        createUserLanguage: (params: BaseParams) => post('user-languages', params),
+        updateUserLanguage: (params: BaseParams & { id: number }) =>
+            put(`user-languages/${params.id}`, params),
+        deleteUserLanguage: (id: number) => del(`user-languages/${id}`),
     };
 };

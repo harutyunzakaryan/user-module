@@ -6,6 +6,7 @@
 .headerText {
   display: block;
   margin-bottom: 24px;
+  text-align: left;
 }
 
 .languageRow {

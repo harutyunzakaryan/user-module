@@ -30,7 +30,8 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     const [isEditing, setIsEditing] = useState(false);
     const { token } = theme.useToken();
 
-    const selectedSkillIds: number[] = authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+    const selectedSkillIds: number[] =
+        authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
 
     const selectedSkills = skills.filter((s) => selectedSkillIds.includes(s.id));
 
@@ -55,15 +56,17 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                 {selectedSkills.length > 0 ? (
                     <>
                         {selectedSkills.map((skill) => (
-                            <Card size='small' key={skill.id}>
+                            <Card size="small" key={skill.id}>
                                 <Typography.Text>
-                                         {skill.title?.[i18n.language] || skill.title?.en || ''}
-                                </Typography.Text>                            
+                                    {skill.title?.[i18n.language] || skill.title?.en || ''}
+                                </Typography.Text>
                             </Card>
                         ))}
                     </>
                 ) : (
-                    <Typography.Text type="secondary">{t('No personal skills selected')}</Typography.Text>
+                    <Typography.Text type="secondary">
+                        {t('noPersonalSkillsSelected')}
+                    </Typography.Text>
                 )}
             </div>
         );
@@ -73,12 +76,12 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
         <Form form={personalSkillsForm} layout="vertical">
             <Form.Item
                 name="personalSkills"
-                label="Please add up to 10 soft skills that best describe you from professional perspective. If you can't find required skill, you can Request below. Please note that total number of skills, including requested, cannot exceed 10."
+                label={t('softSkillsTitle')}
                 rules={[{ required: true, message: t('required') }]}
             >
                 <Select
                     mode="multiple"
-                    placeholder="Select soft skills"
+                    placeholder={t('pleaseSelectSkill')}
                     maxTagCount={10}
                     style={{ width: '100%' }}
                     className="mt-16"
@@ -94,7 +97,9 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                 <Space className={styles.buttons}>
                     <Button
                         type="default"
-                        onClick={() => { setIsEditing(false) }}
+                        onClick={() => {
+                            setIsEditing(false);
+                        }}
                     >
                         {t('cancel')}
                     </Button>
@@ -104,7 +109,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                 </Space>
             </Form.Item>
             <div className={styles.requestSkill}>
-                Can't find what you're looking for?{' '}
+                {t('requestNewSkillLeft')}{' '}
                 <a
                     href="#"
                     onClick={(e) => {
@@ -112,7 +117,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                         setIsRequestModalOpen(true);
                     }}
                 >
-                    Request a new skill
+                    {t('requestNewSkillRight')}
                 </a>
             </div>
             <RequestSkillModal
@@ -124,4 +129,4 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     );
 };
 
-export default PersonalSkillsForm; 
+export default PersonalSkillsForm;

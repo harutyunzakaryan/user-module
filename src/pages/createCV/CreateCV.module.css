@@ -88,11 +88,11 @@
 }
 
 .actionButton {
-    margin: 16px auto;
+    margin: 14px auto;
 }
 
 .requestSkill a {
-    color: green;
+    color: #52c41a;
 }
 
 .buttons{

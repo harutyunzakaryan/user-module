@@ -171,7 +171,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                     </div>
 
                     <Button type="primary" ghost onClick={onAddClick}>
-                        + Add
+                        + {t('add')}
                     </Button>
                 </div>
             </Card>

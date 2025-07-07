@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { Button, Typography, Space, Form, Input, DatePicker, Card, Popconfirm, Checkbox } from '@hkarapetyan/react-component';
+import {
+    Button,
+    Typography,
+    Space,
+    Form,
+    Input,
+    DatePicker,
+    Card,
+    Popconfirm,
+    Checkbox,
+} from '@hkarapetyan/react-component';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
@@ -30,7 +40,12 @@ interface VolunteerExperienceProps {
     onDelete?: (id: number) => void;
 }
 
-const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExperience, onEdit, onAdd, onDelete }) => {
+const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
+    volunteerExperience,
+    onEdit,
+    onAdd,
+    onDelete,
+}) => {
     const { t } = useTranslation();
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [isCreating, setIsCreating] = useState(false);
@@ -43,7 +58,8 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
-        const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        const months =
+            (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
         return `${months} months`;
     };
 
@@ -110,23 +126,43 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
     const renderForm = () => (
         <>
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
-                <Form.Item name="company_title" label={t('companyName')} rules={[{ required: true, message: t('required') }]}> 
-                    <Input  />
+                <Form.Item
+                    name="company_title"
+                    label={t('companyName')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
+                    <Input />
                 </Form.Item>
-                <Form.Item name="job_title" label={t('jobTitle')} rules={[{ required: true, message: t('required') }]}> 
-                    <Input  />
+                <Form.Item
+                    name="job_title"
+                    label={t('jobTitle')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
+                    <Input />
                 </Form.Item>
-                <Form.Item name="location" label={t('location')} rules={[{ required: true, message: t('required') }]}> 
-                    <Input  />
+                <Form.Item
+                    name="location"
+                    label={t('location')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
+                    <Input />
                 </Form.Item>
-                <Form.Item name="period" label={t('date')} rules={[{ required: true, message: t('required') }]}> 
-                    <RangePicker style={{ width: '100%' }} disabled={[false, !!stillWorking]} />
+                <Form.Item
+                    name="period"
+                    label={t('date')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
+                    <RangePicker
+                        style={{ width: '100%' }}
+                        disabled={[false, !!stillWorking]}
+                        placeholder={[t('startDate'), t('endDate')]}
+                    />
                 </Form.Item>
-                <Form.Item name="still_working" valuePropName="checked" className='mb-18'>
+                <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                     <div style={{ display: 'flex', alignItems: 'center' }}>
                         <Checkbox
                             checked={!!stillWorking}
-                            onChange={e => {
+                            onChange={(e) => {
                                 setStillWorking(e.target.checked ? 1 : 0);
                                 if (e.target.checked) {
                                     const period = form.getFieldValue('period');
@@ -138,7 +174,11 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
                         <span>{t('stillWorking')}</span>
                     </div>
                 </Form.Item>
-                <Form.Item name="responsibilities" label={t('jobDetails')} rules={[{ required: true, message: t('required') }]}> 
+                <Form.Item
+                    name="responsibilities"
+                    label={t('jobDetails')}
+                    rules={[{ required: true, message: t('required') }]}
+                >
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor
                             editor={ClassicEditor as any}
@@ -166,7 +206,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
-                            {editingIndex !== null ? t('saveChanges') : t('addExperience')}
+                            {editingIndex !== null ? t('saveChanges') : t('add')}
                         </Button>
                     </Space>
                 </Form.Item>
@@ -190,26 +230,52 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
                     <div className={styles.content}>
                         <div className={styles.header}>
                             <div>
-                                <Text strong className={styles.jobTitle}>{exp.job_title}</Text>
-                                <Text type="secondary" className={styles.location}>{exp.company_title}</Text>
-                                <Text type="secondary" className={styles.location}>{exp.location}</Text>
+                                <Text strong className={styles.jobTitle}>
+                                    {exp.job_title}
+                                </Text>
+                                <Text type="secondary" className={styles.location}>
+                                    {exp.company_title}
+                                </Text>
+                                <Text type="secondary" className={styles.location}>
+                                    {exp.location}
+                                </Text>
                                 <Text type="secondary" className={styles.duration}>
-                                    {new Date(exp.start_date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} - {' '}
+                                    {new Date(exp.start_date).toLocaleDateString('en-US', {
+                                        month: 'long',
+                                        year: 'numeric',
+                                    })}{' '}
+                                    -{' '}
                                     {exp.end_date
-                                        ? new Date(exp.end_date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+                                        ? new Date(exp.end_date).toLocaleDateString('en-US', {
+                                              month: 'long',
+                                              year: 'numeric',
+                                          })
                                         : 'Present'}{' '}
-                                    ( {calculateDuration(exp.start_date, exp.end_date ? exp.end_date : new Date().toISOString())} )
+                                    ({' '}
+                                    {calculateDuration(
+                                        exp.start_date,
+                                        exp.end_date ? exp.end_date : new Date().toISOString(),
+                                    )}{' '}
+                                    )
                                 </Text>
                                 <Text type="secondary" strong className={styles.location}>
                                     {t('jobDetails')} :
                                 </Text>
                                 <Text type="secondary" className={styles.details}>
-                                    <span dangerouslySetInnerHTML={{ __html: exp.responsibilities || '' }} />
+                                    <span
+                                        dangerouslySetInnerHTML={{
+                                            __html: exp.responsibilities || '',
+                                        }}
+                                    />
                                 </Text>
                             </div>
-                      <Space>
-                        <Popconfirm
-                               title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                            <Space>
+                                <Popconfirm
+                                    title={
+                                        <span
+                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                                        />
+                                    }
                                     onConfirm={() => handleDelete(index)}
                                     okText={t('yes')}
                                     cancelText={t('no')}
@@ -225,7 +291,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
                                     icon={<EditOutlined />}
                                     onClick={() => handleEdit(index)}
                                 />
-                      </Space>
+                            </Space>
                         </div>
                     </div>
                 </div>
@@ -242,4 +308,4 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({ volunteerExpe
     );
 };
 
-export default VolunteerExperience; 
+export default VolunteerExperience;
