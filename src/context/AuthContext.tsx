@@ -22,6 +22,8 @@ interface User {
     additional_info?: string;
     active_search?: boolean;
     personal_skills?: any;
+    video_url?: string;
+    upload_video_text?: string;
 }
 
 interface UserResponse {

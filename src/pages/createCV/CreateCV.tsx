@@ -46,6 +46,8 @@ import HobbieSection from '../../components/HobbieSection';
 import AdditionalSection from '../../components/AdditionalSection';
 import PersonalSkillsForm from '../../components/PersonalSkillsForm';
 import ReferenceForm from '../../components/ReferenceForm';
+import message from '../../components/Message';
+import VideoForm from '../../components/VideoForm';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -115,6 +117,7 @@ const CreateCV: React.FC = () => {
     const [referenceForm] = Form.useForm();
     const [volunteerForm] = Form.useForm();
     const [personalSkillsForm] = Form.useForm();
+    const [videoSectionForm] = Form.useForm();
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
@@ -143,7 +146,6 @@ const CreateCV: React.FC = () => {
     const [stillWorking, setStillWorking] = useState(0);
     const [stillStudying, setStillStudying] = useState(0);
     const [volunteerExperience, setVolunteerExperience] = useState<any[]>([]);
-    const [editingVolunteerExpIndex, setEditingVolunteerExpIndex] = useState<number | null>(null);
     const [volunteerExpForm] = Form.useForm();
 
     const sections = [
@@ -250,6 +252,11 @@ const CreateCV: React.FC = () => {
             );
             personalSkillsForm.setFieldsValue({ personalSkills: personalSkillIds });
         }
+
+        videoSectionForm.setFieldsValue({
+            video_url: authContext?.authData?.user?.video_url,
+            upload_video_text: authContext?.authData?.user?.upload_video_text,
+        });
     }, [authContext, skills]);
 
     useEffect(() => {
@@ -334,6 +341,7 @@ const CreateCV: React.FC = () => {
             if (authContext?.authData.user?.personal_skills?.length > 0)
                 newState['Personal skills'] = true;
             if (referenceExperience.length > 0) newState['References'] = true;
+            if (authContext?.authData.user?.video_url?.length > 0) newState['Video'] = true;
             return newState;
         });
     }, [
@@ -890,31 +898,24 @@ const CreateCV: React.FC = () => {
                 );
             case 'Video':
                 return (
-                    <>
-                        <Form layout="vertical">
-                            <Form.Item
-                                name="videoUrl"
-                                label={t('videoTitle')}
-                                rules={[
-                                    { required: true, message: t('required') },
-                                    { type: 'url', message: 'Please enter a valid URL' },
-                                ]}
-                            >
-                                <Input />
-                            </Form.Item>
-                            <Button>+ {t('add')}</Button>
-                            <Form.Item>
-                                <Space className={styles.buttons}>
-                                    <Button type="default" onClick={() => handleCancel('Video')}>
-                                        {t('cancel')}
-                                    </Button>
-                                    <Button type="primary" htmlType="submit">
-                                        {t('save')}
-                                    </Button>
-                                </Space>
-                            </Form.Item>
-                        </Form>
-                    </>
+                    <VideoForm
+                        videoSectionForm={videoSectionForm}
+                        videoUrl={authContext?.authData?.user?.video_url}
+                        videoText={authContext?.authData?.user?.upload_video_text}
+                        onCancel={() => {
+                            handleSectionCancel('Video');
+                        }}
+                        onSave={async ({ video_url, upload_video_text }) => {
+                            try {
+                                await updateUserInfo({ video_url, upload_video_text });
+                                message.success(t('success'));
+                            } catch (error: any) {
+                                const errorString = error.toString().replace('Error: ', '');
+                                const parsedError = JSON.parse(errorString);
+                                message.error(parsedError[0]?.message || t('error'));
+                            }
+                        }}
+                    />
                 );
             case 'References':
                 return referenceExperience.length > 0 ? (
@@ -983,7 +984,7 @@ const CreateCV: React.FC = () => {
                                         {t('cancel')}
                                     </Button>
                                     <Button type="primary" htmlType="submit">
-                                        {t('addReference')}
+                                        {t('add')}
                                     </Button>
                                 </Space>
                             </Form.Item>
@@ -1030,7 +1031,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleProfileSubmit = (values: any) => {
-        console.log('Profile values:', values);
         setIsProfileModalOpen(false);
     };
 
@@ -1053,7 +1053,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleVolunteerExperienceAdd = async () => {
-        setEditingVolunteerExpIndex(null);
         setExpandedSections((prev) => ({ ...prev, ['Volunteer experience']: true }));
         volunteerExpForm.resetFields();
         const fresh = await getVolunteer();
@@ -1061,7 +1060,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleVolunteerExperienceEdit = async (index: number) => {
-        setEditingVolunteerExpIndex(index);
         setExpandedSections((prev) => ({ ...prev, ['Volunteer experience']: true }));
         const exp = volunteerExperience[index];
         volunteerExpForm.setFieldsValue({

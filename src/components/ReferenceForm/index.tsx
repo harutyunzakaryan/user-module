@@ -238,7 +238,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                 onClick={() => setIsCreating(true)}
                 className={styles.addButton}
             >
-                + Add Reference
+                + {t('add')}
             </Button>
         </div>
     );
