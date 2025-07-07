@@ -1,0 +1,34 @@
+.container {
+  gap: 16px;
+}
+
+.videoWrapper {
+  width: 100%;
+}
+
+.fullWidthVideo {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+.text {
+  margin: 24px 0;
+  display: flex;
+} 
+
+.editIcon {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.3s;
+    padding: 0 8px;
+}
+
+.buttons{
+    display: flex;
+    justify-content: flex-end;
+}
