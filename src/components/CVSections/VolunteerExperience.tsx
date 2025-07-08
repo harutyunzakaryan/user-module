@@ -206,7 +206,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
-                            {editingIndex !== null ? t('saveChanges') : t('add')}
+                            {editingIndex !== null ? t('save') : t('add')}
                         </Button>
                     </Space>
                 </Form.Item>
