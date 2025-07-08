@@ -12,6 +12,7 @@ import {
 import { DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import styles from './LanguageForm.module.css';
+import { useClientApi } from '../../api/clientApi';
 
 interface Language {
     id: number;
@@ -40,6 +41,8 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
     const { Text } = Typography;
     const { t } = useTranslation();
     const proficiencyLevels = [t('beginner'), t('advanced'), t('fullProficiency'), t('native')];
+    const { createUserLanguage } = useClientApi();
+
     const handleAddLanguage = () => {
         if (languages.length < 10) {
             setLanguages([...languages, { id: Date.now(), name: '', proficiency: 1 }]);
@@ -58,6 +61,16 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
 
     const getProgressColor = () => {
         return '#52c41a';
+    };
+
+    const handleSave = async () => {
+        for (const lang of languages) {
+            await createUserLanguage({
+                language_id: 1,
+                proficiency_level: lang.proficiency,
+            });
+        }
+        onSave(languages);
     };
 
     return (
@@ -155,7 +168,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
                         <Button type="default" onClick={() => onCancel()}>
                             {t('cancel')}
                         </Button>
-                        <Button type="primary" htmlType="submit">
+                        <Button type="primary" onClick={handleSave}>
                             {t('save')}
                         </Button>
                     </Space>

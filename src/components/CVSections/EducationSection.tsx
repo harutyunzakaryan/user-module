@@ -118,12 +118,12 @@ const EducationSection: React.FC<EducationSectionProps> = ({
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
                 <Form.Item
                     name="university_title"
-                    label={t('university')}
+                    label={t('universityOrganization')}
                     rules={[{ required: true, message: t('required') }]}
                 >
                     <Input />
                 </Form.Item>
-                <Form.Item name="degree" label={t('degree')}>
+                <Form.Item name="degree" label={t('degreeCertificate')}>
                     <Input />
                 </Form.Item>
                 <Form.Item name="location" label={t('location')}>
@@ -156,7 +156,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                         <span>{t('stillStudying')}</span>
                     </div>
                 </Form.Item>
-                <Form.Item name="education_details" label="Details">
+                <Form.Item name="education_details" label={t('educationDetails')}>
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor
                             editor={ClassicEditor as any}
@@ -182,7 +182,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
-                            {editingIndex !== null ? t('saveChanges') : t('add')}
+                            {editingIndex !== null ? t('save') : t('add')}
                         </Button>
                     </Space>
                 </Form.Item>

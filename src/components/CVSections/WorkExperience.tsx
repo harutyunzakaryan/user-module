@@ -203,7 +203,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                             {t('cancel')}
                         </Button>
                         <Button type="primary" htmlType="submit">
-                            {editingIndex !== null ? t('saveChanges') : t('add')}
+                            {editingIndex !== null ? t('save') : t('add')}
                         </Button>
                     </Space>
                 </Form.Item>
@@ -295,7 +295,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                 onClick={() => setIsCreating(true)}
                 className={styles.addButton}
             >
-                + {t('addWorkExperience')}
+                + {t('add')}
             </Button>
         </div>
     );
