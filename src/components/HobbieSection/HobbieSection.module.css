@@ -6,9 +6,10 @@
 }
 
 .hobbieText {
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1.5;
     white-space: pre-wrap;
+    text-align: start;
 }
 
 .editIcon {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Form,
     Select,
@@ -23,6 +23,7 @@ interface Language {
 interface LanguageFormProps {
     onSave: (languages: Language[]) => void;
     onCancel: () => void;
+    languages: any;
 }
 
 const languageOptions = [
@@ -36,16 +37,29 @@ const languageOptions = [
     { value: 'arabic', label: 'Arabic' },
 ];
 
-const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
-    const [languages, setLanguages] = useState<Language[]>([]);
+const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languages: propLanguages }) => {
+    const [languages, setLanguages] = useState<any[]>(propLanguages || []);
     const { Text } = Typography;
     const { t } = useTranslation();
     const proficiencyLevels = [t('beginner'), t('advanced'), t('fullProficiency'), t('native')];
     const { createUserLanguage } = useClientApi();
 
+    useEffect(() => {
+        setLanguages(propLanguages || []);
+    }, [propLanguages]);
+
     const handleAddLanguage = () => {
         if (languages.length < 10) {
-            setLanguages([...languages, { id: Date.now(), name: '', proficiency: 1 }]);
+            setLanguages([
+                ...languages,
+                {
+                    id: Date.now(),
+                    langInfo: { id: '', flag: '', language_title: '' },
+                    language_id: '',
+                    proficiency_level: 0,
+                    proficiency_level_name: proficiencyLevels[0],
+                },
+            ]);
         }
     };
 
@@ -53,9 +67,26 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
         setLanguages(languages.filter((lang) => lang.id !== id));
     };
 
-    const handleLanguageChange = (id: number, field: keyof Language, value: any) => {
+    const handleLanguageChange = (id: number, field: string, value: any) => {
         setLanguages(
-            languages.map((lang) => (lang.id === id ? { ...lang, [field]: value } : lang)),
+            languages.map((lang) => {
+                if (lang.id !== id) return lang;
+                if (field === 'langInfo') {
+                    return {
+                        ...lang,
+                        langInfo: value,
+                        language_id: value?.id || '',
+                    };
+                }
+                if (field === 'proficiency_level') {
+                    return {
+                        ...lang,
+                        proficiency_level: value,
+                        proficiency_level_name: proficiencyLevels[value],
+                    };
+                }
+                return { ...lang, [field]: value };
+            })
         );
     };
 
@@ -64,29 +95,27 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
     };
 
     const handleSave = async () => {
-        for (const lang of languages) {
-            await createUserLanguage({
-                language_id: 1,
-                proficiency_level: lang.proficiency,
-            });
-        }
         onSave(languages);
     };
 
     return (
         <div className={styles.languageForm}>
             <Text className={styles.headerText}>{t('languageTitle')}</Text>
-
             <>
                 {languages.map((lang, index) => (
                     <Row key={lang.id} gutter={16} align="middle" className={styles.languageRow}>
                         <Col flex="360px">
-                            <Form.Item rules={[{ required: true, message: t('required') }]}>
+                            <Form.Item rules={[{ required: true, message: t('required') }]}> 
                                 <Select
-                                    value={lang.name}
-                                    onChange={(value) =>
-                                        handleLanguageChange(lang.id, 'name', value)
-                                    }
+                                    value={lang.langInfo?.id}
+                                    onChange={(value) => {
+                                        const langInfo = languageOptions.find((opt) => opt.value === value);
+                                        handleLanguageChange(lang.id, 'langInfo', {
+                                            id: value,
+                                            flag: value,
+                                            language_title: langInfo?.label || '',
+                                        });
+                                    }}
                                     placeholder={t('pleaseSelectLanguage')}
                                 >
                                     {languageOptions.map((option) => (
@@ -104,24 +133,16 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
                                         const rect = e.currentTarget.getBoundingClientRect();
                                         const x = e.clientX - rect.left;
                                         const width = rect.width;
-                                        const level = Math.floor(
-                                            (x / width) * proficiencyLevels.length,
-                                        );
+                                        const level = Math.floor((x / width) * proficiencyLevels.length);
                                         handleLanguageChange(
                                             lang.id,
-                                            'proficiency',
-                                            Math.min(
-                                                Math.max(level, 0),
-                                                proficiencyLevels.length - 1,
-                                            ),
+                                            'proficiency_level',
+                                            Math.min(Math.max(level, 0), proficiencyLevels.length - 1),
                                         );
                                     }}
                                 >
                                     <Progress
-                                        percent={
-                                            ((lang.proficiency + 1) / proficiencyLevels.length) *
-                                            100
-                                        }
+                                        percent={((lang.proficiency_level + 1) / proficiencyLevels.length) * 100}
                                         showInfo={false}
                                         strokeColor={getProgressColor()}
                                         className={styles.progressBar}
@@ -131,10 +152,8 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel }) => {
                                     {proficiencyLevels.map((level, i) => (
                                         <Text
                                             key={level}
-                                            className={`${styles.proficiencyLabel} ${lang.proficiency === i ? styles.active : ''}`}
-                                            onClick={() =>
-                                                handleLanguageChange(lang.id, 'proficiency', i)
-                                            }
+                                            className={`${styles.proficiencyLabel} ${lang.proficiency_level === i ? styles.active : ''}`}
+                                            onClick={() => handleLanguageChange(lang.id, 'proficiency_level', i)}
                                         >
                                             {level}
                                         </Text>

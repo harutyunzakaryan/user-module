@@ -107,6 +107,12 @@ import subSkillsDark from './subSkillsDark.svg';
 import warningOutlined from './warningOutlined.svg';
 import education from './education.png';
 import educationDark from './educationDark.png';
+
+import pdf1 from './pdf1.png';
+import pdf2 from './pdf2.png';
+import pdf3 from './pdf3.png';
+import pdf4 from './pdf4.png';
+
 export const Images = {
     logo,
     logoDark,
@@ -214,4 +220,8 @@ export const Images = {
     logoutDark,
     education,
     educationDark,
+    pdf1,
+    pdf2,
+    pdf3,
+    pdf4
 };

@@ -70,7 +70,7 @@ const VideoForm: React.FC<VideoFormProps> = ({
                 label={t('videoTitle')}
                 rules={[
                     { required: true, message: t('required') },
-                    { type: 'url', message: 'Please enter a valid URL' },
+                    { type: 'url', message: t('validUrl') },
                 ]}
             >
                 <Input />

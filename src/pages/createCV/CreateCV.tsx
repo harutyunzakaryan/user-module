@@ -15,6 +15,7 @@ import {
     Space,
     DatePicker,
     Checkbox,
+    Modal,
 } from '@hkarapetyan/react-component';
 import {
     DownOutlined,
@@ -48,6 +49,10 @@ import PersonalSkillsForm from '../../components/PersonalSkillsForm';
 import ReferenceForm from '../../components/ReferenceForm';
 import message from '../../components/Message';
 import VideoForm from '../../components/VideoForm';
+import ruRU from 'antd/es/date-picker/locale/ru_RU';
+import enUS from 'antd/es/date-picker/locale/en_US';
+import enAM from 'antd/es/date-picker/locale/az_AZ';
+import { COUNTRY_CODES } from '../../utils/helper';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -147,6 +152,17 @@ const CreateCV: React.FC = () => {
     const [stillStudying, setStillStudying] = useState(0);
     const [volunteerExperience, setVolunteerExperience] = useState<any[]>([]);
     const [volunteerExpForm] = Form.useForm();
+    const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
+    const [selectedTemplate, setSelectedTemplate] = useState<number | null>(0);
+    const [selectedColor, setSelectedColor] = useState<string>('#212529');
+    const [languages, setLanguages] = useState();
+    const [rangePickerOpenIndex, setRangePickerOpenIndex] = useState<0 | 1 | null>(null);
+    const [educationRangePickerOpenIndex, setEducationRangePickerOpenIndex] = useState<
+        0 | 1 | null
+    >(null);
+    const [volunteerRangePickerOpenIndex, setVolunteerRangePickerOpenIndex] = useState<
+        0 | 1 | null
+    >(null);
 
     const sections = [
         {
@@ -278,7 +294,7 @@ const CreateCV: React.FC = () => {
         });
 
         getUserLanguages().then((res: any) => {
-            console.log(res);
+            setLanguages(res || []);
         });
 
         getSkills().then((res: any) => {
@@ -438,6 +454,7 @@ const CreateCV: React.FC = () => {
         try {
             await deleteWorkExperience(id);
             const fresh = await getWorkExperience();
+            handleCancel('Work Experience');
             if (Array.isArray(fresh)) setWorkExperience(fresh);
         } catch (e) {
             console.error('Failed to delete work experience', e);
@@ -537,6 +554,7 @@ const CreateCV: React.FC = () => {
     const handleEducationDelete = async (id: number) => {
         try {
             await deleteEducation(id);
+            handleCancel('Education and training');
             setEducation(education.filter((edu) => edu.id !== id));
         } catch (error) {
             console.error('Failed to delete education:', error);
@@ -600,11 +618,41 @@ const CreateCV: React.FC = () => {
                                 label={t('date')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <RangePicker
-                                    style={{ width: '100%' }}
-                                    disabled={[false, !!stillWorking]}
-                                    placeholder={[t('startDate'), t('endDate')]}
-                                />
+                                {stillWorking ? (
+                                    <DatePicker
+                                        style={{ width: '100%' }}
+                                        placeholder={t('startDate')}
+                                        locale={getAntdLocale(i18n.language)}
+                                        value={workExpForm.getFieldValue('period')?.[0] || null}
+                                        onChange={(date) => {
+                                            workExpForm.setFieldsValue({ period: [date, null] });
+                                        }}
+                                    />
+                                ) : (
+                                    <RangePicker
+                                        style={{ width: '100%' }}
+                                        placeholder={[t('startDate'), t('endDate')]}
+                                        locale={getAntdLocale(i18n.language)}
+                                        value={workExpForm.getFieldValue('period')}
+                                        onChange={(dates) => {
+                                            workExpForm.setFieldsValue({ period: dates });
+                                        }}
+                                        onCalendarChange={(_, dates) => {
+                                            if (!dates[0]) setRangePickerOpenIndex(0);
+                                            else if (!dates[1]) setRangePickerOpenIndex(1);
+                                            else setRangePickerOpenIndex(null);
+                                        }}
+                                        disabledDate={(current) => {
+                                            const period = workExpForm.getFieldValue('period');
+                                            if (rangePickerOpenIndex === 1 && period && period[0]) {
+                                                return (
+                                                    current && current.isBefore(period[0], 'day')
+                                                );
+                                            }
+                                            return false;
+                                        }}
+                                    />
+                                )}
                             </Form.Item>
                             <Form.Item
                                 name="still_working"
@@ -695,11 +743,43 @@ const CreateCV: React.FC = () => {
                             label={t('date')}
                             rules={[{ required: true, message: t('required') }]}
                         >
-                            <RangePicker
-                                style={{ width: '100%' }}
-                                disabled={[false, Boolean(stillStudying)]}
-                                placeholder={[t('startDate'), t('endDate')]}
-                            />
+                            {Boolean(stillStudying) ? (
+                                <DatePicker
+                                    style={{ width: '100%' }}
+                                    placeholder={t('startDate')}
+                                    locale={getAntdLocale(i18n.language)}
+                                    value={educationForm.getFieldValue('period')?.[0] || null}
+                                    onChange={(date) => {
+                                        educationForm.setFieldsValue({ period: [date, null] });
+                                    }}
+                                />
+                            ) : (
+                                <RangePicker
+                                    style={{ width: '100%' }}
+                                    placeholder={[t('startDate'), t('endDate')]}
+                                    locale={getAntdLocale(i18n.language)}
+                                    value={educationForm.getFieldValue('period')}
+                                    onChange={(dates) => {
+                                        educationForm.setFieldsValue({ period: dates });
+                                    }}
+                                    onCalendarChange={(_, dates) => {
+                                        if (!dates[0]) setEducationRangePickerOpenIndex(0);
+                                        else if (!dates[1]) setEducationRangePickerOpenIndex(1);
+                                        else setEducationRangePickerOpenIndex(null);
+                                    }}
+                                    disabledDate={(current) => {
+                                        const period = educationForm.getFieldValue('period');
+                                        if (
+                                            educationRangePickerOpenIndex === 1 &&
+                                            period &&
+                                            period[0]
+                                        ) {
+                                            return current && current.isBefore(period[0], 'day');
+                                        }
+                                        return false;
+                                    }}
+                                />
+                            )}
                         </Form.Item>
                         <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                             <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -790,11 +870,45 @@ const CreateCV: React.FC = () => {
                                 label={t('date')}
                                 rules={[{ required: true, message: t('required') }]}
                             >
-                                <RangePicker
-                                    style={{ width: '100%' }}
-                                    disabled={[false, !!stillWorking]}
-                                    placeholder={[t('startDate'), t('endDate')]}
-                                />
+                                {Boolean(stillWorking) ? (
+                                    <DatePicker
+                                        style={{ width: '100%' }}
+                                        placeholder={t('startDate')}
+                                        locale={getAntdLocale(i18n.language)}
+                                        value={volunteerForm.getFieldValue('period')?.[0] || null}
+                                        onChange={(date) => {
+                                            volunteerForm.setFieldsValue({ period: [date, null] });
+                                        }}
+                                    />
+                                ) : (
+                                    <RangePicker
+                                        style={{ width: '100%' }}
+                                        placeholder={[t('startDate'), t('endDate')]}
+                                        locale={getAntdLocale(i18n.language)}
+                                        value={volunteerForm.getFieldValue('period')}
+                                        onChange={(dates) => {
+                                            volunteerForm.setFieldsValue({ period: dates });
+                                        }}
+                                        onCalendarChange={(_, dates) => {
+                                            if (!dates[0]) setVolunteerRangePickerOpenIndex(0);
+                                            else if (!dates[1]) setVolunteerRangePickerOpenIndex(1);
+                                            else setVolunteerRangePickerOpenIndex(null);
+                                        }}
+                                        disabledDate={(current) => {
+                                            const period = volunteerForm.getFieldValue('period');
+                                            if (
+                                                volunteerRangePickerOpenIndex === 1 &&
+                                                period &&
+                                                period[0]
+                                            ) {
+                                                return (
+                                                    current && current.isBefore(period[0], 'day')
+                                                );
+                                            }
+                                            return false;
+                                        }}
+                                    />
+                                )}
                             </Form.Item>
                             <Form.Item
                                 name="still_working"
@@ -894,6 +1008,7 @@ const CreateCV: React.FC = () => {
                                 ['Languages']: false,
                             }));
                         }}
+                        languages={languages}
                     />
                 );
             case 'Video':
@@ -902,9 +1017,6 @@ const CreateCV: React.FC = () => {
                         videoSectionForm={videoSectionForm}
                         videoUrl={authContext?.authData?.user?.video_url}
                         videoText={authContext?.authData?.user?.upload_video_text}
-                        onCancel={() => {
-                            handleSectionCancel('Video');
-                        }}
                         onSave={async ({ video_url, upload_video_text }) => {
                             try {
                                 await updateUserInfo({ video_url, upload_video_text });
@@ -964,14 +1076,20 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="email"
                                 label={t('email')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { type: 'email', message: t('validEmail') },
+                                ]}
                             >
-                                <Input type="email" />
+                                <Input />
                             </Form.Item>
                             <Form.Item
                                 name="phone"
                                 label={t('phoneNumber')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { pattern: /^[0-9]+$/, message: t('validPhone') },
+                                ]}
                             >
                                 <Input />
                             </Form.Item>
@@ -1078,6 +1196,7 @@ const CreateCV: React.FC = () => {
         try {
             await deleteVolunteer(id);
             const fresh = await getVolunteer();
+            handleCancel('Volunteer Experience');
             if (Array.isArray(fresh)) setVolunteerExperience(fresh);
         } catch (e) {
             console.error('Failed to delete volunteer experience', e);
@@ -1148,7 +1267,17 @@ const CreateCV: React.FC = () => {
 
     const handleReferenceExperienceDelete = async (id: number) => {
         await deleteReference(id);
+        handleCancel('References');
         setReferenceExperience(referenceExperience.filter((ref) => ref.id !== id));
+    };
+
+    const previewTemplates = [Images.pdf1, Images.pdf2, Images.pdf3, Images.pdf4];
+    const previewColors = ['#212529', '#6FCF97', '#BDBDBD', '#56CCF2', '#000000'];
+
+    const getAntdLocale = (lang: string) => {
+        if (lang === 'ru') return ruRU;
+        if (lang === 'am') return enAM;
+        return enUS;
     };
 
     return (
@@ -1199,7 +1328,12 @@ const CreateCV: React.FC = () => {
                         <Button size="small" type="text" icon={<DownloadOutlined />}>
                             Download my CV
                         </Button>
-                        <Button size="small" type="text" icon={<EyeOutlined />}>
+                        <Button
+                            size="small"
+                            type="text"
+                            icon={<EyeOutlined />}
+                            onClick={() => setIsPreviewModalOpen(true)}
+                        >
                             Preview
                         </Button>
                     </div>
@@ -1234,6 +1368,99 @@ const CreateCV: React.FC = () => {
                     </Col>
                 ))}
             </Row>
+
+            {isPreviewModalOpen && (
+                <Modal
+                    open={isPreviewModalOpen}
+                    onCancel={() => setIsPreviewModalOpen(false)}
+                    title={<div style={{ fontWeight: 600 }}>Choose preview option</div>}
+                    footer={[
+                        <Button key="cancel" onClick={() => setIsPreviewModalOpen(false)}>
+                            Cancel
+                        </Button>,
+                        <Button
+                            key="preview"
+                            type="primary"
+                            onClick={() => setIsPreviewModalOpen(false)}
+                        >
+                            Preview
+                        </Button>,
+                    ]}
+                    width={800}
+                >
+                    <div style={{ marginBottom: 16 }}>
+                        <div style={{ color: '#888' }}>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo
+                            sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed
+                            euismod velit auctor vitae.
+                        </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
+                        {previewTemplates.map((src, idx) => (
+                            <div
+                                key={idx}
+                                style={{
+                                    border:
+                                        selectedTemplate === idx
+                                            ? '2px solid #27AE60'
+                                            : '1px solid #eee',
+                                    borderRadius: 8,
+                                    padding: 4,
+                                    cursor: 'pointer',
+                                    background: '#fff',
+                                    boxShadow:
+                                        selectedTemplate === idx ? '0 0 0 2px #27AE60' : undefined,
+                                }}
+                                onClick={() => setSelectedTemplate(idx)}
+                            >
+                                <img
+                                    src={src}
+                                    alt={`CV Template ${idx + 1}`}
+                                    style={{
+                                        width: 120,
+                                        height: 170,
+                                        objectFit: 'cover',
+                                        borderRadius: 6,
+                                    }}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                    <div style={{ marginBottom: 16, fontWeight: 500 }}>
+                        Choose color for your resume
+                    </div>
+                    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                        {previewColors.map((color) => (
+                            <div
+                                key={color}
+                                style={{
+                                    width: 32,
+                                    height: 32,
+                                    borderRadius: 6,
+                                    border:
+                                        selectedColor === color
+                                            ? '2px solid #27AE60'
+                                            : '1px solid #eee',
+                                    background: color,
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    boxShadow:
+                                        selectedColor === color ? '0 0 0 2px #27AE60' : undefined,
+                                }}
+                                onClick={() => setSelectedColor(color)}
+                            />
+                        ))}
+                        <Button
+                            type="dashed"
+                            style={{ width: 32, height: 32, borderRadius: 6, padding: 0 }}
+                        >
+                            +
+                        </Button>
+                    </div>
+                </Modal>
+            )}
         </div>
     );
 };

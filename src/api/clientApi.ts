@@ -96,5 +96,7 @@ export const useClientApi = () => {
         updateUserLanguage: (params: BaseParams & { id: number }) =>
             put(`user-languages/${params.id}`, params),
         deleteUserLanguage: (id: number) => del(`user-languages/${id}`),
+
+        profileImage: (params: BaseParams) => post('profile-image', params),
     };
 };
