@@ -6,18 +6,22 @@ import {
     Form,
     Input,
     DatePicker,
-    Card,
     Checkbox,
     Popconfirm,
 } from '@hkarapetyan/react-component';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
+import '../../locales/dayjs/hy';
+import '../../locales/dayjs/ru';
 import styles from './WorkExperience.module.css';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import { useThemeMode } from '../../context/ThemeContext';
 import { useClientApi } from '../../api/clientApi';
+import ruRU from 'antd/es/date-picker/locale/ru_RU';
+import enUS from 'antd/es/date-picker/locale/en_US';
+import enAM from 'antd/es/date-picker/locale/az_AZ';
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
@@ -46,7 +50,10 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
     onAdd,
     onDelete,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    React.useEffect(() => {
+        dayjs.locale(i18n.language === 'am' ? 'hy' : i18n.language);
+    }, [i18n.language]);
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [isCreating, setIsCreating] = useState(false);
     const [form] = Form.useForm();
@@ -54,13 +61,14 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
     const { isDark } = useThemeMode();
     const { createWorkExperience, updateWorkExperience, deleteWorkExperience } = useClientApi();
     const [stillWorking, setStillWorking] = useState<0 | 1>(0);
+    const [rangePickerOpenIndex, setRangePickerOpenIndex] = useState<0 | 1 | null>(null);
 
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
         const months =
             (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
-        return `${months} months`;
+        return t('months', { count: months });
     };
     const handleEdit = (index: number) => {
         const exp = workExperience[index];
@@ -121,6 +129,12 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
         }
     };
 
+    const getAntdLocale = (lang: string) => {
+        if (lang === 'ru') return ruRU;
+        if (lang === 'am') return enAM; 
+        return enUS;
+    };
+
     const renderForm = () => (
         <>
             <Form form={form} layout="vertical" onFinish={handleSubmit}>
@@ -150,11 +164,41 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                     label={t('date')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <RangePicker
-                        style={{ width: '100%' }}
-                        disabled={[false, !!stillWorking]}
-                        placeholder={[t('startDate'), t('endDate')]}
-                    />
+                    {stillWorking ? (
+                        <DatePicker
+                            style={{ width: '100%' }}
+                            placeholder={t('startDate')}
+                            locale={getAntdLocale(i18n.language)}
+                            value={form.getFieldValue('period')?.[0] || null}
+                            onChange={(date) => {
+                                form.setFieldsValue({ period: [date, null] });
+                            }}
+                        />
+                    ) : (
+                        <RangePicker
+                            style={{ width: '100%' }}
+                            placeholder={[t('startDate'), t('endDate')]}
+                            locale={getAntdLocale(i18n.language)}
+                            value={form.getFieldValue('period')}
+                            onChange={(dates) => {
+                                form.setFieldsValue({ period: dates });
+                            }}
+                            onCalendarChange={(_, dates) => {
+                                // dates: [start, end]
+                                if (!dates[0]) setRangePickerOpenIndex(0);
+                                else if (!dates[1]) setRangePickerOpenIndex(1);
+                                else setRangePickerOpenIndex(null);
+                            }}
+                            disabledDate={(current) => {
+                                const period = form.getFieldValue('period');
+                                // Only restrict when picking end date
+                                if (rangePickerOpenIndex === 1 && period && period[0]) {
+                                    return current && current.isBefore(period[0], 'day');
+                                }
+                                return false;
+                            }}
+                        />
+                    )}
                 </Form.Item>
                 <Form.Item name="still_working" valuePropName="checked" className="mb-18">
                     <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -237,22 +281,16 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                                     {exp.location}
                                 </Text>
                                 <Text type="secondary" className={styles.duration}>
-                                    {new Date(exp.start_date).toLocaleDateString('en-US', {
-                                        month: 'long',
-                                        year: 'numeric',
-                                    })}{' '}
-                                    -{' '}
+                                    {dayjs(exp.start_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')}
+                                    {' '} - {' '}
                                     {exp.end_date
-                                        ? new Date(exp.end_date).toLocaleDateString('en-US', {
-                                              month: 'long',
-                                              year: 'numeric',
-                                          })
-                                        : 'Present'}{' '}
-                                    ({' '}
+                                        ? dayjs(exp.end_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')
+                                        : t('present')}
+                                    {' '}(
                                     {calculateDuration(
                                         exp.start_date,
                                         exp.end_date ? exp.end_date : new Date().toISOString(),
-                                    )}{' '}
+                                    )}
                                     )
                                 </Text>
                                 <Text type="secondary" strong className={styles.jobDetails}>

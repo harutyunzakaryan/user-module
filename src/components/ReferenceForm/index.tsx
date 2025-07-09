@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
-import {
-    Button,
-    Typography,
-    Space,
-    Form,
-    Input,
-    Card,
-    Popconfirm,
-} from '@hkarapetyan/react-component';
+import { Button, Typography, Space, Form, Input, Popconfirm } from '@hkarapetyan/react-component';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import styles from './ReferenceForm.module.css';
 import { useThemeMode } from '../../context/ThemeContext';
 import { useClientApi } from '../../api/clientApi';
+import { Images } from '../../assets/images';
 const { Text } = Typography;
 
 interface ReferenceExperienceItem {
@@ -139,14 +132,20 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                 <Form.Item
                     name="email"
                     label={t('email')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[
+                        { required: true, message: t('required') },
+                        { type: 'email', message: t('validEmail') },
+                    ]}
                 >
-                    <Input type="email" />
+                    <Input />
                 </Form.Item>
                 <Form.Item
                     name="phone"
                     label={t('phoneNumber')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[
+                        { required: true, message: t('required') },
+                        { pattern: /^[0-9]+$/, message: t('validPhone') },
+                    ]}
                 >
                     <Input />
                 </Form.Item>
@@ -199,10 +198,20 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                     {exp.referenceData?.position ?? exp.position}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className="mr-8">{t('email')}: </b> {exp.email}
+                                    <img
+                                        className="mr-8"
+                                        src={Images.smallMailOutlined}
+                                        alt="Email"
+                                    />{' '}
+                                    {exp.email}
                                 </div>
                                 <div className="mb-8 d-flex">
-                                    <b className="mr-8">{t('phoneNumber')}: </b> {exp.phone}
+                                    <img
+                                        className="mr-8"
+                                        src={Images.smallPhoneOutlined}
+                                        alt="Phone"
+                                    />{' '}
+                                    {exp.phone}
                                 </div>
                             </div>
                             <Space>

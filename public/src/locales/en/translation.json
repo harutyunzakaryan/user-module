@@ -157,6 +157,7 @@
   "confirmPassword": "Confirm password",
   "oldPassword": "Old password",
   "validEmail": "Please enter a valid email!",
+  "validPhone": "Please enter a valid phone number!",
   "password_change_success": "Password changed successfully",
   "password_change_failed": "Failed to change password",
   "createdAt": "Created at",
@@ -335,5 +336,9 @@
   "additionalTitle": "Include any other useful information that can help you stand out and give more insight into your background",
   "hobbiesTitle": "Hobbies and interests show what you enjoy doing - try to list those that reflect your personality and strengths",
   "resumeFilledIn": "Your resume is filled in",
-  "videoText": "Video Description"
+  "videoText": "Video description",
+  "months": "{{count}} month",
+  "months_plural": "{{count}} months",
+  "present": "Present",
+  "validUrl" : "Please enter a valid URL"
 }
