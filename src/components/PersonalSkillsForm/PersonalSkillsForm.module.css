@@ -8,7 +8,9 @@
 .requestSkill a {
   color: #52c41a;
 }
-
+.requestSkill {
+  text-align: start;
+}
 .editIcon {
   position: absolute;
   top: -50px;

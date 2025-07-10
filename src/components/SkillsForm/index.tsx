@@ -165,6 +165,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                         onClick={handleAddSkill}
                         disabled={skills.length >= 10}
                         icon={<span>+</span>}
+                        className="mb-16"
                     >
                         {t('addNewSkill')}
                     </Button>
