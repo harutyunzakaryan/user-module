@@ -22,6 +22,7 @@ import { useClientApi } from '../../api/clientApi';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
+import message from '../../components/Message';
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
@@ -66,7 +67,8 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
-        let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        let months =
+            (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
         if (end.getDate() < start.getDate()) months--;
         if (months <= 0) return '';
         const years = Math.floor(months / 12);
@@ -74,19 +76,18 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
         let parts = [];
         if (years > 0) {
             let yearStr = t('year', { count: years });
-            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`; 
+            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`;
             parts.push(yearStr);
         }
         if (remMonths > 0) {
             let monthStr = t('month', { count: remMonths });
-            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`; 
+            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`;
             parts.push(monthStr);
         }
         return parts.join(' ');
     };
     const handleEdit = (index: number) => {
         const exp = workExperience[index];
-        console.log(exp, 'eeeexp');
         setEditingIndex(index);
         setIsCreating(false);
         form.setFieldsValue({
@@ -127,16 +128,20 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                 const id = workExperience[editingIndex]?.id;
                 if (id) {
                     await updateWorkExperience({ ...formattedExp, id });
+                    message.success(t('success'));
                 }
                 onEdit(editingIndex);
             } catch (e) {
+                message.error(t('error'));
                 console.log('Failed to update work experience', e);
             }
         } else {
             try {
                 await createWorkExperience(formattedExp);
+                message.success(t('success'));
                 if (onAdd) onAdd();
             } catch (e) {
+                message.error(t('error'));
                 console.log('Failed to create work experience', e);
             }
         }

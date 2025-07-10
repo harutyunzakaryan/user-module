@@ -23,6 +23,7 @@ import { useClientApi } from '../../api/clientApi';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
+import message from '../../components/Message';
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
@@ -81,12 +82,12 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
         let parts = [];
         if (years > 0) {
             let yearStr = t('year', { count: years });
-            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`; 
+            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`;
             parts.push(yearStr);
         }
         if (remMonths > 0) {
             let monthStr = t('month', { count: remMonths });
-            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`; 
+            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`;
             parts.push(monthStr);
         }
         return parts.join(' ');
@@ -136,16 +137,20 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
                 const id = volunteerExperience[editingIndex]?.id;
                 if (id) {
                     await updateVolunteer({ ...formattedExp, id });
+                    message.success(t('success'));
                 }
                 onEdit(editingIndex);
             } catch (e) {
+                message.error(t('error'));
                 console.log('Failed to update volunteer experience', e);
             }
         } else {
             try {
                 await createVolunteer(formattedExp);
+                message.success(t('success'));
                 if (onAdd) onAdd();
             } catch (e) {
+                message.error(t('error'));
                 console.log('Failed to create volunteer experience', e);
             }
         }

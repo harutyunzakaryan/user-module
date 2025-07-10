@@ -447,8 +447,10 @@ const CreateCV: React.FC = () => {
         } else {
             try {
                 await createWorkExperience(formattedExp);
+                message.success(t('success'));
                 handleWorkExperienceAdd();
             } catch (e) {
+                message.error(t('error'));
                 console.error('Failed to create work experience', e);
             }
         }
@@ -462,6 +464,7 @@ const CreateCV: React.FC = () => {
     const handleWorkExperienceDelete = async (id: number) => {
         try {
             await deleteWorkExperience(id);
+            message.success(t('success'));
             const fresh = await getWorkExperience();
 
             if (workExperience.length - 1 == 0) {
@@ -471,35 +474,54 @@ const CreateCV: React.FC = () => {
 
             if (Array.isArray(fresh)) setWorkExperience(fresh);
         } catch (e) {
+            message.error(t('error'));
             console.error('Failed to delete work experience', e);
         }
     };
 
     const handleSummarySave = async (summary: string) => {
-        await updateUserInfo({ summary });
-        authContext?.setAuthData((prev) => ({
-            ...prev,
-            user: { ...prev.user!, summary },
-        }));
-        handleCancel('Summary');
+        try {
+            await updateUserInfo({ summary });
+            authContext?.setAuthData((prev) => ({
+                ...prev,
+                user: { ...prev.user!, summary },
+            }));
+            message.success(t('success'));
+            handleCancel('Summary');
+        } catch (e) {
+            message.error(t('error'));
+            console.error('Failed to update summary', e);
+        }
     };
 
     const handleAdditionalSave = async (additional_info: string) => {
-        await updateUserInfo({ additional_info });
-        authContext?.setAuthData((prev) => ({
-            ...prev,
-            user: { ...prev.user!, additional_info },
-        }));
-        handleCancel('Additional information');
+        try {
+            await updateUserInfo({ additional_info });
+            authContext?.setAuthData((prev) => ({
+                ...prev,
+                user: { ...prev.user!, additional_info },
+            }));
+            message.success(t('success'));
+            handleCancel('Additional information');
+        } catch (e) {
+            message.error(t('error'));
+            console.error('Failed to update additional info', e);
+        }
     };
 
     const handleHobbieSave = async (hobbies: string) => {
-        await updateUserInfo({ hobbies });
-        authContext?.setAuthData((prev) => ({
-            ...prev,
-            user: { ...prev.user!, hobbies },
-        }));
-        handleCancel('Interests and hobbies');
+        try {
+            await updateUserInfo({ hobbies });
+            authContext?.setAuthData((prev) => ({
+                ...prev,
+                user: { ...prev.user!, hobbies },
+            }));
+            message.success(t('success'));
+            handleCancel('Interests and hobbies');
+        } catch (e) {
+            message.error(t('error'));
+            console.error('Failed to update hobbies', e);
+        }
     };
 
     const handleSectionCancel = (sectionTitle: string) => {
@@ -562,10 +584,12 @@ const CreateCV: React.FC = () => {
                 const newEducation = [...education];
                 newEducation[editingEducationIndex] = { ...formattedEdu, id };
                 setEducation(newEducation);
+                message.success(t('success'));
             } else {
                 const response = (await createEducation(formattedEdu)) as ApiResponse;
                 if (response?.id) {
                     setEducation([...education, { ...formattedEdu, id: response.id }]);
+                    message.success(t('success'));
                 }
             }
 
@@ -574,6 +598,7 @@ const CreateCV: React.FC = () => {
             const fresh = await getEducation();
             if (Array.isArray(fresh)) setEducation(fresh);
         } catch (error) {
+            message.error(t('error'));
             console.error('Failed to save education:', error);
         }
     };
@@ -581,12 +606,14 @@ const CreateCV: React.FC = () => {
     const handleEducationDelete = async (id: number) => {
         try {
             await deleteEducation(id);
+            message.success(t('success'));
             if (education.length - 1 == 0) {
                 handleCancel('Education and training');
                 handleSectionCancel('Education and training');
             }
             setEducation(education.filter((edu) => edu.id !== id));
         } catch (error) {
+            message.error(t('error'));
             console.error('Failed to delete education:', error);
         }
     };
@@ -1050,6 +1077,12 @@ const CreateCV: React.FC = () => {
                         onSave={async ({ video_url, upload_video_text }) => {
                             try {
                                 await updateUserInfo({ video_url, upload_video_text });
+                                authContext?.setAuthData((prev) => ({
+                                    ...prev,
+                                    user: prev.user
+                                        ? { ...prev.user, video_url, upload_video_text }
+                                        : prev.user,
+                                }));
                                 message.success(t('success'));
                             } catch (error: any) {
                                 const errorString = error.toString().replace('Error: ', '');
@@ -1249,7 +1282,9 @@ const CreateCV: React.FC = () => {
             await createReference(formattedExp);
             const fresh = await getReference();
             if (Array.isArray(fresh)) setReferenceExperience(fresh);
+            message.success(t('success'));
         } catch (e) {
+            message.error(t('error'));
             console.error('Failed to create reference', e);
         }
         referenceForm.resetFields();
@@ -1279,7 +1314,9 @@ const CreateCV: React.FC = () => {
             await createVolunteer({ ...formattedExp, isVolunteer: 1 });
             const fresh = await getVolunteer();
             if (Array.isArray(fresh)) setVolunteerExperience(fresh);
+            message.success(t('success'));
         } catch (e) {
+            message.error(t('error'));
             console.error('Failed to create volunteer experience', e);
         }
         volunteerForm.resetFields();

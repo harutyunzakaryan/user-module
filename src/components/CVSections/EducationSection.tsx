@@ -24,6 +24,7 @@ import { Images } from '../../assets/images';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
+import message from '../../components/Message';
 const { RangePicker } = DatePicker;
 const { Text } = Typography;
 
@@ -104,16 +105,20 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                 const id = education[editingIndex]?.id;
                 if (id) {
                     await updateEducation({ ...formattedEdu, id });
+                    message.success(t('success'));
                 }
                 onEdit(editingIndex);
             } catch (e) {
+                message.error(t('error'));
                 console.log('Failed to update education', e);
             }
         } else {
             try {
                 await createEducation(formattedEdu);
+                message.success(t('success'));
                 if (onAdd) onAdd();
             } catch (e) {
+                message.error(t('error'));
                 console.log('Failed to create education', e);
             }
         }
