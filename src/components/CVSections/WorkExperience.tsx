@@ -66,9 +66,23 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
-        const months =
-            (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
-        return t('months', { count: months });
+        let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        if (end.getDate() < start.getDate()) months--;
+        if (months <= 0) return '';
+        const years = Math.floor(months / 12);
+        const remMonths = months % 12;
+        let parts = [];
+        if (years > 0) {
+            let yearStr = t('year', { count: years });
+            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`; 
+            parts.push(yearStr);
+        }
+        if (remMonths > 0) {
+            let monthStr = t('month', { count: remMonths });
+            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`; 
+            parts.push(monthStr);
+        }
+        return parts.join(' ');
     };
     const handleEdit = (index: number) => {
         const exp = workExperience[index];
@@ -88,6 +102,16 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
     };
 
     const handleSubmit = async (values: any) => {
+        if (!values.period || !values.period[0]) {
+            form.setFields([
+                {
+                    name: 'period',
+                    errors: [t('required')],
+                },
+            ]);
+            return;
+        }
+
         const formattedExp = {
             company_title: values.company_title,
             job_title: values.job_title,
@@ -131,7 +155,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
 
     const getAntdLocale = (lang: string) => {
         if (lang === 'ru') return ruRU;
-        if (lang === 'am') return enAM; 
+        if (lang === 'am') return enAM;
         return enUS;
     };
 
@@ -143,7 +167,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                     label={t('companyName')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <Input />
+                    <Input placeholder={t('companyNamePlaceholder')} />
                 </Form.Item>
                 <Form.Item
                     name="job_title"
@@ -184,14 +208,12 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                                 form.setFieldsValue({ period: dates });
                             }}
                             onCalendarChange={(_, dates) => {
-                                // dates: [start, end]
                                 if (!dates[0]) setRangePickerOpenIndex(0);
                                 else if (!dates[1]) setRangePickerOpenIndex(1);
                                 else setRangePickerOpenIndex(null);
                             }}
                             disabledDate={(current) => {
                                 const period = form.getFieldValue('period');
-                                // Only restrict when picking end date
                                 if (rangePickerOpenIndex === 1 && period && period[0]) {
                                     return current && current.isBefore(period[0], 'day');
                                 }
@@ -229,6 +251,9 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                                 const data = editor.getData();
                                 setDescription(data);
                                 form.setFieldsValue({ responsibilities: data });
+                            }}
+                            config={{
+                                placeholder: t('jobDetailsPlaceholder'),
                             }}
                         />
                     </div>
@@ -281,17 +306,22 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                                     {exp.location}
                                 </Text>
                                 <Text type="secondary" className={styles.duration}>
-                                    {dayjs(exp.start_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')}
-                                    {' '} - {' '}
+                                    {dayjs(exp.start_date)
+                                        .locale(i18n.language === 'am' ? 'hy' : i18n.language)
+                                        .format('MMMM YYYY')}{' '}
+                                    -{' '}
                                     {exp.end_date
-                                        ? dayjs(exp.end_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')
-                                        : t('present')}
-                                    {' '}(
-                                    {calculateDuration(
-                                        exp.start_date,
-                                        exp.end_date ? exp.end_date : new Date().toISOString(),
-                                    )}
-                                    )
+                                        ? dayjs(exp.end_date)
+                                              .locale(i18n.language === 'am' ? 'hy' : i18n.language)
+                                              .format('MMMM YYYY')
+                                        : t('present')}{' '}
+                                    {(() => {
+                                        const duration = calculateDuration(
+                                            exp.start_date,
+                                            exp.end_date ? exp.end_date : new Date().toISOString(),
+                                        );
+                                        return duration ? `(${duration})` : '';
+                                    })()}
                                 </Text>
                                 <Text type="secondary" strong className={styles.jobDetails}>
                                     {t('jobDetails')} :

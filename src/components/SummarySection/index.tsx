@@ -32,7 +32,9 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     if (!summary && !isEditing) {
         return (
             <div>
-                <Typography.Text className="d-flex mb-18">{t('summaryCkTitle')}</Typography.Text>
+                <Typography.Text className="d-flex" style={{ marginBottom: '14px' }}>
+                    {t('summaryCkTitle')}
+                </Typography.Text>
                 <Form.Item name="summary">
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor
@@ -60,6 +62,9 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     if (isEditing) {
         return (
             <div>
+                <Typography.Text className="d-flex" style={{ marginBottom: '14px' }}>
+                    {t('summaryCkTitle')}
+                </Typography.Text>
                 <Form.Item name="summary" rules={[{ required: true, message: 'Required' }]}>
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor

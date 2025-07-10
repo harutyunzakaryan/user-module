@@ -78,6 +78,7 @@
 .duration {
     display: block;
     margin-bottom: 8px;
+    text-align: left;
 }
 
 .description {

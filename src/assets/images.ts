@@ -108,6 +108,8 @@ import warningOutlined from './warningOutlined.svg';
 import education from './education.png';
 import educationDark from './educationDark.png';
 
+import smallMailOutlinedDark from './smallMailOutlinedDark.svg';
+import smallPhoneOutlinedDark from './smallPhoneOutlinedDark.svg';
 import pdf1 from './pdf1.png';
 import pdf2 from './pdf2.png';
 import pdf3 from './pdf3.png';
@@ -138,6 +140,8 @@ export const Images = {
     notificationDark,
     profileSettings,
     profileSettingsDark,
+    smallMailOutlinedDark,
+    smallPhoneOutlinedDark,
     heart,
     heartDark,
     udemy,

@@ -38,7 +38,10 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
     if (!additional_info && !isEditing) {
         return (
             <div>
-                <Typography.Text className="d-flex mb-18" style={{ textAlign: 'left' }}>
+                <Typography.Text
+                    className="d-flex"
+                    style={{ textAlign: 'left', marginBottom: '14px' }}
+                >
                     {t('additionalTitle')}
                 </Typography.Text>
                 <Form.Item name="additional_info">
@@ -68,6 +71,12 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
     if (isEditing) {
         return (
             <div>
+                <Typography.Text
+                    className="d-flex"
+                    style={{ textAlign: 'left', marginBottom: '14px' }}
+                >
+                    {t('additionalTitle')}
+                </Typography.Text>
                 <Form.Item name="additional_info" rules={[{ required: true, message: 'Required' }]}>
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor
