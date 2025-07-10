@@ -81,6 +81,15 @@ const EducationSection: React.FC<EducationSectionProps> = ({
     };
 
     const handleSubmit = async (values: any) => {
+        if (!values.period || !values.period[0]) {
+            form.setFields([
+                {
+                    name: 'period',
+                    errors: [t('required')],
+                },
+            ]);
+            return;
+        }
         const formattedEdu = {
             university_title: values.university_title,
             degree: values.degree,
@@ -131,9 +140,23 @@ const EducationSection: React.FC<EducationSectionProps> = ({
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
-        const months =
-            (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
-        return t('months', { count: months });
+        let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        if (end.getDate() < start.getDate()) months--;
+        if (months <= 0) return '';
+        const years = Math.floor(months / 12);
+        const remMonths = months % 12;
+        let parts = [];
+        if (years > 0) {
+            let yearStr = t('year', { count: years });
+            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`; 
+            parts.push(yearStr);
+        }
+        if (remMonths > 0) {
+            let monthStr = t('month', { count: remMonths });
+            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`; 
+            parts.push(monthStr);
+        }
+        return parts.join(' ');
     };
 
     const renderForm = () => (
@@ -217,6 +240,9 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                                 setDetails(data);
                                 form.setFieldsValue({ education_details: data });
                             }}
+                            config={{
+                                placeholder: t('educationDetailsPlaceholder'),
+                            }}
                         />
                     </div>
                 </Form.Item>
@@ -275,12 +301,14 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                                     {edu.end_date
                                         ? dayjs(edu.end_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')
                                         : t('present')}
-                                    {' '}(
-                                    {calculateDuration(
-                                        edu.start_date,
-                                        edu.end_date ? edu.end_date : new Date().toISOString(),
-                                    )}
-                                    )
+                                    {' '}
+                                    {(() => {
+                                        const duration = calculateDuration(
+                                            edu.start_date,
+                                            edu.end_date ? edu.end_date : new Date().toISOString(),
+                                        );
+                                        return duration ? `(${duration})` : '';
+                                    })()}
                                 </Text>
                                 <Text type="secondary" strong>
                                     {t('educationDetails')} :

@@ -33,7 +33,10 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
     if (!hobbies && !isEditing) {
         return (
             <div>
-                <Typography.Text className="d-flex mb-18" style={{ textAlign: 'left' }}>
+                <Typography.Text
+                    className="d-flex"
+                    style={{ textAlign: 'left', marginBottom: '14px' }}
+                >
                     {t('hobbiesTitle')}
                 </Typography.Text>
                 <Form.Item name="hobbies">
@@ -63,6 +66,12 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
     if (isEditing) {
         return (
             <div>
+                <Typography.Text
+                    className="d-flex mb-18"
+                    style={{ textAlign: 'left', marginBottom: '14px' }}
+                >
+                    {t('hobbiesTitle')}
+                </Typography.Text>
                 <Form.Item name="hobbies" rules={[{ required: true, message: 'Required' }]}>
                     <div className={isDark() ? 'ckeditor-dark' : ''}>
                         <CKEditor

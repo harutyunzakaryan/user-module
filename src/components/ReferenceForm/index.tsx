@@ -6,6 +6,7 @@ import styles from './ReferenceForm.module.css';
 import { useThemeMode } from '../../context/ThemeContext';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
+import { message } from '../Message';
 const { Text } = Typography;
 
 interface ReferenceExperienceItem {
@@ -200,7 +201,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                 <div className="mb-8 d-flex">
                                     <img
                                         className="mr-8"
-                                        src={Images.smallMailOutlined}
+                                        src={isDark() ? Images.smallMailOutlinedDark : Images.smallMailOutlined}
                                         alt="Email"
                                     />{' '}
                                     {exp.email}
@@ -208,7 +209,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                 <div className="mb-8 d-flex">
                                     <img
                                         className="mr-8"
-                                        src={Images.smallPhoneOutlined}
+                                        src={isDark() ? Images.smallPhoneOutlinedDark : Images.smallPhoneOutlined}
                                         alt="Phone"
                                     />{' '}
                                     {exp.phone}
@@ -244,8 +245,15 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
             <Button
                 type="dashed"
                 block
-                onClick={() => setIsCreating(true)}
+                onClick={() => {
+                    if (referenceExperience.length >= 3) {
+                        message.error(t('referenceCreateError'));
+                        return;
+                    }
+                    setIsCreating(true);
+                }}
                 className={styles.addButton}
+                disabled={referenceExperience.length >= 3}
             >
                 + {t('add')}
             </Button>

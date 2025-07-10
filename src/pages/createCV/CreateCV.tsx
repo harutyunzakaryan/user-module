@@ -422,6 +422,15 @@ const CreateCV: React.FC = () => {
     };
 
     const handleWorkExperienceSubmit = async (values: any) => {
+        if (!values.period || !values.period[0]) {
+            workExpForm.setFields([
+                {
+                    name: 'period',
+                    errors: [t('required')],
+                },
+            ]);
+            return;
+        }
         const formattedExp = {
             company_title: values.company_title,
             job_title: values.job_title,
@@ -454,7 +463,12 @@ const CreateCV: React.FC = () => {
         try {
             await deleteWorkExperience(id);
             const fresh = await getWorkExperience();
-            handleCancel('Work Experience');
+
+            if (workExperience.length - 1 == 0) {
+                handleCancel('Work Experience');
+                handleSectionCancel('Work experience');
+            }
+
             if (Array.isArray(fresh)) setWorkExperience(fresh);
         } catch (e) {
             console.error('Failed to delete work experience', e);
@@ -467,6 +481,7 @@ const CreateCV: React.FC = () => {
             ...prev,
             user: { ...prev.user!, summary },
         }));
+        handleCancel('Summary');
     };
 
     const handleAdditionalSave = async (additional_info: string) => {
@@ -475,6 +490,7 @@ const CreateCV: React.FC = () => {
             ...prev,
             user: { ...prev.user!, additional_info },
         }));
+        handleCancel('Additional information');
     };
 
     const handleHobbieSave = async (hobbies: string) => {
@@ -483,6 +499,7 @@ const CreateCV: React.FC = () => {
             ...prev,
             user: { ...prev.user!, hobbies },
         }));
+        handleCancel('Interests and hobbies');
     };
 
     const handleSectionCancel = (sectionTitle: string) => {
@@ -518,6 +535,16 @@ const CreateCV: React.FC = () => {
     };
 
     const handleEducationSubmit = async (values: any) => {
+        if (!values.period || !values.period[0]) {
+            educationForm.setFields([
+                {
+                    name: 'period',
+                    errors: [t('required')],
+                },
+            ]);
+            return;
+        }
+
         const formattedEdu = {
             university_title: values.university_title,
             degree: values.degree,
@@ -554,7 +581,10 @@ const CreateCV: React.FC = () => {
     const handleEducationDelete = async (id: number) => {
         try {
             await deleteEducation(id);
-            handleCancel('Education and training');
+            if (education.length - 1 == 0) {
+                handleCancel('Education and training');
+                handleSectionCancel('Education and training');
+            }
             setEducation(education.filter((edu) => edu.id !== id));
         } catch (error) {
             console.error('Failed to delete education:', error);
@@ -1196,7 +1226,10 @@ const CreateCV: React.FC = () => {
         try {
             await deleteVolunteer(id);
             const fresh = await getVolunteer();
-            handleCancel('Volunteer Experience');
+            if (volunteerExperience.length - 1 == 0) {
+                handleCancel('Volunteer Experience');
+                handleSectionCancel('Volunteer Experience');
+            }
             if (Array.isArray(fresh)) setVolunteerExperience(fresh);
         } catch (e) {
             console.error('Failed to delete volunteer experience', e);
@@ -1223,6 +1256,15 @@ const CreateCV: React.FC = () => {
     };
 
     const handleVolunteerExperienceSubmit = async (values: any) => {
+        if (!values.period || !values.period[0]) {
+            volunteerExpForm.setFields([
+                {
+                    name: 'period',
+                    errors: [t('required')],
+                },
+            ]);
+            return;
+        }
         const formattedExp = {
             company_title: values.company_title,
             job_title: values.job_title,
@@ -1267,7 +1309,11 @@ const CreateCV: React.FC = () => {
 
     const handleReferenceExperienceDelete = async (id: number) => {
         await deleteReference(id);
-        handleCancel('References');
+
+        if (referenceExperience.length - 1 == 0) {
+            handleCancel('References');
+            handleSectionCancel('References');
+        }
         setReferenceExperience(referenceExperience.filter((ref) => ref.id !== id));
     };
 
@@ -1316,7 +1362,11 @@ const CreateCV: React.FC = () => {
                                 {t('resumeFilledIn')}
                             </Text>
                             <Progress percent={0} size="small" />
-                            <Tooltip title={CV_COMPLETENESS_INFO}>
+                            <Tooltip
+                                title={
+                                    <span dangerouslySetInnerHTML={{ __html: t('cvTooltip') }} />
+                                }
+                            >
                                 <InfoCircleOutlined className={styles.infoIcon} />
                             </Tooltip>
                         </div>
