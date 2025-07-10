@@ -64,6 +64,16 @@ const VideoForm: React.FC<VideoFormProps> = ({
                                 allowFullScreen
                                 title="YouTube video"
                             />
+                        ) : videoUrl.includes('vimeo.com') ? (
+                            <iframe
+                                className={styles.fullWidthVideo}
+                                style={{height:480}}
+                                src={`https://player.vimeo.com/video/${videoUrl.split('/').pop()}`}
+                                frameBorder="0"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowFullScreen
+                                title="Vimeo video"
+                            />
                         ) : (
                             <video className={styles.fullWidthVideo} controls src={videoUrl} />
                         )}
