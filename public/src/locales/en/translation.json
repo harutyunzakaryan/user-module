@@ -331,12 +331,12 @@
   "advanced": "Advanced",
   "fullProficiency": "Full Proficiency",
   "native": "Native",
-  "videoTitle": "Here you can add a link to your YouTube or Vimeo video. Along with the video, please provide a suitable description to complete your CV",
+  "videoTitle": "Add a link to your YouTube or Vimeo video. Make sure it’s relevant to your CV (e.g., portfolio, or project demo)",
   "referenceTitle": "Add information and contact details about your referrers",
   "additionalTitle": "Include any other useful information that can help you stand out and give more insight into your background",
   "hobbiesTitle": "Hobbies and interests show what you enjoy doing - try to list those that reflect your personality and strengths",
   "resumeFilledIn": "Your resume is filled in",
-  "videoText": "Video description",
+  "videoText": "Briefly describe the content of your video to help employers understand its context",
   "months": "{{count}} month",
   "months_plural": "{{count}} months",
   "present": "Present",
@@ -346,5 +346,5 @@
   "year_plural": "{{count}} years",
   "month": "{{count}} month",
   "month_plural": "{{count}} months",
-  "referenceCreateError": "You can add up to 3 references only."
+  "referenceCreateError": "You can add up to 3 references"
 }

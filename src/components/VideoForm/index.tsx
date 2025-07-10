@@ -54,7 +54,19 @@ const VideoForm: React.FC<VideoFormProps> = ({
                 <Typography.Text className={styles.text}>{videoText}</Typography.Text>
                 {videoUrl ? (
                     <div className={styles.videoWrapper}>
-                        <video className={styles.fullWidthVideo} controls src={videoUrl} />
+                        {videoUrl.includes('youtu') ? (
+                            <iframe
+                                className={styles.fullWidthVideo}
+                                style={{height:400}}
+                                src={videoUrl.replace('youtu.be/', 'www.youtube.com/embed/').replace('watch?v=', 'embed/')}
+                                frameBorder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                                title="YouTube video"
+                            />
+                        ) : (
+                            <video className={styles.fullWidthVideo} controls src={videoUrl} />
+                        )}
                     </div>
                 ) : (
                     <Typography.Text type="secondary">{t('noVideoProvided')}</Typography.Text>

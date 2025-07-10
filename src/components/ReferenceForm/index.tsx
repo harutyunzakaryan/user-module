@@ -201,7 +201,11 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                 <div className="mb-8 d-flex">
                                     <img
                                         className="mr-8"
-                                        src={isDark() ? Images.smallMailOutlinedDark : Images.smallMailOutlined}
+                                        src={
+                                            isDark()
+                                                ? Images.smallMailOutlinedDark
+                                                : Images.smallMailOutlined
+                                        }
                                         alt="Email"
                                     />{' '}
                                     {exp.email}
@@ -209,7 +213,11 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                 <div className="mb-8 d-flex">
                                     <img
                                         className="mr-8"
-                                        src={isDark() ? Images.smallPhoneOutlinedDark : Images.smallPhoneOutlined}
+                                        src={
+                                            isDark()
+                                                ? Images.smallPhoneOutlinedDark
+                                                : Images.smallPhoneOutlined
+                                        }
                                         alt="Phone"
                                     />{' '}
                                     {exp.phone}
@@ -253,7 +261,6 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                     setIsCreating(true);
                 }}
                 className={styles.addButton}
-                disabled={referenceExperience.length >= 3}
             >
                 + {t('add')}
             </Button>
