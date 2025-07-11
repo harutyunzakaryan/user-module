@@ -431,6 +431,7 @@ const CreateCV: React.FC = () => {
             ]);
             return;
         }
+ 
         const formattedExp = {
             company_title: values.company_title,
             job_title: values.job_title,
@@ -438,6 +439,7 @@ const CreateCV: React.FC = () => {
             start_date: values.period[0].format('YYYY-MM-DD'),
             end_date: values.period[1] ? values.period[1].format('YYYY-MM-DD') : null,
             responsibilities: values.description,
+            job_responsibilities: values.description,
         };
 
         if (editingWorkExpIndex !== null) {
@@ -744,6 +746,7 @@ const CreateCV: React.FC = () => {
                                         }}
                                         config={{
                                             placeholder: t('jobDetailsPlaceholder'),
+                                            toolbar: ['bulletedList', 'numberedList'],
                                         }}
                                     />
                                 </div>
@@ -867,6 +870,7 @@ const CreateCV: React.FC = () => {
                                     }}
                                     config={{
                                         placeholder: t('educationDetailsPlaceholder'),
+                                        toolbar: ['bulletedList', 'numberedList'],
                                     }}
                                 />
                             </div>
@@ -1001,6 +1005,7 @@ const CreateCV: React.FC = () => {
                                         }}
                                         config={{
                                             placeholder: t('volunteerDetailsPlaceholder'),
+                                            toolbar: ['bulletedList', 'numberedList'],
                                         }}
                                     />
                                 </div>
@@ -1307,6 +1312,7 @@ const CreateCV: React.FC = () => {
             start_date: values.period[0].format('YYYY-MM-DD'),
             end_date: values.period[1] ? values.period[1].format('YYYY-MM-DD') : null,
             responsibilities: values.description,
+            job_responsibilities: values.description,
             still_working: values.still_working ? 1 : 0,
             is_volunteer: 1,
         };

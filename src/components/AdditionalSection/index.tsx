@@ -49,6 +49,9 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
                         <CKEditor
                             editor={ClassicEditor as any}
                             data={value}
+                            config={{
+                                toolbar: ['bulletedList', 'numberedList'],
+                            }}
                             onChange={(event, editor) => {
                                 const data = editor.getData();
                                 setValue(data);
@@ -82,6 +85,9 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
                         <CKEditor
                             editor={ClassicEditor as any}
                             data={value}
+                            config={{
+                                toolbar: ['bulletedList', 'numberedList'],
+                            }}
                             onChange={(event, editor) => {
                                 const data = editor.getData();
                                 setValue(data);
