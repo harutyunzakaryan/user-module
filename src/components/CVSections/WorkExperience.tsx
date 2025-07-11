@@ -259,6 +259,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                             }}
                             config={{
                                 placeholder: t('jobDetailsPlaceholder'),
+                                toolbar: ['bulletedList', 'numberedList'],
                             }}
                         />
                     </div>

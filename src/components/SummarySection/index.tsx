@@ -40,6 +40,9 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                         <CKEditor
                             editor={ClassicEditor as any}
                             data={value}
+                            config={{
+                                toolbar: ['bulletedList', 'numberedList'],
+                            }}
                             onChange={(event, editor) => {
                                 const data = editor.getData();
                                 setValue(data);
@@ -70,6 +73,9 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
                         <CKEditor
                             editor={ClassicEditor as any}
                             data={value}
+                            config={{
+                                toolbar: ['bulletedList', 'numberedList'],
+                            }}
                             onChange={(event, editor) => {
                                 const data = editor.getData();
                                 setValue(data);

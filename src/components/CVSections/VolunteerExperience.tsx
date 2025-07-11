@@ -74,7 +74,8 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
-        let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        let months =
+            (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
         if (end.getDate() < start.getDate()) months--;
         if (months <= 0) return '';
         const years = Math.floor(months / 12);
@@ -110,7 +111,6 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
     };
 
     const handleSubmit = async (values: any) => {
-
         if (!values.period || !values.period[0]) {
             form.setFields([
                 {
@@ -263,6 +263,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
                             }}
                             config={{
                                 placeholder: t('volunteerDetailsPlaceholder'),
+                                toolbar: ['bulletedList', 'numberedList'],
                             }}
                         />
                     </div>
@@ -316,13 +317,16 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
                                     {exp.location}
                                 </Text>
                                 <Text type="secondary" className={styles.duration}>
-                                    {dayjs(exp.start_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')}
-                                    {' '} - {' '}
+                                    {dayjs(exp.start_date)
+                                        .locale(i18n.language === 'am' ? 'hy' : i18n.language)
+                                        .format('MMMM YYYY')}{' '}
+                                    -{' '}
                                     {exp.end_date
-                                        ? dayjs(exp.end_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')
+                                        ? dayjs(exp.end_date)
+                                              .locale(i18n.language === 'am' ? 'hy' : i18n.language)
+                                              .format('MMMM YYYY')
                                         : t('present')}{' '}
-
-{(() => {
+                                    {(() => {
                                         const duration = calculateDuration(
                                             exp.start_date,
                                             exp.end_date ? exp.end_date : new Date().toISOString(),

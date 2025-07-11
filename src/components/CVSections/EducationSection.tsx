@@ -145,7 +145,8 @@ const EducationSection: React.FC<EducationSectionProps> = ({
     const calculateDuration = (start_date: string, end_date: string) => {
         const start = new Date(start_date);
         const end = new Date(end_date);
-        let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+        let months =
+            (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
         if (end.getDate() < start.getDate()) months--;
         if (months <= 0) return '';
         const years = Math.floor(months / 12);
@@ -153,12 +154,12 @@ const EducationSection: React.FC<EducationSectionProps> = ({
         let parts = [];
         if (years > 0) {
             let yearStr = t('year', { count: years });
-            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`; 
+            if (!/\d/.test(yearStr)) yearStr = `${years} ${yearStr}`;
             parts.push(yearStr);
         }
         if (remMonths > 0) {
             let monthStr = t('month', { count: remMonths });
-            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`; 
+            if (!/\d/.test(monthStr)) monthStr = `${remMonths} ${monthStr}`;
             parts.push(monthStr);
         }
         return parts.join(' ');
@@ -247,6 +248,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                             }}
                             config={{
                                 placeholder: t('educationDetailsPlaceholder'),
+                                toolbar: ['bulletedList', 'numberedList'],
                             }}
                         />
                     </div>
@@ -301,12 +303,15 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                                     {edu.location}
                                 </Text>
                                 <Text type="secondary" className={styles.duration}>
-                                    {dayjs(edu.start_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')}
-                                    {' '} - {' '}
+                                    {dayjs(edu.start_date)
+                                        .locale(i18n.language === 'am' ? 'hy' : i18n.language)
+                                        .format('MMMM YYYY')}{' '}
+                                    -{' '}
                                     {edu.end_date
-                                        ? dayjs(edu.end_date).locale(i18n.language === 'am' ? 'hy' : i18n.language).format('MMMM YYYY')
-                                        : t('present')}
-                                    {' '}
+                                        ? dayjs(edu.end_date)
+                                              .locale(i18n.language === 'am' ? 'hy' : i18n.language)
+                                              .format('MMMM YYYY')
+                                        : t('present')}{' '}
                                     {(() => {
                                         const duration = calculateDuration(
                                             edu.start_date,
