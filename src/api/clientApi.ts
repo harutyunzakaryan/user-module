@@ -40,6 +40,7 @@ export const useClientApi = () => {
         createFollows: (params: BaseParams) => post(`follows`, params),
 
         getCompanies: (params?: BaseParams) => get('inputs?type=companies', params),
+        getLanguages: (params?: BaseParams) => get('inputs?type=languages', params),
         getNotifications: (params?: BaseParams) => get('messages', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
         removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
@@ -66,7 +67,10 @@ export const useClientApi = () => {
 
         getUserSkills: (params?: BaseParams) =>
             get(`user-skills?expand=skillData,knowledgeData&type=1`),
+        getHardUserSkills: (params?: BaseParams) =>
+            get(`user-skills?expand=skillData,knowledgeData&type=2`),
         updateUserSkills: (params: BaseParams & { id: number }) => post(`user-skills`, params),
+        
 
         logOut: () => post('auths/logout'),
         deactivateProfile: (params?: BaseParams) => post('user/deactivate-profile', params),
@@ -98,5 +102,8 @@ export const useClientApi = () => {
         deleteUserLanguage: (id: number) => del(`user-languages/${id}`),
 
         profileImage: (params: BaseParams) => post('profile-image', params),
+        addBulkSkills: (params: BaseParams) => post('user-skills/bulk-insert', params),
+        addBulkLang: (params: BaseParams) => post('user-languages/bulk-insert', params),
+
     };
 };

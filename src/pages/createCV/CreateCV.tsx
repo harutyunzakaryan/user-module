@@ -143,10 +143,13 @@ const CreateCV: React.FC = () => {
         getReference,
         createReference,
         deleteReference,
-        getUserLanguages,
+        getLanguages,
+        getUserSkills,
+        getHardUserSkills,
     } = useClientApi();
     const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
+    const [hardSkills, setHardSkills] = useState<any[]>([]);
     const [referenceExperience, setReferenceExperience] = useState<ReferenceExperienceItem[]>([]);
     const [stillWorking, setStillWorking] = useState(0);
     const [stillStudying, setStillStudying] = useState(0);
@@ -244,6 +247,73 @@ const CreateCV: React.FC = () => {
         },
     ];
 
+    const staticLanguages = [
+        { id: 1, language_title: { en: 'English', am: 'Անգլերեն', ru: 'Английский' }, iso: 'en' },
+        { id: 2, language_title: { en: 'Russian', am: 'Ռուսերեն', ru: 'Русский' }, iso: 'ru' },
+        { id: 3, language_title: { en: 'Armenian', am: 'Հայերեն', ru: 'Армянский' }, iso: 'am' },
+        { id: 4, language_title: { en: 'French', am: 'Ֆրանսերեն', ru: 'Французский' }, iso: 'fr' },
+        { id: 5, language_title: { en: 'German', am: 'Գերմաներեն', ru: 'Немецкий' }, iso: 'de' },
+        { id: 6, language_title: { en: 'Spanish', am: 'Իսպաներեն', ru: 'Испанский' }, iso: 'sp' },
+        { id: 7, language_title: { en: 'Italian', am: 'Իտալերեն', ru: 'Итальянский' }, iso: 'it' },
+        { id: 8, language_title: { en: 'Chinese', am: 'Չինարեն', ru: 'Китайский' }, iso: 'cn' },
+        { id: 9, language_title: { en: 'Arabic', am: 'Արաբերեն', ru: 'Арабский' }, iso: 'ar' },
+        { id: 10, language_title: { en: 'Pharsi', am: 'Պարսկերեն', ru: 'Персидский' }, iso: 'ir' },
+        { id: 11, language_title: { en: 'Turkish', am: 'Թուրքերեն', ru: 'Турецкий' }, iso: 'tr' },
+        {
+            id: 12,
+            language_title: { en: 'Ukrainian', am: 'Ուկրաիներեն', ru: 'Украинский' },
+            iso: 'ua',
+        },
+        {
+            id: 13,
+            language_title: { en: 'Belarusian', am: 'Բելառուսերեն', ru: 'Белорусский' },
+            iso: 'by',
+        },
+        { id: 14, language_title: { en: 'Estonian', am: 'Էստոներեն', ru: 'Эстонский' }, iso: 'ee' },
+        { id: 15, language_title: { en: 'Georgian', am: 'Վրացերեն', ru: 'Грузинский' }, iso: 'ge' },
+        { id: 16, language_title: { en: 'Kazakh', am: 'Ղազախերեն', ru: 'Казахский' }, iso: 'kz' },
+        { id: 17, language_title: { en: 'Kyrgyz', am: 'Ղրղզերեն', ru: 'Кыргызский' }, iso: 'kg' },
+        { id: 18, language_title: { en: 'Latvian', am: 'Լատվիերեն', ru: 'Латышский' }, iso: 'lv' },
+        {
+            id: 19,
+            language_title: { en: 'Lithuanian', am: 'Լիտվերեն', ru: 'Литовский' },
+            iso: 'lt',
+        },
+        {
+            id: 20,
+            language_title: { en: 'Moldovan', am: 'Մոլդովերեն', ru: 'Молдавский' },
+            iso: 'md',
+        },
+        { id: 21, language_title: { en: 'Tajiki', am: 'Տաջիկերեն', ru: 'Таджикский' }, iso: 'tj' },
+        {
+            id: 22,
+            language_title: { en: 'Turkmen', am: 'Թուրքմեներեն', ru: 'Туркменский' },
+            iso: 'tm',
+        },
+        { id: 23, language_title: { en: 'Uzbek', am: 'Ուզբեկերեն', ru: 'Узбекский' }, iso: 'uz' },
+        { id: 24, language_title: { en: 'Finnish', am: 'Ֆիններեն', ru: 'Финский' }, iso: 'fi' },
+        {
+            id: 25,
+            language_title: { en: 'Romanian', am: 'Ռումիներեն', ru: 'Румынский' },
+            iso: 'ro',
+        },
+        { id: 26, language_title: { en: 'Polish', am: 'Լեհերեն', ru: 'Польский' }, iso: 'pl' },
+        {
+            id: 27,
+            language_title: { en: 'Macedonian', am: 'Մակեդոներեն', ru: 'Македонский' },
+            iso: 'mk',
+        },
+        { id: 28, language_title: { en: 'Dutch', am: 'Հոլանդերեն', ru: 'Голландский' }, iso: 'nl' },
+        { id: 29, language_title: { en: 'Japanese', am: 'Ճապոներոն', ru: 'Японский' }, iso: 'jp' },
+        {
+            id: 30,
+            language_title: { en: 'Portuguese', am: 'Պորտուգալերեն', ru: 'Португальский' },
+            iso: 'pt',
+        },
+        { id: 31, language_title: { en: 'Swedish', am: 'Շվեդերեն', ru: 'Шведский' }, iso: 'swe' },
+        { id: 32, language_title: { en: 'Korean', am: 'Կորեերեն', ru: 'Kорейский' }, iso: 'ko' },
+    ];
+
     const handleToggleSection = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: !prev[sectionTitle] }));
         switch (sectionTitle) {
@@ -293,13 +363,16 @@ const CreateCV: React.FC = () => {
             setReferenceExperience(res || []);
         });
 
-        getUserLanguages().then((res: any) => {
-            setLanguages(res || []);
-        });
+        const languageOptions = staticLanguages.map((l) => ({
+            id: l.id,
+            label: l.language_title[i18n.language] || l.language_title.en,
+        }));
+        setLanguages(languageOptions);
 
         getSkills().then((res: any) => {
             const skillArr = Array.isArray(res) ? res : res.skills;
             setSkills(skillArr?.filter((s: any) => s.type === 1) || []);
+            setHardSkills(skillArr?.filter((s: any) => s.type === 2) || []);
         });
 
         getWorkExperience().then((res) => {
@@ -322,6 +395,7 @@ const CreateCV: React.FC = () => {
                 setEducation(typedRes);
             }
         });
+
     }, []);
 
     useEffect(() => {
@@ -356,6 +430,9 @@ const CreateCV: React.FC = () => {
             if (education.length > 0) newState['Education and training'] = true;
             if (authContext?.authData.user?.personal_skills?.length > 0)
                 newState['Personal skills'] = true;
+            if (authContext?.authData.user?.skills?.length > 0)
+                newState['Professional skills'] = true;
+            if (authContext?.authData.user?.languages?.length > 0) newState['Languages'] = true;
             if (referenceExperience.length > 0) newState['References'] = true;
             if (authContext?.authData.user?.video_url?.length > 0) newState['Video'] = true;
             return newState;
@@ -431,7 +508,7 @@ const CreateCV: React.FC = () => {
             ]);
             return;
         }
- 
+
         const formattedExp = {
             company_title: values.company_title,
             job_title: values.job_title,
@@ -654,14 +731,14 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="company_title"
                                 label={t('companyName')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                             >
                                 <Input placeholder={t('companyNamePlaceholder')} />
                             </Form.Item>
                             <Form.Item
                                 name="job_title"
                                 label={t('jobTitle')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                             >
                                 <Input />
                             </Form.Item>
@@ -780,14 +857,14 @@ const CreateCV: React.FC = () => {
                         <Form.Item
                             name="university_title"
                             label={t('universityOrganization')}
-                            rules={[{ required: true, message: t('required') }]}
+                            rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                         >
                             <Input />
                         </Form.Item>
                         <Form.Item
                             name="degree"
                             label={t('degreeCertificate')}
-                            rules={[{ required: true, message: t('required') }]}
+                            rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                         >
                             <Input />
                         </Form.Item>
@@ -908,14 +985,14 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="company_title"
                                 label={t('companyName')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                             >
                                 <Input />
                             </Form.Item>
                             <Form.Item
                                 name="job_title"
                                 label={t('jobTitle')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                             >
                                 <Input />
                             </Form.Item>
@@ -1029,6 +1106,7 @@ const CreateCV: React.FC = () => {
             case 'Professional skills':
                 return (
                     <SkillsForm
+                        hardSkills={hardSkills}
                         onSave={(skills) => {
                             personalSkillsForm.setFieldsValue({ skills });
                             setExpandedSections((prev) => ({
@@ -1070,7 +1148,7 @@ const CreateCV: React.FC = () => {
                                 ['Languages']: false,
                             }));
                         }}
-                        languages={languages}
+                        languageOptions={languages}
                     />
                 );
             case 'Video':

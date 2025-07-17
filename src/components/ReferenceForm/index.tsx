@@ -201,6 +201,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                 <div className="mb-8 d-flex">
                                     <img
                                         className="mr-8"
+                                        style={{ width: 16 }}
                                         src={
                                             isDark()
                                                 ? Images.smallMailOutlinedDark
@@ -213,6 +214,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                 <div className="mb-8 d-flex">
                                     <img
                                         className="mr-8"
+                                        style={{ width: 16 }}
                                         src={
                                             isDark()
                                                 ? Images.smallPhoneOutlinedDark
