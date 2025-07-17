@@ -8,12 +8,14 @@ import {
     Progress,
     Typography,
     Space,
+    theme,
 } from '@hkarapetyan/react-component';
-import { DeleteOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import RequestSkillModal from '../RequestSkillModal';
 import styles from './SkillsForm.module.css';
 import { useClientApi } from '../../api/clientApi';
+import message from '../Message';
 
 interface Option {
     id: number;
@@ -44,12 +46,13 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     hardSkills = [],
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
+    const [isEditing, setIsEditing] = useState(false);
     const { Text } = Typography;
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const { addBulkSkills, getHardUserSkills } = useClientApi();
     const defaultProficiencyLevels = [t('beginner'), t('mid'), t('good'), t('excellent')];
-
+    const { token } = theme.useToken();
     useEffect(() => {
         fetchSelectedSkills();
     }, []);
@@ -68,21 +71,23 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     };
 
     const handleAddSkill = () => {
+        if (!isEditing) return;
         if (skills.length < 10) {
             setSkills([...skills, { id: Date.now(), name: '', proficiency: 2 }]);
         }
     };
 
     const handleRemoveSkill = (id: number) => {
+        if (!isEditing) return;
         setSkills(skills.filter((skill) => skill.id !== id));
     };
 
     const handleSkillChange = (id: number, field: keyof Skill, value: any) => {
+        if (!isEditing) return;
         setSkills(skills.map((skill) => (skill.id === id ? { ...skill, [field]: value } : skill)));
     };
 
     const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
-        console.log('Requested new skill:', values);
         setIsRequestModalOpen(false);
     };
 
@@ -91,18 +96,45 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             skill_id: Number(s.name),
             knowledge_level_id: String(s.proficiency + 1),
         }));
-        await addBulkSkills({type:2 ,data:payload});
-        onSave(skills);
+        try {
+            await addBulkSkills({type:2 ,data:payload});
+            message.success(t('success'));
+            onSave(skills);
+            setIsEditing(false);
+        } catch (error: any) {
+            let errorMsg = t('error');
+            try {
+                const errorString = error.toString().replace('Error: ', '');
+                const parsedError = JSON.parse(errorString);
+                if (Array.isArray(parsedError) && parsedError[0]?.errors) {
+                    const firstErrorField = Object.values(parsedError[0].errors)[0];
+                    if (Array.isArray(firstErrorField)) {
+                        errorMsg = firstErrorField[0] || errorMsg;
+                    }
+                } else if (parsedError[0]?.message) {
+                    errorMsg = parsedError[0].message;
+                }
+            } catch {}
+            message.error(errorMsg);
+        }
     };
 
     const getProgressColor = () => {
         return '#52c41a';
     };
-
+    const handleEdit = () => {
+        setIsEditing(true);
+    };
     return (
         <div className={styles.skillsForm}>
+            {!isEditing && (
+                      <EditOutlined
+                      className={styles.editIcon}
+                      onClick={handleEdit}
+                      style={{ background: token.colorBgBase }}
+                  />
+                )}
             <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>
-
             <>
                 {skills.map((skill, index) => {
                     const option = (hardSkills || []).find((o) => String(o.id) === skill.name);
@@ -110,32 +142,33 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                         <Row key={skill.id} gutter={16} align="middle" className={styles.skillRow}>
                             <Col flex="360px">
                                 <Form.Item rules={[{ required: true, message: t('required') }]}>
-                                    <Select
-                                        showSearch
-                                        filterOption={(input, option) =>
-                                            (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
-                                        }
-                                        value={skill.name}
-                                        onChange={(value) => handleSkillChange(skill.id, 'name', value)}
-                                        placeholder={placeholder}
-                                    >
-                                        {(hardSkills || []).map((option) => (
-                                            <Select.Option
-                                                key={option.id}
-                                                value={String(option.id)}
-                                            >
-                                                {option.title?.[i18n.language] ||
-                                                    option.title?.en ||
-                                                    ''}
-                                            </Select.Option>
-                                        ))}
-                                    </Select>
+                                    {isEditing ? (
+                                        <Select
+                                            showSearch
+                                            filterOption={(input, option) =>
+                                                (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
+                                            }
+                                            value={skill.name}
+                                            onChange={(value) => handleSkillChange(skill.id, 'name', value)}
+                                            placeholder={placeholder}
+                                        >
+                                            {(hardSkills || []).map((option) => (
+                                                <Select.Option key={option.id} value={String(option.id)}>
+                                                    {option.title?.[i18n.language] || option.title?.en || ''}
+                                                </Select.Option>
+                                            ))}
+                                        </Select>
+                                    ) : (
+                                        <span>
+                                            {option ? (option.title?.[i18n.language] || option.title?.en || '') : ''}
+                                        </span>
+                                    )}
                                 </Form.Item>
                             </Col>
                             <Col flex="1">
                                 <div className={styles.proficiencyWrapper}>
                                     <div
-                                        onClick={(e: React.MouseEvent<HTMLDivElement>) => {
+                                        onClick={isEditing ? (e: React.MouseEvent<HTMLDivElement>) => {
                                             const rect = e.currentTarget.getBoundingClientRect();
                                             const x = e.clientX - rect.left;
                                             const width = rect.width;
@@ -150,7 +183,8 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                                     defaultProficiencyLevels.length - 1,
                                                 ),
                                             );
-                                        }}
+                                        } : undefined}
+                                        style={{ cursor: isEditing ? 'pointer' : 'not-allowed' }}
                                     >
                                         <Progress
                                             percent={
@@ -168,9 +202,8 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                             <Text
                                                 key={level}
                                                 className={`${styles.proficiencyLabel} ${skill.proficiency === i ? styles.active : ''}`}
-                                                onClick={() =>
-                                                    handleSkillChange(skill.id, 'proficiency', i)
-                                                }
+                                                onClick={isEditing ? () => handleSkillChange(skill.id, 'proficiency', i) : undefined}
+                                                style={{ cursor: isEditing ? 'pointer' : 'not-allowed' }}
                                             >
                                                 {level}
                                             </Text>
@@ -179,53 +212,54 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                 </div>
                             </Col>
                             <Col>
-                                <Button
-                                    type="text"
-                                    icon={<DeleteOutlined />}
-                                    onClick={() => handleRemoveSkill(skill.id)}
-                                    className={styles.deleteButton}
-                                />
+                                {isEditing && (
+                                    <Button
+                                        type="text"
+                                        icon={<DeleteOutlined />}
+                                        onClick={() => handleRemoveSkill(skill.id)}
+                                        className={styles.deleteButton}
+                                    />
+                                )}
                             </Col>
                         </Row>
                     );
                 })}
-
-                <div className={styles.footer}>
-                    <Button
-                        type="default"
-                        onClick={handleAddSkill}
-                        disabled={skills.length >= 10}
-                        icon={<span>+</span>}
-                        className="mb-16"
-                    >
-                        {t('addNewSkill')}
-                    </Button>
-
-                    <div className={styles.requestSkill}>
-                        {t('requestNewSkillLeft')}{' '}
-                        <a
-                            href="#"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                setIsRequestModalOpen(true);
-                            }}
+                {isEditing && (
+                    <div className={styles.footer}>
+                        <Button
+                            type="default"
+                            onClick={handleAddSkill}
+                            disabled={skills.length >= 10}
+                            icon={<span>+</span>}
+                            className="mb-16"
                         >
-                            {t('requestNewSkillRight')}
-                        </a>
+                            {t('addNewSkill')}
+                        </Button>
+                        <div className={styles.requestSkill}>
+                            {t('requestNewSkillLeft')}{' '}
+                            <a
+                                href="#"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    setIsRequestModalOpen(true);
+                                }}
+                            >
+                                {t('requestNewSkillRight')}
+                            </a>
+                        </div>
                     </div>
-                </div>
+                )}
                 <div>
                     <Space className={styles.buttons}>
-                        <Button type="default" onClick={() => onCancel()}>
-                            {t('cancel')}
-                        </Button>
-                        <Button type="primary" htmlType="submit" onClick={handleSubmit}>
-                            {t('save')}
-                        </Button>
+                        {isEditing ? (
+                            <>
+                                <Button type="default" onClick={() => { setIsEditing(false); fetchSelectedSkills(); }}>{t('cancel')}</Button>
+                                <Button type="primary" htmlType="submit" onClick={handleSubmit}>{t('save')}</Button>
+                            </>
+                        ) : null}
                     </Space>
                 </div>
             </>
-
             <RequestSkillModal
                 open={isRequestModalOpen}
                 onCancel={() => setIsRequestModalOpen(false)}
