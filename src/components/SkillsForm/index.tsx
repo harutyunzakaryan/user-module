@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Form,
     Select,
@@ -13,10 +13,11 @@ import { DeleteOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import RequestSkillModal from '../RequestSkillModal';
 import styles from './SkillsForm.module.css';
+import { useClientApi } from '../../api/clientApi';
 
 interface Option {
-    value: string;
-    label: string;
+    id: number;
+    title: { [lang: string]: string };
 }
 
 interface Skill {
@@ -31,28 +32,41 @@ interface SkillsFormProps {
     options?: Option[];
     placeholder?: string;
     form?: any;
+    hardSkills?: Option[];
 }
-
-const defaultOptions = [
-    { value: 'react', label: 'React' },
-    { value: 'angular', label: 'Angular' },
-    { value: 'vue', label: 'Vue' },
-    { value: 'nodejs', label: 'Node.js' },
-    { value: 'python', label: 'Python' },
-];
 
 const SkillsForm: React.FC<SkillsFormProps> = ({
     onSave,
     onCancel,
-    options = defaultOptions,
+    options,
     placeholder = 'Choose your skill...',
     form,
+    hardSkills = [],
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
     const { Text } = Typography;
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+    const { addBulkSkills, getHardUserSkills } = useClientApi();
     const defaultProficiencyLevels = [t('beginner'), t('mid'), t('good'), t('excellent')];
+
+    useEffect(() => {
+        fetchSelectedSkills();
+    }, []);
+
+    const fetchSelectedSkills = async () => {
+        const res = await getHardUserSkills();
+        if (Array.isArray(res)) {
+            setSkills(
+                res.map((s: any) => ({
+                    id: Date.now() + Math.random(),
+                    name: String(s.skill_id),
+                    proficiency: Number(s.knowledge_level_id) - 1,
+                })),
+            );
+        }
+    };
+
     const handleAddSkill = () => {
         if (skills.length < 10) {
             setSkills([...skills, { id: Date.now(), name: '', proficiency: 2 }]);
@@ -72,7 +86,12 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
         setIsRequestModalOpen(false);
     };
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
+        const payload = skills.map((s) => ({
+            skill_id: Number(s.name),
+            knowledge_level_id: String(s.proficiency + 1),
+        }));
+        await addBulkSkills({type:2 ,data:payload});
         onSave(skills);
     };
 
@@ -85,79 +104,91 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>
 
             <>
-                {skills.map((skill, index) => (
-                    <Row key={skill.id} gutter={16} align="middle" className={styles.skillRow}>
-                        <Col flex="360px">
-                            <Form.Item rules={[{ required: true, message: t('required') }]}>
-                                <Select
-                                    value={skill.name}
-                                    onChange={(value) => handleSkillChange(skill.id, 'name', value)}
-                                    placeholder={placeholder}
-                                >
-                                    {options.map((option) => (
-                                        <Select.Option key={option.value} value={option.value}>
-                                            {option.label}
-                                        </Select.Option>
-                                    ))}
-                                </Select>
-                            </Form.Item>
-                        </Col>
-                        <Col flex="1">
-                            <div className={styles.proficiencyWrapper}>
-                                <div
-                                    onClick={(e: React.MouseEvent<HTMLDivElement>) => {
-                                        const rect = e.currentTarget.getBoundingClientRect();
-                                        const x = e.clientX - rect.left;
-                                        const width = rect.width;
-                                        const level = Math.floor(
-                                            (x / width) * defaultProficiencyLevels.length,
-                                        );
-                                        handleSkillChange(
-                                            skill.id,
-                                            'proficiency',
-                                            Math.min(
-                                                Math.max(level, 0),
-                                                defaultProficiencyLevels.length - 1,
-                                            ),
-                                        );
-                                    }}
-                                >
-                                    <Progress
-                                        percent={
-                                            ((skill.proficiency + 1) /
-                                                defaultProficiencyLevels.length) *
-                                            100
+                {skills.map((skill, index) => {
+                    const option = (hardSkills || []).find((o) => String(o.id) === skill.name);
+                    return (
+                        <Row key={skill.id} gutter={16} align="middle" className={styles.skillRow}>
+                            <Col flex="360px">
+                                <Form.Item rules={[{ required: true, message: t('required') }]}>
+                                    <Select
+                                        showSearch
+                                        filterOption={(input, option) =>
+                                            (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
                                         }
-                                        showInfo={false}
-                                        strokeColor={getProgressColor()}
-                                        className={styles.progressBar}
-                                    />
-                                </div>
-                                <div className={styles.proficiencyLabels}>
-                                    {defaultProficiencyLevels.map((level, i) => (
-                                        <Text
-                                            key={level}
-                                            className={`${styles.proficiencyLabel} ${skill.proficiency === i ? styles.active : ''}`}
-                                            onClick={() =>
-                                                handleSkillChange(skill.id, 'proficiency', i)
+                                        value={skill.name}
+                                        onChange={(value) => handleSkillChange(skill.id, 'name', value)}
+                                        placeholder={placeholder}
+                                    >
+                                        {(hardSkills || []).map((option) => (
+                                            <Select.Option
+                                                key={option.id}
+                                                value={String(option.id)}
+                                            >
+                                                {option.title?.[i18n.language] ||
+                                                    option.title?.en ||
+                                                    ''}
+                                            </Select.Option>
+                                        ))}
+                                    </Select>
+                                </Form.Item>
+                            </Col>
+                            <Col flex="1">
+                                <div className={styles.proficiencyWrapper}>
+                                    <div
+                                        onClick={(e: React.MouseEvent<HTMLDivElement>) => {
+                                            const rect = e.currentTarget.getBoundingClientRect();
+                                            const x = e.clientX - rect.left;
+                                            const width = rect.width;
+                                            const level = Math.floor(
+                                                (x / width) * defaultProficiencyLevels.length,
+                                            );
+                                            handleSkillChange(
+                                                skill.id,
+                                                'proficiency',
+                                                Math.min(
+                                                    Math.max(level, 0),
+                                                    defaultProficiencyLevels.length - 1,
+                                                ),
+                                            );
+                                        }}
+                                    >
+                                        <Progress
+                                            percent={
+                                                ((skill.proficiency + 1) /
+                                                    defaultProficiencyLevels.length) *
+                                                100
                                             }
-                                        >
-                                            {level}
-                                        </Text>
-                                    ))}
+                                            showInfo={false}
+                                            strokeColor={getProgressColor()}
+                                            className={styles.progressBar}
+                                        />
+                                    </div>
+                                    <div className={styles.proficiencyLabels}>
+                                        {defaultProficiencyLevels.map((level, i) => (
+                                            <Text
+                                                key={level}
+                                                className={`${styles.proficiencyLabel} ${skill.proficiency === i ? styles.active : ''}`}
+                                                onClick={() =>
+                                                    handleSkillChange(skill.id, 'proficiency', i)
+                                                }
+                                            >
+                                                {level}
+                                            </Text>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                        </Col>
-                        <Col>
-                            <Button
-                                type="text"
-                                icon={<DeleteOutlined />}
-                                onClick={() => handleRemoveSkill(skill.id)}
-                                className={styles.deleteButton}
-                            />
-                        </Col>
-                    </Row>
-                ))}
+                            </Col>
+                            <Col>
+                                <Button
+                                    type="text"
+                                    icon={<DeleteOutlined />}
+                                    onClick={() => handleRemoveSkill(skill.id)}
+                                    className={styles.deleteButton}
+                                />
+                            </Col>
+                        </Row>
+                    );
+                })}
 
                 <div className={styles.footer}>
                     <Button
@@ -188,7 +219,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                         <Button type="default" onClick={() => onCancel()}>
                             {t('cancel')}
                         </Button>
-                        <Button type="primary" htmlType="submit">
+                        <Button type="primary" htmlType="submit" onClick={handleSubmit}>
                             {t('save')}
                         </Button>
                     </Space>

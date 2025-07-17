@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './PersonalSkillsForm.module.css';
 import { EditOutlined } from '@ant-design/icons';
 import { AuthContext } from '../../context/AuthContext';
+import { useClientApi } from '../../api/clientApi';
 
 interface PersonalSkillsFormProps {
     skills: any[];
@@ -29,6 +30,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     const authContext = useContext(AuthContext);
     const [isEditing, setIsEditing] = useState(false);
     const { token } = theme.useToken();
+    const { addBulkSkills } = useClientApi();
 
     const selectedSkillIds: number[] =
         authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
@@ -41,7 +43,8 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
 
     const handleSave = async () => {
         const values = personalSkillsForm.getFieldValue('personalSkills');
-        if (onSave) await onSave(values);
+        const payload = values.map((id: number | string) => ({ skill_id: id }));
+        await addBulkSkills({type:1 ,data:payload});
         setIsEditing(false);
     };
 
@@ -80,6 +83,10 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                 rules={[{ required: true, message: t('required') }]}
             >
                 <Select
+                    showSearch
+                    filterOption={(input, option) =>
+                        (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
+                    }
                     mode="multiple"
                     placeholder={t('pleaseSelectSkill')}
                     maxTagCount={10}

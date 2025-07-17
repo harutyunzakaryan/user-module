@@ -343,6 +343,7 @@
   "year_plural": "{{count}} года",
   "month": "{{count}} месяц",
   "month_plural": "{{count}} месяца",
-  "referenceCreateError": "Вы можете добавить до 3 рекомендаций"
+  "referenceCreateError": "Вы можете добавить до 3 рекомендаций",
+  "max200": "Это поле может содержать до 200 символов"
 
 }

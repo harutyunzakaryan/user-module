@@ -171,11 +171,13 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                 <Form.Item
                     name="university_title"
                     label={t('universityOrganization')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                 >
                     <Input />
                 </Form.Item>
-                <Form.Item name="degree" label={t('degreeCertificate')}>
+                <Form.Item 
+                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                name="degree" label={t('degreeCertificate')}>
                     <Input />
                 </Form.Item>
                 <Form.Item name="location" label={t('location')}>

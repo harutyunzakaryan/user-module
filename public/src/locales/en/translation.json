@@ -346,5 +346,6 @@
   "year_plural": "{{count}} years",
   "month": "{{count}} month",
   "month_plural": "{{count}} months",
-  "referenceCreateError": "You can add up to 3 references"
+  "referenceCreateError": "You can add up to 3 references",
+  "max200": "This field can contain up to 200 characters"
 }

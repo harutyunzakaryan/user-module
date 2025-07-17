@@ -24,6 +24,10 @@ interface User {
     personal_skills?: any;
     video_url?: string;
     upload_video_text?: string;
+    skills?: any;
+    languages?: any;
+    
+
 }
 
 interface UserResponse {
@@ -63,6 +67,8 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                     user: {
                         ...response.user,
                         personal_skills: response.personal_skills,
+                        skills: response.skills,
+                        languages: response.languages,
                     },
                 });
             } catch (error) {

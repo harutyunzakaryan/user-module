@@ -174,14 +174,14 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
                 <Form.Item
                     name="company_title"
                     label={t('companyName')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                 >
                     <Input />
                 </Form.Item>
                 <Form.Item
                     name="job_title"
                     label={t('jobTitle')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
                 >
                     <Input />
                 </Form.Item>
