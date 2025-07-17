@@ -132,7 +132,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
                       style={{ background: token.colorBgBase }}
                   />
                 )}
-            <Text className={styles.headerText}>{t('languageTitle')}</Text>
+            {isEditing && <Text className={styles.headerText}>{t('languageTitle')}</Text>}
             <>
                 {languages.map((lang, index) => {
                     const option = (languageOptions || []).find((o) => String(o.id) === lang.language_id);
@@ -158,7 +158,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
                                             ))}
                                         </Select>
                                     ) : (
-                                        <span>{label}</span>
+                                        <span className='d-flex'>{label}</span>
                                     )}
                                 </Form.Item>
                             </Col>

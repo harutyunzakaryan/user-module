@@ -134,7 +134,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                       style={{ background: token.colorBgBase }}
                   />
                 )}
-            <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>
+               {isEditing && <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>}
             <>
                 {skills.map((skill, index) => {
                     const option = (hardSkills || []).find((o) => String(o.id) === skill.name);
@@ -159,7 +159,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                             ))}
                                         </Select>
                                     ) : (
-                                        <span>
+                                        <span className="d-flex">
                                             {option ? (option.title?.[i18n.language] || option.title?.en || '') : ''}
                                         </span>
                                     )}
