@@ -6,6 +6,7 @@ import styles from './PersonalSkillsForm.module.css';
 import { EditOutlined } from '@ant-design/icons';
 import { AuthContext } from '../../context/AuthContext';
 import { useClientApi } from '../../api/clientApi';
+import message from '../Message';
 
 interface PersonalSkillsFormProps {
     skills: any[];
@@ -44,8 +45,26 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     const handleSave = async () => {
         const values = personalSkillsForm.getFieldValue('personalSkills');
         const payload = values.map((id: number | string) => ({ skill_id: id }));
-        await addBulkSkills({type:1 ,data:payload});
-        setIsEditing(false);
+        try {
+            await addBulkSkills({type:1 ,data:payload});
+            message.success(t('success'));
+            setIsEditing(false);
+        } catch (error: any) {
+            let errorMsg = t('error');
+            try {
+                const errorString = error.toString().replace('Error: ', '');
+                const parsedError = JSON.parse(errorString);
+                if (Array.isArray(parsedError) && parsedError[0]?.errors) {
+                    const firstErrorField = Object.values(parsedError[0].errors)[0];
+                    if (Array.isArray(firstErrorField)) {
+                        errorMsg = firstErrorField[0] || errorMsg;
+                    }
+                } else if (parsedError[0]?.message) {
+                    errorMsg = parsedError[0].message;
+                }
+            } catch {}
+            message.error(errorMsg);
+        }
     };
 
     if (!isEditing) {

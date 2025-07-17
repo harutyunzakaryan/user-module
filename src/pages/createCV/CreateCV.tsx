@@ -1109,10 +1109,6 @@ const CreateCV: React.FC = () => {
                         hardSkills={hardSkills}
                         onSave={(skills) => {
                             personalSkillsForm.setFieldsValue({ skills });
-                            setExpandedSections((prev) => ({
-                                ...prev,
-                                ['Professional skills']: false,
-                            }));
                         }}
                         onCancel={() => {
                             handleSectionCancel('Professional skills');
@@ -1139,7 +1135,6 @@ const CreateCV: React.FC = () => {
                     <LanguageForm
                         onSave={(languages) => {
                             personalSkillsForm.setFieldsValue({ languages });
-                            setExpandedSections((prev) => ({ ...prev, ['Languages']: false }));
                         }}
                         onCancel={() => {
                             handleSectionCancel('Languages');
