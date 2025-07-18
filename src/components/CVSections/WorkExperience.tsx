@@ -296,7 +296,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                 <div key={index} className={styles.experienceItem}>
                     <div className={styles.imageContainer}>
                         <div className={styles.placeholder}>
-                            <img src={exp.company_image} alt="Company" />
+                            <img style={{minWidth:'200px'}} src={exp.company_image} alt="Company" />
                         </div>
                     </div>
                     <div className={styles.content}>

@@ -140,7 +140,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                     const option = (hardSkills || []).find((o) => String(o.id) === skill.name);
                     return (
                         <Row key={skill.id} gutter={16} align="middle" className={styles.skillRow}>
-                            <Col flex="360px">
+                            <Col flex="300px">
                                 <Form.Item rules={[{ required: true, message: t('required') }]}>
                                     {isEditing ? (
                                         <Select
