@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import {
     Form,
     Select,
@@ -31,9 +31,15 @@ interface LanguageFormProps {
     onSave: (languages: Language[]) => void;
     onCancel: () => void;
     languageOptions: Option[];
+    autoEdit?: boolean;
 }
 
-const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageOptions = [] }) => {
+const LanguageForm: React.FC<LanguageFormProps> = ({
+    onSave,
+    onCancel,
+    languageOptions = [],
+    autoEdit = false,
+}) => {
     const [languages, setLanguages] = useState<Language[]>([]);
     const [isEditing, setIsEditing] = useState(false);
     const { Text } = Typography;
@@ -45,6 +51,10 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
         fetchSelectedLanguages();
     }, []);
 
+    useLayoutEffect(() => {
+        if (autoEdit) setIsEditing(true);
+    }, [autoEdit]);
+
     const fetchSelectedLanguages = async () => {
         const res = await getUserLanguages();
         if (Array.isArray(res)) {
@@ -54,7 +64,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
                     language_id: String(l.language_id),
                     proficiency: Number(l.proficiency_level) - 1,
                     langInfo: l.langInfo,
-                }))
+                })),
             );
         }
     };
@@ -81,9 +91,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
     const handleLanguageChange = (id: number, field: keyof Language, value: any) => {
         if (!isEditing) return;
         setLanguages(
-            languages.map((lang) =>
-                lang.id === id ? { ...lang, [field]: value } : lang
-            )
+            languages.map((lang) => (lang.id === id ? { ...lang, [field]: value } : lang)),
         );
     };
 
@@ -126,60 +134,88 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
     return (
         <div className={styles.languageForm}>
             {!isEditing && (
-                      <EditOutlined
-                      className={styles.editIcon}
-                      onClick={handleEdit}
-                      style={{ background: token.colorBgBase }}
-                  />
-                )}
+                <EditOutlined
+                    className={styles.editIcon}
+                    onClick={handleEdit}
+                    style={{ background: token.colorBgBase }}
+                />
+            )}
             {isEditing && <Text className={styles.headerText}>{t('languageTitle')}</Text>}
             <>
                 {languages.map((lang, index) => {
-                    const option = (languageOptions || []).find((o) => String(o.id) === lang.language_id);
+                    const option = (languageOptions || []).find(
+                        (o) => String(o.id) === lang.language_id,
+                    );
                     const label = option ? option.label : '-';
                     return (
-                        <Row key={lang.id} gutter={16} align="middle" className={styles.languageRow}>
+                        <Row
+                            key={lang.id}
+                            gutter={16}
+                            align="middle"
+                            className={styles.languageRow}
+                        >
                             <Col flex="300px">
-                                <Form.Item rules={[{ required: true, message: t('required') }]}> 
+                                <Form.Item rules={[{ required: true, message: t('required') }]}>
                                     {isEditing ? (
                                         <Select
                                             showSearch
                                             filterOption={(input, option) =>
-                                                (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
+                                                (option?.children ?? '')
+                                                    .toLowerCase()
+                                                    .includes(input.toLowerCase())
                                             }
                                             value={lang.language_id}
-                                            onChange={(value) => handleLanguageChange(lang.id, 'language_id', value)}
+                                            onChange={(value) =>
+                                                handleLanguageChange(lang.id, 'language_id', value)
+                                            }
                                             placeholder={t('pleaseSelectLanguage')}
                                         >
                                             {(languageOptions || []).map((option) => (
-                                                <Select.Option key={option.id} value={String(option.id)}>
+                                                <Select.Option
+                                                    key={option.id}
+                                                    value={String(option.id)}
+                                                >
                                                     {option.label}
                                                 </Select.Option>
                                             ))}
                                         </Select>
                                     ) : (
-                                        <span className='d-flex'>{label}</span>
+                                        <span className="d-flex">{label}</span>
                                     )}
                                 </Form.Item>
                             </Col>
                             <Col flex="1">
                                 <div className={styles.proficiencyWrapper}>
                                     <div
-                                        onClick={isEditing ? (e: React.MouseEvent<HTMLDivElement>) => {
-                                            const rect = e.currentTarget.getBoundingClientRect();
-                                            const x = e.clientX - rect.left;
-                                            const width = rect.width;
-                                            const level = Math.floor((x / width) * proficiencyLevels.length);
-                                            handleLanguageChange(
-                                                lang.id,
-                                                'proficiency',
-                                                Math.min(Math.max(level, 0), proficiencyLevels.length - 1),
-                                            );
-                                        } : undefined}
+                                        onClick={
+                                            isEditing
+                                                ? (e: React.MouseEvent<HTMLDivElement>) => {
+                                                      const rect =
+                                                          e.currentTarget.getBoundingClientRect();
+                                                      const x = e.clientX - rect.left;
+                                                      const width = rect.width;
+                                                      const level = Math.floor(
+                                                          (x / width) * proficiencyLevels.length,
+                                                      );
+                                                      handleLanguageChange(
+                                                          lang.id,
+                                                          'proficiency',
+                                                          Math.min(
+                                                              Math.max(level, 0),
+                                                              proficiencyLevels.length - 1,
+                                                          ),
+                                                      );
+                                                  }
+                                                : undefined
+                                        }
                                         style={{ cursor: isEditing ? 'pointer' : 'not-allowed' }}
                                     >
                                         <Progress
-                                            percent={((lang.proficiency + 1) / proficiencyLevels.length) * 100}
+                                            percent={
+                                                ((lang.proficiency + 1) /
+                                                    proficiencyLevels.length) *
+                                                100
+                                            }
                                             showInfo={false}
                                             strokeColor={getProgressColor()}
                                             className={styles.progressBar}
@@ -190,8 +226,19 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
                                             <Text
                                                 key={level}
                                                 className={`${styles.proficiencyLabel} ${lang.proficiency === i ? styles.active : ''}`}
-                                                onClick={isEditing ? () => handleLanguageChange(lang.id, 'proficiency', i) : undefined}
-                                                style={{ cursor: isEditing ? 'pointer' : 'not-allowed' }}
+                                                onClick={
+                                                    isEditing
+                                                        ? () =>
+                                                              handleLanguageChange(
+                                                                  lang.id,
+                                                                  'proficiency',
+                                                                  i,
+                                                              )
+                                                        : undefined
+                                                }
+                                                style={{
+                                                    cursor: isEditing ? 'pointer' : 'not-allowed',
+                                                }}
                                             >
                                                 {level}
                                             </Text>
@@ -228,8 +275,19 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
                     <Space className={styles.buttons}>
                         {isEditing ? (
                             <>
-                                <Button type="default" onClick={() => { setIsEditing(false); fetchSelectedLanguages(); }}>{t('cancel')}</Button>
-                                <Button type="primary" onClick={handleSave}>{t('save')}</Button>
+                                <Button
+                                    type="default"
+                                    onClick={() => {
+                                        setIsEditing(false);
+                                        fetchSelectedLanguages();
+                                        autoEdit ? onCancel() : null;
+                                    }}
+                                >
+                                    {t('cancel')}
+                                </Button>
+                                <Button type="primary" onClick={handleSave}>
+                                    {t('save')}
+                                </Button>
                             </>
                         ) : null}
                     </Space>

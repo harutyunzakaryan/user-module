@@ -395,7 +395,6 @@ const CreateCV: React.FC = () => {
                 setEducation(typedRes);
             }
         });
-
     }, []);
 
     useEffect(() => {
@@ -731,14 +730,20 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="company_title"
                                 label={t('companyName')}
-                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { max: 200, message: t('max200') },
+                                ]}
                             >
                                 <Input placeholder={t('companyNamePlaceholder')} />
                             </Form.Item>
                             <Form.Item
                                 name="job_title"
                                 label={t('jobTitle')}
-                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { max: 200, message: t('max200') },
+                                ]}
                             >
                                 <Input />
                             </Form.Item>
@@ -857,14 +862,20 @@ const CreateCV: React.FC = () => {
                         <Form.Item
                             name="university_title"
                             label={t('universityOrganization')}
-                            rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                            rules={[
+                                { required: true, message: t('required') },
+                                { max: 200, message: t('max200') },
+                            ]}
                         >
                             <Input />
                         </Form.Item>
                         <Form.Item
                             name="degree"
                             label={t('degreeCertificate')}
-                            rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                            rules={[
+                                { required: true, message: t('required') },
+                                { max: 200, message: t('max200') },
+                            ]}
                         >
                             <Input />
                         </Form.Item>
@@ -985,14 +996,20 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="company_title"
                                 label={t('companyName')}
-                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { max: 200, message: t('max200') },
+                                ]}
                             >
                                 <Input />
                             </Form.Item>
                             <Form.Item
                                 name="job_title"
                                 label={t('jobTitle')}
-                                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                                rules={[
+                                    { required: true, message: t('required') },
+                                    { max: 200, message: t('max200') },
+                                ]}
                             >
                                 <Input />
                             </Form.Item>
@@ -1117,6 +1134,9 @@ const CreateCV: React.FC = () => {
                                 ['Professional skills']: false,
                             }));
                         }}
+                        autoEdit={
+                            hardSkills.length === 0 && expandedSections['Professional skills']
+                        }
                     />
                 );
             case 'Personal skills':
@@ -1128,6 +1148,8 @@ const CreateCV: React.FC = () => {
                         setIsRequestModalOpen={setIsRequestModalOpen}
                         handleRequestSkill={handleRequestSkill}
                         handleCancel={handleCancel}
+                        onCancel={() => handleSectionCancel('Personal skills')}
+                        autoEdit={hardSkills.length === 0 && expandedSections['Personal skills']}
                     />
                 );
             case 'Languages':
@@ -1144,6 +1166,7 @@ const CreateCV: React.FC = () => {
                             }));
                         }}
                         languageOptions={languages}
+                        autoEdit={hardSkills.length === 0 && expandedSections['Languages']}
                     />
                 );
             case 'Video':
