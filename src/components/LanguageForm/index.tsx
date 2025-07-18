@@ -139,7 +139,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({ onSave, onCancel, languageO
                     const label = option ? option.label : '-';
                     return (
                         <Row key={lang.id} gutter={16} align="middle" className={styles.languageRow}>
-                            <Col flex="360px">
+                            <Col flex="300px">
                                 <Form.Item rules={[{ required: true, message: t('required') }]}> 
                                     {isEditing ? (
                                         <Select
