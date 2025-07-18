@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import {
     Form,
     Select,
@@ -35,6 +35,7 @@ interface SkillsFormProps {
     placeholder?: string;
     form?: any;
     hardSkills?: Option[];
+    autoEdit?: boolean;
 }
 
 const SkillsForm: React.FC<SkillsFormProps> = ({
@@ -44,6 +45,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     placeholder = 'Choose your skill...',
     form,
     hardSkills = [],
+    autoEdit = false,
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -56,6 +58,10 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     useEffect(() => {
         fetchSelectedSkills();
     }, []);
+
+    useLayoutEffect(() => {
+        if (autoEdit) setIsEditing(true);
+    }, [autoEdit]);
 
     const fetchSelectedSkills = async () => {
         const res = await getHardUserSkills();
@@ -97,7 +103,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             knowledge_level_id: String(s.proficiency + 1),
         }));
         try {
-            await addBulkSkills({type:2 ,data:payload});
+            await addBulkSkills({ type: 2, data: payload });
             message.success(t('success'));
             onSave(skills);
             setIsEditing(false);
@@ -128,13 +134,13 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     return (
         <div className={styles.skillsForm}>
             {!isEditing && (
-                      <EditOutlined
-                      className={styles.editIcon}
-                      onClick={handleEdit}
-                      style={{ background: token.colorBgBase }}
-                  />
-                )}
-               {isEditing && <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>}
+                <EditOutlined
+                    className={styles.editIcon}
+                    onClick={handleEdit}
+                    style={{ background: token.colorBgBase }}
+                />
+            )}
+            {isEditing && <Text className={styles.headerText}>{t('profSkillsTitle')}</Text>}
             <>
                 {skills.map((skill, index) => {
                     const option = (hardSkills || []).find((o) => String(o.id) === skill.name);
@@ -146,21 +152,34 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                         <Select
                                             showSearch
                                             filterOption={(input, option) =>
-                                                (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
+                                                (option?.children ?? '')
+                                                    .toLowerCase()
+                                                    .includes(input.toLowerCase())
                                             }
                                             value={skill.name}
-                                            onChange={(value) => handleSkillChange(skill.id, 'name', value)}
+                                            onChange={(value) =>
+                                                handleSkillChange(skill.id, 'name', value)
+                                            }
                                             placeholder={placeholder}
                                         >
                                             {(hardSkills || []).map((option) => (
-                                                <Select.Option key={option.id} value={String(option.id)}>
-                                                    {option.title?.[i18n.language] || option.title?.en || ''}
+                                                <Select.Option
+                                                    key={option.id}
+                                                    value={String(option.id)}
+                                                >
+                                                    {option.title?.[i18n.language] ||
+                                                        option.title?.en ||
+                                                        ''}
                                                 </Select.Option>
                                             ))}
                                         </Select>
                                     ) : (
                                         <span className="d-flex">
-                                            {option ? (option.title?.[i18n.language] || option.title?.en || '') : ''}
+                                            {option
+                                                ? option.title?.[i18n.language] ||
+                                                  option.title?.en ||
+                                                  ''
+                                                : ''}
                                         </span>
                                     )}
                                 </Form.Item>
@@ -168,22 +187,28 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                             <Col flex="1">
                                 <div className={styles.proficiencyWrapper}>
                                     <div
-                                        onClick={isEditing ? (e: React.MouseEvent<HTMLDivElement>) => {
-                                            const rect = e.currentTarget.getBoundingClientRect();
-                                            const x = e.clientX - rect.left;
-                                            const width = rect.width;
-                                            const level = Math.floor(
-                                                (x / width) * defaultProficiencyLevels.length,
-                                            );
-                                            handleSkillChange(
-                                                skill.id,
-                                                'proficiency',
-                                                Math.min(
-                                                    Math.max(level, 0),
-                                                    defaultProficiencyLevels.length - 1,
-                                                ),
-                                            );
-                                        } : undefined}
+                                        onClick={
+                                            isEditing
+                                                ? (e: React.MouseEvent<HTMLDivElement>) => {
+                                                      const rect =
+                                                          e.currentTarget.getBoundingClientRect();
+                                                      const x = e.clientX - rect.left;
+                                                      const width = rect.width;
+                                                      const level = Math.floor(
+                                                          (x / width) *
+                                                              defaultProficiencyLevels.length,
+                                                      );
+                                                      handleSkillChange(
+                                                          skill.id,
+                                                          'proficiency',
+                                                          Math.min(
+                                                              Math.max(level, 0),
+                                                              defaultProficiencyLevels.length - 1,
+                                                          ),
+                                                      );
+                                                  }
+                                                : undefined
+                                        }
                                         style={{ cursor: isEditing ? 'pointer' : 'not-allowed' }}
                                     >
                                         <Progress
@@ -202,8 +227,19 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                             <Text
                                                 key={level}
                                                 className={`${styles.proficiencyLabel} ${skill.proficiency === i ? styles.active : ''}`}
-                                                onClick={isEditing ? () => handleSkillChange(skill.id, 'proficiency', i) : undefined}
-                                                style={{ cursor: isEditing ? 'pointer' : 'not-allowed' }}
+                                                onClick={
+                                                    isEditing
+                                                        ? () =>
+                                                              handleSkillChange(
+                                                                  skill.id,
+                                                                  'proficiency',
+                                                                  i,
+                                                              )
+                                                        : undefined
+                                                }
+                                                style={{
+                                                    cursor: isEditing ? 'pointer' : 'not-allowed',
+                                                }}
                                             >
                                                 {level}
                                             </Text>
@@ -253,8 +289,19 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                     <Space className={styles.buttons}>
                         {isEditing ? (
                             <>
-                                <Button type="default" onClick={() => { setIsEditing(false); fetchSelectedSkills(); }}>{t('cancel')}</Button>
-                                <Button type="primary" htmlType="submit" onClick={handleSubmit}>{t('save')}</Button>
+                                <Button
+                                    type="default"
+                                    onClick={() => {
+                                        setIsEditing(false);
+                                        fetchSelectedSkills();
+                                        autoEdit ? onCancel() : null;
+                                    }}
+                                >
+                                    {t('cancel')}
+                                </Button>
+                                <Button type="primary" htmlType="submit" onClick={handleSubmit}>
+                                    {t('save')}
+                                </Button>
                             </>
                         ) : null}
                     </Space>

@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useLayoutEffect, useState } from 'react';
 import { Form, Select, Button, Space, Typography, theme, Card } from '@hkarapetyan/react-component';
 import RequestSkillModal from '../RequestSkillModal';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,8 @@ interface PersonalSkillsFormProps {
     handleRequestSkill: (values: { english: string; armenian: string; russian: string }) => void;
     handleCancel: (sectionTitle: string) => void;
     onSave?: (skills: number[]) => void;
+    autoEdit?: boolean;
+    onCancel: () => void;
 }
 
 const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
@@ -26,6 +28,8 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     handleRequestSkill,
     handleCancel,
     onSave,
+    onCancel,
+    autoEdit = false,
 }) => {
     const { t, i18n } = useTranslation();
     const authContext = useContext(AuthContext);
@@ -42,11 +46,15 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
         setIsEditing(true);
     };
 
+    useLayoutEffect(() => {
+        if (autoEdit) setIsEditing(true);
+    }, [autoEdit]);
+
     const handleSave = async () => {
         const values = personalSkillsForm.getFieldValue('personalSkills');
         const payload = values.map((id: number | string) => ({ skill_id: id }));
         try {
-            await addBulkSkills({type:1 ,data:payload});
+            await addBulkSkills({ type: 1, data: payload });
             message.success(t('success'));
             setIsEditing(false);
         } catch (error: any) {
@@ -125,6 +133,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                         type="default"
                         onClick={() => {
                             setIsEditing(false);
+                            autoEdit ? onCancel() : null;
                         }}
                     >
                         {t('cancel')}
