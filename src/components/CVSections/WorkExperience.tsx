@@ -170,14 +170,20 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                 <Form.Item
                     name="company_title"
                     label={t('companyName')}
-                    rules={[{ required: true, message: t('required') },{ max: 200, message: t('max200') }]}
+                    rules={[
+                        { required: true, message: t('required') },
+                        { max: 200, message: t('max200') },
+                    ]}
                 >
                     <Input placeholder={t('companyNamePlaceholder')} />
                 </Form.Item>
                 <Form.Item
                     name="job_title"
                     label={t('position')}
-                    rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                    rules={[
+                        { required: true, message: t('required') },
+                        { max: 200, message: t('max200') },
+                    ]}
                 >
                     <Input />
                 </Form.Item>
@@ -296,7 +302,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                 <div key={index} className={styles.experienceItem}>
                     <div className={styles.imageContainer}>
                         <div className={styles.placeholder}>
-                            <img style={{minWidth:'200px'}} src={exp.company_image} alt="Company" />
+                            <img src={exp.company_image} alt="Company" />
                         </div>
                     </div>
                     <div className={styles.content}>
