@@ -65,7 +65,6 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
         }
     }, [turnEditin]);
 
-    console.log(isEditing, 'isEditing');
     const fetchSelectedSkills = async () => {
         const res = await getHardUserSkills();
         if (Array.isArray(res)) {
