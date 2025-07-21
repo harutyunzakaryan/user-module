@@ -45,6 +45,7 @@ export interface TrainingResponseItem {
     companyInfo: {
         title: string;
         company_type?: number;
+        package_id?: number;
     };
     status_title: string;
     date: string;
@@ -72,6 +73,7 @@ export interface TrainingItem {
     companyInfo: {
         title: string;
         company_type: number;
+        package_id?: number;
     };
     status: string;
     date: string;

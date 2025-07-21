@@ -70,7 +70,6 @@ export const useClientApi = () => {
         getHardUserSkills: (params?: BaseParams) =>
             get(`user-skills?expand=skillData,knowledgeData&type=2`),
         updateUserSkills: (params: BaseParams & { id: number }) => post(`user-skills`, params),
-        
 
         logOut: () => post('auths/logout'),
         deactivateProfile: (params?: BaseParams) => post('user/deactivate-profile', params),
@@ -104,6 +103,7 @@ export const useClientApi = () => {
         profileImage: (params: BaseParams) => post('profile-image', params),
         addBulkSkills: (params: BaseParams) => post('user-skills/bulk-insert', params),
         addBulkLang: (params: BaseParams) => post('user-languages/bulk-insert', params),
-
+        setCommunications: (params: BaseParams) => post('user/communication', params),
+        getCommunications: (params: BaseParams) => get('user/communication', params),
     };
 };
