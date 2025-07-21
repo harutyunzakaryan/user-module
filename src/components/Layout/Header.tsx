@@ -554,7 +554,7 @@ const Header: React.FC = () => {
                                     }
                                 >
                                     <Menu.Item key="profile">
-                                        <Link to={getInternalUrl('settings')}>
+                                        <Link to={getInternalUrl('my-cv')}>
                                             <Text>{t('profile')}</Text>
                                         </Link>
                                     </Menu.Item>

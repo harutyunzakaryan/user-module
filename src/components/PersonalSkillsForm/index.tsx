@@ -1,4 +1,4 @@
-import React, { useContext, useLayoutEffect, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useState } from 'react';
 import { Form, Select, Button, Space, Typography, theme, Card } from '@hkarapetyan/react-component';
 import RequestSkillModal from '../RequestSkillModal';
 import { useTranslation } from 'react-i18next';
@@ -16,8 +16,8 @@ interface PersonalSkillsFormProps {
     handleRequestSkill: (values: { english: string; armenian: string; russian: string }) => void;
     handleCancel: (sectionTitle: string) => void;
     onSave?: (skills: number[]) => void;
-    autoEdit?: boolean;
     onCancel: () => void;
+    turnEditin: boolean;
 }
 
 const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
@@ -29,26 +29,33 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     handleCancel,
     onSave,
     onCancel,
-    autoEdit = false,
+    turnEditin,
 }) => {
     const { t, i18n } = useTranslation();
     const authContext = useContext(AuthContext);
     const [isEditing, setIsEditing] = useState(false);
     const { token } = theme.useToken();
-    const { addBulkSkills } = useClientApi();
+    const { addBulkSkills, getUserSkills } = useClientApi();
+    const [userSkills, setUserSkills] = useState([]);
 
-    const selectedSkillIds: number[] =
-        authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+    useLayoutEffect(() => {
+        if (turnEditin) {
+            setIsEditing(true);
+        }
+    }, [turnEditin]);
+
+    useEffect(() => {
+        getUserSkills().then((res: any) => {
+            setUserSkills(res || []);
+        });
+    }, []);
+    const selectedSkillIds: number[] = userSkills.map((s: any) => s.skill_id) || [];
 
     const selectedSkills = skills.filter((s) => selectedSkillIds.includes(s.id));
 
     const handleEdit = () => {
         setIsEditing(true);
     };
-
-    useLayoutEffect(() => {
-        if (autoEdit) setIsEditing(true);
-    }, [autoEdit]);
 
     const handleSave = async () => {
         const values = personalSkillsForm.getFieldValue('personalSkills');
@@ -57,6 +64,9 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
             await addBulkSkills({ type: 1, data: payload });
             message.success(t('success'));
             setIsEditing(false);
+            getUserSkills().then((res: any) => {
+                setUserSkills(res || []);
+            });
         } catch (error: any) {
             let errorMsg = t('error');
             try {
@@ -112,13 +122,26 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                 <Select
                     showSearch
                     filterOption={(input, option) =>
-                        (option?.children ?? '').toLowerCase().includes(input.toLowerCase())
+                        (typeof option?.children === 'string' ? option.children : '')
+                            .toLowerCase()
+                            .includes(input.toLowerCase())
                     }
                     mode="multiple"
                     placeholder={t('pleaseSelectSkill')}
                     maxTagCount={10}
                     style={{ width: '100%' }}
                     className="mt-16"
+                    value={personalSkillsForm.getFieldValue('personalSkills')}
+                    onChange={(value) => {
+                        if (value.length <= 10) {
+                            personalSkillsForm.setFieldsValue({ personalSkills: value });
+                        } else {
+                            personalSkillsForm.setFieldsValue({
+                                personalSkills: value.slice(0, 10),
+                            });
+                            message.warning(t('maxSkill'));
+                        }
+                    }}
                 >
                     {skills.map((skill) => (
                         <Select.Option key={skill.id} value={skill.id}>
@@ -133,7 +156,6 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                         type="default"
                         onClick={() => {
                             setIsEditing(false);
-                            autoEdit ? onCancel() : null;
                         }}
                     >
                         {t('cancel')}

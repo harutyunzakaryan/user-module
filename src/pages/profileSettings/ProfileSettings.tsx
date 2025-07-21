@@ -349,9 +349,15 @@ const ProfileSettings: React.FC = () => {
                         <Checkbox.Group
                             className="mt-8 mb-20"
                             value={communicationMethod}
-                            onChange={(values) =>
-                                setCommunicationMethod(values as CommunicationMethodType[])
-                            }
+                            onChange={(values) => {
+                                let updated = values as CommunicationMethodType[];
+                                if (updated.includes('none')) {
+                                    updated = ['none'];
+                                } else {
+                                    updated = updated.filter((v) => v !== 'none');
+                                }
+                                setCommunicationMethod(updated);
+                            }}
                             options={[
                                 { label: t('email'), value: 'email' },
                                 { label: 'SMS', value: 'sms' },
@@ -362,25 +368,23 @@ const ProfileSettings: React.FC = () => {
                             ]}
                         />
 
-                        <div className={styles.communicationBlock}>
-                            <div className={styles.minWidthLabel}>{t('email')}</div>
-                            <Form.Item name="email" noStyle>
-                                <Input className={styles.minWidthInput} />
-                            </Form.Item>
-                            <Button className={styles.communicationBlockBtn} size="middle">
-                                {t('save')}
-                            </Button>
-                        </div>
-
-                        <div className={styles.communicationBlock}>
-                            <div className={styles.minWidthLabel}>SMS</div>
-                            <Form.Item name="sms" noStyle>
-                                <Input className={styles.minWidthInput} />
-                            </Form.Item>
-                            <Button className={styles.communicationBlockBtn} size="middle">
-                                {t('save')}
-                            </Button>
-                        </div>
+                        {communicationMethod
+                            .filter((method) => method !== 'none')
+                            .map((method) => (
+                                <div className={styles.communicationBlock} key={method}>
+                                    <div className={styles.minWidthLabel}>
+                                        {method === 'email'
+                                            ? t('email')
+                                            : method.charAt(0).toUpperCase() + method.slice(1)}
+                                    </div>
+                                    <Form.Item name={method} noStyle>
+                                        <Input className={styles.minWidthInput} />
+                                    </Form.Item>
+                                    <Button className={styles.communicationBlockBtn} size="middle">
+                                        {t('save')}
+                                    </Button>
+                                </div>
+                            ))}
                     </Form.Item>
                 </div>
 

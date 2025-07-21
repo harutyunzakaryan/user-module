@@ -340,12 +340,13 @@
   "months": "{{count}} month",
   "months_plural": "{{count}} months",
   "present": "Present",
-  "validUrl" : "Please enter a valid URL",
+  "validUrl" : "Invalid Youtube or Vimeo link. Please enter a valid URL.",
   "cvTooltip": "What is CV completeness?<br>CV completeness is determined by the information provided in your profile. The higher your CV completeness score, the greater your chances of finding a good job and receiving job invitations.<br><br>How it’s calculated:<br><br>- Work experience: 25%<br>- Education or Volunteer experience: 25%<br>- Languages: 15%<br>- Skills: 15%<br>- Profile picture: 10%<br>- Additional information: 5%<br>- Interests and Hobbies: 5%",
   "year": "{{count}} year",
   "year_plural": "{{count}} years",
   "month": "{{count}} month",
   "month_plural": "{{count}} months",
   "referenceCreateError": "You can add up to 3 references",
-  "max200": "This field can contain up to 200 characters"
+  "max200": "This field can contain up to 200 characters",
+  "maxSkill":"You can select up to 10 skills"
 }
