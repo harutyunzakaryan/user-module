@@ -35,7 +35,7 @@ interface SkillsFormProps {
     placeholder?: string;
     form?: any;
     hardSkills?: Option[];
-    autoEdit?: boolean;
+    turnEditin: boolean;
 }
 
 const SkillsForm: React.FC<SkillsFormProps> = ({
@@ -44,8 +44,8 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     options,
     placeholder = 'Choose your skill...',
     form,
+    turnEditin,
     hardSkills = [],
-    autoEdit = false,
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -55,14 +55,17 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     const { addBulkSkills, getHardUserSkills } = useClientApi();
     const defaultProficiencyLevels = [t('beginner'), t('mid'), t('good'), t('excellent')];
     const { token } = theme.useToken();
-    useEffect(() => {
+    useLayoutEffect(() => {
         fetchSelectedSkills();
     }, []);
 
     useLayoutEffect(() => {
-        if (autoEdit) setIsEditing(true);
-    }, [autoEdit]);
+        if (turnEditin) {
+            setIsEditing(true);
+        }
+    }, [turnEditin]);
 
+    console.log(isEditing, 'isEditing');
     const fetchSelectedSkills = async () => {
         const res = await getHardUserSkills();
         if (Array.isArray(res)) {
@@ -294,7 +297,9 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                     onClick={() => {
                                         setIsEditing(false);
                                         fetchSelectedSkills();
-                                        autoEdit ? onCancel() : null;
+                                        if (skills.length === 0) {
+                                            onCancel();
+                                        }
                                     }}
                                 >
                                     {t('cancel')}

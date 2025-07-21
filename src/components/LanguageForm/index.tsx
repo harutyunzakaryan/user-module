@@ -31,14 +31,14 @@ interface LanguageFormProps {
     onSave: (languages: Language[]) => void;
     onCancel: () => void;
     languageOptions: Option[];
-    autoEdit?: boolean;
+    turnEditin: boolean;
 }
 
 const LanguageForm: React.FC<LanguageFormProps> = ({
     onSave,
     onCancel,
     languageOptions = [],
-    autoEdit = false,
+    turnEditin,
 }) => {
     const [languages, setLanguages] = useState<Language[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -52,8 +52,10 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
     }, []);
 
     useLayoutEffect(() => {
-        if (autoEdit) setIsEditing(true);
-    }, [autoEdit]);
+        if (turnEditin) {
+            setIsEditing(true);
+        }
+    }, [turnEditin]);
 
     const fetchSelectedLanguages = async () => {
         const res = await getUserLanguages();
@@ -106,9 +108,8 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
         }));
         try {
             await addBulkLang(payload);
-            message.success(t('success'));
-            onSave(languages);
             setIsEditing(false);
+            message.success(t('success'));
         } catch (error: any) {
             let errorMsg = t('error');
             try {
@@ -280,7 +281,9 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
                                     onClick={() => {
                                         setIsEditing(false);
                                         fetchSelectedLanguages();
-                                        autoEdit ? onCancel() : null;
+                                        if (languages.length === 0) {
+                                            onCancel();
+                                        }
                                     }}
                                 >
                                     {t('cancel')}

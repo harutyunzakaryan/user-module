@@ -146,10 +146,13 @@ const CreateCV: React.FC = () => {
         getLanguages,
         getUserSkills,
         getHardUserSkills,
+        getUserLanguages,
     } = useClientApi();
     const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
     const [hardSkills, setHardSkills] = useState<any[]>([]);
+    const [userLanguages, setUserLanguages] = useState<any[]>([]);
+    const [userSkills, setUserSkills] = useState<any[]>([]);
     const [referenceExperience, setReferenceExperience] = useState<ReferenceExperienceItem[]>([]);
     const [stillWorking, setStillWorking] = useState(0);
     const [stillStudying, setStillStudying] = useState(0);
@@ -359,6 +362,14 @@ const CreateCV: React.FC = () => {
     }, [authContext?.authData?.user?.personal_skills, skills]);
 
     useEffect(() => {
+        getUserSkills().then((res: any) => {
+            setUserSkills(res || []);
+        });
+
+        getUserLanguages().then((res: any) => {
+            setUserLanguages(res || []);
+        });
+
         getReference().then((res: any) => {
             setReferenceExperience(res || []);
         });
@@ -1124,9 +1135,6 @@ const CreateCV: React.FC = () => {
                 return (
                     <SkillsForm
                         hardSkills={hardSkills}
-                        onSave={(skills) => {
-                            personalSkillsForm.setFieldsValue({ skills });
-                        }}
                         onCancel={() => {
                             handleSectionCancel('Professional skills');
                             setExpandedSections((prev) => ({
@@ -1134,9 +1142,7 @@ const CreateCV: React.FC = () => {
                                 ['Professional skills']: false,
                             }));
                         }}
-                        autoEdit={
-                            hardSkills.length === 0 && expandedSections['Professional skills']
-                        }
+                        turnEditin={skills.length === 0 ? true : false}
                     />
                 );
             case 'Personal skills':
@@ -1149,15 +1155,12 @@ const CreateCV: React.FC = () => {
                         handleRequestSkill={handleRequestSkill}
                         handleCancel={handleCancel}
                         onCancel={() => handleSectionCancel('Personal skills')}
-                        autoEdit={hardSkills.length === 0 && expandedSections['Personal skills']}
+                        turnEditin={userSkills.length === 0 ? true : false}
                     />
                 );
             case 'Languages':
                 return (
                     <LanguageForm
-                        onSave={(languages) => {
-                            personalSkillsForm.setFieldsValue({ languages });
-                        }}
                         onCancel={() => {
                             handleSectionCancel('Languages');
                             setExpandedSections((prev) => ({
@@ -1166,7 +1169,7 @@ const CreateCV: React.FC = () => {
                             }));
                         }}
                         languageOptions={languages}
-                        autoEdit={hardSkills.length === 0 && expandedSections['Languages']}
+                        turnEditin={userLanguages.length === 0 ? true : false}
                     />
                 );
             case 'Video':
@@ -1448,7 +1451,7 @@ const CreateCV: React.FC = () => {
 
     const handleReferenceExperienceDelete = async (id: number) => {
         await deleteReference(id);
-
+        message.success(t('success'));
         if (referenceExperience.length - 1 == 0) {
             handleCancel('References');
             handleSectionCancel('References');
