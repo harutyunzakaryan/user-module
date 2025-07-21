@@ -109,6 +109,7 @@ const ProfileSettings: React.FC = () => {
     const [deactivateForm] = Form.useForm();
     const [isPrivate, setIsPrivate] = useState<number | undefined>(undefined);
     const [preferredLanguage, setPreferredLanguage] = useState<string | undefined>(undefined);
+    const [originalLanguage, setOriginalLanguage] = useState<string | undefined>(undefined);
     const { useBreakpoint } = Grid;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
@@ -120,6 +121,8 @@ const ProfileSettings: React.FC = () => {
         telegram:''
     });
     const { refreshUser } = useContext(AuthContext);
+    const [originalCommunicationMethod, setOriginalCommunicationMethod] = useState<CommunicationMethodType[]>([]);
+    const [originalCommunicationValues, setOriginalCommunicationValues] = useState<Record<string, string>>({});
 
     useEffect(() => {
         const fetchCompanies = async () => {
@@ -160,7 +163,9 @@ const ProfileSettings: React.FC = () => {
 
     useEffect(() => {
         if (authContext?.authData?.user?.preferred_language_id !== undefined) {
-            setPreferredLanguage(authContext.authData.user.preferred_language_id.toString());
+            const langId = authContext.authData.user.preferred_language_id.toString();
+            setPreferredLanguage(langId);
+            setOriginalLanguage(langId);
         }
     }, [authContext?.authData?.user?.preferred_language_id]);
 
@@ -179,6 +184,8 @@ const ProfileSettings: React.FC = () => {
                         return acc;
                     }, {} as Record<string, string>);
                     form.setFieldsValue(values);
+                    setOriginalCommunicationMethod(methods.length ? methods as CommunicationMethodType[] : ['none']);
+                    setOriginalCommunicationValues(values);
                 } else {
                     setCommunicationMethod(['none']);
                 }
@@ -200,6 +207,8 @@ const ProfileSettings: React.FC = () => {
                 }));
             
             await setCommunications(payload);
+            setOriginalCommunicationMethod(communicationMethod);
+            setOriginalCommunicationValues(fields);
             message.success(t('success'));
         } catch (error) {
             message.error(t('error'));
@@ -339,6 +348,14 @@ const ProfileSettings: React.FC = () => {
         },
     ];
 
+    const isCommunicationChanged = () => {
+        const currentValues = form.getFieldsValue();
+        return (
+            JSON.stringify(communicationMethod) !== JSON.stringify(originalCommunicationMethod) ||
+            JSON.stringify(currentValues) !== JSON.stringify(originalCommunicationValues)
+        );
+    };
+
     return (
         <div style={{ background: token.colorBgBase }}>
             <Heading>{t('profileSettings')}</Heading>
@@ -452,7 +469,7 @@ const ProfileSettings: React.FC = () => {
                     </Form.Item>
 
                     <div className={styles.positionRight}>
-                        <Button type="primary" onClick={handleSaveCommunications}>{t('save')}</Button>
+                        <Button type="primary" onClick={handleSaveCommunications} disabled={!isCommunicationChanged()}>{t('save')}</Button>
                     </div>
                 </div>
 
@@ -478,10 +495,15 @@ const ProfileSettings: React.FC = () => {
                 </Form.Item>
 
                 <div className={styles.positionRight}>
-                    <Button onClick={()=>{
-                                changeCommunicationLanguage({ langId: Number(preferredLanguage) });        
-                                message.success(t('success'));              
-                    }} type="primary">{t('save')}</Button>
+                    <Button 
+                        onClick={()=>{
+                            changeCommunicationLanguage({ langId: Number(preferredLanguage) });        
+                            message.success(t('success'));
+                            setOriginalLanguage(preferredLanguage);
+                        }} 
+                        disabled={preferredLanguage === originalLanguage}
+                        type="primary"
+                    >{t('save')}</Button>
                 </div>
             </Form>
 
