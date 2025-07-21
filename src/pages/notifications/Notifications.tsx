@@ -55,27 +55,6 @@ const Notifications: React.FC = () => {
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
 
-    const parseMessage = (messageStr: string) => {
-        try {
-            const messageData = JSON.parse(messageStr) as MessageData;
-            const companyName = messageData.companyName?.[1] || '';
-            const position = messageData.position?.[1] || '';
-
-            switch (messageData.messageKey) {
-                case '2':
-                    return `${companyName} action 2: ${position}`;
-                case '4':
-                    return `${companyName} action 4 : ${position}`;
-                case '6':
-                    return `${companyName} posted a new job: ${position}`;
-                default:
-                    return messageStr;
-            }
-        } catch (e) {
-            return messageStr;
-        }
-    };
-
     useEffect(() => {
         const fetchNotifications = async () => {
             setLoading(true);
@@ -129,7 +108,7 @@ const Notifications: React.FC = () => {
             title: t('description'),
             dataIndex: 'message',
             key: 'message',
-            render: (message) => <Text>{parseMessage(message)}</Text>,
+            render: (message) => <Text>{message}</Text>,
         },
         {
             title: t('received'),

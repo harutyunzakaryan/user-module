@@ -348,5 +348,6 @@
   "month_plural": "{{count}} months",
   "referenceCreateError": "You can add up to 3 references",
   "max200": "This field can contain up to 200 characters",
-  "maxSkill":"You can select up to 10 skills"
+  "maxSkill":"You can select up to 10 skills",
+  "partner": "Partner"
 }

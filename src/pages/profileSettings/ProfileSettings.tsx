@@ -66,12 +66,19 @@ interface ApiError {
     message: string;
 }
 
+interface Communications {
+    sms: string;
+    email: string;
+    viber: string;
+    whatsapp: string;
+    telegram: string;
+
+}
+
 const ProfileSettings: React.FC = () => {
     const { t } = useTranslation();
     const token = useThemeToken();
-    const [communicationMethod, setCommunicationMethod] = useState<CommunicationMethodType[]>([
-        'email',
-    ]);
+    const [communicationMethod, setCommunicationMethod] = useState<CommunicationMethodType[]>([]);
     const [language, setLanguage] = useState<LanguageType>('english');
     const [form] = Form.useForm();
     const { Text } = Typography;
@@ -93,6 +100,8 @@ const ProfileSettings: React.FC = () => {
         changeProfilePrivancySettings,
         changeCommunicationLanguage,
         deactivateProfile,
+        setCommunications,
+        getCommunications,
     } = useClientApi();
     const [companies, setCompanies] = useState<Company[]>([]);
     const [loading, setLoading] = useState(false);
@@ -103,6 +112,14 @@ const ProfileSettings: React.FC = () => {
     const { useBreakpoint } = Grid;
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
+    const [communications, setCommunicationsState] = useState<Communications>({
+        sms: '',
+        email: '',
+        viber:'',
+        whatsapp:'',
+        telegram:''
+    });
+    const { refreshUser } = useContext(AuthContext);
 
     useEffect(() => {
         const fetchCompanies = async () => {
@@ -122,6 +139,7 @@ const ProfileSettings: React.FC = () => {
         };
 
         fetchCompanies();
+        refreshUser();
     }, []);
 
     useEffect(() => {
@@ -145,6 +163,55 @@ const ProfileSettings: React.FC = () => {
             setPreferredLanguage(authContext.authData.user.preferred_language_id.toString());
         }
     }, [authContext?.authData?.user?.preferred_language_id]);
+
+    useEffect(() => {
+        const fetchCommunications = async () => {
+            try {
+                const response = await getCommunications({}) as Array<{name: string, username: string}>;
+                if (response?.length) {
+                    const methods = response
+                        .filter(r => r.username) 
+                        .map(r => r.name);
+                    setCommunicationMethod(methods.length ? methods as CommunicationMethodType[] : ['none']);
+                    
+                    const values = response.reduce((acc, curr) => {
+                        acc[curr.name] = curr.username;
+                        return acc;
+                    }, {} as Record<string, string>);
+                    form.setFieldsValue(values);
+                } else {
+                    setCommunicationMethod(['none']);
+                }
+            } catch (error) {
+                message.error(t('error'));
+            }
+        };
+        fetchCommunications();
+    }, []);
+
+    const handleSaveCommunications = async () => {
+        try {
+            const fields = await form.validateFields();
+            const payload = communicationMethod
+                .filter(method => method !== 'none')
+                .map(method => ({
+                    name: method,
+                    username: fields[method] || ''
+                }));
+            
+            await setCommunications(payload);
+            message.success(t('success'));
+        } catch (error) {
+            message.error(t('error'));
+        }
+    };
+
+    const handleCommunicationChange = (type: 'sms' | 'email', value: string) => {
+        setCommunicationsState(prev => ({
+            ...prev,
+            [type]: value
+        }));
+    };
 
     const hiddenCompanies = authContext?.authData?.user?.hidden_companies;
     const timeZoneOptions: TimeZoneOption[] = [
@@ -377,15 +444,16 @@ const ProfileSettings: React.FC = () => {
                                             ? t('email')
                                             : method.charAt(0).toUpperCase() + method.slice(1)}
                                     </div>
-                                    <Form.Item name={method} noStyle>
+                                    <Form.Item name={method} noStyle rules={[{ required: true, message: '' }]}>
                                         <Input className={styles.minWidthInput} />
                                     </Form.Item>
-                                    <Button className={styles.communicationBlockBtn} size="middle">
-                                        {t('save')}
-                                    </Button>
                                 </div>
                             ))}
                     </Form.Item>
+
+                    <div className={styles.positionRight}>
+                        <Button type="primary" onClick={handleSaveCommunications}>{t('save')}</Button>
+                    </div>
                 </div>
 
                 <Text className="d-block mb-10" strong>
@@ -399,8 +467,6 @@ const ProfileSettings: React.FC = () => {
                             onChange={(e) => {
                                 const newValue = e.target.value;
                                 setPreferredLanguage(newValue);
-                                changeCommunicationLanguage({ langId: Number(newValue) });
-                                message.success(t('success'));
                             }}
                             options={[
                                 { label: t('english'), value: '1' },
@@ -412,7 +478,10 @@ const ProfileSettings: React.FC = () => {
                 </Form.Item>
 
                 <div className={styles.positionRight}>
-                    <Button type="primary">{t('save')}</Button>
+                    <Button onClick={()=>{
+                                changeCommunicationLanguage({ langId: Number(preferredLanguage) });        
+                                message.success(t('success'));              
+                    }} type="primary">{t('save')}</Button>
                 </div>
             </Form>
 

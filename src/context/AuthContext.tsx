@@ -42,6 +42,7 @@ interface AuthData {
 interface AuthContextType {
     authData: AuthData;
     setAuthData: React.Dispatch<React.SetStateAction<AuthData>>;
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -58,32 +59,32 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     const { getUser } = useClientApi();
 
-    useEffect(() => {
-        const loadUser = async () => {
-            try {
-                const response = (await getUser()) as UserResponse;
-                setAuthData({
-                    isAuthenticated: true,
-                    user: {
-                        ...response.user,
-                        personal_skills: response.personal_skills,
-                        skills: response.skills,
-                        languages: response.languages,
-                    },
-                });
-            } catch (error) {
-                setAuthData({
-                    isAuthenticated: false,
-                    user: null,
-                });
-            }
-        };
+    const loadUser = async () => {
+        try {
+            const response = (await getUser()) as UserResponse;
+            setAuthData({
+                isAuthenticated: true,
+                user: {
+                    ...response.user,
+                    personal_skills: response.user.personal_skills,
+                    skills: response.user.skills,
+                    languages: response.user.languages,
+                },
+            });
+        } catch (error) {
+            setAuthData({
+                isAuthenticated: false,
+                user: null,
+            });
+        }
+    };
 
+    useEffect(() => {
         loadUser();
     }, []);
 
     return (
-        <AuthContext.Provider value={{ authData, setAuthData }}>{children}</AuthContext.Provider>
+        <AuthContext.Provider value={{ authData, setAuthData, refreshUser: loadUser }}>{children}</AuthContext.Provider>
     );
 };
 
