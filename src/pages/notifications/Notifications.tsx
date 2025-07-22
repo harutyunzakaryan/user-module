@@ -13,6 +13,7 @@ import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
 import message from '../../components/Message';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 interface ApiResponse {
     id: string;
     logo: string;
@@ -27,6 +28,7 @@ interface NotificationRecord {
     received: string;
     message: string;
     id: string;
+    link: string;
 }
 
 interface MessageData {
@@ -54,6 +56,7 @@ const Notifications: React.FC = () => {
     const { getNotifications, removeNotifications, removeBulkNotifications } = useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
+    const { getExternalUrl } = useLocalizedUrl();
 
     useEffect(() => {
         const fetchNotifications = async () => {
@@ -121,14 +124,19 @@ const Notifications: React.FC = () => {
             key: 'delete',
             align: 'center',
             render: (_, record) => (
-                <Popconfirm
-                    title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
-                    onConfirm={() => handleDeleteRow(record.id)}
-                    okText={t('yes')}
-                    cancelText={t('no')}
-                >
-                    <DeleteOutlined className="cursor-pointer fs-16" />
-                </Popconfirm>
+                <>
+                    <Button className={styles.viewMore}>
+                        <a href={getExternalUrl(`${record.link}`)}>{t('viewMore')}</a>
+                    </Button>
+                    <Popconfirm
+                        title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
+                        onConfirm={() => handleDeleteRow(record.id)}
+                        okText={t('yes')}
+                        cancelText={t('no')}
+                    >
+                        <DeleteOutlined className="cursor-pointer fs-16" />
+                    </Popconfirm>
+                </>
             ),
         },
     ];
