@@ -438,11 +438,9 @@ const CreateCV: React.FC = () => {
             if (workExperience.length > 0) newState['Work experience'] = true;
             if (volunteerExperience.length > 0) newState['Volunteer experience'] = true;
             if (education.length > 0) newState['Education and training'] = true;
-            if (authContext?.authData.user?.personal_skills?.length > 0)
-                newState['Personal skills'] = true;
-            if (authContext?.authData.user?.skills?.length > 0)
-                newState['Professional skills'] = true;
-            if (authContext?.authData.user?.languages?.length > 0) newState['Languages'] = true;
+            if (userSkills.length > 0) newState['Personal skills'] = true;
+            if (hardSkills.length > 0) newState['Professional skills'] = true;
+            if (userLanguages.length > 0) newState['Languages'] = true;
             if (referenceExperience.length > 0) newState['References'] = true;
             if (authContext?.authData.user?.video_url?.length > 0) newState['Video'] = true;
             return newState;
@@ -453,6 +451,9 @@ const CreateCV: React.FC = () => {
         education,
         volunteerExperience,
         referenceExperience,
+        userLanguages,
+        hardSkills,
+        userSkills,
     ]);
 
     useEffect(() => {
