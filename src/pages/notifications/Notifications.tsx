@@ -125,7 +125,7 @@ const Notifications: React.FC = () => {
             align: 'center',
             render: (_, record) => (
                 <>
-                    <Button className={styles.viewMore}>
+                    <Button className="m-6">
                         <a href={getExternalUrl(`${record.link}`)}>{t('viewMore')}</a>
                     </Button>
                     <Popconfirm
