@@ -188,6 +188,7 @@ const ProfileSettings: React.FC = () => {
                     setOriginalCommunicationValues(values);
                 } else {
                     setCommunicationMethod(['none']);
+                    setOriginalCommunicationMethod(['none']);
                 }
             } catch (error) {
                 message.error(t('error'));
@@ -435,10 +436,12 @@ const ProfileSettings: React.FC = () => {
                             value={communicationMethod}
                             onChange={(values) => {
                                 let updated = values as CommunicationMethodType[];
-                                if (updated.includes('none')) {
-                                    updated = ['none'];
-                                } else {
-                                    updated = updated.filter((v) => v !== 'none');
+                                if (updated.includes('none') && updated.length > 1) {
+                                    if (!communicationMethod.includes('none')) {
+                                        updated = ['none'];
+                                    } else {
+                                        updated = updated.filter((v) => v !== 'none');
+                                    }
                                 }
                                 setCommunicationMethod(updated);
                             }}
