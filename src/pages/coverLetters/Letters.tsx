@@ -22,8 +22,6 @@ import { useClientApi } from '../../api/clientApi';
 import { Loading } from '../../components/Loading';
 import message from '../../components/Message';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
-import { CKEditor } from '@ckeditor/ckeditor5-react';
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 const { useBreakpoint } = Grid;
 const { Text, Link } = Typography;
 const { Panel } = Collapse;
@@ -227,17 +225,7 @@ const Letters: React.FC = () => {
                             rules={[{ required: true, message: t('required') }]}
                             validateFirst
                         >
-                            <div className={isDark() ? 'ckeditor-dark' : ''}>
-                                <CKEditor
-                                    editor={ClassicEditor as any}
-                                    data={form.getFieldValue('description')}
-                                    onChange={(event, editor) => {
-                                        const data = editor.getData();
-                                        form.setFieldValue('description', data);
-                                        form.validateFields(['description']);
-                                    }}
-                                />
-                            </div>
+                            <Input.TextArea maxLength={500} showCount autoSize={{ minRows: 6 }} />
                         </Form.Item>
 
                         <Form.Item>
