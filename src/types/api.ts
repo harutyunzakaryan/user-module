@@ -87,6 +87,7 @@ export interface TrainingItem {
     fee: string;
     currencyInfoName: string;
     like_id: number;
+    package_id?: number;
 }
 
 export type CustomDayjsLocale = {
