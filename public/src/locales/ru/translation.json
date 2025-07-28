@@ -25,22 +25,24 @@
   "date": "Дата",
   "deadline": "Крайний срок",
   "profileTitle": "Настройки профиля и конфиденциальности",
+
+  "contactUs": "Свяжитесь с нами",
   "about": "О нас",
   "ourMission": "Наша миссия",
   "howWeWork": "Как мы работаем",
   "staffMedia": "StaffMedia",
-  "viewAllTrainings": "Смотреть все тренинги",
+  "viewAllTrainings": "Просмотреть тренинги",
   "individuals": "Соискатели",
   "createOnlineCV": "Создать онлайн резюме",
-  "viewAllJobs": "Смотреть все вакансии",
-  "viewAllCompanies": "Смотреть все компании",
-  "registerAsEmployer": "Зарегистрироваться как работодатель",
-  "viewJobPackages": "Посмотреть пакеты вакансий",
-  "viewTrainingPackages": "Посмотреть пакеты тренингов",
+  "viewAllJobs": "Просмотреть вакансии",
+  "viewAllCompanies": "Просмотреть компании",
+  "registerAsEmployer": "Зарегистрируйтесь как работодатель",
+  "viewJobPackages": "Тарифы вакансий",
+  "viewTrainingPackages": "Тарифы тренингов",
   "paymentMethods": "Способы оплаты",
   "reviewSites": "Сайты с отзывами",
   "termsOfUse": "Условия использования",
-  "privacyPolicy": "Политика конфиденциальности",
+  "privacyPolicy": "Конфиденциальность",
 
   "noDataHistory":"Ваша «История заявок» содержит информацию о вакансиях, на которые Вы откликнулись через staff.am․ В настоящее время «История заявок» пуста, потому что Вы либо еще не подали заявок, либо очистили историю",
   "noDataNotifications":"Нет данных",
@@ -346,6 +348,8 @@
   "referenceCreateError": "Вы можете добавить до 3 рекомендаций",
   "max200": "Это поле может содержать до 200 символов",
   "maxSkill":"Вы можете выбрать до 10 навыков",
-  "partner":"Партнер"
+  "partner":"Партнер",
+  "copyrightLeft": "© Авторские Правa 2016-",
+  "copyrightRight": "Staff.am Все Права защищены"
 
 }

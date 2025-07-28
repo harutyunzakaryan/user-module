@@ -18,7 +18,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const { isDark } = useThemeMode();
     return (
         <div
-            className={`${styles.layoutWrapper} ${isDark() ? 'dark' : ''}`}
+            className={`${styles.layoutWrapper} ${isDark() ? 'dark' : 'light'}`}
             style={{
                 backgroundColor: token.colorBgBase,
                 color: token.colorText,

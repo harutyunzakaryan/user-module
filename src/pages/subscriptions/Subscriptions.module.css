@@ -7,7 +7,7 @@
     display: block;
 }
 
-.subscriptionItem {
+.subscriptionItem, .subscriptionItemMain {
     padding: 32px;
     display: flex;
     flex-direction: column;
@@ -19,7 +19,7 @@
     height: 100%;
 }
 
-.subscriptionItem:hover {
+.subscriptionItem:hover, .subscriptionItemMain:hover {
   border-color: #46AF3A !important;
 }
 
@@ -75,10 +75,43 @@
 
 @media (max-width: 768px) {
     .subscriptionItem {
+        width: 140px;
         height: 200px;
-        padding: 10px 30px;
+        padding: 5px;
+        margin-bottom: 10px;
     }
     .subscriptionItem img{
         max-height: 110px;
+    }
+}
+
+@media (max-width: 500px) {
+    .subscriptionItem {
+        width: 98px;
+        height: 136px;
+        padding: 5px;
+        margin-bottom: 10px;
+    }
+    .subscriptionItem img{
+        max-height: 60px;
+        padding: 0px;
+    }
+    .itemDesc{
+        font-size: 12px;
+    }
+    .subModalCol{
+        justify-content: center;
+        display: flex;
+    }
+
+    .subscriptionItemMain {
+        width: 109px;
+        height: 150px;
+        padding: 5px;
+        margin-bottom: 10px;
+    }
+    .subscriptionItemMain img{
+        max-height: 90px;
+        padding: 0px;
     }
 }

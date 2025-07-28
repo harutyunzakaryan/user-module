@@ -6,6 +6,7 @@ import { Images } from '../../assets/images';
 import { useThemeMode } from '../../context/ThemeContext';
 
 import styles from './Layout.module.css';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 
 const Footer: React.FC<{ language: string }> = () => {
     const { t } = useTranslation();
@@ -14,10 +15,19 @@ const Footer: React.FC<{ language: string }> = () => {
     const screens = useBreakpoint();
     const { Text } = Typography;
     const { isDark } = useThemeMode();
+    const { getExternalUrl } = useLocalizedUrl();
     return (
         <footer className={`${styles.footer}`} style={{ background: token.colorBgBase }}>
-            <div className={styles.footerFlexContainer} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 }}>
-                <div className={styles.footerFlexItem} >
+            <div
+                className={styles.footerFlexContainer}
+                style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    gap: 24,
+                }}
+            >
+                <div className={styles.footerFlexItem}>
                     <h4 className={styles.footerTitle}>
                         <img src={isDark() ? Images.logoDark : Images.logoSmall} alt="Logo" />
                     </h4>
@@ -33,130 +43,190 @@ const Footer: React.FC<{ language: string }> = () => {
                             </Link>
                         </li>
                         <li>
-                            <Link to="">
+                            <a href="tel:+37411900901" rel="noopener noreferrer">
                                 <img
                                     className={styles.footerIcon}
                                     src={isDark() ? Images.callDark : Images.call}
                                     alt="Call"
                                 />
                                 <Text>+374 11 900 901</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a href="tel:+37411900901" rel="noopener noreferrer">
                                 <img
                                     className={styles.footerIcon}
                                     src={isDark() ? Images.callCallingDark : Images.callCalling}
                                     alt="Call Calling"
                                 />
                                 <Text>+374 43 901 900 (Viber, WhatsApp)</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href="mailto:hello@staff.am"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <img
                                     className={styles.footerIcon}
                                     src={isDark() ? Images.smsDark : Images.sms}
                                     alt="Email"
                                 />
                                 <Text>hello@staff.am</Text>
-                            </Link>
+                            </a>
                         </li>
                     </ul>
                     <div className={styles.apps}>
-                        <img src={isDark() ? Images.appleDark : Images.apple} alt="apple" />
-                        <img src={isDark() ? Images.googleDark : Images.google} alt="google" />
+                        <a
+                            href="https://apps.apple.com/am/app/staff-am/id1248999636"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img src={isDark() ? Images.appleDark : Images.apple} alt="apple" />
+                        </a>
+                        <a
+                            href="https://play.google.com/store/apps/details?id=am.staff.androidapp&hl=en&pli=1"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img src={isDark() ? Images.googleDark : Images.google} alt="google" />
+                        </a>
                     </div>
                 </div>
 
-                <div className={styles.footerFlexItem} >
+                <div className={styles.footerFlexItem}>
                     <h4 className={styles.footerTitle}>
-                        <Text className='fs-16'>{t('about')}</Text>
+                        <Text className="fs-16">{t('about')}</Text>
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('about-us')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('ourMission')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('how-we-work')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('howWeWork')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href="https://staff.am/staffmedia/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('staffMedia')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
-                                <Text>{t('viewAllTrainings')}</Text>
-                            </Link>
+                            <a
+                                href={getExternalUrl('contact')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <Text>{t('contactUs')}</Text>
+                            </a>
                         </li>
                     </ul>
                 </div>
 
-                <div className={styles.footerFlexItem} >
+                <div className={styles.footerFlexItem}>
                     <h4 className={styles.footerTitle}>
-                        <Text className='fs-16'>{t('individuals')}</Text>
+                        <Text className="fs-16">{t('individuals')}</Text>
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
-                            <Link to="">
+                            <a href={getExternalUrl('')} target="_blank" rel="noopener noreferrer">
                                 <Text>{t('createOnlineCV')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href="https://staff.am/jobs"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('viewAllJobs')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('companies')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('viewAllCompanies')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('trainings')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('viewAllTrainings')}</Text>
-                            </Link>
+                            </a>
                         </li>
                     </ul>
                 </div>
 
-                <div className={styles.footerFlexItem} >
+                <div className={styles.footerFlexItem}>
                     <h4 className={styles.footerTitle}>
-                        <Text className='fs-16'>{t('companies')}</Text>
+                        <Text className="fs-16">{t('companies')}</Text>
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('register')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('registerAsEmployer')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('our-packages')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('viewJobPackages')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('training-packages')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('viewTrainingPackages')}</Text>
-                            </Link>
+                            </a>
                         </li>
                         <li>
-                            <Link to="">
+                            <a
+                                href={getExternalUrl('companies')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('viewAllCompanies')}</Text>
-                            </Link>
+                            </a>
                         </li>
                     </ul>
                 </div>
 
                 {screens.xl && (
-                    <div className={styles.footerFlexItem} >
+                    <div className={styles.footerFlexItem}>
                         <h4 className={styles.footerTitleLast}>
-                            <Text className='fs-16'>{t('paymentMethods')}</Text>
+                            <Text className="fs-16">{t('paymentMethods')}</Text>
                         </h4>
                         <img
                             className={styles.footerImg}
@@ -187,7 +257,10 @@ const Footer: React.FC<{ language: string }> = () => {
                     className={styles.footerBottomCol}
                     style={{ justifyContent: 'start' }}
                 >
-                    <Text>© Copyright 2016–{new Date().getFullYear()} All Rights Reserved.</Text>
+                    <Text>
+                        {t('copyrightLeft')}
+                        {new Date().getFullYear()} {t('copyrightRight')}
+                    </Text>
                 </Col>
 
                 <Col
@@ -197,12 +270,20 @@ const Footer: React.FC<{ language: string }> = () => {
                     style={{ textAlign: 'center' }}
                 >
                     <div className={styles.terms}>
-                        <Link to="">
+                        <a
+                            href={getExternalUrl('terms-of-use')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             <Text>{t('termsOfUse')}</Text>
-                        </Link>
-                        <Link to="">
+                        </a>
+                        <a
+                            href={getExternalUrl('privacy-policy')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             <Text>{t('privacyPolicy')}</Text>
-                        </Link>
+                        </a>
                     </div>
                 </Col>
 
@@ -213,12 +294,48 @@ const Footer: React.FC<{ language: string }> = () => {
                     style={{ textAlign: 'right' }}
                 >
                     <span className={styles.socials}>
-                        <img className="cursor-pointer" src={Images.facebook} alt="facebook" />
-                        <img className="cursor-pointer" src={Images.linkedin} alt="linkedin" />
-                        <img className="cursor-pointer" src={Images.x} alt="x" />
-                        <img className="cursor-pointer" src={Images.telegram} alt="telegram" />
-                        <img className="cursor-pointer" src={Images.instagram} alt="instagram" />
-                        <img className="cursor-pointer" src={Images.youtube} alt="youtube" />
+                        <a
+                            href="https://www.facebook.com/mystaff.am/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img className="cursor-pointer" src={Images.facebook} alt="facebook" />
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/company/10556196"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img className="cursor-pointer" src={Images.linkedin} alt="linkedin" />
+                        </a>
+                        <a
+                            href="https://x.com/staffamportal"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img className="cursor-pointer" src={Images.x} alt="x" />
+                        </a>
+                        <a href="https://t.me/staffam" target="_blank" rel="noopener noreferrer">
+                            <img className="cursor-pointer" src={Images.telegram} alt="telegram" />
+                        </a>
+                        <a
+                            href="https://www.instagram.com/mystaffam/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img
+                                className="cursor-pointer"
+                                src={Images.instagram}
+                                alt="instagram"
+                            />
+                        </a>
+                        <a
+                            href="https://www.youtube.com/channel/UC7bd9zPrwp1AK3yvJPXotwQ"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img className="cursor-pointer" src={Images.youtube} alt="youtube" />
+                        </a>
                     </span>
                 </Col>
             </Row>
