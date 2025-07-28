@@ -67,3 +67,11 @@
 .ckeditor-dark .ck.ck-label {
     color: #f5f6fa !important;
 }
+
+.light .css-var-«r0».antd-table-css-var {
+    --antd-table-row-selected-hover-bg:  #f2f2f2 !important;
+}
+
+.dark .css-var-«r0».antd-table-css-var {
+    --antd-table-row-selected-hover-bg:  #383838 !important;
+}

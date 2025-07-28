@@ -26,6 +26,7 @@
   "deadline": "Deadline",
   "profileTitle": "Profile preferences and privacy settings",
 
+  "contactUs": "Contact us",
   "about": "About",
   "ourMission": "Our mission",
   "howWeWork": "How we work",
@@ -349,5 +350,7 @@
   "referenceCreateError": "You can add up to 3 references",
   "max200": "This field can contain up to 200 characters",
   "maxSkill":"You can select up to 10 skills",
-  "partner": "Partner"
+  "partner": "Partner",
+  "copyrightLeft": "© Copyright 2016–",
+  "copyrightRight": "All Rights Reserved."
 }

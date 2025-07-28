@@ -110,14 +110,14 @@ const Header: React.FC = () => {
                 </a>
             </Menu.Item>
             <Menu.Item key="3">
-                <a href={getExternalUrl('staffmedia')}>
+                <a href={getExternalUrl('staffmedia')} target='_blank'>
                     <Text strong className="fs-18 fw-600">
                         {t('StaffMedia')}
                     </Text>
                 </a>
             </Menu.Item>
             <Menu.Item key="4">
-                <a href={'https://careerfactory.am/'}>
+                <a href={'https://careerfactory.am/'} target='_blank'>
                     <Text strong className="fs-18 fw-600">
                         {t('Career Factory')}
                     </Text>
@@ -412,14 +412,15 @@ const Header: React.FC = () => {
                     <Container>
                         <div className={styles.preHeader}>
                             <nav className={styles.navItem}>
-                                <Link to="https://staff.am/staffmedia/" className="fs-16 text-none">
+                                <Link to="https://staff.am/staffmedia/" target='_blank' className="fs-16 text-none">
                                     <Text>staffmedia.am</Text>
                                 </Link>
-                                <Link to="https://careerfactory.am/" className="fs-16 text-none">
+                                <Link to="https://careerfactory.am/" target='_blank' className="fs-16 text-none">
                                     <Text>Career Factory</Text>
                                 </Link>
                                 <Link
                                     to="https://staff.am/staffmedia/compass-by-staff-am/"
+                                    target='_blank'
                                     className="fs-16 text-none"
                                 >
                                     <Text>Compass by staff.am</Text>
@@ -494,12 +495,13 @@ const Header: React.FC = () => {
                 <Container className={`${styles.headerMobile} d-flex`}>
                     {screens.lg ? (
                         <>
-                            <img
-                                src={isDark() ? Images.logoDark : Images.logo}
-                                alt="Logo"
-                                className={styles.logo}
-                            />
-
+                            <Link to="https://staff.am/">
+                                <img
+                                    src={isDark() ? Images.logoDark : Images.logo}
+                                    alt="Logo"
+                                    className={styles.logo}
+                                />
+                            </Link>
                             <Menu
                                 mode="horizontal"
                                 className={`${styles.horizontalMenu}`}
@@ -571,11 +573,13 @@ const Header: React.FC = () => {
                                 icon={<UserOutlined className="fs-24" />}
                                 onClick={() => setLeftDrawerVisible(true)}
                             />
-                            <img
-                                src={isDark() ? Images.logoDark : Images.logo}
-                                alt="Logo"
-                                className={styles.logo}
-                            />
+                            <Link to="https://staff.am/"> 
+                                <img
+                                    src={isDark() ? Images.logoDark : Images.logo}
+                                    alt="Logo"
+                                    className={styles.logo}
+                                />
+                            </Link>
                             <Button
                                 type="text"
                                 icon={<MenuOutlined className="fs-24" />}
