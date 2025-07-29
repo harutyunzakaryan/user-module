@@ -16,8 +16,6 @@ import { useThemeMode } from '../../context/ThemeContext';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { Images } from '../../assets/images';
-import { useClientApi } from '../../api/clientApi';
-import { MenuClickEventHandler } from 'rc-menu/lib/interface';
 
 import styles from './Layout.module.css';
 import { getImagePathFromString } from '../../utils/helper';
@@ -46,21 +44,10 @@ const Header: React.FC = () => {
     const [openKeys, setOpenKeys] = useState<string[]>([]);
     const [mobileOpenSubmenu, setMobileOpenSubmenu] = useState<string | null>(null);
     const { isDark, setAlgorithm } = useThemeMode();
-    const navigate = useNavigate();
     const { getExternalUrl, getInternalUrl } = useLocalizedUrl();
     const { t, i18n } = useTranslation();
     const token = useThemeToken();
     const [avatarUrl, setAvatarUrl] = useState<any>('');
-    const { logOut } = useClientApi();
-
-    const handleLogout = async () => {
-        try {
-            await logOut();
-            navigate('/');
-        } catch (error) {
-            console.error('Logout failed:', error);
-        }
-    };
 
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
@@ -73,14 +60,6 @@ const Header: React.FC = () => {
         }
         const newPath = pathParts.join('/') + window.location.search + window.location.hash;
         window.location.replace(newPath);
-    };
-
-    const handleMenuClick = (event: MenuClickEvent) => {
-        if (event.key === 'logout') {
-            handleLogout();
-        } else if (event.key === 'profile') {
-            navigate('/profile');
-        }
     };
 
     useEffect(() => {
@@ -110,14 +89,14 @@ const Header: React.FC = () => {
                 </a>
             </Menu.Item>
             <Menu.Item key="3">
-                <a href={getExternalUrl('staffmedia')} target='_blank'>
+                <a href={getExternalUrl('staffmedia')} target="_blank">
                     <Text strong className="fs-18 fw-600">
                         {t('StaffMedia')}
                     </Text>
                 </a>
             </Menu.Item>
             <Menu.Item key="4">
-                <a href={'https://careerfactory.am/'} target='_blank'>
+                <a href={'https://careerfactory.am/'} target="_blank">
                     <Text strong className="fs-18 fw-600">
                         {t('Career Factory')}
                     </Text>
@@ -372,9 +351,11 @@ const Header: React.FC = () => {
                 }
                 key="logout"
             >
-                <Text strong onClick={handleLogout} className="cursor-pointer fs-18">
-                    {t('logout')}
-                </Text>
+                <a href={getExternalUrl('users/registration/logout')}>
+                    <Text strong className="cursor-pointer fs-18">
+                        {t('logout')}
+                    </Text>
+                </a>
             </Menu.Item>
         </Menu>
     );
@@ -412,15 +393,23 @@ const Header: React.FC = () => {
                     <Container>
                         <div className={styles.preHeader}>
                             <nav className={styles.navItem}>
-                                <Link to="https://staff.am/staffmedia/" target='_blank' className="fs-16 text-none">
+                                <Link
+                                    to="https://staff.am/staffmedia/"
+                                    target="_blank"
+                                    className="fs-16 text-none"
+                                >
                                     <Text>staffmedia.am</Text>
                                 </Link>
-                                <Link to="https://careerfactory.am/" target='_blank' className="fs-16 text-none">
+                                <Link
+                                    to="https://careerfactory.am/"
+                                    target="_blank"
+                                    className="fs-16 text-none"
+                                >
                                     <Text>Career Factory</Text>
                                 </Link>
                                 <Link
                                     to="https://staff.am/staffmedia/compass-by-staff-am/"
-                                    target='_blank'
+                                    target="_blank"
                                     className="fs-16 text-none"
                                 >
                                     <Text>Compass by staff.am</Text>
@@ -495,13 +484,13 @@ const Header: React.FC = () => {
                 <Container className={`${styles.headerMobile} d-flex`}>
                     {screens.lg ? (
                         <>
-                            <Link to="https://staff.am/">
+                            <a href={getExternalUrl('')}>
                                 <img
                                     src={isDark() ? Images.logoDark : Images.logo}
                                     alt="Logo"
                                     className={styles.logo}
                                 />
-                            </Link>
+                            </a>
                             <Menu
                                 mode="horizontal"
                                 className={`${styles.horizontalMenu}`}
@@ -561,7 +550,9 @@ const Header: React.FC = () => {
                                         </Link>
                                     </Menu.Item>
                                     <Menu.Item key="logout">
-                                        <Text onClick={handleLogout}>{t('logout')}</Text>
+                                        <a href={getExternalUrl('users/registration/logout')}>
+                                            <Text>{t('logout')}</Text>
+                                        </a>
                                     </Menu.Item>
                                 </Menu.SubMenu>
                             </Menu>
@@ -573,13 +564,13 @@ const Header: React.FC = () => {
                                 icon={<UserOutlined className="fs-24" />}
                                 onClick={() => setLeftDrawerVisible(true)}
                             />
-                            <Link to="https://staff.am/"> 
+                            <a href={getExternalUrl('')}>
                                 <img
                                     src={isDark() ? Images.logoDark : Images.logo}
                                     alt="Logo"
                                     className={styles.logo}
                                 />
-                            </Link>
+                            </a>
                             <Button
                                 type="text"
                                 icon={<MenuOutlined className="fs-24" />}

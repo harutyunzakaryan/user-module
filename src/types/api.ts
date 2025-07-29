@@ -13,6 +13,7 @@ export interface JobResponseItem {
     created_at: string;
     title?: string;
     job_status?: number;
+    job_slug?: string;
 }
 export interface JobItem {
     id: number | string;
@@ -33,6 +34,7 @@ export interface JobItem {
     user_action?: number;
     job_status?: number;
     created_at: string;
+    job_slug: string;
 }
 
 export interface TrainingResponseItem {

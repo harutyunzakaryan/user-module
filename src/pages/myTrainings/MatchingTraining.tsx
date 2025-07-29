@@ -79,7 +79,7 @@ const MatchingTraining: React.FC = () => {
                 data.map((training) => (
                     <div key={training.id} className="p-16">
                         {[2, 1, 0].includes(Number(training.package_id)) && (
-                            <div className={styles.labelOnline}>{t('partner')}</div>
+                            <div className={styles.labelPartner}>{t('partner')}</div>
                         )}
                         <Row gutter={16} align="top">
                             <Col>

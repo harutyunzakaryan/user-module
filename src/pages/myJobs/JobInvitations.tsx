@@ -15,6 +15,7 @@ import styles from './Job.module.css';
 import { Loading } from '../../components/Loading';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
 import { useFormattedDate } from '../../hooks/useFormattedDate';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 
 const JobInvitations: React.FC = () => {
     const USER_STATUS = {
@@ -34,6 +35,7 @@ const JobInvitations: React.FC = () => {
     const { Text } = Typography;
     const scrollToTop = useScrollToTop();
     const formatDate = useFormattedDate();
+    const { getExternalUrl } = useLocalizedUrl();
     const fetchData = async () => {
         setLoading(true);
         try {
@@ -52,6 +54,7 @@ const JobInvitations: React.FC = () => {
                     isActive: item.isActive,
                     title: item.title,
                     created_at: item.created_at,
+                    job_slug: item.job_slug,
                 }),
             );
             setData(fetchedData);
@@ -136,6 +139,17 @@ const JobInvitations: React.FC = () => {
             dataIndex: 'buttons',
             key: 'buttons',
             render: (_, record) => {
+                if (record.userAction === null && record.isActive) {
+                    return (
+                        <div className="d-flex gap-8" style={{ justifyContent: 'end' }}>
+                            <Button className="m-6">
+                                <a href={getExternalUrl(`job/${record.job_slug}`)}>
+                                    {t('viewMore')}
+                                </a>
+                            </Button>
+                        </div>
+                    );
+                }
                 if (record.actionTitle) {
                     let color = '';
                     let icon = null;

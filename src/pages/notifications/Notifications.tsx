@@ -19,6 +19,7 @@ interface ApiResponse {
     logo: string;
     message: string;
     created_at: string;
+    link: string;
 }
 
 interface NotificationRecord {
@@ -53,7 +54,7 @@ const Notifications: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
     const scrollToTop = useScrollToTop();
-    const { getNotifications, removeNotifications, removeBulkNotifications } = useClientApi();
+    const { getNotifications, removeNotifications, removeBulkNotifications, notificationSeen } = useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
     const { getExternalUrl } = useLocalizedUrl();
@@ -70,6 +71,7 @@ const Notifications: React.FC = () => {
                     company: '',
                     jobTitle: '',
                     received: formatDate(item.created_at) || '',
+                    link: item.link,
                 }));
                 setData(formatted);
             } catch (error) {
@@ -126,7 +128,16 @@ const Notifications: React.FC = () => {
             render: (_, record) => (
                 <>
                     <Button className="m-6">
-                        <a href={getExternalUrl(`${record.link}`)}>{t('viewMore')}</a>
+                        <a
+                            href={getExternalUrl(`${record.link}`)}
+                            onClick={async (e) => {
+                                e.preventDefault();
+                                await notificationSeen(Number(record.id));
+                                window.location.href = getExternalUrl(`${record.link}`);
+                            }}
+                        >
+                            {t('viewMore')}
+                        </a>
                     </Button>
                     <Popconfirm
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
