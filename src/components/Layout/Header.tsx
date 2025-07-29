@@ -16,6 +16,7 @@ import { useThemeMode } from '../../context/ThemeContext';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { Images } from '../../assets/images';
+import { useRef } from 'react';
 
 import styles from './Layout.module.css';
 import { getImagePathFromString } from '../../utils/helper';
@@ -48,6 +49,11 @@ const Header: React.FC = () => {
     const { t, i18n } = useTranslation();
     const token = useThemeToken();
     const [avatarUrl, setAvatarUrl] = useState<any>('');
+    const [preHeader, setPreHeader ] = useState<any>(true);
+
+    const SCROLL_THRESHOLD = 50; 
+    const lastScrollY = useRef(window.scrollY);
+    const lastDirection = useRef<'up' | 'down' | null>(null);
 
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
@@ -61,6 +67,29 @@ const Header: React.FC = () => {
         const newPath = pathParts.join('/') + window.location.search + window.location.hash;
         window.location.replace(newPath);
     };
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            const diff = currentScrollY - lastScrollY.current;
+
+            if (Math.abs(diff) < SCROLL_THRESHOLD) {
+                return;
+            }
+
+            if (diff < 0 && lastDirection.current !== 'up') {
+                setPreHeader(true);
+                lastDirection.current = 'up';
+            } else if (diff > 0 && lastDirection.current !== 'down') {
+                setPreHeader(false);
+                lastDirection.current = 'down';
+            }
+
+            lastScrollY.current = currentScrollY;
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     useEffect(() => {
         const profileImage = authContext?.authData?.user?.profile_image;
@@ -381,8 +410,10 @@ const Header: React.FC = () => {
     ];
 
     return (
-        <>
+        <div className={styles.headerWrapper}>
             {screens.lg && (
+
+                preHeader && 
                 <div
                     className={styles.preHeaderWrapper}
                     style={{
@@ -408,7 +439,7 @@ const Header: React.FC = () => {
                                     <Text>Career Factory</Text>
                                 </Link>
                                 <Link
-                                    to="https://staff.am/staffmedia/compass-by-staff-am/"
+                                    to="https://company.staff.am/compass-by-staff-am"
                                     target="_blank"
                                     className="fs-16 text-none"
                                 >
@@ -598,7 +629,7 @@ const Header: React.FC = () => {
                     )}
                 </Container>
             </header>
-        </>
+        </div>
     );
 };
 

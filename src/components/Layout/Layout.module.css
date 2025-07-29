@@ -4,15 +4,17 @@
     min-height: 100vh;
 }
 
+.headerWrapper{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
     border-bottom: 0.5px solid;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
     background: inherit;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
