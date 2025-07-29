@@ -129,11 +129,11 @@ const Notifications: React.FC = () => {
                 <>
                     <Button className="m-6">
                         <a
-                            href={getExternalUrl(`${record.link}`)}
+                            href={getExternalUrl(`jobs/${record.link}`)}
                             onClick={async (e) => {
                                 e.preventDefault();
                                 await notificationSeen(Number(record.id));
-                                window.location.href = getExternalUrl(`${record.link}`);
+                                window.location.href = getExternalUrl(`jobs/${record.link}`);
                             }}
                         >
                             {t('viewMore')}
