@@ -41,6 +41,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                     </Row>
                 </Container>
             </main>
+            <div style={{ borderTop: `1px solid ${token.colorBorderSecondary}`, marginTop: 80 }}></div>
             <Container>
                 <Footer language={i18n.language} />
             </Container>
