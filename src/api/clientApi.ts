@@ -87,6 +87,7 @@ export const useClientApi = () => {
             post('user/profile-privancy-settings', params),
 
         updateUserInfo: (params?: BaseParams) => put('user', params),
+        notificationSeen: (id: number) => put(`messages/seen/${id}`),
 
         getReference: (params?: BaseParams) => get('user-references?expand=referenceData', params),
         createReference: (params: BaseParams) => post('user-references', params),

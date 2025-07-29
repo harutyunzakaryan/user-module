@@ -102,7 +102,7 @@ const Footer: React.FC<{ language: string }> = () => {
                     <ul className={styles.footerList}>
                         <li>
                             <a
-                                href={getExternalUrl('about-us')}
+                                href={getExternalUrl('about')}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
