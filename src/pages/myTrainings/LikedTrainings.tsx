@@ -89,11 +89,9 @@ const LikedTrainings: React.FC = () => {
             ) : (
                 data.map((training) => (
                     <div key={training.id} className="p-16">
-                        {[2, 1, 0].includes(Number(training.package_id)) ? (
-                            <div className={styles.labelPartner}>{t('partner')}</div>
-                        ) : [5, 1, 0].includes(training?.training_type_id)  && !training.city  ? (
-                            <div className={styles.labelOnline}>{t('online')}</div>
-                        ) : null}
+                        {[2, 1, 0].includes(Number(training.package_id)) && (
+                            <div className={styles.labelOnline}>{t('partner')}</div>
+                        )}
                         <Row gutter={16} align="top">
                             <Col>
                                 <img
@@ -154,14 +152,21 @@ const LikedTrainings: React.FC = () => {
                                                 : training.date}
                                         </span>
                                     </div>
-                                    {training.city &&
-                                          <div className={styles.responsiveStackRow}>
-                                          <div className="d-flex">
-                                              <img src={Images.environmentOutlined} alt={'Env'} />
-                                          </div>
-                                          <span className={styles.tabs}>{training.city}</span>
-                                      </div>
-                                    }
+                                    {([5, 1, 0].includes(training?.training_type_id) ||
+                                        training.city) && (
+                                        <div className={styles.responsiveStackRow}>
+                                            <div className="d-flex">
+                                                <img src={Images.environmentOutlined} alt="Env" />
+                                            </div>
+                                            <span className={styles.tabs}>
+                                                {training.city
+                                                    ? training.city
+                                                    : [5, 1, 0].includes(training?.training_type_id)
+                                                      ? t('online')
+                                                      : ''}
+                                            </span>
+                                        </div>
+                                    )}
                                 </Space>
                             </Col>
                         </Row>

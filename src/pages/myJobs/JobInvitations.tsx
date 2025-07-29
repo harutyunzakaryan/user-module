@@ -136,59 +136,6 @@ const JobInvitations: React.FC = () => {
             dataIndex: 'buttons',
             key: 'buttons',
             render: (_, record) => {
-                if (record.userAction === null && record.isActive) {
-                    return (
-                        <div className="d-flex gap-8" style={{ justifyContent: 'end' }}>
-                            <Popconfirm
-                                title={
-                                    <span
-                                        dangerouslySetInnerHTML={{ __html: t('confirmReject') }}
-                                    />
-                                }
-                                okText={t('yes')}
-                                cancelText={t('no')}
-                                onConfirm={() => handleAction(record.id, USER_STATUS.REJECT_ACTION)}
-                            >
-                                <Button type="primary" color="danger" variant="outlined">
-                                    <img className="mr-2" src={Images.reject} alt="reject" />{' '}
-                                    {t('reject')}
-                                </Button>
-                            </Popconfirm>
-                            <Popconfirm
-                                title={
-                                    <span dangerouslySetInnerHTML={{ __html: t('confirmSkip') }} />
-                                }
-                                okText={t('yes')}
-                                cancelText={t('no')}
-                                onConfirm={() => handleAction(record.id, USER_STATUS.SKIP_ACTION)}
-                            >
-                                <Button
-                                    type="primary"
-                                    color="gold"
-                                    className={styles.skipButton}
-                                    variant="outlined"
-                                >
-                                    <img className="mr-2" src={Images.skip} alt="skip" />{' '}
-                                    {t('skip')}
-                                </Button>
-                            </Popconfirm>
-                            <Popconfirm
-                                title={
-                                    <span dangerouslySetInnerHTML={{ __html: t('confirmApply') }} />
-                                }
-                                okText={t('yes')}
-                                cancelText={t('no')}
-                                onConfirm={() => handleAction(record.id, USER_STATUS.APPLY_ACTION)}
-                            >
-                                <Button type="primary" color="green" variant="outlined">
-                                    <img className="mr-2" src={Images.apply} alt="apply" />{' '}
-                                    {t('apply')}
-                                </Button>
-                            </Popconfirm>
-                        </div>
-                    );
-                }
-
                 if (record.actionTitle) {
                     let color = '';
                     let icon = null;

@@ -78,11 +78,9 @@ const MatchingTraining: React.FC = () => {
             ) : (
                 data.map((training) => (
                     <div key={training.id} className="p-16">
-                        {[2, 1, 0].includes(Number(training.package_id)) ? (
+                        {[2, 1, 0].includes(Number(training.package_id)) && (
                             <div className={styles.labelOnline}>{t('partner')}</div>
-                        ) : [5, 1, 0].includes(training?.training_type_id) && !training.city ? (
-                            <div className={styles.labelPackage}>{t('online')}</div>
-                        ) : null}
+                        )}
                         <Row gutter={16} align="top">
                             <Col>
                                 <img
@@ -143,12 +141,21 @@ const MatchingTraining: React.FC = () => {
                                                 : training.date}
                                         </span>
                                     </div>
-                                    <div className={styles.responsiveStackRow}>
-                                        <div className="d-flex">
-                                            <img src={Images.environmentOutlined} alt={'Env'} />
+                                    {([5, 1, 0].includes(training?.training_type_id) ||
+                                        training.city) && (
+                                        <div className={styles.responsiveStackRow}>
+                                            <div className="d-flex">
+                                                <img src={Images.environmentOutlined} alt="Env" />
+                                            </div>
+                                            <span className={styles.tabs}>
+                                                {training.city
+                                                    ? training.city
+                                                    : [5, 1, 0].includes(training?.training_type_id)
+                                                      ? t('online')
+                                                      : ''}
+                                            </span>
                                         </div>
-                                        <span className={styles.tabs}>{training.city}</span>
-                                    </div>
+                                    )}
                                 </Space>
                             </Col>
                         </Row>
