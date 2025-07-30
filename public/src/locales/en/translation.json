@@ -219,8 +219,8 @@
     "age": "Age",
 
     "personalInformation": "Personal information",
-  "emailTooltip": "This email will be used for notifications",
-  "contactInformation": "Contact information",
+    "emailTooltip": "This email will be used for notifications",
+    "contactInformation": "Contact information",
     "generalInformation": "General information",
     "firstName": "First name",
     "lastName": "Last name",
@@ -352,5 +352,6 @@
   "maxSkill":"You can select up to 10 skills",
   "partner": "Partner",
   "copyrightLeft": "© Copyright 2016–",
-  "copyrightRight": "All Rights Reserved."
+  "copyrightRight": "All Rights Reserved.",
+  "addressText": "24 Azatutyan Ave, Yerevan, Armenia"
 }
