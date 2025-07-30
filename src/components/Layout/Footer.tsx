@@ -33,12 +33,12 @@ const Footer: React.FC<{ language: string }> = () => {
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
-                                <img
-                                    className={styles.footerIcon}
-                                    src={isDark() ? Images.locationDark : Images.location}
-                                    alt="Location"
-                                />
-                                <Text>24 Azatutyan Ave, Yerevan, Armenia</Text>
+                            <img
+                                className={styles.footerIcon}
+                                src={isDark() ? Images.locationDark : Images.location}
+                                alt="Location"
+                            />
+                            <Text>{t('addressText')}</Text>
                         </li>
                         <li>
                             <a href="tel:+37411900901" rel="noopener noreferrer">
@@ -143,13 +143,17 @@ const Footer: React.FC<{ language: string }> = () => {
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
-                            <a href={getExternalUrl('users/resume/profile')} target="_blank" rel="noopener noreferrer">
+                            <a
+                                href={getExternalUrl('users/resume/profile')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <Text>{t('createOnlineCV')}</Text>
                             </a>
                         </li>
                         <li>
                             <a
-                                href={getExternalUrl('jobs')} 
+                                href={getExternalUrl('jobs')}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >

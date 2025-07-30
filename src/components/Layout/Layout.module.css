@@ -35,7 +35,8 @@
 }
 .preHeaderWrapper {
     width: 100%;
-    background: rgba(0, 0, 0, 0.02);
+    background: rgb(249, 249, 249);
+    opacity: 1;
 }
 
 .preHeader {
