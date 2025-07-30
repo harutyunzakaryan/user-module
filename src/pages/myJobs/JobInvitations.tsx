@@ -51,6 +51,7 @@ const JobInvitations: React.FC = () => {
                     image: item.image,
                     actionTitle: item.actionTitle,
                     user_action: item.user_action,
+                    userAction: item.user_action,
                     isActive: item.isActive,
                     title: item.title,
                     created_at: item.created_at,
