@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, Button } from '@hkarapetyan/react-component';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../../assets/images';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
@@ -15,18 +15,36 @@ const Sidebar: React.FC<{ language: string }> = () => {
     const { getInternalUrl } = useLocalizedUrl();
     const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
     const { isDark } = useThemeMode();
+    const location = useLocation();
+
+    useEffect(() => {
+        const pathname = location.pathname;
+        if (pathname.includes('job-invitations') || pathname.includes('matching-jobs') || 
+            pathname.includes('saved-jobs') || pathname.includes('liked-jobs')) {
+            setActiveDropdown('jobs');
+        } else if (pathname.includes('matching-trainings') || pathname.includes('liked-trainings')) {
+            setActiveDropdown('trainings');
+        } else {
+            setActiveDropdown(null);
+        }
+    }, [location.pathname]);
+
     const toggleDropdown = (key: string) => {
         setActiveDropdown((prev) => (prev === key ? null : key));
     };
 
+    const isActiveRoute = (route: string) => {
+        return location.pathname.includes(route);
+    };
+
     return (
-        <aside className={styles.sidebar}>
+        <aside className={`${styles.sidebar} ${isDark() ? styles.darkMenu : ''}`}>
             <div>
                 <Menu mode="vertical" className="br-0">
                     <Menu.Item
                         key="cv"
                         icon={<img src={isDark() ? Images.myCvDark : Images.myCv} alt="CV" />}
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('my-cv') ? styles.active : ''}`}
                     >
                         <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
                     </Menu.Item>
@@ -38,7 +56,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                                 alt="History"
                             />
                         }
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('history') ? styles.active : ''}`}
                     >
                         <Link to={getInternalUrl('history')}>{t('applicationHistory')}</Link>
                     </Menu.Item>
@@ -50,7 +68,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                                 alt="Letters"
                             />
                         }
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('letters') ? styles.active : ''}`}
                     >
                         <Link to={getInternalUrl('letters')}>{t('myCoverLetters')}</Link>
                     </Menu.Item>
@@ -58,7 +76,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                         key="jobs"
                         icon={<img src={isDark() ? Images.myJobsDark : Images.myJobs} alt="Jobs" />}
                         onClick={() => toggleDropdown('jobs')}
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('job-invitations') || isActiveRoute('matching-jobs') || isActiveRoute('saved-jobs') || isActiveRoute('liked-jobs') ? styles.active : ''}`}
                     >
                         <span>
                             <span>{t('myJobs')}</span>
@@ -71,20 +89,20 @@ const Sidebar: React.FC<{ language: string }> = () => {
                     </Menu.Item>
                     {activeDropdown === 'jobs' && (
                         <Menu.ItemGroup className={`${styles.childMenu} py-4`}>
-                            <Menu.Item key="job_invitations" className={styles.sidebarItem}>
+                            <Menu.Item key="job_invitations" className={`${styles.sidebarItem} ${isActiveRoute('job-invitations') ? styles.active : ''}`}>
                                 <Link to={getInternalUrl('job-invitations')}>
                                     {t('jobInvitations')}
                                 </Link>
                             </Menu.Item>
-                            <Menu.Item key="matching_jobs" className={styles.sidebarItem}>
+                            <Menu.Item key="matching_jobs" className={`${styles.sidebarItem} ${isActiveRoute('matching-jobs') ? styles.active : ''}`}>
                                 <Link to={getInternalUrl('matching-jobs')}>
                                     {t('matchingJobs')}
                                 </Link>
                             </Menu.Item>
-                            <Menu.Item key="saved_jobs" className={styles.sidebarItem}>
+                            <Menu.Item key="saved_jobs" className={`${styles.sidebarItem} ${isActiveRoute('saved-jobs') ? styles.active : ''}`}>
                                 <Link to={getInternalUrl('saved-jobs')}>{t('savedJobs')}</Link>
                             </Menu.Item>
-                            <Menu.Item key="liked_jobs" className={styles.sidebarItem}>
+                            <Menu.Item key="liked_jobs" className={`${styles.sidebarItem} ${isActiveRoute('liked-jobs') ? styles.active : ''}`}>
                                 <Link to={getInternalUrl('liked-jobs')}>{t('likedJobs')}</Link>
                             </Menu.Item>
                         </Menu.ItemGroup>
@@ -98,7 +116,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                             />
                         }
                         onClick={() => toggleDropdown('trainings')}
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('matching-trainings') || isActiveRoute('liked-trainings') ? styles.active : ''}`}
                     >
                         <span>
                             <span>{t('myTrainings')}</span>
@@ -112,12 +130,12 @@ const Sidebar: React.FC<{ language: string }> = () => {
 
                     {activeDropdown === 'trainings' && (
                         <Menu.ItemGroup className={`${styles.childMenu} py-4`}>
-                            <Menu.Item key="matching_trainings" className={styles.sidebarItem}>
+                            <Menu.Item key="matching_trainings" className={`${styles.sidebarItem} ${isActiveRoute('matching-trainings') ? styles.active : ''}`}>
                                 <Link to={getInternalUrl('matching-trainings')}>
                                     {t('matchingTrainings')}
                                 </Link>
                             </Menu.Item>
-                            <Menu.Item key="liked_trainings" className={styles.sidebarItem}>
+                            <Menu.Item key="liked_trainings" className={`${styles.sidebarItem} ${isActiveRoute('liked-trainings') ? styles.active : ''}`}>
                                 <Link to={getInternalUrl('liked-trainings')}>
                                     {t('likedTrainings')}
                                 </Link>
@@ -132,7 +150,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                                 alt="Subscriptions"
                             />
                         }
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('subscriptions') ? styles.active : ''}`}
                     >
                         <Link to={getInternalUrl('subscriptions')}>{t('subscriptions')}</Link>
                     </Menu.Item>
@@ -144,7 +162,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                                 alt="Notifications"
                             />
                         }
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('notifications') ? styles.active : ''}`}
                     >
                         <Link to={getInternalUrl('notifications')}>{t('notifications')}</Link>
                     </Menu.Item>
@@ -156,7 +174,7 @@ const Sidebar: React.FC<{ language: string }> = () => {
                                 alt="Settings"
                             />
                         }
-                        className={styles.sidebarItem}
+                        className={`${styles.sidebarItem} ${isActiveRoute('settings') ? styles.active : ''}`}
                     >
                         <Link to={getInternalUrl('settings')}>{t('profileSettings')}</Link>
                     </Menu.Item>

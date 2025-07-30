@@ -105,6 +105,16 @@
     border-radius: 8px;
     font-style: normal;
     line-height: 22px;
+    transition: background-color 0.2s ease;
+}
+
+
+.sidebarItem.active {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.darkMenu .sidebarItem.active {
+    background-color: #383838 !important;
 }
 
 .addButton {
