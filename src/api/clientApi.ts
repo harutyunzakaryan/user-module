@@ -41,7 +41,7 @@ export const useClientApi = () => {
 
         getCompanies: (params?: BaseParams) => get('inputs?type=companies', params),
         getLanguages: (params?: BaseParams) => get('inputs?type=languages', params),
-        getNotifications: (params?: BaseParams) => get('messages/notifications', params),
+        getNotifications: (params?: BaseParams) => get('messages/notifications?limit=100', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
         removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
         getCategories: (params?: BaseParams) => get('categories', params),

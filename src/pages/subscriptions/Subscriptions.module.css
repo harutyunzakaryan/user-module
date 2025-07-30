@@ -82,6 +82,7 @@
     }
     .subscriptionItem img{
         max-height: 110px;
+        max-width: 110px;
     }
 }
 
