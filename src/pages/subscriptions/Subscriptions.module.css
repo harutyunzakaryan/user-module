@@ -114,6 +114,7 @@
     }
     .subscriptionItemMain img{
         max-height: 90px;
+        max-width: 90px;
         padding: 0px;
     }
 }
