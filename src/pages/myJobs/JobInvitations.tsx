@@ -141,7 +141,7 @@ const JobInvitations: React.FC = () => {
             key: 'buttons',
             className: styles.noPaddingRight,
             render: (_, record) => {
-                if (true) {
+                if (record.userAction === null && record.isActive) {
                     return (
                         <div className="d-flex gap-8" style={{ justifyContent: 'end' }}>
                             <Button className="m-6">
