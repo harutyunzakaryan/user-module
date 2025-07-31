@@ -121,7 +121,7 @@ const SavedJobs: React.FC = () => {
             key: 'delete',
             align: 'end',
             render: (_, record) => (
-                <>
+                <div className="d-flex" style={{ justifyContent: 'end' }}>
                     <Button className={styles.viewMore}>
                         <a href={getExternalUrl(`job/${record.slug}`)}>{t('viewMore')}</a>
                     </Button>
@@ -133,7 +133,7 @@ const SavedJobs: React.FC = () => {
                     >
                         <DeleteOutlined className={styles.deleteBtn} />
                     </Popconfirm>
-                </>
+                </div>
             ),
         },
     ];

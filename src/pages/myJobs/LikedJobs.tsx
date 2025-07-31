@@ -44,7 +44,7 @@ const LikedJobs: React.FC = () => {
         const fetchData = async () => {
             setLoading(true);
             try {
-                const response = await getLikedTrainings() as any;
+                const response = (await getLikedTrainings()) as any;
                 const fetchedData: JobItem[] = response.jobs.map((item: any) => ({
                     id: item.id.toString(),
                     company: item.companiesStruct?.title?.[i18n.language] || '',
@@ -110,7 +110,7 @@ const LikedJobs: React.FC = () => {
             key: 'delete',
             align: 'end',
             render: (_, record) => (
-                <>
+                <div className="d-flex" style={{ justifyContent: 'end' }}>
                     <Button className={styles.viewMore}>
                         <a href={getExternalUrl(`job/${record.slug || ''}`)}>{t('viewMore')}</a>
                     </Button>
@@ -122,7 +122,7 @@ const LikedJobs: React.FC = () => {
                     >
                         <DeleteOutlined className={styles.deleteBtn} />
                     </Popconfirm>
-                </>
+                </div>
             ),
         },
     ];
