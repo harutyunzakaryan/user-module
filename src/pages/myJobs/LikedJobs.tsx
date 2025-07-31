@@ -18,7 +18,7 @@ import message from '../../components/Message';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
 
 const LikedJobs: React.FC = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [loading, setLoading] = useState<boolean>(false);
     const [data, setData] = useState<JobItem[]>([]);
     const { getLikedTrainings, removeLikedJobs } = useClientApi();
@@ -29,7 +29,7 @@ const LikedJobs: React.FC = () => {
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
     const scrollToTop = useScrollToTop();
-    const handleDeleteRow = async (id: number, like_id: number) => {
+    const handleDeleteRow = async (id: string | number, like_id: number) => {
         try {
             setData((prev) => prev.filter((item) => item.id !== id));
             await removeLikedJobs(like_id);
@@ -44,17 +44,19 @@ const LikedJobs: React.FC = () => {
         const fetchData = async () => {
             setLoading(true);
             try {
-                const response = await getLikedTrainings();
-                const fetchedData: JobItem[] = response.jobs.map((item: JobResponseItem) => ({
+                const response = await getLikedTrainings() as any;
+                const fetchedData: JobItem[] = response.jobs.map((item: any) => ({
                     id: item.id.toString(),
-                    company: item.company_title,
-                    jobTitle: item.job_title,
-                    slug: item.slug,
+                    company: item.companiesStruct?.title?.[i18n.language] || '',
+                    jobTitle: item.title?.[i18n.language] || '',
+                    slug: item.slug?.[i18n.language] || '',
                     deadline: item.deadline,
-                    feature_image: item.company_image,
-                    company_id: item.company_id,
+                    feature_image: item.companiesStruct?.profile_image || '',
+                    company_id: item.companiesStruct?.id,
                     like_id: item.like_id,
-                    job_status: item.job_status,
+                    job_status: item.status === 1,
+                    created_at: item.created_at || item.deadline || new Date().toISOString(),
+                    job_slug: item.slug?.[i18n.language] || '',
                 }));
                 setData(fetchedData);
                 setLoading(false);
@@ -65,7 +67,7 @@ const LikedJobs: React.FC = () => {
             }
         };
         fetchData();
-    }, []);
+    }, [i18n.language]);
 
     const columns: ColumnsType<JobItem> = [
         {
@@ -96,7 +98,7 @@ const LikedJobs: React.FC = () => {
                             <Text>
                                 {record.deadline
                                     ? formatDate(record.deadline)
-                                    : formatDate(record?.created_at)}
+                                    : formatDate(record?.created_at || '')}
                             </Text>
                         </div>
                     )}
@@ -110,13 +112,13 @@ const LikedJobs: React.FC = () => {
             render: (_, record) => (
                 <>
                     <Button className={styles.viewMore}>
-                        <a href={getExternalUrl(`job/${record.slug}`)}>{t('viewMore')}</a>
+                        <a href={getExternalUrl(`job/${record.slug || ''}`)}>{t('viewMore')}</a>
                     </Button>
                     <Popconfirm
                         title={<span dangerouslySetInnerHTML={{ __html: t('confirmDelete') }} />}
                         okText={t('yes')}
                         cancelText={t('no')}
-                        onConfirm={() => handleDeleteRow(record.id, record.like_id)}
+                        onConfirm={() => handleDeleteRow(record.id, record.like_id || 0)}
                     >
                         <DeleteOutlined className={styles.deleteBtn} />
                     </Popconfirm>

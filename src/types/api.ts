@@ -32,9 +32,9 @@ export interface JobItem {
     like_id?: number;
     company_id?: number;
     user_action?: number;
-    job_status?: number;
-    created_at: string;
-    job_slug: string;
+    job_status?: boolean;
+    created_at?: string;
+    job_slug?: string;
 }
 
 export interface TrainingResponseItem {

@@ -109,6 +109,14 @@
 }
 
 
+.mobileMenuItem.active {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.darkMenu .mobileMenuItem.active {
+    background-color: #383838 !important;
+}
+
 .sidebarItem.active {
     background-color: rgba(0, 0, 0, 0.06);
 }
