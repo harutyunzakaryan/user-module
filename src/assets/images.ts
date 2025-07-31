@@ -45,9 +45,9 @@ import instagram from './instagram.svg';
 import youtube from './youtube.svg';
 import apple from './apple.svg';
 import google from './google.svg';
-import subCategories from './subCategories.png';
+import subCategories from './subCategories.svg';
 import subCompanies from './subCompanies.svg';
-import subSkills from './subSkills.png';
+import subSkills from './subSkills.svg';
 import logoDark from './logoDark.svg';
 import googleDark from './googleDark.png';
 import appleDark from './appleDark.png';
@@ -227,5 +227,5 @@ export const Images = {
     pdf1,
     pdf2,
     pdf3,
-    pdf4
+    pdf4,
 };
