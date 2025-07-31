@@ -54,7 +54,8 @@ const Notifications: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
     const scrollToTop = useScrollToTop();
-    const { getNotifications, removeNotifications, removeBulkNotifications, notificationSeen } = useClientApi();
+    const { getNotifications, removeNotifications, removeBulkNotifications, notificationSeen } =
+        useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
     const [loading, setLoading] = useState(false);
     const { getExternalUrl } = useLocalizedUrl();
@@ -126,7 +127,7 @@ const Notifications: React.FC = () => {
             key: 'delete',
             align: 'center',
             render: (_, record) => (
-                <>
+                <div className="d-flex gap-8" style={{ justifyContent: 'end' }}>
                     <Button className="m-6">
                         <a
                             href={getExternalUrl(`job/${record.link}`)}
@@ -147,7 +148,7 @@ const Notifications: React.FC = () => {
                     >
                         <DeleteOutlined className="cursor-pointer fs-16" />
                     </Popconfirm>
-                </>
+                </div>
             ),
         },
     ];
