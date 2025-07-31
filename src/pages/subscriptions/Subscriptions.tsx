@@ -380,7 +380,7 @@ const Subscriptions: React.FC = () => {
                 <>
                     <Text className={styles.subsciptionHeading}>{t('subsciptionHeading')}</Text>
                     <Row justify="center" gutter={[16, 16]} className={styles.subscriptionBlock}>
-                        <Col className={styles.subCol} xs={8} sm={12} md={6}>
+                        <Col className={styles.subCol} xs={8} sm={8} md={6}>
                             <Button
                                 style={{ background: token.colorBgBase }}
                                 className={`${styles.subscriptionItemMain} mb-12`}
@@ -394,7 +394,7 @@ const Subscriptions: React.FC = () => {
                                 <Text className={styles.itemDesc}>{t('categories')}</Text>
                             </Button>
                         </Col>
-                        <Col className={styles.subCol} xs={8} sm={12} md={6}>
+                        <Col className={styles.subCol} xs={8} sm={8} md={6}>
                             <Button
                                 style={{ background: token.colorBgBase }}
                                 className={`${styles.subscriptionItemMain} mb-12`}
@@ -408,7 +408,7 @@ const Subscriptions: React.FC = () => {
                                 <Text className={styles.itemDesc}>{t('companies')}</Text>
                             </Button>
                         </Col>
-                        <Col className={styles.subCol} xs={8} sm={12} md={6}>
+                        <Col className={styles.subCol} xs={8} sm={8} md={6}>
                             <Button
                                 className={`${styles.subscriptionItemMain} mb-12`}
                                 onClick={showSkillModal}

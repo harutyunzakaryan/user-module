@@ -208,7 +208,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Form.Item name="companies" label={t('companies')}>
+                    <Form.Item name="companies" label={t('companies')} style={{ paddingLeft: 20 }}>
                         <Select
                             mode="multiple"
                             showSearch
@@ -223,7 +223,7 @@ export const CategoryModal: React.FC<SubscriptionModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Form.Item name="skills" label={t('skills')}>
+                    <Form.Item name="skills" label={t('skills')} style={{ paddingLeft: 20 }}>
                         <Select
                             mode="multiple"
                             showSearch
@@ -372,7 +372,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Form.Item name="category" label={t('categories')}>
+                    <Form.Item name="category" label={t('categories')} style={{ paddingLeft: 20 }}>
                         <Select
                             mode="multiple"
                             showSearch
@@ -387,7 +387,7 @@ export const CompanyModal: React.FC<SubscriptionModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Form.Item name="skills" label={t('skills')}>
+                    <Form.Item name="skills" label={t('skills')} style={{ paddingLeft: 20 }}>
                         <Select
                             mode="multiple"
                             showSearch
@@ -538,7 +538,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Form.Item name="category" label={t('categories')}>
+                    <Form.Item name="category" label={t('categories')} style={{ paddingLeft: 20 }}>
                         <Select
                             mode="multiple"
                             showSearch
@@ -553,7 +553,7 @@ export const SkillModal: React.FC<SubscriptionModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Form.Item name="companies" label={t('companies')}>
+                    <Form.Item name="companies" label={t('companies')} style={{ paddingLeft: 20 }}>
                         <Select
                             mode="multiple"
                             showSearch

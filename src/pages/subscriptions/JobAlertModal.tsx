@@ -85,7 +85,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                 width={800}
             >
                 <Row justify="center" className={styles.subscriptionBlock}>
-                    <Col xs={8} sm={12} md={8} className={styles.subModalCol}>
+                    <Col xs={8} sm={8} md={8} className={styles.subModalCol}>
                         <Button
                             className={styles.subscriptionItem}
                             onClick={showCategoryModal}
@@ -99,7 +99,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             <Text className={styles.itemDesc}>{t('categories')}</Text>
                         </Button>
                     </Col>
-                    <Col xs={8} sm={12} md={8} className={styles.subModalCol}>
+                    <Col xs={8} sm={8} md={8} className={styles.subModalCol}>
                         <Button
                             className={styles.subscriptionItem}
                             onClick={showCompanyModal}
@@ -113,7 +113,7 @@ const JobAlertModal: React.FC<JobAlertModalProps> = ({ onCancel, onSuccess }) =>
                             <Text className={styles.itemDesc}>{t('companies')}</Text>
                         </Button>
                     </Col>
-                    <Col xs={8} sm={12} md={8} className={styles.subModalCol}>
+                    <Col xs={8} sm={8} md={8} className={styles.subModalCol}>
                         <Button
                             className={styles.subscriptionItem}
                             onClick={showSkillModal}
