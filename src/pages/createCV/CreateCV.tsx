@@ -1364,12 +1364,14 @@ const CreateCV: React.FC = () => {
         try {
             await deleteVolunteer(id);
             const fresh = await getVolunteer();
+            message.success(t('success'));
             if (volunteerExperience.length - 1 == 0) {
                 handleCancel('Volunteer Experience');
                 handleSectionCancel('Volunteer Experience');
             }
             if (Array.isArray(fresh)) setVolunteerExperience(fresh);
         } catch (e) {
+            message.error(t('error'));
             console.error('Failed to delete volunteer experience', e);
         }
     };

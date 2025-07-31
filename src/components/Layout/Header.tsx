@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
     Grid,
     Button,
@@ -50,10 +50,15 @@ const Header: React.FC = () => {
     const token = useThemeToken();
     const [avatarUrl, setAvatarUrl] = useState<any>('');
     const [preHeader, setPreHeader ] = useState<any>(true);
+    const location = useLocation();
 
     const SCROLL_THRESHOLD = 50; 
     const lastScrollY = useRef(window.scrollY);
     const lastDirection = useRef<'up' | 'down' | null>(null);
+
+    const isActiveRoute = (route: string) => {
+        return location.pathname.includes(route);
+    };
 
     const handleLanguageChange = (lang: string) => {
         i18n.changeLanguage(lang);
@@ -100,6 +105,18 @@ const Header: React.FC = () => {
             setAvatarUrl(fullUrl);
         }
     }, [authContext]);
+
+    useEffect(() => {
+        const pathname = location.pathname;
+        if (pathname.includes('job-invitations') || pathname.includes('matching-jobs') || 
+            pathname.includes('saved-jobs') || pathname.includes('liked-jobs')) {
+            setMobileOpenSubmenu('jobs');
+        } else if (pathname.includes('matching-trainings') || pathname.includes('liked-trainings')) {
+            setMobileOpenSubmenu('trainings');
+        } else {
+            setMobileOpenSubmenu(null);
+        }
+    }, [location.pathname]);
 
     const mobileMenuLinks = (
         <Menu mode="vertical">
@@ -184,6 +201,7 @@ const Header: React.FC = () => {
             <Menu.Item
                 key="cv"
                 icon={<img src={isDark() ? Images.myCvDark : Images.myCv} alt="CV" />}
+                className={`${styles.mobileMenuItem} ${isActiveRoute('my-cv') ? styles.active : ''}`}
             >
                 <Link to={getInternalUrl('my-cv')}>
                     {' '}
@@ -195,6 +213,7 @@ const Header: React.FC = () => {
             <Menu.Item
                 key="history"
                 icon={<img src={isDark() ? Images.historyDark : Images.history} alt="history" />}
+                className={`${styles.mobileMenuItem} ${isActiveRoute('history') ? styles.active : ''}`}
             >
                 <Link to={getInternalUrl('history')}>
                     {' '}
@@ -206,6 +225,7 @@ const Header: React.FC = () => {
             <Menu.Item
                 key="letters"
                 icon={<img src={isDark() ? Images.lettersDark : Images.letters} alt="letters" />}
+                className={`${styles.mobileMenuItem} ${isActiveRoute('letters') ? styles.active : ''}`}
             >
                 <Link to={getInternalUrl('letters')}>
                     {' '}
@@ -216,6 +236,7 @@ const Header: React.FC = () => {
             </Menu.Item>
             <Menu.Item
                 key="jobs"
+                className={`${styles.mobileMenuItem} ${isActiveRoute('job-invitations') || isActiveRoute('matching-jobs') || isActiveRoute('saved-jobs') || isActiveRoute('liked-jobs') ? styles.active : ''}`}
                 onClick={(e) => {
                     e.domEvent.stopPropagation();
                     setMobileOpenSubmenu((prev) => (prev === 'jobs' ? null : 'jobs'));
@@ -245,7 +266,7 @@ const Header: React.FC = () => {
             </Menu.Item>
             {mobileOpenSubmenu === 'jobs' && (
                 <div className={styles.childMenu}>
-                    <Menu.Item key="job_invitations" onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item key="job_invitations" className={`${styles.mobileMenuItem} ${isActiveRoute('job-invitations') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
                         <Link to={getInternalUrl('job-invitations')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -253,7 +274,7 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="matching_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item key="matching_jobs" className={`${styles.mobileMenuItem} ${isActiveRoute('matching-jobs') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
                         <Link to={getInternalUrl('matching-jobs')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -261,7 +282,7 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="saved_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item key="saved_jobs" className={`${styles.mobileMenuItem} ${isActiveRoute('saved-jobs') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
                         <Link to={getInternalUrl('saved-jobs')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -269,7 +290,7 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="liked_jobs" onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item key="liked_jobs" className={`${styles.mobileMenuItem} ${isActiveRoute('liked-jobs') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
                         <Link to={getInternalUrl('liked-jobs')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -281,6 +302,7 @@ const Header: React.FC = () => {
             )}
             <Menu.Item
                 key="trainings"
+                className={`${styles.mobileMenuItem} ${isActiveRoute('matching-trainings') || isActiveRoute('liked-trainings') ? styles.active : ''}`}
                 onClick={(e) => {
                     e.domEvent.stopPropagation();
                     setMobileOpenSubmenu((prev) => (prev === 'trainings' ? null : 'trainings'));
@@ -312,6 +334,7 @@ const Header: React.FC = () => {
                 <div className={styles.childMenu}>
                     <Menu.Item
                         key="matching_trainings"
+                        className={`${styles.mobileMenuItem} ${isActiveRoute('matching-trainings') ? styles.active : ''}`}
                         onClick={(e) => e.domEvent.stopPropagation()}
                     >
                         <Link to={getInternalUrl('matching-trainings')}>
@@ -321,7 +344,7 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="liked_trainings" onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item key="liked_trainings" className={`${styles.mobileMenuItem} ${isActiveRoute('liked-trainings') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
                         <Link to={getInternalUrl('liked-trainings')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -334,6 +357,7 @@ const Header: React.FC = () => {
             <Menu.Item
                 key="subscriptions"
                 icon={<img src={isDark() ? Images.heartDark : Images.heart} alt="heart" />}
+                className={`${styles.mobileMenuItem} ${isActiveRoute('subscriptions') ? styles.active : ''}`}
             >
                 <Link to={getInternalUrl('subscriptions')}>
                     {' '}
@@ -350,6 +374,7 @@ const Header: React.FC = () => {
                         alt="notification"
                     />
                 }
+                className={`${styles.mobileMenuItem} ${isActiveRoute('notifications') ? styles.active : ''}`}
             >
                 <Link to={getInternalUrl('notifications')}>
                     {' '}
@@ -366,6 +391,7 @@ const Header: React.FC = () => {
                         alt="profileSettings"
                     />
                 }
+                className={`${styles.mobileMenuItem} ${isActiveRoute('settings') ? styles.active : ''}`}
             >
                 <Link to={getInternalUrl('settings')}>
                     {' '}
@@ -379,6 +405,7 @@ const Header: React.FC = () => {
                     <img src={isDark() ? Images.logoutDark : Images.logout} alt="profileSettings" />
                 }
                 key="logout"
+                className={styles.mobileMenuItem}
             >
                 <a href={getExternalUrl('users/registration/logout')}>
                     <Text strong className="cursor-pointer fs-18">
@@ -623,7 +650,7 @@ const Header: React.FC = () => {
                                 onClose={() => setLeftDrawerVisible(false)}
                                 open={leftDrawerVisible}
                             >
-                                <div>{mobileLeftMenuLinks}</div>
+                                <div className={` ${isDark() ? styles.darkMenu : ''}`}>{mobileLeftMenuLinks}</div>
                             </Drawer>
                         </>
                     )}

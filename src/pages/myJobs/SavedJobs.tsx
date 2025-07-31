@@ -19,7 +19,7 @@ import { Loading } from '../../components/Loading';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
 
 const SavedJobs: React.FC = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [loading, setLoading] = useState<boolean>(false);
     const [data, setData] = useState<JobItem[]>([]);
     const { getSavedJob, removeSavedJob } = useClientApi();
@@ -45,16 +45,18 @@ const SavedJobs: React.FC = () => {
         const fetchData = async () => {
             setLoading(true);
             try {
-                const response = (await getSavedJob()) as JobResponseItem[];
-                const fetchedData: JobItem[] = response.map((item: JobResponseItem) => ({
+                const response = (await getSavedJob()) as any[];
+                const fetchedData: JobItem[] = response.map((item: any) => ({
                     id: item.id.toString(),
-                    company: item.company_title,
-                    jobTitle: item.job_title,
-                    slug: item.slug,
+                    company: item.companiesStruct?.title?.[i18n.language] || '',
+                    jobTitle: item.title?.[i18n.language] || '',
+                    slug: item.slug?.[i18n.language] || '',
                     deadline: item.deadline,
-                    feature_image: item.company_image,
-                    savedJobId: item.savedJobId,
-                    job_status: item.job_status,
+                    feature_image: item.companiesStruct?.profile_image || '',
+                    savedJobId: item.saved_job_id?.toString() || item.id.toString(),
+                    job_status: item.status === 1,
+                    created_at: item.created_at || item.deadline || new Date().toISOString(),
+                    job_slug: item.slug?.[i18n.language] || '',
                 }));
                 setData(fetchedData);
                 setLoading(false);

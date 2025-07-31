@@ -3,7 +3,7 @@ import { useApi } from './baseApi';
 type BaseParams = Record<string, string | number | boolean>;
 
 export const useClientApi = () => {
-    const { get, del, put, post } = useApi();
+    const { get, getWithHeaders, del, put, post } = useApi();
 
     return {
         getUser: (params?: BaseParams) =>
@@ -41,7 +41,8 @@ export const useClientApi = () => {
 
         getCompanies: (params?: BaseParams) => get('inputs?type=companies', params),
         getLanguages: (params?: BaseParams) => get('inputs?type=languages', params),
-        getNotifications: (params?: BaseParams) => get('messages/notifications?limit=100', params),
+        getNotifications: (params?: BaseParams) => get('messages/notifications', params),
+        getNotificationsWithHeaders: (params?: BaseParams) => getWithHeaders('messages/notifications', params),
         removeNotifications: (id: number) => del(`messages/${id}`),
         removeBulkNotifications: (ids: number[]) => post('messages/bulk-delete', { ids }),
         getCategories: (params?: BaseParams) => get('categories', params),

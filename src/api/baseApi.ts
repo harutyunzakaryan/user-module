@@ -46,6 +46,7 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
                     'Content-Type': 'application/json',
                     ...defaultHeaders,
                     ...options.headers,
+                    xapiversion: '5',
                 },
                 body: options.body ? JSON.stringify(options.body) : undefined,
                 credentials: 'include',
@@ -73,6 +74,42 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
             headers?: HeadersInit,
         ): Promise<ResBody> => request<ResBody>('GET', endpoint, { params, headers }),
         [request],
+    );
+
+    const getWithHeaders = useCallback(
+        async <ResBody = unknown>(
+            endpoint: string,
+            params?: Record<string, string | number | boolean>,
+            headers?: HeadersInit,
+        ): Promise<{ data: ResBody; headers: Headers }> => {
+            const url = buildUrl(baseUrl, endpoint, params);
+
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...defaultHeaders,
+                    ...headers,
+                },
+                credentials: 'include',
+            });
+
+            if (!res.ok) {
+                const error = await res.text();
+                throw new Error(error || `HTTP ${res.status}`);
+            }
+
+            const contentType = res.headers.get('content-type');
+            let data: ResBody;
+            if (contentType && contentType.includes('application/json')) {
+                data = (await res.json()) as ResBody;
+            } else {
+                data = {} as ResBody;
+            }
+
+            return { data, headers: res.headers };
+        },
+        [baseUrl, defaultHeaders],
     );
 
     const post = useCallback(
@@ -106,5 +143,5 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
         [request],
     );
 
-    return { get, post, put, del };
+    return { get, getWithHeaders, post, put, del };
 };
