@@ -2,6 +2,7 @@ import { Routes, Route, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { routeList } from './routeList';
+import NotFound from '../pages/NotFound/NotFound';
 
 const supportedLanguages = ['en', 'ru', 'am'];
 
@@ -20,6 +21,7 @@ const AppRoutes: React.FC = () => {
             {routeList.map(({ path, element }) => (
                 <Route key={path} path={path} element={element} />
             ))}
+            <Route path="*" element={<NotFound />} />
         </Routes>
     );
 };

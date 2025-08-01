@@ -157,8 +157,8 @@ main {
     text-align: center;
     width: 100%;
     margin: 0 auto;
-    margin-top: 40px;
-    padding-top: 40px;
+    margin-top: 20px;
+    padding-top: 20px;
 }
 
 .dark .footer {
@@ -177,7 +177,7 @@ main {
 }
 
 .footerBottomRow {
-    padding: 40px 0;
+    padding: 24px 0;
     border-top: 1px solid rgba(0, 0, 0, 0.06);
     font-size: 0.875rem;
 }
@@ -341,4 +341,14 @@ main {
 .toggleTitle{
     font-weight: 600;
     font-size: 18px;
+}
+.footerLink:hover{
+    text-decoration: underline;
+}
+
+.headerLink:hover{
+    color: #05630c !important;
+}
+.dark .headerLink:hover{
+    color: #46af3a !important;
 }

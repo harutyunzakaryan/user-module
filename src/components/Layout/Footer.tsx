@@ -103,6 +103,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('about')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('ourMission')}</Text>
                             </a>
@@ -112,6 +113,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('how-we-work')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('howWeWork')}</Text>
                             </a>
@@ -121,6 +123,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href="https://staff.am/staffmedia/"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('staffMedia')}</Text>
                             </a>
@@ -130,6 +133,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('contact')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('contactUs')}</Text>
                             </a>
@@ -147,6 +151,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('users/resume/profile')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('createOnlineCV')}</Text>
                             </a>
@@ -156,6 +161,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('jobs')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('viewAllJobs')}</Text>
                             </a>
@@ -165,6 +171,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('companies')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('viewAllCompanies')}</Text>
                             </a>
@@ -174,6 +181,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('trainings')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('viewAllTrainings')}</Text>
                             </a>
@@ -191,6 +199,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('register')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('registerAsEmployer')}</Text>
                             </a>
@@ -200,6 +209,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('our-packages')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('viewJobPackages')}</Text>
                             </a>
@@ -209,6 +219,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('training-packages')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('viewTrainingPackages')}</Text>
                             </a>
@@ -218,6 +229,7 @@ const Footer: React.FC<{ language: string }> = () => {
                                 href={getExternalUrl('companies')}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={styles.footerLink}
                             >
                                 <Text>{t('viewAllCompanies')}</Text>
                             </a>

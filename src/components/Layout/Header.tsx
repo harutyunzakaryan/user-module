@@ -49,10 +49,10 @@ const Header: React.FC = () => {
     const { t, i18n } = useTranslation();
     const token = useThemeToken();
     const [avatarUrl, setAvatarUrl] = useState<any>('');
-    const [preHeader, setPreHeader ] = useState<any>(true);
+    const [preHeader, setPreHeader] = useState<any>(true);
     const location = useLocation();
 
-    const SCROLL_THRESHOLD = 50; 
+    const SCROLL_THRESHOLD = 50;
     const lastScrollY = useRef(window.scrollY);
     const lastDirection = useRef<'up' | 'down' | null>(null);
 
@@ -108,10 +108,17 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const pathname = location.pathname;
-        if (pathname.includes('job-invitations') || pathname.includes('matching-jobs') || 
-            pathname.includes('saved-jobs') || pathname.includes('liked-jobs')) {
+        if (
+            pathname.includes('job-invitations') ||
+            pathname.includes('matching-jobs') ||
+            pathname.includes('saved-jobs') ||
+            pathname.includes('liked-jobs')
+        ) {
             setMobileOpenSubmenu('jobs');
-        } else if (pathname.includes('matching-trainings') || pathname.includes('liked-trainings')) {
+        } else if (
+            pathname.includes('matching-trainings') ||
+            pathname.includes('liked-trainings')
+        ) {
             setMobileOpenSubmenu('trainings');
         } else {
             setMobileOpenSubmenu(null);
@@ -266,7 +273,11 @@ const Header: React.FC = () => {
             </Menu.Item>
             {mobileOpenSubmenu === 'jobs' && (
                 <div className={styles.childMenu}>
-                    <Menu.Item key="job_invitations" className={`${styles.mobileMenuItem} ${isActiveRoute('job-invitations') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item
+                        key="job_invitations"
+                        className={`${styles.mobileMenuItem} ${isActiveRoute('job-invitations') ? styles.active : ''}`}
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
                         <Link to={getInternalUrl('job-invitations')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -274,7 +285,11 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="matching_jobs" className={`${styles.mobileMenuItem} ${isActiveRoute('matching-jobs') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item
+                        key="matching_jobs"
+                        className={`${styles.mobileMenuItem} ${isActiveRoute('matching-jobs') ? styles.active : ''}`}
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
                         <Link to={getInternalUrl('matching-jobs')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -282,7 +297,11 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="saved_jobs" className={`${styles.mobileMenuItem} ${isActiveRoute('saved-jobs') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item
+                        key="saved_jobs"
+                        className={`${styles.mobileMenuItem} ${isActiveRoute('saved-jobs') ? styles.active : ''}`}
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
                         <Link to={getInternalUrl('saved-jobs')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -290,7 +309,11 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="liked_jobs" className={`${styles.mobileMenuItem} ${isActiveRoute('liked-jobs') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item
+                        key="liked_jobs"
+                        className={`${styles.mobileMenuItem} ${isActiveRoute('liked-jobs') ? styles.active : ''}`}
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
                         <Link to={getInternalUrl('liked-jobs')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -344,7 +367,11 @@ const Header: React.FC = () => {
                             </Text>
                         </Link>
                     </Menu.Item>
-                    <Menu.Item key="liked_trainings" className={`${styles.mobileMenuItem} ${isActiveRoute('liked-trainings') ? styles.active : ''}`} onClick={(e) => e.domEvent.stopPropagation()}>
+                    <Menu.Item
+                        key="liked_trainings"
+                        className={`${styles.mobileMenuItem} ${isActiveRoute('liked-trainings') ? styles.active : ''}`}
+                        onClick={(e) => e.domEvent.stopPropagation()}
+                    >
                         <Link to={getInternalUrl('liked-trainings')}>
                             {' '}
                             <Text strong className="fs-16 ml-6">
@@ -438,9 +465,7 @@ const Header: React.FC = () => {
 
     return (
         <div className={styles.headerWrapper}>
-            {screens.lg && (
-
-                preHeader && 
+            {screens.lg && preHeader && (
                 <div
                     className={styles.preHeaderWrapper}
                     style={{
@@ -454,23 +479,25 @@ const Header: React.FC = () => {
                                 <Link
                                     to="https://staff.am/staffmedia/"
                                     target="_blank"
-                                    className="fs-16 text-none"
+                                    className={`${styles.headerLink} fs-16 text-none`}
                                 >
-                                    <Text>staffmedia.am</Text>
+                                    <Text className={`${styles.headerLink}`}>staffmedia.am</Text>
                                 </Link>
                                 <Link
                                     to="https://careerfactory.am/"
                                     target="_blank"
-                                    className="fs-16 text-none"
+                                    className={`${styles.headerLink} fs-16 text-none`}
                                 >
-                                    <Text>Career Factory</Text>
+                                    <Text className={`${styles.headerLink}`}>Career Factory</Text>
                                 </Link>
                                 <Link
                                     to="https://company.staff.am/compass-by-staff-am"
                                     target="_blank"
-                                    className="fs-16 text-none"
+                                    className={`${styles.headerLink} fs-16 text-none`}
                                 >
-                                    <Text>Compass by staff.am</Text>
+                                    <Text className={`${styles.headerLink}`}>
+                                        Compass by staff.am
+                                    </Text>
                                 </Link>
                             </nav>
                             <div className={styles.lang}>
@@ -482,7 +509,7 @@ const Header: React.FC = () => {
                                         handleKeyDown(e, () => handleLanguageChange('en'))
                                     }
                                 >
-                                    <Text>ENG</Text>
+                                    <Text className={`${styles.headerLink}`}>ENG</Text>
                                 </span>
 
                                 <span
@@ -493,7 +520,7 @@ const Header: React.FC = () => {
                                         handleKeyDown(e, () => handleLanguageChange('ru'))
                                     }
                                 >
-                                    <Text>РУС</Text>
+                                    <Text className={`${styles.headerLink}`}>РУС</Text>
                                 </span>
 
                                 <span
@@ -504,7 +531,7 @@ const Header: React.FC = () => {
                                         handleKeyDown(e, () => handleLanguageChange('am'))
                                     }
                                 >
-                                    <Text>ՀԱՅ</Text>
+                                    <Text className={`${styles.headerLink}`}>ՀԱՅ</Text>
                                 </span>
 
                                 <span
@@ -650,7 +677,9 @@ const Header: React.FC = () => {
                                 onClose={() => setLeftDrawerVisible(false)}
                                 open={leftDrawerVisible}
                             >
-                                <div className={` ${isDark() ? styles.darkMenu : ''}`}>{mobileLeftMenuLinks}</div>
+                                <div className={` ${isDark() ? styles.darkMenu : ''}`}>
+                                    {mobileLeftMenuLinks}
+                                </div>
                             </Drawer>
                         </>
                     )}

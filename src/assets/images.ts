@@ -1,4 +1,4 @@
-import logo from './logo.png';
+import logo from './logo.svg';
 import headerUser from './headerUser.png';
 import headerUserDark from './headerUserDark.png';
 import moonIcon from './moon.svg';
@@ -30,7 +30,7 @@ import myJobs from './myJobs.svg';
 import myJobsDark from './myJobsDark.svg';
 import myTrainings from './myTrainings.svg';
 import myTrainingsDark from './myTrainingsDark.svg';
-import logoSmall from './logoSmall.png';
+import logoSmall from './logoSmall.svg';
 import reviewSites from './reviewSites.png';
 import paymentMethods from './paymentMethods.png';
 import location from './location.svg';
@@ -67,6 +67,8 @@ import twiterIcon from './twiterIcon.svg';
 import facebookIcon from './facebookIcon.svg';
 import linkedinIcon from './linkedinIcon.svg';
 import instagramIcon from './instagramIcon.svg';
+import notFound from './404.svg';
+import notFoundDark from './404Dark.svg';
 
 import solutionOutlined from './solutionOutlined.svg';
 import goldOutlined from './goldOutlined.svg';
@@ -228,4 +230,6 @@ export const Images = {
     pdf2,
     pdf3,
     pdf4,
+    notFound,
+    notFoundDark,
 };

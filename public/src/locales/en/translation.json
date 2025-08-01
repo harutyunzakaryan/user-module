@@ -353,5 +353,11 @@
   "partner": "Partner",
   "copyrightLeft": "© Copyright 2016–",
   "copyrightRight": "All Rights Reserved.",
-  "addressText": "24 Azatutyan Ave, Yerevan, Armenia"
+  "addressText": "24 Azatutyan Ave, Yerevan, Armenia",
+
+  "oops": "Oops!",
+  "pageNotFound": "Page Not Found",
+  "pageNotFoundDesc": "The page you're looking for doesn't exist or is no longer available.",
+  "goToHome": "GO TO MY PROFILE"
+
 }
