@@ -2,7 +2,7 @@ import { Routes, Route, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { routeList } from './routeList';
-import NotFound from '../pages/NotFound/NotFound';
+import NotFound from '../pages/notFound/NotFound';
 
 const supportedLanguages = ['en', 'ru', 'am'];
 
