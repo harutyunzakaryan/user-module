@@ -137,7 +137,7 @@ const History: React.FC = () => {
             key: 'delete',
             align: 'center',
             render: (_, record) => (
-                <>
+                <div className="d-flex gap-8" style={{ justifyContent: 'end' }}>
                     <Button className="m-6">
                         <a href={getExternalUrl(`job/${record.slug}`)}>{t('viewMore')}</a>
                     </Button>
@@ -149,7 +149,7 @@ const History: React.FC = () => {
                     >
                         <DeleteOutlined className={styles.deleteBtn} />
                     </Popconfirm>
-                </>
+                </div>
             ),
         },
     ];
