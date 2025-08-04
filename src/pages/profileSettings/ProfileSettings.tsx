@@ -447,7 +447,7 @@ const ProfileSettings: React.FC = () => {
                             }}
                             options={[
                                 { label: t('email'), value: 'email' },
-                                { label: 'SMS', value: 'sms' },
+                                { label: 'SMS', value: 'SMS' },
                                 { label: 'Viber', value: 'viber' },
                                 { label: 'WhatsApp', value: 'whatsapp' },
                                 { label: 'Telegram', value: 'telegram' },
@@ -472,7 +472,7 @@ const ProfileSettings: React.FC = () => {
                     </Form.Item>
 
                     <div className={styles.positionRight}>
-                        <Button type="primary" onClick={handleSaveCommunications} disabled={!isCommunicationChanged()}>{t('save')}</Button>
+                        <Button className='mb-10' type="primary" onClick={handleSaveCommunications} disabled={!isCommunicationChanged()}>{t('save')}</Button>
                     </div>
                 </div>
 
@@ -506,6 +506,7 @@ const ProfileSettings: React.FC = () => {
                         }} 
                         disabled={preferredLanguage === originalLanguage}
                         type="primary"
+                        className='mb-10'
                     >{t('save')}</Button>
                 </div>
             </Form>

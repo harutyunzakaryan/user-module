@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { use, useEffect, useState, useLayoutEffect } from 'react';
 import { Button, Form, Input, Space, theme, Typography } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
@@ -12,9 +12,10 @@ interface SummarySectionProps {
     onEdit: () => void;
     onSave?: (summary: string) => void;
     onCancel?: () => void;
+    preview?: boolean;
 }
 
-const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave, onCancel }) => {
+const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave, onCancel, preview = false }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(summary || '');
     const { isDark } = useThemeMode();
@@ -28,6 +29,12 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
         if (onSave) onSave(value);
         setIsEditing(false);
     };
+
+    useLayoutEffect(() => {
+        if (preview) {
+            setIsEditing(false);
+        }
+    }, [preview]);
 
     if (!summary && !isEditing) {
         return (
@@ -103,11 +110,13 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
 
     return (
         <>
-            <EditOutlined
-                className={styles.editIcon}
-                style={{ background: token.colorBgBase }}
-                onClick={handleEdit}
-            />
+            {!preview && (
+                <EditOutlined
+                    className={styles.editIcon}
+                    style={{ background: token.colorBgBase }}
+                    onClick={handleEdit}
+                />
+            )}
             <div className={styles.summaryContainer}>
                 <div className={styles.summaryText}>
                     <span dangerouslySetInnerHTML={{ __html: summary || '' }} />
