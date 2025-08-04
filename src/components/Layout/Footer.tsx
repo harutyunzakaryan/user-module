@@ -29,7 +29,11 @@ const Footer: React.FC<{ language: string }> = () => {
             >
                 <div className={styles.footerFlexItem}>
                     <h4 className={styles.footerTitle}>
-                        <img src={isDark() ? Images.logoDark : Images.logoSmall} alt="Logo" />
+                        <img
+                            style={isDark() ? { transform: 'scale(1.2)' } : {}}
+                            src={isDark() ? Images.logoDark : Images.logoSmall}
+                            alt="Logo"
+                        />
                     </h4>
                     <ul className={styles.footerList}>
                         <li>
