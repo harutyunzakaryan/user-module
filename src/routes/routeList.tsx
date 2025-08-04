@@ -1,5 +1,4 @@
 import React from 'react';
-import HomePage from '../pages/Home';
 import MyCv from '../pages/myCV/MyCv';
 import History from '../pages/history/History';
 import Letters from '../pages/coverLetters/Letters';
@@ -13,9 +12,10 @@ import MatchingJobs from '../pages/myJobs/MatchingJobs';
 import SavedJobs from '../pages/myJobs/SavedJobs';
 import LikedJobs from '../pages/myJobs/LikedJobs';
 import CreateCV from '../pages/createCV/CreateCV';
+import { Navigate } from 'react-router-dom';
 
 export const routeList = [
-    { path: 'user', element: <HomePage /> },
+    { path: 'user', element: <Navigate to="my-cv" replace /> },
     { path: 'user/my-cv', element: <MyCv /> },
     { path: 'user/history', element: <History /> },
     { path: 'user/letters', element: <Letters /> },
