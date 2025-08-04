@@ -75,3 +75,11 @@
 .dark .css-var-«r0».antd-table-css-var {
     --antd-table-row-selected-hover-bg:  #383838 !important;
 }
+
+.headerHover:hover{
+    color: #05630c !important;
+}
+
+.dark .headerHover:hover{
+    color: #46af3a !important;
+}

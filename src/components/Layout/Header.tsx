@@ -583,21 +583,21 @@ const Header: React.FC = () => {
                                 openKeys={openKeys}
                                 onOpenChange={setOpenKeys}
                             >
-                                <Menu.Item key="jobs" className={styles.menuItem}>
+                                <div key="jobs" className={styles.menuItem}>
                                     <a href={getExternalUrl('jobs')}>
-                                        <Text className="fs-16">{t('jobs')}</Text>
+                                        <Text className="fs-16 headerHover">{t('jobs')}</Text>
                                     </a>
-                                </Menu.Item>
-                                <Menu.Item key="trainings" className={styles.menuItem}>
+                                </div>
+                                <div key="trainings" className={styles.menuItem}>
                                     <a href={getExternalUrl('trainings')}>
-                                        <Text className="fs-16">{t('trainings')}</Text>
+                                        <Text className="fs-16 headerHover">{t('trainings')}</Text>
                                     </a>
-                                </Menu.Item>
-                                <Menu.Item key="companies" className={styles.menuItem}>
+                                </div>
+                                <div key="companies" className={styles.menuItem}>
                                     <a href={getExternalUrl('companies')}>
-                                        <Text className="fs-16">{t('companies')}</Text>
+                                        <Text className="fs-16 headerHover">{t('companies')}</Text>
                                     </a>
-                                </Menu.Item>
+                                </div>
                                 <Menu.SubMenu
                                     key="user"
                                     className={`fs-16 ${styles.noHoverBorder}`}

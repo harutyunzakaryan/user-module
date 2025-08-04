@@ -6,6 +6,7 @@ import Footer from './Footer';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import { useThemeMode } from '../../context/ThemeContext';
+import { useLayout } from '../../context/LayoutContext';
 import Container from '../Container';
 
 import styles from './Layout.module.css';
@@ -16,6 +17,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const { i18n } = useTranslation();
     const { token } = theme.useToken();
     const { isDark } = useThemeMode();
+    const { showSidebar } = useLayout();
+    
     return (
         <div
             className={`${styles.layoutWrapper} ${isDark() ? 'dark' : 'light'}`}
@@ -28,12 +31,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <main>
                 <Container>
                     <Row gutter={24}>
-                        {screens.lg && (
+                        {screens.lg && showSidebar && (
                             <Col span={5} style={{ background: token.colorBgBase }}>
                                 <Sidebar language={i18n.language} />
                             </Col>
                         )}
-                        <Col span={screens.lg ? 19 : 24}>
+                        <Col span={screens.lg && showSidebar ? 19 : 24}>
                             <section className={`${styles.topMargin} ${styles.contentArea}`}>
                                 {children}
                             </section>
