@@ -479,23 +479,33 @@ const Header: React.FC = () => {
                                 <Link
                                     to="https://staff.am/staffmedia/"
                                     target="_blank"
-                                    className={`${styles.headerLink} fs-16 text-none`}
+                                    className={`${isDark() ? styles.darkPreHeader : styles.headerLink} ${isDark() ? 'darkPreHeader' : ''} fs-16 text-none`}
                                 >
-                                    <Text className={`${styles.headerLink}`}>staffmedia.am</Text>
+                                    <Text
+                                        className={`${isDark() ? styles.darkPreHeader : styles.headerLink}`}
+                                    >
+                                        staffmedia.am
+                                    </Text>
                                 </Link>
                                 <Link
                                     to="https://careerfactory.am/"
                                     target="_blank"
-                                    className={`${styles.headerLink} fs-16 text-none`}
+                                    className={`${isDark() ? styles.darkPreHeader : styles.headerLink} ${isDark() ? 'darkPreHeader' : ''}  fs-16 text-none`}
                                 >
-                                    <Text className={`${styles.headerLink}`}>Career Factory</Text>
+                                    <Text
+                                        className={`${isDark() ? styles.darkPreHeader : styles.headerLink}`}
+                                    >
+                                        Career Factory
+                                    </Text>
                                 </Link>
                                 <Link
                                     to="https://company.staff.am/compass-by-staff-am"
                                     target="_blank"
-                                    className={`${styles.headerLink} fs-16 text-none`}
+                                    className={`${isDark() ? styles.darkPreHeader : styles.headerLink}  fs-16 text-none`}
                                 >
-                                    <Text className={`${styles.headerLink}`}>
+                                    <Text
+                                        className={`${isDark() ? styles.darkPreHeader : styles.headerLink}`}
+                                    >
                                         Compass by staff.am
                                     </Text>
                                 </Link>
@@ -509,7 +519,11 @@ const Header: React.FC = () => {
                                         handleKeyDown(e, () => handleLanguageChange('en'))
                                     }
                                 >
-                                    <Text className={`${styles.headerLink}`}>ENG</Text>
+                                    <Text
+                                        className={`${isDark() ? styles.darkPreHeader : styles.headerLink}`}
+                                    >
+                                        ENG
+                                    </Text>
                                 </span>
 
                                 <span
@@ -520,7 +534,11 @@ const Header: React.FC = () => {
                                         handleKeyDown(e, () => handleLanguageChange('ru'))
                                     }
                                 >
-                                    <Text className={`${styles.headerLink}`}>РУС</Text>
+                                    <Text
+                                        className={`${isDark() ? styles.darkPreHeader : styles.headerLink}`}
+                                    >
+                                        РУС
+                                    </Text>
                                 </span>
 
                                 <span
@@ -531,7 +549,11 @@ const Header: React.FC = () => {
                                         handleKeyDown(e, () => handleLanguageChange('am'))
                                     }
                                 >
-                                    <Text className={`${styles.headerLink}`}>ՀԱՅ</Text>
+                                    <Text
+                                        className={`${isDark() ? styles.darkPreHeader : styles.headerLink}`}
+                                    >
+                                        ՀԱՅ
+                                    </Text>
                                 </span>
 
                                 <span

@@ -43,7 +43,7 @@ const NotFound: React.FC = () => {
                     src={isDark() ? Images.notFoundDark : Images.notFound}
                     alt="404 Page"
                 />
-                <Link to={getInternalUrl('')}>
+                <Link to={getInternalUrl('my-cv')}>
                     <Button className={styles.btn} type="primary">
                         {t('goToHome')}
                     </Button>

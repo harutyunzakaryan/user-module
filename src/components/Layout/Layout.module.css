@@ -349,6 +349,6 @@ main {
 .headerLink:hover{
     color: #05630c !important;
 }
-.dark .headerLink:hover{
+.darkPreHeader:hover{
     color: #46af3a !important;
 }
