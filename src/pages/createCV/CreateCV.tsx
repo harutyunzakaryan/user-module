@@ -49,6 +49,8 @@ import PersonalSkillsForm from '../../components/PersonalSkillsForm';
 import ReferenceForm from '../../components/ReferenceForm';
 import message from '../../components/Message';
 import VideoForm from '../../components/VideoForm';
+import ShareCVModal from '../../components/ShareCVModal';
+import PrivateCVModal from '../../components/PrivateCVModal';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
@@ -159,6 +161,8 @@ const CreateCV: React.FC = () => {
     const [volunteerExperience, setVolunteerExperience] = useState<any[]>([]);
     const [volunteerExpForm] = Form.useForm();
     const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
+    const [isShareCVModalOpen, setIsShareCVModalOpen] = useState(false);
+    const [isPrivateCVModalOpen, setIsPrivateCVModalOpen] = useState(false);
     const [selectedTemplate, setSelectedTemplate] = useState<number | null>(0);
     const [selectedColor, setSelectedColor] = useState<string>('#212529');
     const [languages, setLanguages] = useState();
@@ -1320,6 +1324,28 @@ const CreateCV: React.FC = () => {
         setIsProfileModalOpen(false);
     };
 
+    const handleShareCVClick = () => {
+
+        if (authContext?.authData?.user?.is_private) {
+            setIsPrivateCVModalOpen(true);
+        } else {
+            setIsShareCVModalOpen(true);
+        }
+    };
+
+    const handleShareCVModalClose = () => {
+        setIsShareCVModalOpen(false);
+    };
+
+    const handlePrivateCVModalClose = () => {
+        setIsPrivateCVModalOpen(false);
+    };
+
+    const handleTogglePrivacy = (isPrivate: boolean) => {
+
+        console.log('Privacy toggled:', isPrivate);
+    };
+
     const switchAction = () => {
         setIsActivelySearching(!isActivelySearching);
         changeActiveSearch({ active_search: isActivelySearching ? 0 : 1 });
@@ -1462,7 +1488,7 @@ const CreateCV: React.FC = () => {
         setReferenceExperience(referenceExperience.filter((ref) => ref.id !== id));
     };
 
-    const previewTemplates = [Images.pdf1, Images.pdf2, Images.pdf3, Images.pdf4];
+    const previewTemplates = [Images.pdf1, Images.pdf2];
     const previewColors = ['#212529', '#6FCF97', '#BDBDBD', '#56CCF2', '#000000'];
 
     const getAntdLocale = (lang: string) => {
@@ -1517,7 +1543,7 @@ const CreateCV: React.FC = () => {
                         </div>
                     </div>
                     <div className={styles.actionButtons}>
-                        <Button size="small" type="text" icon={<ShareAltOutlined />}>
+                        <Button size="small" type="text" icon={<ShareAltOutlined />} onClick={handleShareCVClick}>
                             <Text>Share CV</Text>
                         </Button>
                         <Button size="small" type="text" icon={<DownloadOutlined />}>
@@ -1656,6 +1682,18 @@ const CreateCV: React.FC = () => {
                     </div>
                 </Modal>
             )}
+
+            <ShareCVModal 
+                open={isShareCVModalOpen} 
+                onClose={handleShareCVModalClose} 
+            />
+
+            <PrivateCVModal 
+                open={isPrivateCVModalOpen} 
+                onClose={handlePrivateCVModalClose}
+                onTogglePrivacy={handleTogglePrivacy}
+                isPrivate={authContext?.authData?.user?.is_private || false}
+            />
         </div>
     );
 };

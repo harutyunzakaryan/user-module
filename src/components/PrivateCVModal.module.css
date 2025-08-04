@@ -1,0 +1,119 @@
+.titleContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lockIcon {
+    color: #1890ff;
+    font-size: 16px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.mainTitle {
+    margin-bottom: 8px !important;
+    color: #262626;
+}
+
+.description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.privacySection {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #e8e8e8;
+}
+
+.privacyHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.privacyInfo {
+    flex: 1;
+}
+
+.privacyDescription {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.privacySwitch {
+    flex-shrink: 0;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 6px;
+    border: 1px solid #f0f0f0;
+}
+
+.featureIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e6f7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1890ff;
+    flex-shrink: 0;
+}
+
+.featureContent {
+    flex: 1;
+}
+
+.featureContent .ant-typography {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.featureContent .ant-typography:last-child {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.cancelButton {
+    min-width: 80px;
+}
+
+.saveButton {
+    min-width: 100px;
+} 

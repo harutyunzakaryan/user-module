@@ -1,14 +1,11 @@
-import { useCallback } from 'react';
+import { useEffect } from 'react';
 
-export function useScrollToTop(selector?: string) {
-  return useCallback(() => {
-    if (selector) {
-      const el = document.querySelector(selector);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [selector]);
-} 
+export const useScrollToTop = (dependencies: any[] = []) => {
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'smooth'
+        });
+    }, dependencies);
+}; 

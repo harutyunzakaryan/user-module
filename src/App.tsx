@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import AppRoutes from './routes/AppRoutes';
 import NotFound from './pages/notFound/NotFound';
+import ScrollToTop from './components/ScrollToTop';
 import { ModalProvider } from './context/ModalContext';
 import { ThemeProvider, useThemeMode } from './context/ThemeContext';
 import { LayoutProvider } from './context/LayoutContext';
@@ -17,6 +18,7 @@ const AppWithTheme: React.FC = () => {
         <ConfigProvider algorithm={algorithm}>
             <AntApp>
                 <BrowserRouter>
+                    <ScrollToTop />
                     <LayoutProvider>
                         <ModalProvider>
                             <Routes>
