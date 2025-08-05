@@ -1,0 +1,40 @@
+.phoneInputContainer {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+}
+
+.countrySelect {
+    min-width: 150px;
+    border-right: 1px solid #d9d9d9;
+}
+
+.countrySelect :global(.ant-select-selection-item) span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.phoneInput {
+    flex: 1;
+    max-width: 180px;
+}
+
+.phoneInput :global(.ant-select-selector) {
+    border-radius: 6px 0 0 6px !important;
+}
+
+.phoneInput :global(.ant-input) {
+    border-radius: 0 6px 6px 0 !important;
+    border-left: none !important;
+}
+
+.phoneInput :global(.ant-input:focus) {
+    border-left: none !important;
+    box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1) !important;
+} 
+
+.phoneInputContainer :global(.antd-select-outlined){
+    border: none !important;
+}
