@@ -1,10 +1,11 @@
 
 .minWidthLabel {
-    min-width: 60px;
+    min-width: 70px;
     margin-right:10px;
     vertical-align: top;
     display: flex;
     align-items: start;
+    padding-top: 4px;
 }
 .minWidthInput {
     width: 340px;

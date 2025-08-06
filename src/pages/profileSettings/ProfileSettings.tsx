@@ -28,7 +28,12 @@ import { message } from '../../components/Message';
 import { AuthContext } from '../../context/AuthContext';
 import Title from 'antd/es/typography/Title';
 import PhoneInput from '../../components/PhoneInput';
-import { emailValidationRule, phoneValidationRule, CountryCode, getCountryCallingCode } from '../../utils/validation';
+import {
+    emailValidationRule,
+    phoneValidationRule,
+    CountryCode,
+    getCountryCallingCode,
+} from '../../utils/validation';
 import { parsePhoneNumber } from 'libphonenumber-js';
 interface TimeZoneOption {
     label: string;
@@ -75,7 +80,6 @@ interface Communications {
     viber: string;
     whatsapp: string;
     telegram: string;
-
 }
 
 const ProfileSettings: React.FC = () => {
@@ -98,7 +102,7 @@ const ProfileSettings: React.FC = () => {
     const [phoneCountryCodes, setPhoneCountryCodes] = useState<Record<string, CountryCode>>({
         sms: 'AM',
         viber: 'AM',
-        whatsapp: 'AM'
+        whatsapp: 'AM',
     });
     const {
         changeEmail,
@@ -124,14 +128,20 @@ const ProfileSettings: React.FC = () => {
     const [communications, setCommunicationsState] = useState<Communications>({
         sms: '',
         email: '',
-        viber:'',
-        whatsapp:'',
-        telegram:''
+        viber: '',
+        whatsapp: '',
+        telegram: '',
     });
     const refreshUser = authContext?.refreshUser;
-    const [originalCommunicationMethod, setOriginalCommunicationMethod] = useState<CommunicationMethodType[]>([]);
-    const [originalCommunicationValues, setOriginalCommunicationValues] = useState<Record<string, string>>({});
-    const [originalPhoneCountryCodes, setOriginalPhoneCountryCodes] = useState<Record<string, CountryCode>>({});
+    const [originalCommunicationMethod, setOriginalCommunicationMethod] = useState<
+        CommunicationMethodType[]
+    >([]);
+    const [originalCommunicationValues, setOriginalCommunicationValues] = useState<
+        Record<string, string>
+    >({});
+    const [originalPhoneCountryCodes, setOriginalPhoneCountryCodes] = useState<
+        Record<string, CountryCode>
+    >({});
 
     useEffect(() => {
         const fetchCompanies = async () => {
@@ -181,48 +191,58 @@ const ProfileSettings: React.FC = () => {
     useEffect(() => {
         const fetchCommunications = async () => {
             try {
-                const response = await getCommunications({}) as Array<{name: string, username: string}>;
+                const response = (await getCommunications({})) as Array<{
+                    name: string;
+                    username: string;
+                }>;
                 if (response?.length) {
-                    const methods = response
-                        .filter(r => r.username) 
-                        .map(r => r.name);
-                    setCommunicationMethod(methods.length ? methods as CommunicationMethodType[] : ['none']);
-                    
-                    const values = response.reduce((acc, curr) => {
-                        if (curr.name === 'email') {
-                            acc[curr.name] = curr.username;
-                        } else if (curr.username?.startsWith('+')) {
-                            try {
-                                const phoneNumber = parsePhoneNumber(curr.username);
-                                if (phoneNumber) {
-                             
-                                    const nationalNumber = phoneNumber.nationalNumber.replace(/[^0-9]/g, '');
-                                    acc[curr.name] = nationalNumber;
-                                    
-                                    const countryCode = phoneNumber.country || 'AM';
-                                    setPhoneCountryCodes(prev => ({
-                                        ...prev,
-                                        [curr.name]: countryCode
-                                    }));
-                                    setOriginalPhoneCountryCodes(prev => ({
-                                        ...prev,
-                                        [curr.name]: countryCode
-                                    }));
-                                } else {
-                      
+                    const methods = response.filter((r) => r.username).map((r) => r.name);
+                    setCommunicationMethod(
+                        methods.length ? (methods as CommunicationMethodType[]) : ['none'],
+                    );
+
+                    const values = response.reduce(
+                        (acc, curr) => {
+                            if (curr.name === 'email') {
+                                acc[curr.name] = curr.username;
+                            } else if (curr.username?.startsWith('+')) {
+                                try {
+                                    const phoneNumber = parsePhoneNumber(curr.username);
+                                    if (phoneNumber) {
+                                        const nationalNumber = phoneNumber.nationalNumber.replace(
+                                            /[^0-9]/g,
+                                            '',
+                                        );
+                                        acc[curr.name] = nationalNumber;
+
+                                        const countryCode = phoneNumber.country || 'AM';
+                                        setPhoneCountryCodes((prev) => ({
+                                            ...prev,
+                                            [curr.name]: countryCode,
+                                        }));
+                                        setOriginalPhoneCountryCodes((prev) => ({
+                                            ...prev,
+                                            [curr.name]: countryCode,
+                                        }));
+                                    } else {
+                                        acc[curr.name] = curr.username
+                                            .slice(1)
+                                            .replace(/[^0-9]/g, '');
+                                    }
+                                } catch (err) {
                                     acc[curr.name] = curr.username.slice(1).replace(/[^0-9]/g, '');
                                 }
-                            } catch (err) {
-                   
-                                acc[curr.name] = curr.username.slice(1).replace(/[^0-9]/g, '');
+                            } else {
+                                acc[curr.name] = curr.username;
                             }
-                        } else {
-                            acc[curr.name] = curr.username;
-                        }
-                        return acc;
-                    }, {} as Record<string, string>);
+                            return acc;
+                        },
+                        {} as Record<string, string>,
+                    );
                     form.setFieldsValue(values);
-                    setOriginalCommunicationMethod(methods.length ? methods as CommunicationMethodType[] : ['none']);
+                    setOriginalCommunicationMethod(
+                        methods.length ? (methods as CommunicationMethodType[]) : ['none'],
+                    );
                     setOriginalCommunicationValues(values);
                 } else {
                     setCommunicationMethod(['none']);
@@ -238,26 +258,29 @@ const ProfileSettings: React.FC = () => {
     const handleSaveCommunications = async () => {
         try {
             const fields = await form.validateFields();
-            type CommunicationPayload = Array<{name: Exclude<CommunicationMethodType, 'none'>; username: string}>;
+            type CommunicationPayload = Array<{
+                name: Exclude<CommunicationMethodType, 'none'>;
+                username: string;
+            }>;
             const payload: CommunicationPayload = communicationMethod
-                .filter(method => method !== 'none')
-                .map(method => {
-            
+                .filter((method) => method !== 'none')
+                .map((method) => {
                     if (!fields[method]) {
                         return null;
                     }
 
                     let username = fields[method];
                     if (method !== 'email') {
-                  
                         const hasPlus = username.startsWith('+');
                         const cleanNumber = username.replace(/[^0-9]/g, '');
                         if (!cleanNumber) {
                             return null;
                         }
-                    
+
                         if (!hasPlus) {
-                            const callingCode = getCountryCallingCode(phoneCountryCodes[method] || 'US');
+                            const callingCode = getCountryCallingCode(
+                                phoneCountryCodes[method] || 'US',
+                            );
                             username = `+${callingCode}${cleanNumber}`;
                         } else {
                             username = `+${cleanNumber}`;
@@ -265,11 +288,18 @@ const ProfileSettings: React.FC = () => {
                     }
                     return {
                         name: method,
-                        username
+                        username,
                     };
                 })
-                .filter((item): item is {name: Exclude<CommunicationMethodType, 'none'>; username: string} => item !== null);
-            
+                .filter(
+                    (
+                        item,
+                    ): item is {
+                        name: Exclude<CommunicationMethodType, 'none'>;
+                        username: string;
+                    } => item !== null,
+                );
+
             await setCommunications(payload as unknown as Record<string, string>);
             setOriginalCommunicationMethod(communicationMethod);
             setOriginalCommunicationValues(fields);
@@ -280,9 +310,9 @@ const ProfileSettings: React.FC = () => {
     };
 
     const handleCommunicationChange = (type: 'sms' | 'email', value: string) => {
-        setCommunicationsState(prev => ({
+        setCommunicationsState((prev) => ({
             ...prev,
-            [type]: value
+            [type]: value,
         }));
     };
 
@@ -414,8 +444,8 @@ const ProfileSettings: React.FC = () => {
 
     const isCommunicationChanged = () => {
         const currentValues = form.getFieldsValue();
-        const currentMethods = communicationMethod.filter(m => m !== 'none');
-        const originalMethods = originalCommunicationMethod.filter(m => m !== 'none');
+        const currentMethods = communicationMethod.filter((m) => m !== 'none');
+        const originalMethods = originalCommunicationMethod.filter((m) => m !== 'none');
 
         if (JSON.stringify(currentMethods) !== JSON.stringify(originalMethods)) {
             console.log('Methods changed:', { currentMethods, originalMethods });
@@ -424,15 +454,18 @@ const ProfileSettings: React.FC = () => {
 
         for (const method of currentMethods) {
             const currentValue = (currentValues[method] || '').replace(/[^0-9]/g, '');
-            const originalValue = (originalCommunicationValues[method] || '').replace(/[^0-9]/g, '');
-            
-            console.log('Comparing values for', method, { 
-                current: currentValue, 
+            const originalValue = (originalCommunicationValues[method] || '').replace(
+                /[^0-9]/g,
+                '',
+            );
+
+            console.log('Comparing values for', method, {
+                current: currentValue,
                 original: originalValue,
                 rawCurrent: currentValues[method],
-                rawOriginal: originalCommunicationValues[method]
+                rawOriginal: originalCommunicationValues[method],
             });
-            
+
             if (currentValue !== originalValue) {
                 return true;
             }
@@ -442,12 +475,12 @@ const ProfileSettings: React.FC = () => {
             if (currentMethods.includes(method.toLowerCase())) {
                 const originalCode = originalPhoneCountryCodes[method];
                 const currentCode = phoneCountryCodes[method];
-                
+
                 console.log('Comparing country codes for', method, {
                     current: currentCode,
-                    original: originalCode
+                    original: originalCode,
                 });
-                
+
                 if (originalCode !== currentCode) {
                     return true;
                 }
@@ -549,7 +582,7 @@ const ProfileSettings: React.FC = () => {
                                 { label: t('email'), value: 'email' },
                                 { label: 'SMS', value: 'SMS' },
                                 { label: 'Viber', value: 'viber' },
-                                { label: 'WhatsApp', value: 'whatsapp' },
+                                { label: 'WhatsApp', value: 'WhatsApp' },
                                 // { label: 'Telegram', value: 'telegram' },
                                 { label: t('noCommunication'), value: 'none' },
                             ]}
@@ -565,15 +598,26 @@ const ProfileSettings: React.FC = () => {
                                             : method.charAt(0).toUpperCase() + method.slice(1)}
                                     </div>
                                     <div className={styles.communicationInputWrapper}>
-                                        <Form.Item 
+                                        <Form.Item
                                             name={method}
                                             validateTrigger={['onChange', 'onBlur']}
                                             rules={[
                                                 { required: true, message: t('required') },
-                                                ...(method === 'email' ? 
-                                                    [{ ...emailValidationRule, message: t('validEmail') }] : 
-                                                    [{ ...phoneValidationRule(phoneCountryCodes[method] || 'AM'), message: t('validPhone') }]
-                                                )
+                                                ...(method === 'email'
+                                                    ? [
+                                                          {
+                                                              ...emailValidationRule,
+                                                              message: t('validEmail'),
+                                                          },
+                                                      ]
+                                                    : [
+                                                          {
+                                                              ...phoneValidationRule(
+                                                                  phoneCountryCodes[method] || 'AM',
+                                                              ),
+                                                              message: t('validPhone'),
+                                                          },
+                                                      ]),
                                             ]}
                                         >
                                             {method === 'email' ? (
@@ -583,9 +627,9 @@ const ProfileSettings: React.FC = () => {
                                                     className={styles.minWidthInput}
                                                     countryCode={phoneCountryCodes[method] || 'AM'}
                                                     onCountryChange={(countryCode) => {
-                                                        setPhoneCountryCodes(prev => ({
+                                                        setPhoneCountryCodes((prev) => ({
                                                             ...prev,
-                                                            [method]: countryCode
+                                                            [method]: countryCode,
                                                         }));
                                                     }}
                                                 />
@@ -597,7 +641,14 @@ const ProfileSettings: React.FC = () => {
                     </Form.Item>
 
                     <div className={styles.positionRight}>
-                        <Button className='mb-10' type="primary" onClick={handleSaveCommunications} disabled={!isCommunicationChanged()}>{t('save')}</Button>
+                        <Button
+                            className="mb-10"
+                            type="primary"
+                            onClick={handleSaveCommunications}
+                            disabled={!isCommunicationChanged()}
+                        >
+                            {t('save')}
+                        </Button>
                     </div>
                 </div>
 
@@ -623,16 +674,18 @@ const ProfileSettings: React.FC = () => {
                 </Form.Item>
 
                 <div className={styles.positionRight}>
-                    <Button 
-                        onClick={()=>{
-                            changeCommunicationLanguage({ langId: Number(preferredLanguage) });        
+                    <Button
+                        onClick={() => {
+                            changeCommunicationLanguage({ langId: Number(preferredLanguage) });
                             message.success(t('success'));
                             setOriginalLanguage(preferredLanguage);
-                        }} 
+                        }}
                         disabled={preferredLanguage === originalLanguage}
                         type="primary"
-                        className='mb-10'
-                    >{t('save')}</Button>
+                        className="mb-10"
+                    >
+                        {t('save')}
+                    </Button>
                 </div>
             </Form>
 
