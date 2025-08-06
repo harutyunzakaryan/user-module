@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { CookiesProvider } from 'react-cookie'
 import Layout from './components/Layout';
 import AppRoutes from './routes/AppRoutes';
 import NotFound from './pages/notFound/NotFound';
@@ -43,9 +44,12 @@ const AppWithTheme: React.FC = () => {
 
 const App: React.FC = () => {
     return (
-        <ThemeProvider>
-            <AppWithTheme />
-        </ThemeProvider>
+        <CookiesProvider>
+            <ThemeProvider>
+                <AppWithTheme />
+            </ThemeProvider>
+        </CookiesProvider>
+        
     );
 };
 
