@@ -47,6 +47,7 @@ import HobbieSection from '../../components/HobbieSection';
 import AdditionalSection from '../../components/AdditionalSection';
 import PersonalSkillsForm from '../../components/PersonalSkillsForm';
 import ReferenceForm from '../../components/ReferenceForm';
+import PhoneInput from '../../components/PhoneInput';
 import message from '../../components/Message';
 import VideoForm from '../../components/VideoForm';
 import ShareCVModal from '../../components/ShareCVModal';
@@ -55,6 +56,7 @@ import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
 import { COUNTRY_CODES } from '../../utils/helper';
+import { CountryCode, getCountryCallingCode, phoneValidationRule } from '../../utils/validation';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -173,6 +175,7 @@ const CreateCV: React.FC = () => {
     const [volunteerRangePickerOpenIndex, setVolunteerRangePickerOpenIndex] = useState<
         0 | 1 | null
     >(null);
+    const [referencePhoneCountryCode, setReferencePhoneCountryCode] = useState<CountryCode>('AM');
 
     const sections = [
         {
@@ -484,7 +487,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
-        console.log('Requested new skill:', values);
         setIsRequestModalOpen(false);
     };
 
@@ -1260,10 +1262,26 @@ const CreateCV: React.FC = () => {
                                 label={t('phoneNumber')}
                                 rules={[
                                     { required: true, message: t('required') },
-                                    { pattern: /^[0-9]+$/, message: t('validPhone') },
+                                    {
+                                        validator: async (_, value) => {
+                                            try {
+                                                await phoneValidationRule(
+                                                    referencePhoneCountryCode,
+                                                ).validator(_, value);
+                                            } catch {
+                                                return Promise.reject(new Error(t('validPhone')));
+                                            }
+                                        },
+                                    },
                                 ]}
                             >
-                                <Input />
+                                <PhoneInput
+                                    className={styles.minWidthInput}
+                                    countryCode={referencePhoneCountryCode}
+                                    onCountryChange={(newCode) =>
+                                        setReferencePhoneCountryCode(newCode)
+                                    }
+                                />
                             </Form.Item>
                             <Form.Item>
                                 <Space className={styles.buttons}>
@@ -1325,7 +1343,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleShareCVClick = () => {
-
         if (authContext?.authData?.user?.is_private) {
             setIsPrivateCVModalOpen(true);
         } else {
@@ -1342,7 +1359,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleTogglePrivacy = (isPrivate: boolean) => {
-
         console.log('Privacy toggled:', isPrivate);
     };
 
@@ -1409,7 +1425,10 @@ const CreateCV: React.FC = () => {
             company: values.company,
             position: values.position,
             email: values.email,
-            phone: values.phone,
+            phone:
+                values.phone && !values.phone.startsWith('+')
+                    ? `+${getCountryCallingCode(referencePhoneCountryCode)}${values.phone.replace(/[^0-9]/g, '')}`
+                    : values.phone,
         };
         try {
             await createReference(formattedExp);
@@ -1543,7 +1562,12 @@ const CreateCV: React.FC = () => {
                         </div>
                     </div>
                     <div className={styles.actionButtons}>
-                        <Button size="small" type="text" icon={<ShareAltOutlined />} onClick={handleShareCVClick}>
+                        <Button
+                            size="small"
+                            type="text"
+                            icon={<ShareAltOutlined />}
+                            onClick={handleShareCVClick}
+                        >
                             <Text>Share CV</Text>
                         </Button>
                         <Button size="small" type="text" icon={<DownloadOutlined />}>
@@ -1683,13 +1707,10 @@ const CreateCV: React.FC = () => {
                 </Modal>
             )}
 
-            <ShareCVModal 
-                open={isShareCVModalOpen} 
-                onClose={handleShareCVModalClose} 
-            />
+            <ShareCVModal open={isShareCVModalOpen} onClose={handleShareCVModalClose} />
 
-            <PrivateCVModal 
-                open={isPrivateCVModalOpen} 
+            <PrivateCVModal
+                open={isPrivateCVModalOpen}
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
                 isPrivate={authContext?.authData?.user?.is_private || false}

@@ -1,0 +1,90 @@
+import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
+import { fetchUser } from '../../api/clientApi';
+
+interface User {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  profile_image: string;
+  is_private: boolean;
+  hidden_companies?: Array<{
+    id: number;
+    title: {
+      ru: string;
+      en: string;
+      am: string;
+    };
+  }>;
+  preferred_language_id?: number;
+  summary?: string;
+  hobbies?: string;
+  additional_info?: string;
+  active_search?: boolean;
+  personal_skills?: any;
+  video_url?: string;
+  upload_video_text?: string;
+  skills?: any;
+  languages?: any;
+}
+
+interface AuthState {
+  isAuthenticated: boolean;
+  user: User | null;
+  loading: boolean;
+  error: string | null;
+}
+
+const initialState: AuthState = {
+  isAuthenticated: false,
+  user: null,
+  loading: false,
+  error: null,
+};
+
+// Async thunk for loading user
+export const loadUser = createAsyncThunk('auth/loadUser', async (_, { rejectWithValue }) => {
+  try {
+    const response = await fetchUser();
+    return response.user;
+  } catch (err: any) {
+    return rejectWithValue(err.message || 'Failed to load user');
+  }
+});
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    setUser(state, action: PayloadAction<User>) {
+      state.user = action.payload;
+      state.isAuthenticated = true;
+    },
+    logout(state) {
+      state.user = null;
+      state.isAuthenticated = false;
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(loadUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(loadUser.fulfilled, (state, action: PayloadAction<User>) => {
+        state.user = action.payload;
+        state.isAuthenticated = true;
+        state.loading = false;
+      })
+      .addCase(loadUser.rejected, (state, action) => {
+        state.user = null;
+        state.isAuthenticated = false;
+        state.loading = false;
+        state.error = action.payload as string;
+      });
+  },
+});
+
+export const { setUser, logout } = authSlice.actions;
+export default authSlice.reducer;
+export { User };

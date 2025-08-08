@@ -13,7 +13,7 @@ interface PersonalSkillsFormProps {
     personalSkillsForm: any;
     isRequestModalOpen: boolean;
     setIsRequestModalOpen: (open: boolean) => void;
-    handleRequestSkill: (values: { english: string; armenian: string; russian: string }) => void;
+    handleRequestSkill: (values: { type: string; title: { en: string; am: string; ru: string } }) => void;
     handleCancel: (sectionTitle: string) => void;
     onSave?: (skills: number[]) => void;
     onCancel: () => void;
@@ -181,6 +181,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                 open={isRequestModalOpen}
                 onCancel={() => setIsRequestModalOpen(false)}
                 onSave={handleRequestSkill}
+                type="1"
             />
         </Form>
     );

@@ -9,6 +9,7 @@ import {
 } from '@ant-design/icons';
 import styles from './Message.module.css';
 import { useThemeMode, ThemeProvider } from '../../context/ThemeContext';
+import { CookiesProvider } from 'react-cookie';
 
 interface MessageInstance {
     success: (content: string) => void;
@@ -81,9 +82,11 @@ const createMessage = (): MessageInstance => {
         };
 
         root.render(
-            <ThemeProvider>
-                <MessageComponent content={content} type={type} onClose={onClose} />
-            </ThemeProvider>,
+            <CookiesProvider>
+                <ThemeProvider>
+                    <MessageComponent content={content} type={type} onClose={onClose} />
+                </ThemeProvider>
+            </CookiesProvider>,
         );
     };
 

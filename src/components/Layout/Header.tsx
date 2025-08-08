@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
     Grid,
@@ -10,14 +10,14 @@ import {
     Space,
 } from '@hkarapetyan/react-component';
 import { MenuOutlined, DownOutlined, UserOutlined, LogoutOutlined } from '@ant-design/icons';
-import { AuthContext } from '../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { useThemeMode } from '../../context/ThemeContext';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useThemeToken } from '../../hooks/useThemeToken';
 import { Images } from '../../assets/images';
 import { useRef } from 'react';
-
+import { useAppSelector, useAppDispatch } from '../../store/hooks';
+import { loadUser } from '../../store/slices/authSlice';
 import styles from './Layout.module.css';
 import { getImagePathFromString } from '../../utils/helper';
 
@@ -39,7 +39,8 @@ interface MenuClickEvent {
 const Header: React.FC = () => {
     const { useBreakpoint } = Grid;
     const screens = useBreakpoint();
-    const authContext = useContext(AuthContext);
+    const user = useAppSelector((state) => state.auth.user);
+    const dispatch = useAppDispatch();
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [leftDrawerVisible, setLeftDrawerVisible] = useState(false);
     const [openKeys, setOpenKeys] = useState<string[]>([]);
@@ -97,14 +98,14 @@ const Header: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        const profileImage = authContext?.authData?.user?.profile_image;
+        const profileImage = user?.profile_image;
         if (profileImage) {
             const fullUrl = profileImage.startsWith('http')
                 ? profileImage
                 : getImagePathFromString(profileImage);
             setAvatarUrl(fullUrl);
         }
-    }, [authContext]);
+    }, [user]);
 
     useEffect(() => {
         const pathname = location.pathname;
@@ -463,6 +464,10 @@ const Header: React.FC = () => {
         },
     ];
 
+    const handleUpdateUser = () => {
+        dispatch(loadUser());
+    };
+
     return (
         <div className={styles.headerWrapper}>
             {screens.lg && preHeader && (
@@ -638,7 +643,7 @@ const Header: React.FC = () => {
                                             />
                                             <Text className="fs-16">
                                                 {t('hello')}{' '}
-                                                {authContext?.authData.user?.first_name || 'Guest'}
+                                                {user?.first_name || 'Guest'}
                                             </Text>
                                             <DownOutlined
                                                 className={

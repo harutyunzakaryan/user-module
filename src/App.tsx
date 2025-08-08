@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CookiesProvider } from 'react-cookie'
 import Layout from './components/Layout';
@@ -11,13 +11,35 @@ import { LayoutProvider } from './context/LayoutContext';
 import { ConfigProvider, App as AntApp } from '@hkarapetyan/react-component';
 import '@hkarapetyan/react-component/dist/esm/index.css';
 import './global.css'
+import { useAppDispatch } from './store/hooks';
+import { loadUser } from './store/slices/authSlice';
+import ProfileTypeModal from './components/ProfileTypeModal';
 
 const AppWithTheme: React.FC = () => {
     const { algorithm } = useThemeMode();
+    const dispatch = useAppDispatch();
+    const [profileType, setProfileType] = useState(null);
+    const [modalOpen, setModalOpen] = useState(false);
+    useEffect(() => {
+        dispatch(loadUser());
+    }, [dispatch]);
+
+    const handleSelect = (key: string) => {
+        setProfileType(key);
+    };
+    const handleClose = () => {
+        setModalOpen(false);
+    };
 
     return (
         <ConfigProvider algorithm={algorithm}>
             <AntApp>
+                <ProfileTypeModal
+                    open={modalOpen}
+                    onClose={handleClose}
+                    onSelect={handleSelect}
+                    selectedKey={profileType}
+                />
                 <BrowserRouter>
                     <ScrollToTop />
                     <LayoutProvider>

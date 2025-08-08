@@ -358,6 +358,20 @@
   "oops": "Oops!",
   "pageNotFound": "Page Not Found",
   "pageNotFoundDesc": "The page you're looking for doesn't exist or is no longer available.",
-  "goToHome": "GO TO MY PROFILE"
+  "goToHome": "GO TO MY PROFILE",
+
+  "requestNewSkill": "Request a new skill",
+  "requestNewSkillDesc": "Please add a new skill, if you cannot find it in our database. All entries will be manually reviewed by our team, and can be either edited or replaced with an existing entry from our database.",
+  "skillNameInEnglish": "Skill name in English",
+  "skillNameInArmenian": "Skill name in Armenian",
+  "skillNameInRussian": "Skill name in Russian",
+
+  "privateCVModalTitle": "Change your profile privacy",
+  "privateCVModalDesc": "Your profile is not available for sharing because it is private. Please change your profile privacy to share.",
+  "privateCVModalTooltip": "Private profile is visible to Employers only when you apply for a job, while Public profile can be searched and noticed by all Employers!",
+  "privateCVModalPrivacy": "Profile privacy:",
+  "shareCvTitle":"Share your CV through social media.",
+  "shareCvDesc":"Or copy the link to send via other sources."
+
 
 }

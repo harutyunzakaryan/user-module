@@ -7,6 +7,14 @@ import { useThemeMode } from '../../context/ThemeContext';
 import { useClientApi } from '../../api/clientApi';
 import { Images } from '../../assets/images';
 import { message } from '../Message';
+import PhoneInput from '../PhoneInput';
+import {
+    CountryCode,
+    getCountryCallingCode,
+    phoneValidationRule,
+    extractCountryFromPhone,
+} from '../../utils/validation';
+import { parsePhoneNumber } from 'libphonenumber-js';
 const { Text } = Typography;
 
 interface ReferenceExperienceItem {
@@ -44,6 +52,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
     const [form] = Form.useForm();
     const { isDark } = useThemeMode();
     const { createReference, updateReference, deleteReference } = useClientApi();
+    const [phoneCountryCode, setPhoneCountryCode] = useState<CountryCode>('AM');
 
     const handleEdit = (index: number) => {
         const exp = referenceExperience[index];
@@ -57,6 +66,21 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
             email: exp.email,
             phone: exp.phone,
         });
+        const extracted = extractCountryFromPhone(exp.phone);
+        if (extracted) {
+            setPhoneCountryCode(extracted as CountryCode);
+        }
+        try {
+            const parsed = parsePhoneNumber(exp.phone);
+            if (parsed) {
+                const national = parsed.nationalNumber.replace(/[^0-9]/g, '');
+                form.setFieldsValue({ phone: national });
+            } else {
+                form.setFieldsValue({ phone: exp.phone.replace(/[^0-9]/g, '') });
+            }
+        } catch {
+            form.setFieldsValue({ phone: exp.phone.replace(/[^0-9]/g, '') });
+        }
     };
 
     const handleSubmit = async (values: any) => {
@@ -66,7 +90,10 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
             company: values.company,
             position: values.position,
             email: values.email,
-            phone: values.phone,
+            phone:
+                values.phone && !values.phone.startsWith('+')
+                    ? `+${getCountryCallingCode(phoneCountryCode)}${values.phone.replace(/[^0-9]/g, '')}`
+                    : values.phone,
         };
         if (editingIndex !== null && onEdit) {
             try {
@@ -145,10 +172,22 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                     label={t('phoneNumber')}
                     rules={[
                         { required: true, message: t('required') },
-                        { pattern: /^[0-9]+$/, message: t('validPhone') },
+                        {
+                            validator: async (_, value) => {
+                                try {
+                                    await phoneValidationRule(phoneCountryCode).validator(_, value);
+                                } catch {
+                                    return Promise.reject(new Error(t('validPhone')));
+                                }
+                            },
+                        },
                     ]}
                 >
-                    <Input />
+                    <PhoneInput
+                        className={styles.minWidthInput}
+                        countryCode={phoneCountryCode}
+                        onCountryChange={(code) => setPhoneCountryCode(code)}
+                    />
                 </Form.Item>
                 <Form.Item>
                     <Space className={styles.buttons}>
