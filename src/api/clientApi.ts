@@ -108,5 +108,31 @@ export const useClientApi = () => {
         addBulkLang: (params: BaseParams) => post('user-languages/bulk-insert', params),
         setCommunications: (params: BaseParams) => post('user/communication', params),
         getCommunications: (params: BaseParams) => get('user/communication', params),
+
+        requestNewSkill: (params: BaseParams) => post('user-skills/request', params),
+
+        updatePersonal: (params: BaseParams & { id: number }) => put(`user/personal`, params),
+        updateContact: (params: BaseParams & { id: number }) => put(`user/contact`, params),
+        updateSupplemental: (params: BaseParams & { id: number }) =>
+            put(`user/supplemental`, params),
     };
 };
+// only because Redux thunks can’t use hooks
+export async function fetchUser() {
+    const baseUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4`;
+    const endpoint = 'user?expand=langInfo,skillData,knowledgeData,referenceData';
+    const url = `${baseUrl}/${endpoint}`;
+    const res = await fetch(url, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+            xapiversion: '5',
+        },
+    });
+    if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error || `HTTP ${res.status}`);
+    }
+    return res.json();
+}

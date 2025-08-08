@@ -112,12 +112,19 @@ import educationDark from './educationDark.png';
 
 import smallMailOutlinedDark from './smallMailOutlinedDark.svg';
 import smallPhoneOutlinedDark from './smallPhoneOutlinedDark.svg';
+import flagAM from './flag-am.svg';
+import flagRU from './flag-ru.svg';
+import flagEN from './flag-en.svg';
+
 import pdf1 from './pdf1.png';
 import pdf2 from './pdf2.png';
 import pdf3 from './pdf3.png';
 import pdf4 from './pdf4.png';
 
 export const Images = {
+    flagAM,
+    flagRU,
+    flagEN,
     logo,
     logoDark,
     googleDark,

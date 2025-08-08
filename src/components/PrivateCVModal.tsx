@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
-import { Modal, Typography, Button, Switch, Form } from 'antd';
-import { CloseOutlined, LockOutlined, UnlockOutlined } from '@ant-design/icons';
+import React, { useContext } from 'react';
+import { Modal, Typography, Button, Form, Radio, Tooltip } from 'antd';
+import { CloseOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import styles from './PrivateCVModal.module.css';
 import { useTranslation } from 'react-i18next';
+import { useClientApi } from '../api/clientApi';
+import { message } from './Message';
+import { AuthContext } from '../context/AuthContext';
 
 interface PrivateCVModalProps {
     open: boolean;
@@ -11,23 +14,31 @@ interface PrivateCVModalProps {
     isPrivate: boolean;
 }
 
-const PrivateCVModal: React.FC<PrivateCVModalProps> = ({ 
-    open, 
-    onClose, 
-    onTogglePrivacy, 
-    isPrivate 
+const PrivateCVModal: React.FC<PrivateCVModalProps> = ({
+    open,
+    onClose,
+    onTogglePrivacy,
+    isPrivate,
 }) => {
     const { Text, Title } = Typography;
     const { t } = useTranslation();
     const [form] = Form.useForm();
-
-    const handleTogglePrivacy = (checked: boolean) => {
-        onTogglePrivacy(checked);
-    };
-
+    const { changeProfilePrivancySettings } = useClientApi();
+    const authContext = useContext(AuthContext);
+    const refreshUser = authContext?.refreshUser;
     const handleSave = () => {
-        form.validateFields().then(() => {
-            onClose();
+        form.validateFields().then(async (values) => {
+            const isPrivateSelected = values.privacy === 'private';
+            try {
+                await changeProfilePrivancySettings({ isPrivate: isPrivateSelected ? 1 : 0 });
+                message.success(t('success'));
+                refreshUser?.();
+                onTogglePrivacy(isPrivateSelected);
+                onClose();
+            } catch (err) {
+                const errorMessage = err instanceof Error ? err.message : t('error');
+                message.error(errorMessage);
+            }
         });
     };
 
@@ -40,81 +51,50 @@ const PrivateCVModal: React.FC<PrivateCVModalProps> = ({
             width={500}
             className={styles.modal}
             title={
-                <div className={styles.titleContainer}>
-                    <LockOutlined className={styles.lockIcon} />
-                    <span>CV Privacy Settings</span>
+                <div>
+                    <span>{t('privateCVModalTitle')}</span>
                 </div>
             }
         >
             <div className={styles.content}>
-                <div className={styles.header}>
-                    <Title level={4} className={styles.mainTitle}>
-                        Control your CV visibility
-                    </Title>
-                    <Text className={styles.description}>
-                        Choose who can see your CV and personal information
-                    </Text>
-                </div>
+                <Text className="pt-10">{t('privateCVModalDesc')}</Text>
 
-                <div className={styles.privacySection}>
-                    <div className={styles.privacyHeader}>
-                        <div className={styles.privacyInfo}>
-                            <Text strong>Private CV</Text>
-                            <Text type="secondary" className={styles.privacyDescription}>
-                                {isPrivate 
-                                    ? 'Your CV is currently private and only visible to you'
-                                    : 'Your CV is currently public and visible to everyone'
-                                }
+                <Form
+                    form={form}
+                    layout="vertical"
+                    initialValues={{ privacy: isPrivate ? 'private' : 'public' }}
+                >
+                    <Form.Item
+                        name="privacy"
+                        label={
+                            <Text strong>
+                                <div
+                                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                                >
+                                    {t('privateCVModalPrivacy')}
+                                    <Tooltip title={t('privateCVModalTooltip')}>
+                                        <InfoCircleOutlined />
+                                    </Tooltip>
+                                </div>
                             </Text>
-                        </div>
-                        <Switch 
-                            checked={isPrivate}
-                            onChange={handleTogglePrivacy}
-                            className={styles.privacySwitch}
-                        />
-                    </div>
-                </div>
+                        }
+                    >
+                        <Radio.Group>
+                            <Radio value="public">{t('public')}</Radio>
+                            <Radio value="private">{t('private')}</Radio>
+                        </Radio.Group>
+                    </Form.Item>
+                </Form>
+            </div>
 
-                <div className={styles.features}>
-                    <div className={styles.feature}>
-                        <div className={styles.featureIcon}>
-                            {isPrivate ? <LockOutlined /> : <UnlockOutlined />}
-                        </div>
-                        <div className={styles.featureContent}>
-                            <Text strong>Privacy Control</Text>
-                            <Text type="secondary">
-                                {isPrivate 
-                                    ? 'Only you can view your CV'
-                                    : 'Anyone can view your CV'
-                                }
-                            </Text>
-                        </div>
-                    </div>
-                    
-                    <div className={styles.feature}>
-                        <div className={styles.featureIcon}>
-                            <LockOutlined />
-                        </div>
-                        <div className={styles.featureContent}>
-                            <Text strong>Data Protection</Text>
-                            <Text type="secondary">
-                                Your personal information is secure
-                            </Text>
-                        </div>
-                    </div>
-                </div>
-
-                <div className={styles.actions}>
-                    <Button onClick={onClose} className={styles.cancelButton}>
-                        Cancel
-                    </Button>
-                    <Button type="primary" onClick={handleSave} className={styles.saveButton}>
-                        Save Changes
-                    </Button>
-                </div>
+            <div className={styles.actions}>
+                <Button onClick={onClose}>{t('cancel')}</Button>
+                <Button type="primary" onClick={handleSave}>
+                    {t('save')}
+                </Button>
             </div>
         </Modal>
     );
 };
 
-export default PrivateCVModal; 
+export default PrivateCVModal;

@@ -26,8 +26,6 @@ interface User {
     upload_video_text?: string;
     skills?: any;
     languages?: any;
-    
-
 }
 
 interface UserResponse {

@@ -4,7 +4,7 @@ import { useCookies } from 'react-cookie';
 type ThemeMode = 'light' | 'dark';
 
 const LOCAL_STORAGE_KEY = 'theme-mode';
-const COOKIE_KEY = 'isDark';
+const COOKIE_KEY = 'user-cookie';
 
 const ThemeContext = createContext<{
     algorithm: ThemeMode;
@@ -17,7 +17,7 @@ const ThemeContext = createContext<{
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [cookies, setCookie, removeCookie] = useCookies('user-cookie');
+    const [cookies, setCookie, removeCookie] = useCookies(['user-cookie']);
     const [algorithm, setAlgorithmState] = useState<ThemeMode>(() => {
         return cookies[COOKIE_KEY] === 1 ? 'dark' : 'light';
     });
@@ -25,10 +25,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     useEffect(() => {
         const date = new Date();
         date.setFullYear(date.getFullYear() + 3);
-        algorithm === 'dark' ? setCookie('isDark', 1, {
+        algorithm === 'dark' ? setCookie(COOKIE_KEY, 1, {
             path: '/',
             expires: date
-          }) : removeCookie('isDark', {path: '/'});
+          }) : removeCookie(COOKIE_KEY, {path: '/'});
         localStorage.setItem(LOCAL_STORAGE_KEY, algorithm);
     }, [algorithm]);
 

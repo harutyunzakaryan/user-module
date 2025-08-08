@@ -15,7 +15,7 @@ const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
     const [copied, setCopied] = useState(false);
     const cvLink = 'https://staff.am/cv/john-doe-12345';
     const { t } = useTranslation();
-    
+
     const handleCopy = () => {
         navigator.clipboard.writeText(cvLink);
         setCopied(true);
@@ -26,7 +26,7 @@ const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
         let shareUrl = '';
         const encodedUrl = encodeURIComponent(cvLink);
         const encodedText = encodeURIComponent('Check out my CV on Staff.am');
-        
+
         switch (platform) {
             case 'facebook':
                 shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
@@ -41,7 +41,7 @@ const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
                 shareUrl = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
                 break;
         }
-        
+
         if (shareUrl) {
             window.open(shareUrl, '_blank', 'width=600,height=400');
         }
@@ -55,46 +55,47 @@ const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
             closeIcon={<CloseOutlined />}
             width={500}
             className={styles.modal}
-            title="Share your CV"
+            title={
+                <div>
+                    <span>{t('shareCvTitle')}</span>
+                </div>
+            }
         >
             <div className={styles.content}>
-                <Text className={styles.description}>
-                    Share your CV with potential employers and colleagues
-                </Text>
 
                 <div className={styles.socialIcons}>
-                    <Button 
+                    <Button
                         className={styles.socialButton}
                         onClick={() => handleSocialShare('facebook')}
                     >
                         <img src={Images.facebookIcon} alt="Facebook" />
                     </Button>
-                    <Button 
+                    <Button
                         className={styles.socialButton}
                         onClick={() => handleSocialShare('linkedin')}
                     >
                         <img src={Images.linkedinIcon} alt="LinkedIn" />
                     </Button>
-                    <Button 
+                    <Button
+                        className={styles.socialButton}
+                        onClick={() => handleSocialShare('instagram')}
+                    >
+                        <img src={Images.instagramIcon} alt="Instagram" />
+                    </Button>
+                    <Button
                         className={styles.socialButton}
                         onClick={() => handleSocialShare('twitter')}
                     >
                         <img src={Images.twiterIcon} alt="Twitter" />
                     </Button>
-                    <Button 
-                        className={styles.socialButton}
-                        onClick={() => handleSocialShare('telegram')}
-                    >
-                        <img src={Images.telegram} alt="Telegram" />
-                    </Button>
                 </div>
 
-                <Text className={styles.subtitle}>Or copy the link</Text>
+                <Text>{t('shareCvDesc')}</Text>
 
                 <div className={styles.linkContainer}>
                     <Input value={cvLink} readOnly />
                     <Button type="primary" onClick={handleCopy} className={styles.copyButton}>
-                        {copied ? 'Copied!' : 'Copy'}
+                        {copied ? t('copied') : t('copy')}
                     </Button>
                 </div>
             </div>
@@ -102,4 +103,4 @@ const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
     );
 };
 
-export default ShareCVModal; 
+export default ShareCVModal;

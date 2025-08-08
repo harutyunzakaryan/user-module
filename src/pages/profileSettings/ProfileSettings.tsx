@@ -459,13 +459,6 @@ const ProfileSettings: React.FC = () => {
                 '',
             );
 
-            console.log('Comparing values for', method, {
-                current: currentValue,
-                original: originalValue,
-                rawCurrent: currentValues[method],
-                rawOriginal: originalCommunicationValues[method],
-            });
-
             if (currentValue !== originalValue) {
                 return true;
             }
@@ -475,11 +468,6 @@ const ProfileSettings: React.FC = () => {
             if (currentMethods.includes(method.toLowerCase())) {
                 const originalCode = originalPhoneCountryCodes[method];
                 const currentCode = phoneCountryCodes[method];
-
-                console.log('Comparing country codes for', method, {
-                    current: currentCode,
-                    original: originalCode,
-                });
 
                 if (originalCode !== currentCode) {
                     return true;
@@ -517,6 +505,7 @@ const ProfileSettings: React.FC = () => {
                                 const newValue = Number(e.target.value);
                                 setIsPrivate(newValue);
                                 changeProfilePrivancySettings({ isPrivate: newValue });
+                                refreshUser?.();
                                 message.success(t('success'));
                             }}
                         >
