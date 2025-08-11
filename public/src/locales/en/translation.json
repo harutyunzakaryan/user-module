@@ -371,7 +371,10 @@
   "privateCVModalTooltip": "Private profile is visible to Employers only when you apply for a job, while Public profile can be searched and noticed by all Employers!",
   "privateCVModalPrivacy": "Profile privacy:",
   "shareCvTitle":"Share your CV through social media.",
-  "shareCvDesc":"Or copy the link to send via other sources."
-
+  "shareCvDesc":"Or copy the link to send via other sources.",
+  "activelyMinusTitle":"Receive a long-awaited job offer",
+  "activelyMinusDesc":"You could get noticed by employers and receive a long-awaited job offer. You just need to fill out your online CV on staff.am to 70%. After reaching this milestone, your profile will appear in our talent database",
+  "activelyPlusTitle":"Actively Searching badge is now active!",
+  "activelyPlusDesc":"You can choose to hide your Actively Searching badge from specific companies below."
 
 }

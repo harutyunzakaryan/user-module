@@ -116,6 +116,9 @@ import flagAM from './flag-am.svg';
 import flagRU from './flag-ru.svg';
 import flagEN from './flag-en.svg';
 
+import actively70plus from './actively70plus.png';
+import actively70minus from './actively70minus.png';
+
 import pdf1 from './pdf1.png';
 import pdf2 from './pdf2.png';
 import pdf3 from './pdf3.png';
@@ -125,6 +128,8 @@ export const Images = {
     flagAM,
     flagRU,
     flagEN,
+    actively70plus,
+    actively70minus,
     logo,
     logoDark,
     googleDark,
