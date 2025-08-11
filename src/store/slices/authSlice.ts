@@ -8,6 +8,7 @@ interface User {
   email: string;
   profile_image: string;
   is_private: boolean;
+  completeness?: number;
   hidden_companies?: Array<{
     id: number;
     title: {
@@ -31,6 +32,7 @@ interface User {
 interface AuthState {
   isAuthenticated: boolean;
   user: User | null;
+  maxCompleteness?: number;
   loading: boolean;
   error: string | null;
 }
@@ -43,14 +45,25 @@ const initialState: AuthState = {
 };
 
 // Async thunk for loading user
-export const loadUser = createAsyncThunk('auth/loadUser', async (_, { rejectWithValue }) => {
-  try {
-    const response = await fetchUser();
-    return response.user;
-  } catch (err: any) {
-    return rejectWithValue(err.message || 'Failed to load user');
+type LoadUserResponse = {
+  user: User;
+  completeness?: number;
+  completness?: number;
+  maxCompleteness?: number;
+  [key: string]: unknown;
+};
+
+export const loadUser = createAsyncThunk<LoadUserResponse, void, { rejectValue: string }>(
+  'auth/loadUser',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = (await fetchUser()) as LoadUserResponse;
+      return response;
+    } catch (err: any) {
+      return rejectWithValue(err.message || 'Failed to load user');
+    }
   }
-});
+);
 
 const authSlice = createSlice({
   name: 'auth',
@@ -71,8 +84,9 @@ const authSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(loadUser.fulfilled, (state, action: PayloadAction<User>) => {
-        state.user = action.payload;
+      .addCase(loadUser.fulfilled, (state, action: PayloadAction<LoadUserResponse>) => {
+        state.user = action.payload.user;
+        state.maxCompleteness = action.payload.maxCompleteness as number | undefined;
         state.isAuthenticated = true;
         state.loading = false;
       })

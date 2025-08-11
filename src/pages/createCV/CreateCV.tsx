@@ -52,11 +52,15 @@ import message from '../../components/Message';
 import VideoForm from '../../components/VideoForm';
 import ShareCVModal from '../../components/ShareCVModal';
 import PrivateCVModal from '../../components/PrivateCVModal';
+import HideActivelyModal from '../../components/HideActivelyModal';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
 import { COUNTRY_CODES } from '../../utils/helper';
 import { CountryCode, getCountryCallingCode, phoneValidationRule } from '../../utils/validation';
+import { useNavigate } from 'react-router-dom';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
+import { useAppSelector } from '../../store/hooks';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -130,6 +134,11 @@ const CreateCV: React.FC = () => {
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
+    const navigate = useNavigate();
+    const { getInternalUrl } = useLocalizedUrl();
+    const user = useAppSelector((state) => state.auth.user);
+    const maxCompleteness = useAppSelector((state) => state.auth.maxCompleteness);
+    const progressPercent = typeof maxCompleteness === 'number' ? maxCompleteness : 0;
     const {
         getWorkExperience,
         changeActiveSearch,
@@ -152,6 +161,13 @@ const CreateCV: React.FC = () => {
         getHardUserSkills,
         getUserLanguages,
     } = useClientApi();
+
+    // Modals for Actively Searching toggle
+    const [isLowCompletenessModalOpen, setIsLowCompletenessModalOpen] = useState(false);
+    const [isHideCompaniesModalOpen, setIsHideCompaniesModalOpen] = useState(false);
+    const [isActivateBadgeInfoOpen, setIsActivateBadgeInfoOpen] = useState(false);
+    const [initialHiddenCompanies, setInitialHiddenCompanies] = useState<string[]>([]);
+    const [isActivelyAlertOpen, setIsActivelyAlertOpen] = useState(false);
     const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
     const [hardSkills, setHardSkills] = useState<any[]>([]);
@@ -846,10 +862,8 @@ const CreateCV: React.FC = () => {
                                                     period: [period?.[0] || null, null],
                                                 });
                                             } else {
-                                                // clear to force validation on submit
                                                 workExpForm.setFieldsValue({ period: undefined });
                                             }
-                                            // re-run validation for period after toggle
                                             setTimeout(
                                                 () => workExpForm.validateFields(['period']),
                                                 0,
@@ -1430,9 +1444,42 @@ const CreateCV: React.FC = () => {
         console.log('Privacy toggled:', isPrivate);
     };
 
-    const switchAction = () => {
-        setIsActivelySearching(!isActivelySearching);
-        changeActiveSearch({ active_search: isActivelySearching ? 0 : 1 });
+    const switchAction = async () => {
+        const completeness = (user as any)?.completeness ?? maxCompleteness;
+        const numericCompleteness = typeof completeness === 'number' ? completeness : 0;
+        console.log(completeness, 'completeness');
+        if (!isActivelySearching) {
+            if (numericCompleteness < 70) {
+                setIsLowCompletenessModalOpen(true);
+                return;
+            }
+            // open reusable hide-companies modal locally
+            setInitialHiddenCompanies(
+                (authContext?.authData?.user?.hidden_companies || []).map((c: any) => String(c.id)),
+            );
+            setIsActivateBadgeInfoOpen(true);
+            try {
+                await changeActiveSearch({ active_search: 1 });
+                setIsActivelySearching(true);
+                authContext?.setAuthData((prev) => ({
+                    ...prev,
+                    user: { ...prev.user!, active_search: true },
+                }));
+            } catch (e) {
+                message.error(t('error'));
+            }
+        } else {
+            try {
+                await changeActiveSearch({ active_search: 0 });
+                setIsActivelySearching(false);
+                authContext?.setAuthData((prev) => ({
+                    ...prev,
+                    user: { ...prev.user!, active_search: false },
+                }));
+            } catch (e) {
+                message.error(t('error'));
+            }
+        }
     };
 
     const handleVolunteerExperienceAdd = async () => {
@@ -1601,7 +1648,7 @@ const CreateCV: React.FC = () => {
                             <Text className="fs-12" strong type="secondary">
                                 {t('resumeFilledIn')}
                             </Text>
-                            <Progress percent={0} size="small" />
+                            <Progress percent={progressPercent} size="small" />
                             <Tooltip
                                 title={
                                     <span dangerouslySetInnerHTML={{ __html: t('cvTooltip') }} />
@@ -1764,6 +1811,92 @@ const CreateCV: React.FC = () => {
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
                 isPrivate={authContext?.authData?.user?.is_private || false}
+            />
+
+            {/* Modal: completeness < 70 */}
+            <Modal
+                open={isLowCompletenessModalOpen}
+                onCancel={() => setIsLowCompletenessModalOpen(false)}
+                title={<Text style={{ fontWeight: 600 }}>{t('activelyMinusTitle')}</Text>}
+                footer={[
+                    <Button key="cancel" onClick={() => setIsLowCompletenessModalOpen(false)}>
+                        {t('cancel')} 
+                    </Button>,
+                    <Button
+                        key="complete"
+                        type="primary"
+                        onClick={() => setIsLowCompletenessModalOpen(false)}
+                    >
+                        {t('CompleteMyCV')} 
+                    </Button>,
+                ]}
+            >
+                <div>                
+                    <Text className='d-block'>
+                        {t('activelyMinusDesc')}                      
+                    </Text>
+                    <div className={styles.activelyImg} >
+                    <img src={Images.actively70minus}></img>
+                </div>
+                </div>
+            </Modal>
+
+            {/* Modal: global promo (no footer) */}
+            <Modal
+                open={isActivelyAlertOpen}
+                onCancel={() => {setIsActivelyAlertOpen(false)}}
+                footer={null}
+                title={<Text style={{ fontWeight: 600 }}>{t('activelyAlertTitle')}</Text>}
+            >
+                <div>
+                    <Text className='d-block'>
+                        {t('activelyAlertDesc')}
+                    </Text>
+                    <div className={styles.activelyImg}>
+                        <img className='mt-18' src={Images.activelyAlert} />
+                    </div>
+                </div>
+            </Modal>
+
+            {/* Modal: info after activate (>= 70) */}
+            <Modal
+                open={isActivateBadgeInfoOpen}
+                onCancel={() => setIsActivateBadgeInfoOpen(false)}
+                title={<Text style={{ fontWeight: 600 }}>{t('activelyPlusTitle')}</Text>}
+                footer={[
+                    <Button key="cancel" onClick={() => setIsActivateBadgeInfoOpen(false)}>
+                        {t('cancel')} 
+                    </Button>,
+                    <Button
+                        key="hide"
+                        type="primary"
+                        onClick={() => {
+                            setIsActivateBadgeInfoOpen(false);
+                            setIsHideCompaniesModalOpen(true);
+                        }}
+                    >
+                       {t('hide')} 
+                    </Button>,
+                ]}
+            >
+                <div>
+                    <Text className='d-block'>
+                        {t('activelyPlusDesc')}
+                    </Text>
+                    <div className={styles.activelyImg}>
+                        <img src={Images.actively70plus} />
+                    </div>
+                </div>
+            </Modal>
+
+            {/* Modal: choose companies to hide from */}
+            <HideActivelyModal
+                open={isHideCompaniesModalOpen}
+                onCancel={() => setIsHideCompaniesModalOpen(false)}
+                initialSelectedCompanies={initialHiddenCompanies}
+                onSuccess={(ids) => {
+                    setInitialHiddenCompanies(ids);
+                }}
             />
         </div>
     );

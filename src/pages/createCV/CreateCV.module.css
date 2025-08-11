@@ -99,3 +99,8 @@
     display: flex;
     justify-content: flex-end;
 }
+
+.activelyImg{
+    display: flex;
+    justify-content: center;
+}
