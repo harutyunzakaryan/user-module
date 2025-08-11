@@ -349,7 +349,7 @@
   "month_plural": "{{count}} ամիս",
   "referenceCreateError": "Կարող եք ավելացնել առավելագույնը 3 երաշխավորագիր",
   "max200": "Այս դաշտը կարող է պարունակել առավելագույնը 200 նիշ",
-  "maxSkill":"Կարող եք ընտրել մինչև 10 հմտություններ",
+  "maxSkill":"Կարող եք ընտրել մինչև 10 հմտություն",
   "partner":"Գործընկեր",
     "copyrightLeft": "© Staff.am 2016-",
   "copyrightRight": "Բոլոր Իրավունքները Պաշտպանված Են",
@@ -371,5 +371,13 @@
   "privateCVModalTooltip": "Գաղտնի էջը հասանելի է գործատուներին միայն աշխատանքի դիմելիս, մինչդեռ Տեսանելի էջը հասանելի է բոլոր գործատուներին որոնման ժամանակ։",
   "privateCVModalPrivacy": "Էջի տեսանելիություն:",
   "shareCvTitle":"Տարածիր քո օնլայն CV-ին սոց մեդիայի միջոցով:",
-  "shareCvDesc":"Կամ պատճենիր հղումը այլ աղբյուրներում:"
+  "shareCvDesc":"Կամ պատճենիր հղումը այլ աղբյուրներում:",
+
+  "activelyMinusTitle":"Receive a long-awaited job offer",
+  "activelyMinusDesc":"You could get noticed by employers and receive a long-awaited job offer. You just need to fill out your online CV on staff.am to 70%. After reaching this milestone, your profile will appear in our talent database",
+  "activelyPlusTitle":"Actively Searching badge is now active!",
+  "activelyPlusDesc":"You can choose to hide your Actively Searching badge from specific companies below.",
+  "activelyAlertTitle":"Actively searching?",
+  "activelyAlertDesc":"Take advantage of the 'Actively Searching' badge on staff.am to find your next opportunity even faster.",
+  "CompleteMyCV":"Complete my CV"
 }

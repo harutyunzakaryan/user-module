@@ -52,6 +52,7 @@ import message from '../../components/Message';
 import VideoForm from '../../components/VideoForm';
 import ShareCVModal from '../../components/ShareCVModal';
 import PrivateCVModal from '../../components/PrivateCVModal';
+import HideActivelyModal from '../../components/HideActivelyModal';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
@@ -164,6 +165,9 @@ const CreateCV: React.FC = () => {
     // Modals for Actively Searching toggle
     const [isLowCompletenessModalOpen, setIsLowCompletenessModalOpen] = useState(false);
     const [isHideCompaniesModalOpen, setIsHideCompaniesModalOpen] = useState(false);
+    const [isActivateBadgeInfoOpen, setIsActivateBadgeInfoOpen] = useState(false);
+    const [initialHiddenCompanies, setInitialHiddenCompanies] = useState<string[]>([]);
+    const [isActivelyAlertOpen, setIsActivelyAlertOpen] = useState(false);
     const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
     const [hardSkills, setHardSkills] = useState<any[]>([]);
@@ -1449,7 +1453,11 @@ const CreateCV: React.FC = () => {
                 setIsLowCompletenessModalOpen(true);
                 return;
             }
-            setIsHideCompaniesModalOpen(true);
+            // open reusable hide-companies modal locally
+            setInitialHiddenCompanies(
+                (authContext?.authData?.user?.hidden_companies || []).map((c: any) => String(c.id)),
+            );
+            setIsActivateBadgeInfoOpen(true);
             try {
                 await changeActiveSearch({ active_search: 1 });
                 setIsActivelySearching(true);
@@ -1812,14 +1820,14 @@ const CreateCV: React.FC = () => {
                 title={<Text style={{ fontWeight: 600 }}>{t('activelyMinusTitle')}</Text>}
                 footer={[
                     <Button key="cancel" onClick={() => setIsLowCompletenessModalOpen(false)}>
-                        Cancel
+                        {t('cancel')} 
                     </Button>,
                     <Button
                         key="complete"
                         type="primary"
                         onClick={() => setIsLowCompletenessModalOpen(false)}
                     >
-                        Complete my CV
+                        {t('CompleteMyCV')} 
                     </Button>,
                 ]}
             >
@@ -1833,36 +1841,63 @@ const CreateCV: React.FC = () => {
                 </div>
             </Modal>
 
-            {/* Modal: completeness >= 70 */}
+            {/* Modal: global promo (no footer) */}
             <Modal
-                open={isHideCompaniesModalOpen}
-                onCancel={() => setIsHideCompaniesModalOpen(false)}
+                open={isActivelyAlertOpen}
+                onCancel={() => {setIsActivelyAlertOpen(false)}}
+                footer={null}
+                title={<Text style={{ fontWeight: 600 }}>{t('activelyAlertTitle')}</Text>}
+            >
+                <div>
+                    <Text className='d-block'>
+                        {t('activelyAlertDesc')}
+                    </Text>
+                    <div className={styles.activelyImg}>
+                        <img className='mt-18' src={Images.activelyAlert} />
+                    </div>
+                </div>
+            </Modal>
+
+            {/* Modal: info after activate (>= 70) */}
+            <Modal
+                open={isActivateBadgeInfoOpen}
+                onCancel={() => setIsActivateBadgeInfoOpen(false)}
                 title={<Text style={{ fontWeight: 600 }}>{t('activelyPlusTitle')}</Text>}
                 footer={[
-                    <Button key="cancel" onClick={() => setIsHideCompaniesModalOpen(false)}>
-                        Cancel
+                    <Button key="cancel" onClick={() => setIsActivateBadgeInfoOpen(false)}>
+                        {t('cancel')} 
                     </Button>,
                     <Button
                         key="hide"
                         type="primary"
                         onClick={() => {
-                            setIsHideCompaniesModalOpen(false);
-                            navigate(getInternalUrl('settings'));
+                            setIsActivateBadgeInfoOpen(false);
+                            setIsHideCompaniesModalOpen(true);
                         }}
                     >
-                        Hide
+                       {t('hide')} 
                     </Button>,
                 ]}
             >
                 <div>
-                <Text className='d-block'>          
+                    <Text className='d-block'>
                         {t('activelyPlusDesc')}
-                </Text>
-                <div className={styles.activelyImg} >
-                    <img src={Images.actively70plus}></img>
-                </div>
+                    </Text>
+                    <div className={styles.activelyImg}>
+                        <img src={Images.actively70plus} />
+                    </div>
                 </div>
             </Modal>
+
+            {/* Modal: choose companies to hide from */}
+            <HideActivelyModal
+                open={isHideCompaniesModalOpen}
+                onCancel={() => setIsHideCompaniesModalOpen(false)}
+                initialSelectedCompanies={initialHiddenCompanies}
+                onSuccess={(ids) => {
+                    setInitialHiddenCompanies(ids);
+                }}
+            />
         </div>
     );
 };
