@@ -39,11 +39,8 @@ interface SkillsFormProps {
 }
 
 const SkillsForm: React.FC<SkillsFormProps> = ({
-    onSave,
     onCancel,
-    options,
     placeholder = 'Choose your skill...',
-    form,
     turnEditin,
     hardSkills = [],
 }) => {
@@ -107,7 +104,6 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
         try {
             await addBulkSkills({ type: 2, data: payload });
             message.success(t('success'));
-            onSave(skills);
             setIsEditing(false);
         } catch (error: any) {
             let errorMsg = t('error');

@@ -775,7 +775,24 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="period"
                                 label={t('date')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[
+                                    {
+                                        validator: async (_, value) => {
+                                            if (stillWorking) {
+                                                const start = Array.isArray(value)
+                                                    ? value?.[0]
+                                                    : value;
+                                                if (start) return Promise.resolve();
+                                                return Promise.reject(new Error(t('required')));
+                                            }
+                                            if (Array.isArray(value) && value?.[0] && value?.[1]) {
+                                                return Promise.resolve();
+                                            }
+                                            return Promise.reject(new Error(t('required')));
+                                        },
+                                    },
+                                ]}
+                                dependencies={['still_working']}
                             >
                                 {stillWorking ? (
                                     <DatePicker
@@ -823,12 +840,20 @@ const CreateCV: React.FC = () => {
                                         checked={Boolean(stillWorking)}
                                         onChange={(e) => {
                                             setStillWorking(e.target.checked ? 1 : 0);
+                                            const period = workExpForm.getFieldValue('period');
                                             if (e.target.checked) {
-                                                const period = workExpForm.getFieldValue('period');
                                                 workExpForm.setFieldsValue({
-                                                    period: [period?.[0], null],
+                                                    period: [period?.[0] || null, null],
                                                 });
+                                            } else {
+                                                // clear to force validation on submit
+                                                workExpForm.setFieldsValue({ period: undefined });
                                             }
+                                            // re-run validation for period after toggle
+                                            setTimeout(
+                                                () => workExpForm.validateFields(['period']),
+                                                0,
+                                            );
                                         }}
                                         style={{ marginRight: 8 }}
                                     />
@@ -907,7 +932,22 @@ const CreateCV: React.FC = () => {
                         <Form.Item
                             name="period"
                             label={t('date')}
-                            rules={[{ required: true, message: t('required') }]}
+                            rules={[
+                                {
+                                    validator: async (_, value) => {
+                                        if (stillStudying) {
+                                            const start = Array.isArray(value) ? value?.[0] : value;
+                                            if (start) return Promise.resolve();
+                                            return Promise.reject(new Error(t('required')));
+                                        }
+                                        if (Array.isArray(value) && value?.[0] && value?.[1]) {
+                                            return Promise.resolve();
+                                        }
+                                        return Promise.reject(new Error(t('required')));
+                                    },
+                                },
+                            ]}
+                            dependencies={['still_working']}
                         >
                             {Boolean(stillStudying) ? (
                                 <DatePicker
@@ -953,12 +993,18 @@ const CreateCV: React.FC = () => {
                                     checked={Boolean(stillStudying)}
                                     onChange={(e) => {
                                         setStillStudying(e.target.checked ? 1 : 0);
+                                        const period = educationForm.getFieldValue('period');
                                         if (e.target.checked) {
-                                            const period = educationForm.getFieldValue('period');
                                             educationForm.setFieldsValue({
-                                                period: [period?.[0], null],
+                                                period: [period?.[0] || null, null],
                                             });
+                                        } else {
+                                            educationForm.setFieldsValue({ period: undefined });
                                         }
+                                        setTimeout(
+                                            () => educationForm.validateFields(['period']),
+                                            0,
+                                        );
                                     }}
                                     style={{ marginRight: 8 }}
                                 />
@@ -1041,7 +1087,24 @@ const CreateCV: React.FC = () => {
                             <Form.Item
                                 name="period"
                                 label={t('date')}
-                                rules={[{ required: true, message: t('required') }]}
+                                rules={[
+                                    {
+                                        validator: async (_, value) => {
+                                            if (stillWorking) {
+                                                const start = Array.isArray(value)
+                                                    ? value?.[0]
+                                                    : value;
+                                                if (start) return Promise.resolve();
+                                                return Promise.reject(new Error(t('required')));
+                                            }
+                                            if (Array.isArray(value) && value?.[0] && value?.[1]) {
+                                                return Promise.resolve();
+                                            }
+                                            return Promise.reject(new Error(t('required')));
+                                        },
+                                    },
+                                ]}
+                                dependencies={['still_working']}
                             >
                                 {Boolean(stillWorking) ? (
                                     <DatePicker
@@ -1093,13 +1156,18 @@ const CreateCV: React.FC = () => {
                                         checked={Boolean(stillWorking)}
                                         onChange={(e) => {
                                             setStillWorking(e.target.checked ? 1 : 0);
+                                            const period = volunteerForm.getFieldValue('period');
                                             if (e.target.checked) {
-                                                const period =
-                                                    volunteerForm.getFieldValue('period');
                                                 volunteerForm.setFieldsValue({
-                                                    period: [period?.[0], null],
+                                                    period: [period?.[0] || null, null],
                                                 });
+                                            } else {
+                                                volunteerForm.setFieldsValue({ period: undefined });
                                             }
+                                            setTimeout(
+                                                () => volunteerForm.validateFields(['period']),
+                                                0,
+                                            );
                                         }}
                                         style={{ marginRight: 8 }}
                                     />
@@ -1367,19 +1435,6 @@ const CreateCV: React.FC = () => {
         changeActiveSearch({ active_search: isActivelySearching ? 0 : 1 });
     };
 
-    const addNewCVMenu = {
-        items: [
-            {
-                key: '1',
-                label: 'Create New CV',
-            },
-            {
-                key: '2',
-                label: 'Import CV',
-            },
-        ],
-    };
-
     const handleVolunteerExperienceAdd = async () => {
         setExpandedSections((prev) => ({ ...prev, ['Volunteer experience']: true }));
         volunteerExpForm.resetFields();
@@ -1538,11 +1593,6 @@ const CreateCV: React.FC = () => {
                             {t('activelySearching')}
                         </Text>
                     </div>
-                    <Dropdown menu={addNewCVMenu} trigger={['click']}>
-                        <Button type="text">
-                            Add new CV <DownOutlined />
-                        </Button>
-                    </Dropdown>
                 </div>
 
                 <div className={styles.headerBottom}>
