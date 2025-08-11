@@ -111,15 +111,15 @@ interface ReferenceExperienceItem {
 
 const CreateCV: React.FC = () => {
     const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({
-        'Summary': true,
+        Summary: true,
         'Work experience': true,
         'Education and training': true,
         'Volunteer experience': true,
         'Professional skills': true,
         'Personal skills': true,
-        'Languages': true,
-        'Video': true,
-        'References': true,
+        Languages: true,
+        Video: true,
+        References: true,
         'Additional information': true,
         'Interests and hobbies': true,
     });
@@ -441,8 +441,6 @@ const CreateCV: React.FC = () => {
         });
     }, [authContext?.authData?.user?.personal_skills]);
 
-
-
     useEffect(() => {
         setIsActivelySearching(!!authContext?.authData.user?.active_search);
     }, [authContext?.authData.user?.active_search]);
@@ -722,7 +720,7 @@ const CreateCV: React.FC = () => {
                     />
                 ) : (
                     <div className={styles.sectionContent}>
-                          <Text>{t('noDataAvailable')}</Text>
+                        <Text>{t('noDataAvailable')}</Text>
                     </div>
                 );
             case 'Education and training':
@@ -748,8 +746,8 @@ const CreateCV: React.FC = () => {
                     />
                 ) : (
                     <div className={styles.sectionContent}>
-                    <Text>{t('noDataAvailable')}</Text>
-                </div>
+                        <Text>{t('noDataAvailable')}</Text>
+                    </div>
                 );
             case 'Professional skills':
                 return (
@@ -826,8 +824,8 @@ const CreateCV: React.FC = () => {
                     />
                 ) : (
                     <div className={styles.sectionContent}>
-                    <Text>{t('noDataAvailable')}</Text>
-                </div>
+                        <Text>{t('noDataAvailable')}</Text>
+                    </div>
                 );
             case 'Additional information':
                 return (
@@ -873,7 +871,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleShareCVClick = () => {
-
         if (authContext?.authData?.user?.is_private) {
             setIsPrivateCVModalOpen(true);
         } else {
@@ -890,26 +887,12 @@ const CreateCV: React.FC = () => {
     };
 
     const handleTogglePrivacy = (isPrivate: boolean) => {
-
         console.log('Privacy toggled:', isPrivate);
     };
 
     const switchAction = () => {
         setIsActivelySearching(!isActivelySearching);
         changeActiveSearch({ active_search: isActivelySearching ? 0 : 1 });
-    };
-
-    const addNewCVMenu = {
-        items: [
-            {
-                key: '1',
-                label: 'Create New CV',
-            },
-            {
-                key: '2',
-                label: 'Import CV',
-            },
-        ],
     };
 
     const handleVolunteerExperienceAdd = async () => {
@@ -1067,11 +1050,6 @@ const CreateCV: React.FC = () => {
                             {t('activelySearching')}
                         </Text>
                     </div>
-                    <Dropdown menu={addNewCVMenu} trigger={['click']}>
-                        <Button type="text">
-                            Add new CV <DownOutlined />
-                        </Button>
-                    </Dropdown>
                 </div>
 
                 <div className={styles.headerBottom}>
@@ -1091,7 +1069,12 @@ const CreateCV: React.FC = () => {
                         </div>
                     </div>
                     <div className={styles.actionButtons}>
-                        <Button size="small" type="text" icon={<ShareAltOutlined />} onClick={handleShareCVClick}>
+                        <Button
+                            size="small"
+                            type="text"
+                            icon={<ShareAltOutlined />}
+                            onClick={handleShareCVClick}
+                        >
                             <Text>Share CV</Text>
                         </Button>
                         <Button size="small" type="text" icon={<DownloadOutlined />}>
@@ -1231,13 +1214,10 @@ const CreateCV: React.FC = () => {
                 </Modal>
             )}
 
-            <ShareCVModal 
-                open={isShareCVModalOpen} 
-                onClose={handleShareCVModalClose} 
-            />
+            <ShareCVModal open={isShareCVModalOpen} onClose={handleShareCVModalClose} />
 
-            <PrivateCVModal 
-                open={isPrivateCVModalOpen} 
+            <PrivateCVModal
+                open={isPrivateCVModalOpen}
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
                 isPrivate={authContext?.authData?.user?.is_private || false}

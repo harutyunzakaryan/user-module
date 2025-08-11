@@ -186,7 +186,22 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                 <Form.Item
                     name="period"
                     label={t('date')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[
+                        {
+                            validator: async (_, value) => {
+                                if (stillWorking) {
+                                    const start = Array.isArray(value) ? value?.[0] : value;
+                                    if (start) return Promise.resolve();
+                                    return Promise.reject(new Error(t('required')));
+                                }
+                                if (Array.isArray(value) && value?.[0] && value?.[1]) {
+                                    return Promise.resolve();
+                                }
+                                return Promise.reject(new Error(t('required')));
+                            },
+                        },
+                    ]}
+                    dependencies={['still_working']}
                 >
                     {stillWorking ? (
                         <DatePicker
@@ -228,10 +243,13 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                             checked={!!stillWorking}
                             onChange={(e) => {
                                 setStillWorking(e.target.checked ? 1 : 0);
+                                const period = form.getFieldValue('period');
                                 if (e.target.checked) {
-                                    const period = form.getFieldValue('period');
-                                    form.setFieldsValue({ period: [period?.[0], null] });
+                                    form.setFieldsValue({ period: [period?.[0] || null, null] });
+                                } else {
+                                    form.setFieldsValue({ period: undefined });
                                 }
+                                setTimeout(() => form.validateFields(['period']), 0);
                             }}
                             style={{ marginRight: 8 }}
                         />
