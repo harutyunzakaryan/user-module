@@ -32,6 +32,7 @@ interface LanguageFormProps {
     onCancel: () => void;
     languageOptions: Option[];
     turnEditin: boolean;
+    previewMode?: boolean;
 }
 
 const LanguageForm: React.FC<LanguageFormProps> = ({
@@ -39,6 +40,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
     onCancel,
     languageOptions = [],
     turnEditin,
+    previewMode = false,
 }) => {
     const [languages, setLanguages] = useState<Language[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -50,6 +52,12 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
     useEffect(() => {
         fetchSelectedLanguages();
     }, []);
+
+    useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
 
     useLayoutEffect(() => {
         if (turnEditin) {
@@ -138,7 +146,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
 
     return (
         <div className={styles.languageForm}>
-            {!isEditing && (
+            {!isEditing && !previewMode && (
                 <EditOutlined
                     className={styles.editIcon}
                     onClick={handleEdit}

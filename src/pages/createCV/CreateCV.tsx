@@ -1683,15 +1683,15 @@ const CreateCV: React.FC = () => {
                         >
                             <Text>Share CV</Text>
                         </Button>
-                        <Button size="small" type="text" icon={<DownloadOutlined />}>
-                            Download my CV
-                        </Button>
                         <Button
                             size="small"
                             type="text"
-                            icon={<EyeOutlined />}
                             onClick={() => setIsPreviewModalOpen(true)}
+                            icon={<DownloadOutlined />}
                         >
+                            Download my CV
+                        </Button>
+                        <Button size="small" type="text" icon={<EyeOutlined />}>
                             Preview
                         </Button>
                     </div>

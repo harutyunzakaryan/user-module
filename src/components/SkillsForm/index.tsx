@@ -36,6 +36,7 @@ interface SkillsFormProps {
     form?: any;
     hardSkills?: Option[];
     turnEditin: boolean;
+    previewMode?: boolean;
 }
 
 const SkillsForm: React.FC<SkillsFormProps> = ({
@@ -43,6 +44,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     placeholder = 'Choose your skill...',
     turnEditin,
     hardSkills = [],
+    previewMode = false,
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -55,6 +57,12 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     useLayoutEffect(() => {
         fetchSelectedSkills();
     }, []);
+
+    useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
 
     useLayoutEffect(() => {
         if (turnEditin) {
@@ -138,7 +146,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     };
     return (
         <div className={styles.skillsForm}>
-            {!isEditing && (
+            {!isEditing && !previewMode && (
                 <EditOutlined
                     className={styles.editIcon}
                     onClick={handleEdit}

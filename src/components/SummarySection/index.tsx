@@ -12,10 +12,16 @@ interface SummarySectionProps {
     onEdit: () => void;
     onSave?: (summary: string) => void;
     onCancel?: () => void;
-    preview?: boolean;
+    previewMode?: boolean;
 }
 
-const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave, onCancel, preview = false }) => {
+const SummarySection: React.FC<SummarySectionProps> = ({
+    summary,
+    onEdit,
+    onSave,
+    onCancel,
+    previewMode = false,
+}) => {
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(summary || '');
     const { isDark } = useThemeMode();
@@ -31,10 +37,10 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
     };
 
     useLayoutEffect(() => {
-        if (preview) {
+        if (previewMode) {
             setIsEditing(false);
         }
-    }, [preview]);
+    }, [previewMode]);
 
     if (!summary && !isEditing) {
         return (
@@ -110,7 +116,7 @@ const SummarySection: React.FC<SummarySectionProps> = ({ summary, onEdit, onSave
 
     return (
         <>
-            {!preview && (
+            {!previewMode && (
                 <EditOutlined
                     className={styles.editIcon}
                     style={{ background: token.colorBgBase }}

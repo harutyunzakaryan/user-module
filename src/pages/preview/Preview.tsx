@@ -706,7 +706,7 @@ const CreateCV: React.FC = () => {
                         }}
                         onSave={handleSummarySave}
                         onCancel={() => handleSectionCancel('Summary')}
-                        preview={true}
+                        previewMode={true}
                     />
                 );
             case 'Work experience':
@@ -717,6 +717,7 @@ const CreateCV: React.FC = () => {
                         onAdd={handleWorkExperienceAdd}
                         onDelete={handleWorkExperienceDelete}
                         onCancel={() => handleSectionCancel('Work experience')}
+                        previewMode={true}
                     />
                 ) : (
                     <div className={styles.sectionContent}>
@@ -730,6 +731,7 @@ const CreateCV: React.FC = () => {
                         onEdit={handleEducationEdit}
                         onAdd={handleEducationAdd}
                         onDelete={handleEducationDelete}
+                        previewMode={true}
                     />
                 ) : (
                     <div className={styles.sectionContent}>
@@ -743,6 +745,7 @@ const CreateCV: React.FC = () => {
                         onEdit={handleVolunteerExperienceEdit}
                         onAdd={handleVolunteerExperienceAdd}
                         onDelete={handleVolunteerExperienceDelete}
+                        previewMode={true}
                     />
                 ) : (
                     <div className={styles.sectionContent}>
@@ -761,6 +764,7 @@ const CreateCV: React.FC = () => {
                             }));
                         }}
                         turnEditin={skills.length === 0 ? true : false}
+                        previewMode={true}
                     />
                 );
             case 'Personal skills':
@@ -774,6 +778,7 @@ const CreateCV: React.FC = () => {
                         handleCancel={handleCancel}
                         onCancel={() => handleSectionCancel('Personal skills')}
                         turnEditin={userSkills.length === 0 ? true : false}
+                        previewMode={true}
                     />
                 );
             case 'Languages':
@@ -788,6 +793,7 @@ const CreateCV: React.FC = () => {
                         }}
                         languageOptions={languages}
                         turnEditin={userLanguages.length === 0 ? true : false}
+                        previewMode={true}
                     />
                 );
             case 'Video':
@@ -796,6 +802,7 @@ const CreateCV: React.FC = () => {
                         videoSectionForm={videoSectionForm}
                         videoUrl={authContext?.authData?.user?.video_url}
                         videoText={authContext?.authData?.user?.upload_video_text}
+                        previewMode={true}
                         onSave={async ({ video_url, upload_video_text }) => {
                             try {
                                 await updateUserInfo({ video_url, upload_video_text });
@@ -821,6 +828,7 @@ const CreateCV: React.FC = () => {
                         onEdit={handleReferenceExperienceEdit}
                         onAdd={handleReferenceExperienceAdd}
                         onDelete={handleReferenceExperienceDelete}
+                        previewMode={true}
                     />
                 ) : (
                     <div className={styles.sectionContent}>
@@ -838,6 +846,7 @@ const CreateCV: React.FC = () => {
                         }}
                         onSave={handleAdditionalSave}
                         onCancel={() => handleSectionCancel('Additional information')}
+                        previewMode={true}
                     />
                 );
             case 'Interests and hobbies':
@@ -851,6 +860,7 @@ const CreateCV: React.FC = () => {
                         }}
                         onSave={handleHobbieSave}
                         onCancel={() => handleSectionCancel('Interests and hobbies')}
+                        previewMode={true}
                     />
                 );
             default:
@@ -1039,19 +1049,6 @@ const CreateCV: React.FC = () => {
             />
 
             <div className={styles.headerSection}>
-                <div className={styles.headerTop}>
-                    <div className={styles.activeStatus}>
-                        <Switch
-                            checked={isActivelySearching}
-                            onChange={switchAction}
-                            style={{ backgroundColor: isActivelySearching ? '#52c41a' : undefined }}
-                        />
-                        <Text style={{ color: isActivelySearching ? '#52c41a' : undefined }}>
-                            {t('activelySearching')}
-                        </Text>
-                    </div>
-                </div>
-
                 <div className={styles.headerBottom}>
                     <div className={styles.progressSection}>
                         <div className={styles.progressRow}>
@@ -1072,21 +1069,10 @@ const CreateCV: React.FC = () => {
                         <Button
                             size="small"
                             type="text"
-                            icon={<ShareAltOutlined />}
-                            onClick={handleShareCVClick}
-                        >
-                            <Text>Share CV</Text>
-                        </Button>
-                        <Button size="small" type="text" icon={<DownloadOutlined />}>
-                            Download my CV
-                        </Button>
-                        <Button
-                            size="small"
-                            type="text"
-                            icon={<EyeOutlined />}
                             onClick={() => setIsPreviewModalOpen(true)}
+                            icon={<DownloadOutlined />}
                         >
-                            Preview
+                            Download my CV
                         </Button>
                     </div>
                 </div>

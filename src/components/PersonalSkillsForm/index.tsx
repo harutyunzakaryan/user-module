@@ -21,6 +21,7 @@ interface PersonalSkillsFormProps {
     onSave?: (skills: number[]) => void;
     onCancel: () => void;
     turnEditin: boolean;
+    previewMode?: boolean;
 }
 
 const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
@@ -33,6 +34,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     onSave,
     onCancel,
     turnEditin,
+    previewMode = false,
 }) => {
     const { t, i18n } = useTranslation();
     const authContext = useContext(AuthContext);
@@ -46,6 +48,12 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
             setIsEditing(true);
         }
     }, [turnEditin]);
+
+    useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
 
     useEffect(() => {
         getUserSkills().then((res: any) => {
@@ -91,11 +99,13 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     if (!isEditing) {
         return (
             <div className={styles.personalSkillsViewRow}>
-                <EditOutlined
-                    className={styles.editIcon}
-                    onClick={handleEdit}
-                    style={{ background: token.colorBgBase }}
-                />
+                {!previewMode && (
+                    <EditOutlined
+                        className={styles.editIcon}
+                        onClick={handleEdit}
+                        style={{ background: token.colorBgBase }}
+                    />
+                )}
                 {selectedSkills.length > 0 ? (
                     <>
                         {selectedSkills.map((skill) => (
