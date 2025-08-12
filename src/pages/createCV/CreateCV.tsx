@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
     Typography,
     Button,
@@ -61,6 +61,7 @@ import { CountryCode, getCountryCallingCode, phoneValidationRule } from '../../u
 import { useNavigate } from 'react-router-dom';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useAppSelector } from '../../store/hooks';
+import { useActivelyAlertModal } from '../../hooks/useActivelyAlert';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -192,6 +193,11 @@ const CreateCV: React.FC = () => {
         0 | 1 | null
     >(null);
     const [referencePhoneCountryCode, setReferencePhoneCountryCode] = useState<CountryCode>('AM');
+    const hasRecordedActivelyAlertOpenRef = useRef(false);
+    const activelyAlert = useActivelyAlertModal({
+        userId: authContext?.authData?.user?.id,
+        isActiveSearch: !!authContext?.authData?.user?.active_search,
+    });
 
     const sections = [
         {
@@ -482,6 +488,15 @@ const CreateCV: React.FC = () => {
     useEffect(() => {
         setIsActivelySearching(!!authContext?.authData.user?.active_search);
     }, [authContext?.authData.user?.active_search]);
+
+    // Sync local modal state with reusable hook
+    useEffect(() => {
+        if (activelyAlert.isOpen) {
+            setIsActivelyAlertOpen(true);
+        } else {
+            setIsActivelyAlertOpen(false);
+        }
+    }, [activelyAlert.isOpen]);
 
     const handleCancel = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: false }));
@@ -1281,6 +1296,8 @@ const CreateCV: React.FC = () => {
                                 const errorString = error.toString().replace('Error: ', '');
                                 const parsedError = JSON.parse(errorString);
                                 message.error(parsedError[0]?.message || t('error'));
+
+                                throw error;
                             }
                         }}
                     />
@@ -1447,7 +1464,6 @@ const CreateCV: React.FC = () => {
     const switchAction = async () => {
         const completeness = (user as any)?.completeness ?? maxCompleteness;
         const numericCompleteness = typeof completeness === 'number' ? completeness : 0;
-        console.log(completeness, 'completeness');
         if (!isActivelySearching) {
             if (numericCompleteness < 70) {
                 setIsLowCompletenessModalOpen(true);
@@ -1820,40 +1836,40 @@ const CreateCV: React.FC = () => {
                 title={<Text style={{ fontWeight: 600 }}>{t('activelyMinusTitle')}</Text>}
                 footer={[
                     <Button key="cancel" onClick={() => setIsLowCompletenessModalOpen(false)}>
-                        {t('cancel')} 
+                        {t('cancel')}
                     </Button>,
                     <Button
                         key="complete"
                         type="primary"
                         onClick={() => setIsLowCompletenessModalOpen(false)}
                     >
-                        {t('CompleteMyCV')} 
+                        {t('CompleteMyCV')}
                     </Button>,
                 ]}
             >
-                <div>                
-                    <Text className='d-block'>
-                        {t('activelyMinusDesc')}                      
-                    </Text>
-                    <div className={styles.activelyImg} >
-                    <img src={Images.actively70minus}></img>
-                </div>
+                <div>
+                    <Text className="d-block">{t('activelyMinusDesc')}</Text>
+                    <div className={styles.activelyImg}>
+                        <img src={Images.actively70minus}></img>
+                    </div>
                 </div>
             </Modal>
 
             {/* Modal: global promo (no footer) */}
             <Modal
                 open={isActivelyAlertOpen}
-                onCancel={() => {setIsActivelyAlertOpen(false)}}
+                onCancel={() => {
+                    setIsActivelyAlertOpen(false);
+                    activelyAlert.close();
+                    hasRecordedActivelyAlertOpenRef.current = false;
+                }}
                 footer={null}
                 title={<Text style={{ fontWeight: 600 }}>{t('activelyAlertTitle')}</Text>}
             >
                 <div>
-                    <Text className='d-block'>
-                        {t('activelyAlertDesc')}
-                    </Text>
+                    <Text className="d-block">{t('activelyAlertDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img className='mt-18' src={Images.activelyAlert} />
+                        <img className="mt-18" src={Images.activelyAlert} />
                     </div>
                 </div>
             </Modal>
@@ -1865,7 +1881,7 @@ const CreateCV: React.FC = () => {
                 title={<Text style={{ fontWeight: 600 }}>{t('activelyPlusTitle')}</Text>}
                 footer={[
                     <Button key="cancel" onClick={() => setIsActivateBadgeInfoOpen(false)}>
-                        {t('cancel')} 
+                        {t('cancel')}
                     </Button>,
                     <Button
                         key="hide"
@@ -1875,14 +1891,12 @@ const CreateCV: React.FC = () => {
                             setIsHideCompaniesModalOpen(true);
                         }}
                     >
-                       {t('hide')} 
+                        {t('hide')}
                     </Button>,
                 ]}
             >
                 <div>
-                    <Text className='d-block'>
-                        {t('activelyPlusDesc')}
-                    </Text>
+                    <Text className="d-block">{t('activelyPlusDesc')}</Text>
                     <div className={styles.activelyImg}>
                         <img src={Images.actively70plus} />
                     </div>

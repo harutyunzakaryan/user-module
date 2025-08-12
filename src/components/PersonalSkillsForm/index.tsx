@@ -13,7 +13,10 @@ interface PersonalSkillsFormProps {
     personalSkillsForm: any;
     isRequestModalOpen: boolean;
     setIsRequestModalOpen: (open: boolean) => void;
-    handleRequestSkill: (values: { type: string; title: { en: string; am: string; ru: string } }) => void;
+    handleRequestSkill: (values: {
+        type: string;
+        title: { en: string; am: string; ru: string };
+    }) => void;
     handleCancel: (sectionTitle: string) => void;
     onSave?: (skills: number[]) => void;
     onCancel: () => void;
@@ -47,12 +50,12 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     useEffect(() => {
         getUserSkills().then((res: any) => {
             setUserSkills(res || []);
+            const skillIds = (res || []).map((s: any) => s.skill_id);
+            personalSkillsForm.setFieldsValue({ personalSkills: skillIds });
         });
     }, []);
     const selectedSkillIds: number[] = userSkills.map((s: any) => s.skill_id) || [];
-
     const selectedSkills = skills.filter((s) => selectedSkillIds.includes(s.id));
-
     const handleEdit = () => {
         setIsEditing(true);
     };

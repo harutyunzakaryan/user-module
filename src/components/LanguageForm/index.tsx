@@ -110,6 +110,10 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
             await addBulkLang(payload);
             setIsEditing(false);
             message.success(t('success'));
+  
+            if (languages.length === 0) {
+                onCancel();
+            }
         } catch (error: any) {
             let errorMsg = t('error');
             try {
