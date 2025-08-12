@@ -185,7 +185,9 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
                                             ))}
                                         </Select>
                                     ) : (
-                                        <span className="d-flex">{label}</span>
+                                        <span className="d-flex" style={{ textAlign: 'left' }}>
+                                            {label}
+                                        </span>
                                     )}
                                 </Form.Item>
                             </Col>

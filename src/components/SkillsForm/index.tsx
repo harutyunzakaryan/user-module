@@ -57,11 +57,10 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     }, []);
 
     useLayoutEffect(() => {
-        
         if (turnEditin) {
             setIsEditing(true);
-        }else{
-            if(skills.length === 0){
+        } else {
+            if (skills.length === 0) {
                 setIsEditing(true);
             }
         }
@@ -110,7 +109,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             await addBulkSkills({ type: 2, data: payload });
             message.success(t('success'));
             setIsEditing(false);
-            if(skills.length === 0){
+            if (skills.length === 0) {
                 onCancel();
             }
         } catch (error: any) {
@@ -180,7 +179,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                             ))}
                                         </Select>
                                     ) : (
-                                        <span className="d-flex">
+                                        <span className="d-flex" style={{ textAlign: 'left' }}>
                                             {option
                                                 ? option.title?.[i18n.language] ||
                                                   option.title?.en ||
