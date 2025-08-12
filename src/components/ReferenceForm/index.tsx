@@ -38,6 +38,7 @@ interface ReferenceExperienceProps {
     onEdit?: (index: number) => void;
     onAdd?: () => void;
     onDelete?: (id: number) => void;
+    previewMode?: boolean;
 }
 
 const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
@@ -45,6 +46,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
     onEdit,
     onAdd,
     onDelete,
+    previewMode = false,
 }) => {
     const { t } = useTranslation();
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
@@ -264,47 +266,53 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                                     {exp.phone}
                                 </div>
                             </div>
-                            <Space>
-                                <Popconfirm
-                                    title={
-                                        <span
-                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                            {!previewMode && (
+                                <Space>
+                                    <Popconfirm
+                                        title={
+                                            <span
+                                                dangerouslySetInnerHTML={{
+                                                    __html: t('confirmDelete'),
+                                                }}
+                                            />
+                                        }
+                                        onConfirm={() => handleDelete(index)}
+                                        okText={t('yes')}
+                                        cancelText={t('no')}
+                                    >
+                                        <Button
+                                            type="text"
+                                            icon={<DeleteOutlined />}
+                                            style={{ marginLeft: 8 }}
                                         />
-                                    }
-                                    onConfirm={() => handleDelete(index)}
-                                    okText={t('yes')}
-                                    cancelText={t('no')}
-                                >
+                                    </Popconfirm>
                                     <Button
                                         type="text"
-                                        icon={<DeleteOutlined />}
-                                        style={{ marginLeft: 8 }}
+                                        icon={<EditOutlined />}
+                                        onClick={() => handleEdit(index)}
                                     />
-                                </Popconfirm>
-                                <Button
-                                    type="text"
-                                    icon={<EditOutlined />}
-                                    onClick={() => handleEdit(index)}
-                                />
-                            </Space>
+                                </Space>
+                            )}
                         </div>
                     </div>
                 </div>
             ))}
-            <Button
-                type="dashed"
-                block
-                onClick={() => {
-                    if (referenceExperience.length >= 3) {
-                        message.error(t('referenceCreateError'));
-                        return;
-                    }
-                    setIsCreating(true);
-                }}
-                className={styles.addButton}
-            >
-                + {t('add')}
-            </Button>
+            {!previewMode && (
+                <Button
+                    type="dashed"
+                    block
+                    onClick={() => {
+                        if (referenceExperience.length >= 3) {
+                            message.error(t('referenceCreateError'));
+                            return;
+                        }
+                        setIsCreating(true);
+                    }}
+                    className={styles.addButton}
+                >
+                    + {t('add')}
+                </Button>
+            )}
         </div>
     );
 };

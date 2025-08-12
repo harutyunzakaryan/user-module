@@ -43,6 +43,7 @@ interface WorkExperienceProps {
     onEdit?: (index: number) => void;
     onAdd?: () => void;
     onDelete?: (id: number) => void;
+    previewMode?: boolean;
 }
 
 const WorkExperience: React.FC<WorkExperienceProps> = ({
@@ -50,6 +51,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
     onEdit,
     onAdd,
     onDelete,
+    previewMode = false,
 }) => {
     const { t, i18n } = useTranslation();
     React.useEffect(() => {
@@ -364,37 +366,43 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
                                     />
                                 </Text>
                             </div>
-                            <Space>
-                                <Popconfirm
-                                    title={
-                                        <span
-                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
-                                        />
-                                    }
-                                    onConfirm={() => handleDelete(index)}
-                                    okText={t('yes')}
-                                    cancelText={t('no')}
-                                >
-                                    <Button type="text" icon={<DeleteOutlined />} />
-                                </Popconfirm>
-                                <Button
-                                    type="text"
-                                    icon={<EditOutlined />}
-                                    onClick={() => handleEdit(index)}
-                                />
-                            </Space>
+                            {!previewMode && (
+                                <Space>
+                                    <Popconfirm
+                                        title={
+                                            <span
+                                                dangerouslySetInnerHTML={{
+                                                    __html: t('confirmDelete'),
+                                                }}
+                                            />
+                                        }
+                                        onConfirm={() => handleDelete(index)}
+                                        okText={t('yes')}
+                                        cancelText={t('no')}
+                                    >
+                                        <Button type="text" icon={<DeleteOutlined />} />
+                                    </Popconfirm>
+                                    <Button
+                                        type="text"
+                                        icon={<EditOutlined />}
+                                        onClick={() => handleEdit(index)}
+                                    />
+                                </Space>
+                            )}
                         </div>
                     </div>
                 </div>
             ))}
-            <Button
-                type="dashed"
-                block
-                onClick={() => setIsCreating(true)}
-                className={styles.addButton}
-            >
-                + {t('add')}
-            </Button>
+            {!previewMode && (
+                <Button
+                    type="dashed"
+                    block
+                    onClick={() => setIsCreating(true)}
+                    className={styles.addButton}
+                >
+                    + {t('add')}
+                </Button>
+            )}
         </div>
     );
 };

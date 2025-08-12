@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Form, Input, Button, Space, Typography, theme } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
@@ -11,10 +11,12 @@ interface VideoFormProps {
     onSave: (values: { video_url: string; upload_video_text: string }) => Promise<void>;
     isCreate?: boolean;
     onCancel?: () => void;
+    previewMode?: boolean;
 }
 
 const VideoForm: React.FC<VideoFormProps> = ({
     videoSectionForm,
+    previewMode = false,
     videoUrl,
     videoText,
     onSave,
@@ -24,6 +26,12 @@ const VideoForm: React.FC<VideoFormProps> = ({
     const { t } = useTranslation();
     const { token } = theme.useToken();
     const [isEditing, setIsEditing] = useState(isCreate || (!videoUrl && !videoText));
+
+    useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, []);
 
     const handleEdit = () => {
         setIsEditing(true);
@@ -50,15 +58,24 @@ const VideoForm: React.FC<VideoFormProps> = ({
     if (!isEditing) {
         return (
             <div className={styles.container}>
-                <EditOutlined className={styles.editIcon} style={{ background: token.colorBgBase }} onClick={handleEdit} />
+                {!previewMode && (
+                    <EditOutlined
+                        className={styles.editIcon}
+                        style={{ background: token.colorBgBase }}
+                        onClick={handleEdit}
+                    />
+                )}
+
                 <Typography.Text className={styles.text}>{videoText}</Typography.Text>
                 {videoUrl ? (
                     <div className={styles.videoWrapper}>
                         {videoUrl.includes('youtu') ? (
                             <iframe
                                 className={styles.fullWidthVideo}
-                                style={{height:400}}
-                                src={videoUrl.replace('youtu.be/', 'www.youtube.com/embed/').replace('watch?v=', 'embed/')}
+                                style={{ height: 400 }}
+                                src={videoUrl
+                                    .replace('youtu.be/', 'www.youtube.com/embed/')
+                                    .replace('watch?v=', 'embed/')}
                                 frameBorder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
@@ -67,7 +84,7 @@ const VideoForm: React.FC<VideoFormProps> = ({
                         ) : videoUrl.includes('vimeo.com') ? (
                             <iframe
                                 className={styles.fullWidthVideo}
-                                style={{height:480}}
+                                style={{ height: 480 }}
                                 src={`https://player.vimeo.com/video/${videoUrl.split('/').pop()}`}
                                 frameBorder="0"
                                 allow="autoplay; fullscreen; picture-in-picture"
@@ -118,4 +135,4 @@ const VideoForm: React.FC<VideoFormProps> = ({
     );
 };
 
-export default VideoForm; 
+export default VideoForm;

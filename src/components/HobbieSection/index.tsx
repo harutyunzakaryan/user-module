@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { Button, Form, Input, Space, theme, Typography } from '@hkarapetyan/react-component';
 import { EditOutlined } from '@ant-design/icons';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
@@ -12,9 +12,16 @@ interface HobbieSectionProps {
     onEdit: () => void;
     onSave?: (hobbies: string) => void;
     onCancel?: () => void;
+    previewMode?: boolean;
 }
 
-const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, onCancel }) => {
+const HobbieSection: React.FC<HobbieSectionProps> = ({
+    hobbies,
+    onEdit,
+    onSave,
+    onCancel,
+    previewMode = false,
+}) => {
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(hobbies || '');
     const { isDark } = useThemeMode();
@@ -24,6 +31,12 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
         setIsEditing(true);
         onEdit();
     };
+
+    useLayoutEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
 
     const handleSave = () => {
         if (onSave) onSave(value);
@@ -110,11 +123,13 @@ const HobbieSection: React.FC<HobbieSectionProps> = ({ hobbies, onEdit, onSave, 
 
     return (
         <>
-            <EditOutlined
-                className={styles.editIcon}
-                onClick={handleEdit}
-                style={{ background: token.colorBgBase }}
-            />
+            {!previewMode && (
+                <EditOutlined
+                    className={styles.editIcon}
+                    onClick={handleEdit}
+                    style={{ background: token.colorBgBase }}
+                />
+            )}
             <div className={styles.hobbieContainer}>
                 <div className={styles.hobbieText}>
                     <span dangerouslySetInnerHTML={{ __html: hobbies || '' }} />

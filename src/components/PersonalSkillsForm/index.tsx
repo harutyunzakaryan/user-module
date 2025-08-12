@@ -13,11 +13,15 @@ interface PersonalSkillsFormProps {
     personalSkillsForm: any;
     isRequestModalOpen: boolean;
     setIsRequestModalOpen: (open: boolean) => void;
-    handleRequestSkill: (values: { type: string; title: { en: string; am: string; ru: string } }) => void;
+    handleRequestSkill: (values: {
+        type: string;
+        title: { en: string; am: string; ru: string };
+    }) => void;
     handleCancel: (sectionTitle: string) => void;
     onSave?: (skills: number[]) => void;
     onCancel: () => void;
     turnEditin: boolean;
+    previewMode?: boolean;
 }
 
 const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
@@ -30,6 +34,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     onSave,
     onCancel,
     turnEditin,
+    previewMode = false,
 }) => {
     const { t, i18n } = useTranslation();
     const authContext = useContext(AuthContext);
@@ -45,14 +50,20 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     }, [turnEditin]);
 
     useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
+
+    useEffect(() => {
         getUserSkills().then((res: any) => {
             setUserSkills(res || []);
+            const skillIds = (res || []).map((s: any) => s.skill_id);
+            personalSkillsForm.setFieldsValue({ personalSkills: skillIds });
         });
     }, []);
     const selectedSkillIds: number[] = userSkills.map((s: any) => s.skill_id) || [];
-
     const selectedSkills = skills.filter((s) => selectedSkillIds.includes(s.id));
-
     const handleEdit = () => {
         setIsEditing(true);
     };
@@ -88,11 +99,13 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     if (!isEditing) {
         return (
             <div className={styles.personalSkillsViewRow}>
-                <EditOutlined
-                    className={styles.editIcon}
-                    onClick={handleEdit}
-                    style={{ background: token.colorBgBase }}
-                />
+                {!previewMode && (
+                    <EditOutlined
+                        className={styles.editIcon}
+                        onClick={handleEdit}
+                        style={{ background: token.colorBgBase }}
+                    />
+                )}
                 {selectedSkills.length > 0 ? (
                     <>
                         {selectedSkills.map((skill) => (

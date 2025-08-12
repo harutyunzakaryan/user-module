@@ -44,6 +44,7 @@ interface EducationSectionProps {
     onEdit?: (index: number) => void;
     onAdd?: () => void;
     onDelete?: (id: number) => void;
+    previewMode?: boolean;
 }
 
 const EducationSection: React.FC<EducationSectionProps> = ({
@@ -51,6 +52,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
     onEdit,
     onAdd,
     onDelete,
+    previewMode = false,
 }) => {
     const { t, i18n } = useTranslation();
     React.useEffect(() => {
@@ -171,13 +173,21 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                 <Form.Item
                     name="university_title"
                     label={t('universityOrganization')}
-                    rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
+                    rules={[
+                        { required: true, message: t('required') },
+                        { max: 200, message: t('max200') },
+                    ]}
                 >
                     <Input />
                 </Form.Item>
-                <Form.Item 
-                rules={[{ required: true, message: t('required') }, { max: 200, message: t('max200') }]}
-                name="degree" label={t('degreeCertificate')}>
+                <Form.Item
+                    rules={[
+                        { required: true, message: t('required') },
+                        { max: 200, message: t('max200') },
+                    ]}
+                    name="degree"
+                    label={t('degreeCertificate')}
+                >
                     <Input />
                 </Form.Item>
                 <Form.Item name="location" label={t('location')}>
@@ -351,37 +361,43 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                                     />
                                 </Text>
                             </div>
-                            <Space>
-                                <Popconfirm
-                                    title={
-                                        <span
-                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
-                                        />
-                                    }
-                                    onConfirm={() => handleDelete(index)}
-                                    okText={t('yes')}
-                                    cancelText={t('no')}
-                                >
-                                    <Button type="text" icon={<DeleteOutlined />} />
-                                </Popconfirm>
-                                <Button
-                                    type="text"
-                                    icon={<EditOutlined />}
-                                    onClick={() => handleEdit(index)}
-                                />
-                            </Space>
+                            {!previewMode && (
+                                <Space>
+                                    <Popconfirm
+                                        title={
+                                            <span
+                                                dangerouslySetInnerHTML={{
+                                                    __html: t('confirmDelete'),
+                                                }}
+                                            />
+                                        }
+                                        onConfirm={() => handleDelete(index)}
+                                        okText={t('yes')}
+                                        cancelText={t('no')}
+                                    >
+                                        <Button type="text" icon={<DeleteOutlined />} />
+                                    </Popconfirm>
+                                    <Button
+                                        type="text"
+                                        icon={<EditOutlined />}
+                                        onClick={() => handleEdit(index)}
+                                    />
+                                </Space>
+                            )}
                         </div>
                     </div>
                 </div>
             ))}
-            <Button
-                type="dashed"
-                block
-                onClick={() => setIsCreating(true)}
-                className={styles.addButton}
-            >
-                + {t('add')}
-            </Button>
+            {!previewMode && (
+                <Button
+                    type="dashed"
+                    block
+                    onClick={() => setIsCreating(true)}
+                    className={styles.addButton}
+                >
+                    + {t('add')}
+                </Button>
+            )}
         </div>
     );
 };

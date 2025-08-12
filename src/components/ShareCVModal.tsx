@@ -4,6 +4,7 @@ import { CloseOutlined } from '@ant-design/icons';
 import styles from './ShareCVModal.module.css';
 import { useTranslation } from 'react-i18next';
 import { Images } from '../assets/images';
+import { useLocalizedUrl } from '../hooks/useLocalizedUrl';
 
 interface ShareCVModalProps {
     open: boolean;
@@ -13,11 +14,29 @@ interface ShareCVModalProps {
 const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
     const { Text } = Typography;
     const [copied, setCopied] = useState(false);
-    const cvLink = 'https://staff.am/cv/john-doe-12345';
+    const { getInternalUrl } = useLocalizedUrl();
+    const cvLink = `${import.meta.env.VITE_BASE_URL}${getInternalUrl('preview')}`;
     const { t } = useTranslation();
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(cvLink);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cvLink);
+        } else {
+            const textArea = document.createElement('textarea');
+            textArea.value = cvLink;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            document.body.removeChild(textArea);
+        }
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
@@ -62,7 +81,6 @@ const ShareCVModal: React.FC<ShareCVModalProps> = ({ open, onClose }) => {
             }
         >
             <div className={styles.content}>
-
                 <div className={styles.socialIcons}>
                     <Button
                         className={styles.socialButton}

@@ -44,6 +44,7 @@ interface VolunteerExperienceProps {
     onEdit?: (index: number) => void;
     onAdd?: () => void;
     onDelete?: (id: number) => void;
+    previewMode?: boolean;
 }
 
 const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
@@ -51,6 +52,7 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
     onEdit,
     onAdd,
     onDelete,
+    previewMode = false,
 }) => {
     const { t, i18n } = useTranslation();
     React.useEffect(() => {
@@ -369,41 +371,47 @@ const VolunteerExperience: React.FC<VolunteerExperienceProps> = ({
                                     />
                                 </Text>
                             </div>
-                            <Space>
-                                <Popconfirm
-                                    title={
-                                        <span
-                                            dangerouslySetInnerHTML={{ __html: t('confirmDelete') }}
+                            {!previewMode && (
+                                <Space>
+                                    <Popconfirm
+                                        title={
+                                            <span
+                                                dangerouslySetInnerHTML={{
+                                                    __html: t('confirmDelete'),
+                                                }}
+                                            />
+                                        }
+                                        onConfirm={() => handleDelete(index)}
+                                        okText={t('yes')}
+                                        cancelText={t('no')}
+                                    >
+                                        <Button
+                                            type="text"
+                                            icon={<DeleteOutlined />}
+                                            style={{ marginLeft: 8 }}
                                         />
-                                    }
-                                    onConfirm={() => handleDelete(index)}
-                                    okText={t('yes')}
-                                    cancelText={t('no')}
-                                >
+                                    </Popconfirm>
                                     <Button
                                         type="text"
-                                        icon={<DeleteOutlined />}
-                                        style={{ marginLeft: 8 }}
+                                        icon={<EditOutlined />}
+                                        onClick={() => handleEdit(index)}
                                     />
-                                </Popconfirm>
-                                <Button
-                                    type="text"
-                                    icon={<EditOutlined />}
-                                    onClick={() => handleEdit(index)}
-                                />
-                            </Space>
+                                </Space>
+                            )}
                         </div>
                     </div>
                 </div>
             ))}
-            <Button
-                type="dashed"
-                block
-                onClick={() => setIsCreating(true)}
-                className={styles.addButton}
-            >
-                + {t('add')}
-            </Button>
+            {!previewMode && (
+                <Button
+                    type="dashed"
+                    block
+                    onClick={() => setIsCreating(true)}
+                    className={styles.addButton}
+                >
+                    + {t('add')}
+                </Button>
+            )}
         </div>
     );
 };

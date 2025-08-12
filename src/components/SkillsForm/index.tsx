@@ -36,6 +36,7 @@ interface SkillsFormProps {
     form?: any;
     hardSkills?: Option[];
     turnEditin: boolean;
+    previewMode?: boolean;
 }
 
 const SkillsForm: React.FC<SkillsFormProps> = ({
@@ -43,6 +44,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     placeholder = 'Choose your skill...',
     turnEditin,
     hardSkills = [],
+    previewMode = false,
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -56,9 +58,19 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
         fetchSelectedSkills();
     }, []);
 
+    useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
+
     useLayoutEffect(() => {
         if (turnEditin) {
             setIsEditing(true);
+        } else {
+            if (skills.length === 0) {
+                setIsEditing(true);
+            }
         }
     }, [turnEditin]);
 
@@ -105,6 +117,9 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             await addBulkSkills({ type: 2, data: payload });
             message.success(t('success'));
             setIsEditing(false);
+            if (skills.length === 0) {
+                onCancel();
+            }
         } catch (error: any) {
             let errorMsg = t('error');
             try {
@@ -131,7 +146,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     };
     return (
         <div className={styles.skillsForm}>
-            {!isEditing && (
+            {!isEditing && !previewMode && (
                 <EditOutlined
                     className={styles.editIcon}
                     onClick={handleEdit}
@@ -172,7 +187,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                                             ))}
                                         </Select>
                                     ) : (
-                                        <span className="d-flex">
+                                        <span className="d-flex" style={{ textAlign: 'left' }}>
                                             {option
                                                 ? option.title?.[i18n.language] ||
                                                   option.title?.en ||

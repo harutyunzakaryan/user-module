@@ -12,6 +12,7 @@ interface AdditionalSectionProps {
     onEdit: () => void;
     onSave?: (additional_info: string) => void;
     onCancel?: () => void;
+    previewMode?: boolean;
 }
 
 const AdditionalSection: React.FC<AdditionalSectionProps> = ({
@@ -19,6 +20,7 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
     onEdit,
     onSave,
     onCancel,
+    previewMode = false,
 }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [value, setValue] = useState(additional_info || '');
@@ -115,11 +117,13 @@ const AdditionalSection: React.FC<AdditionalSectionProps> = ({
 
     return (
         <>
-            <EditOutlined
-                className={styles.editIcon}
-                onClick={handleEdit}
-                style={{ background: token.colorBgBase }}
-            />
+            {!previewMode && (
+                <EditOutlined
+                    className={styles.editIcon}
+                    onClick={handleEdit}
+                    style={{ background: token.colorBgBase }}
+                />
+            )}
             <div className={styles.additionalContainer}>
                 <div className={styles.additionalText}>
                     <span dangerouslySetInnerHTML={{ __html: additional_info || '' }} />
