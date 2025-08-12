@@ -57,8 +57,13 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     }, []);
 
     useLayoutEffect(() => {
+        
         if (turnEditin) {
             setIsEditing(true);
+        }else{
+            if(skills.length === 0){
+                setIsEditing(true);
+            }
         }
     }, [turnEditin]);
 
@@ -105,6 +110,9 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             await addBulkSkills({ type: 2, data: payload });
             message.success(t('success'));
             setIsEditing(false);
+            if(skills.length === 0){
+                onCancel();
+            }
         } catch (error: any) {
             let errorMsg = t('error');
             try {

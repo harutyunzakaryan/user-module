@@ -110,7 +110,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
             await addBulkLang(payload);
             setIsEditing(false);
             message.success(t('success'));
-  
+
             if (languages.length === 0) {
                 onCancel();
             }
@@ -285,9 +285,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
                                     onClick={() => {
                                         setIsEditing(false);
                                         fetchSelectedLanguages();
-                                        if (languages.length === 0) {
-                                            onCancel();
-                                        }
+                                        onCancel();
                                     }}
                                 >
                                     {t('cancel')}
