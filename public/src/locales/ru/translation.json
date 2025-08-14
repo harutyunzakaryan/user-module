@@ -235,7 +235,7 @@
   "jobOption2": "В течение 3 месяцев",
   "jobOption3": "Более 3 месяцев",
   "drivingLicense": "Есть ли у Вас водительские права?",
-  "readyToRelocate": "Готовы к переезду в другую страну/другой город?",
+  "readyToRelocate": "Готовы к переезду?",
   "readyForBusiness": "Готовы к командировкам?",
   "registrationAddress": "Адрес регистрации",
   "address": "Адрес",
@@ -376,6 +376,20 @@
   "activelyPlusDesc":"You can choose to hide your Actively Searching badge from specific companies below.",
   "activelyAlertTitle":"Actively searching?",
   "activelyAlertDesc":"Take advantage of the 'Actively Searching' badge on staff.am to find your next opportunity even faster.",
-  "CompleteMyCV":"Complete my CV"
+  "CompleteMyCV":"Заполнить мое резюме",
+  "remove":"Удалить",
+  "change":"Изменить",
+  "rotateLeft": "Повернуть влево",
+  "rotateRight" : "Повернуть вправо",
+  "downloadMyCV": "Загрузить CV",
+  "preview": "Просмотр", 
+  "shareCV": "Поделиться CV",
+  "choosePreviewOption": "Choose preview option",
+  "choosePreviewDesc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed euismod velit auctor vitae.",
+  "chooseColorForYourResume": "Choose color for your resume",
+  "getToWork":"I'll get to work",
+  "drivelicense":"Driving license",
+  "businessTrips":"Business trips",
+  "currentlyLocated":"Currently located"
 
 }

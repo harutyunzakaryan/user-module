@@ -379,5 +379,18 @@
   "activelyPlusDesc":"You can choose to hide your Actively Searching badge from specific companies below.",
   "activelyAlertTitle":"Actively searching?",
   "activelyAlertDesc":"Take advantage of the 'Actively Searching' badge on staff.am to find your next opportunity even faster.",
-  "CompleteMyCV":"Complete my CV"
+  "CompleteMyCV":"Լրացնել իմ CV-ն",
+  "remove":"Հեռացնել",
+  "change":"Փոխել",
+  "rotateLeft": "Պտտել ձախ",
+  "rotateRight" : "Պտտել աջ",
+  "downloadMyCV": "Բեռնել իմ CV-ն",
+  "preview": "Տեսնել CV-ն", 
+  "shareCV": "Տարածել CV-ն",
+  "choosePreviewOption": "Choose preview option",
+  "choosePreviewDesc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed euismod velit auctor vitae.",
+  "chooseColorForYourResume": "Choose color for your resume",
+  "drivelicense":"Driving license",
+  "businessTrips":"Business trips",
+  "currentlyLocated":"Currently located"
 }

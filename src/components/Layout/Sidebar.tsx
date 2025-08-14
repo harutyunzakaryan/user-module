@@ -19,10 +19,17 @@ const Sidebar: React.FC<{ language: string }> = () => {
 
     useEffect(() => {
         const pathname = location.pathname;
-        if (pathname.includes('job-invitations') || pathname.includes('matching-jobs') || 
-            pathname.includes('saved-jobs') || pathname.includes('liked-jobs')) {
+        if (
+            pathname.includes('job-invitations') ||
+            pathname.includes('matching-jobs') ||
+            pathname.includes('saved-jobs') ||
+            pathname.includes('liked-jobs')
+        ) {
             setActiveDropdown('jobs');
-        } else if (pathname.includes('matching-trainings') || pathname.includes('liked-trainings')) {
+        } else if (
+            pathname.includes('matching-trainings') ||
+            pathname.includes('liked-trainings')
+        ) {
             setActiveDropdown('trainings');
         } else {
             setActiveDropdown(null);
@@ -44,9 +51,9 @@ const Sidebar: React.FC<{ language: string }> = () => {
                     <Menu.Item
                         key="cv"
                         icon={<img src={isDark() ? Images.myCvDark : Images.myCv} alt="CV" />}
-                        className={`${styles.sidebarItem} ${isActiveRoute('my-cv') ? styles.active : ''}`}
+                        className={`${styles.sidebarItem} ${isActiveRoute('create-cv') ? styles.active : ''}`}
                     >
-                        <Link to={getInternalUrl('my-cv')}>{t('myCv')}</Link>
+                        <Link to={getInternalUrl('create-cv')}>{t('myCv')}</Link>
                     </Menu.Item>
                     <Menu.Item
                         key="history"
@@ -89,20 +96,32 @@ const Sidebar: React.FC<{ language: string }> = () => {
                     </Menu.Item>
                     {activeDropdown === 'jobs' && (
                         <Menu.ItemGroup className={`${styles.childMenu} py-4`}>
-                            <Menu.Item key="job_invitations" className={`${styles.sidebarItem} ${isActiveRoute('job-invitations') ? styles.active : ''}`}>
+                            <Menu.Item
+                                key="job_invitations"
+                                className={`${styles.sidebarItem} ${isActiveRoute('job-invitations') ? styles.active : ''}`}
+                            >
                                 <Link to={getInternalUrl('job-invitations')}>
                                     {t('jobInvitations')}
                                 </Link>
                             </Menu.Item>
-                            <Menu.Item key="matching_jobs" className={`${styles.sidebarItem} ${isActiveRoute('matching-jobs') ? styles.active : ''}`}>
+                            <Menu.Item
+                                key="matching_jobs"
+                                className={`${styles.sidebarItem} ${isActiveRoute('matching-jobs') ? styles.active : ''}`}
+                            >
                                 <Link to={getInternalUrl('matching-jobs')}>
                                     {t('matchingJobs')}
                                 </Link>
                             </Menu.Item>
-                            <Menu.Item key="saved_jobs" className={`${styles.sidebarItem} ${isActiveRoute('saved-jobs') ? styles.active : ''}`}>
+                            <Menu.Item
+                                key="saved_jobs"
+                                className={`${styles.sidebarItem} ${isActiveRoute('saved-jobs') ? styles.active : ''}`}
+                            >
                                 <Link to={getInternalUrl('saved-jobs')}>{t('savedJobs')}</Link>
                             </Menu.Item>
-                            <Menu.Item key="liked_jobs" className={`${styles.sidebarItem} ${isActiveRoute('liked-jobs') ? styles.active : ''}`}>
+                            <Menu.Item
+                                key="liked_jobs"
+                                className={`${styles.sidebarItem} ${isActiveRoute('liked-jobs') ? styles.active : ''}`}
+                            >
                                 <Link to={getInternalUrl('liked-jobs')}>{t('likedJobs')}</Link>
                             </Menu.Item>
                         </Menu.ItemGroup>
@@ -130,12 +149,18 @@ const Sidebar: React.FC<{ language: string }> = () => {
 
                     {activeDropdown === 'trainings' && (
                         <Menu.ItemGroup className={`${styles.childMenu} py-4`}>
-                            <Menu.Item key="matching_trainings" className={`${styles.sidebarItem} ${isActiveRoute('matching-trainings') ? styles.active : ''}`}>
+                            <Menu.Item
+                                key="matching_trainings"
+                                className={`${styles.sidebarItem} ${isActiveRoute('matching-trainings') ? styles.active : ''}`}
+                            >
                                 <Link to={getInternalUrl('matching-trainings')}>
                                     {t('matchingTrainings')}
                                 </Link>
                             </Menu.Item>
-                            <Menu.Item key="liked_trainings" className={`${styles.sidebarItem} ${isActiveRoute('liked-trainings') ? styles.active : ''}`}>
+                            <Menu.Item
+                                key="liked_trainings"
+                                className={`${styles.sidebarItem} ${isActiveRoute('liked-trainings') ? styles.active : ''}`}
+                            >
                                 <Link to={getInternalUrl('liked-trainings')}>
                                     {t('likedTrainings')}
                                 </Link>

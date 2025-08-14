@@ -123,12 +123,20 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onClose, on
                     <div className={styles.stepContent}>
                         <Row gutter={16}>
                             <Col span={12}>
-                                <Form.Item name="firstName" label={t('firstName')}>
+                                <Form.Item 
+                                    name="firstName" 
+                                    label={t('firstName')}
+                                    rules={[{ required: true, message: t('required') }]}
+                                >
                                     <Input />
                                 </Form.Item>
                             </Col>
                             <Col span={12}>
-                                <Form.Item name="lastName" label={t('lastName')}>
+                                <Form.Item 
+                                    name="lastName" 
+                                    label={t('lastName')}
+                                    rules={[{ required: true, message: t('required') }]}
+                                >
                                     <Input />
                                 </Form.Item>
                             </Col>

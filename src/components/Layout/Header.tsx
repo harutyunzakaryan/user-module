@@ -209,9 +209,9 @@ const Header: React.FC = () => {
             <Menu.Item
                 key="cv"
                 icon={<img src={isDark() ? Images.myCvDark : Images.myCv} alt="CV" />}
-                className={`${styles.mobileMenuItem} ${isActiveRoute('my-cv') ? styles.active : ''}`}
+                className={`${styles.mobileMenuItem} ${isActiveRoute('create-cv') ? styles.active : ''}`}
             >
-                <Link to={getInternalUrl('my-cv')}>
+                <Link to={getInternalUrl('create-cv')}>
                     {' '}
                     <Text strong className="fs-18">
                         {t('myCv')}
@@ -642,8 +642,7 @@ const Header: React.FC = () => {
                                                 className={styles.avatar}
                                             />
                                             <Text className="fs-16">
-                                                {t('hello')}{' '}
-                                                {user?.first_name || 'Guest'}
+                                                {t('hello')} {user?.first_name || 'Guest'}
                                             </Text>
                                             <DownOutlined
                                                 className={
@@ -657,7 +656,7 @@ const Header: React.FC = () => {
                                     }
                                 >
                                     <Menu.Item key="profile">
-                                        <Link to={getInternalUrl('my-cv')}>
+                                        <Link to={getInternalUrl('create-cv')}>
                                             <Text>{t('profile')}</Text>
                                         </Link>
                                     </Menu.Item>

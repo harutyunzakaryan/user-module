@@ -53,15 +53,18 @@ import VideoForm from '../../components/VideoForm';
 import ShareCVModal from '../../components/ShareCVModal';
 import PrivateCVModal from '../../components/PrivateCVModal';
 import HideActivelyModal from '../../components/HideActivelyModal';
+import PdfPreviewModal from '../../components/PdfPreviewModal';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
 import { COUNTRY_CODES } from '../../utils/helper';
 import { CountryCode, getCountryCallingCode, phoneValidationRule } from '../../utils/validation';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import { useAppSelector } from '../../store/hooks';
 import { useActivelyAlertModal } from '../../hooks/useActivelyAlert';
+import { ColorPicker } from 'antd';
+
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -182,6 +185,7 @@ const CreateCV: React.FC = () => {
     const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
     const [isShareCVModalOpen, setIsShareCVModalOpen] = useState(false);
     const [isPrivateCVModalOpen, setIsPrivateCVModalOpen] = useState(false);
+    const [isPdfPreviewModalOpen, setIsPdfPreviewModalOpen] = useState(false);
     const [selectedTemplate, setSelectedTemplate] = useState<number | null>(0);
     const [selectedColor, setSelectedColor] = useState<string>('#212529');
     const [languages, setLanguages] = useState();
@@ -1627,6 +1631,7 @@ const CreateCV: React.FC = () => {
 
     const previewTemplates = [Images.pdf1, Images.pdf2];
     const previewColors = ['#212529', '#6FCF97', '#BDBDBD', '#56CCF2', '#000000'];
+    const [customColor, setCustomColor] = useState<string | null>(null);
 
     const getAntdLocale = (lang: string) => {
         if (lang === 'ru') return ruRU;
@@ -1681,7 +1686,7 @@ const CreateCV: React.FC = () => {
                             icon={<ShareAltOutlined />}
                             onClick={handleShareCVClick}
                         >
-                            <Text>Share CV</Text>
+                            <Text>{t('shareCV')}</Text>
                         </Button>
                         <Button
                             size="small"
@@ -1689,11 +1694,13 @@ const CreateCV: React.FC = () => {
                             onClick={() => setIsPreviewModalOpen(true)}
                             icon={<DownloadOutlined />}
                         >
-                            Download my CV
+                            {t('downloadMyCV')}
                         </Button>
+                        <Link to={getInternalUrl('preview')}>
                         <Button size="small" type="text" icon={<EyeOutlined />}>
-                            Preview
+                            {t('preview')}
                         </Button>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -1731,7 +1738,7 @@ const CreateCV: React.FC = () => {
                 <Modal
                     open={isPreviewModalOpen}
                     onCancel={() => setIsPreviewModalOpen(false)}
-                    title={<div style={{ fontWeight: 600 }}>Choose preview option</div>}
+                    title={<div style={{ fontWeight: 600 }}>{t('choosePreviewOption')}</div>}
                     footer={[
                         <Button key="cancel" onClick={() => setIsPreviewModalOpen(false)}>
                             Cancel
@@ -1739,7 +1746,10 @@ const CreateCV: React.FC = () => {
                         <Button
                             key="preview"
                             type="primary"
-                            onClick={() => setIsPreviewModalOpen(false)}
+                            onClick={() => {
+                                setIsPreviewModalOpen(false);
+                                setIsPdfPreviewModalOpen(true);
+                            }}
                         >
                             Preview
                         </Button>,
@@ -1747,10 +1757,8 @@ const CreateCV: React.FC = () => {
                     width={800}
                 >
                     <div style={{ marginBottom: 16 }}>
-                        <div style={{ color: '#888' }}>
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo
-                            sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed
-                            euismod velit auctor vitae.
+                        <div style={{ color: '#888' }}>                
+                            {t('choosePreviewDesc')}
                         </div>
                     </div>
                     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
@@ -1785,7 +1793,7 @@ const CreateCV: React.FC = () => {
                         ))}
                     </div>
                     <div style={{ marginBottom: 16, fontWeight: 500 }}>
-                        Choose color for your resume
+                        {t('chooseColorForYourResume')}
                     </div>
                     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
                         {previewColors.map((color) => (
@@ -1810,12 +1818,44 @@ const CreateCV: React.FC = () => {
                                 onClick={() => setSelectedColor(color)}
                             />
                         ))}
-                        <Button
-                            type="dashed"
-                            style={{ width: 32, height: 32, borderRadius: 6, padding: 0 }}
+                        <ColorPicker
+                            value={customColor ?? undefined}
+                            onChange={(color) => {
+                                const hex = color.toHexString();
+                                setCustomColor(hex);
+                                setSelectedColor(hex);
+                            }}
+                            format="hex"
+                            size="small"
+                            showText={false}
+                            allowClear={false}
                         >
-                            +
-                        </Button>
+                            <div
+                                style={{
+                                    width: 32,
+                                    height: 32,
+                                    borderRadius: 6,
+                                    backgroundColor: customColor ?? 'transparent',
+                                    border:
+                                        selectedColor === (customColor ?? '')
+                                            ? '2px solid #27AE60'
+                                            : '1px solid #eee',
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    boxShadow:
+                                        selectedColor === (customColor ?? '')
+                                            ? '0 0 0 2px #27AE60'
+                                            : undefined,
+                                }}
+                                title="Choose custom color"
+                            >
+                                {!customColor && (
+                                    <span style={{ fontSize: 18, lineHeight: 1 }}>+</span>
+                                )}
+                            </div>
+                        </ColorPicker>
                     </div>
                 </Modal>
             )}
@@ -1911,6 +1951,13 @@ const CreateCV: React.FC = () => {
                 onSuccess={(ids) => {
                     setInitialHiddenCompanies(ids);
                 }}
+            />
+
+            <PdfPreviewModal
+                open={isPdfPreviewModalOpen}
+                onClose={() => setIsPdfPreviewModalOpen(false)}
+                templateType={selectedTemplate || 0}
+                color={selectedColor}
             />
         </div>
     );

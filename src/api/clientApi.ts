@@ -115,6 +115,9 @@ export const useClientApi = () => {
         updateContact: (params: BaseParams & { id: number }) => put(`user/contact`, params),
         updateSupplemental: (params: BaseParams & { id: number }) =>
             put(`user/supplemental`, params),
+        
+        renderUserPdf: (type: number, color: string) =>
+            get(`user-pdf/render?type=${type}&color=${encodeURIComponent(color)}`),
     };
 };
 // only because Redux thunks can’t use hooks
