@@ -16,7 +16,7 @@ import Preview from '../pages/preview/Preview';
 import { Navigate } from 'react-router-dom';
 
 export const routeList = [
-    { path: 'user', element: <Navigate to="my-cv" replace /> },
+    { path: 'user', element: <Navigate to="create-cv" replace /> },
     { path: 'user/my-cv', element: <MyCv /> },
     { path: 'user/preview', element: <Preview /> },
     { path: 'user/history', element: <History /> },
@@ -30,5 +30,5 @@ export const routeList = [
     { path: 'user/matching-jobs', element: <MatchingJobs /> },
     { path: 'user/saved-jobs', element: <SavedJobs /> },
     { path: 'user/liked-jobs', element: <LikedJobs /> },
-    { path: 'user/create-cv', element: <CreateCV /> }
+    { path: 'user/create-cv', element: <CreateCV /> },
 ];

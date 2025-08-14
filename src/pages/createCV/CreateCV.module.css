@@ -81,12 +81,6 @@
     flex-shrink: 0;
 }
 
-.actionButtons {
-    display: flex;
-    gap: 2px;
-    flex-shrink: 0;
-}
-
 .actionButton {
     margin: 14px auto;
 }

@@ -100,7 +100,7 @@
 
 .threeColumns {
     display: flex;
-    gap: 24px;
+    gap: 40px;
 }
 
 .firstColumn,
@@ -146,4 +146,17 @@
     top: 12px;
     right: 24px;
     z-index: 1;
+}
+.secondColumnBlock{
+    display: flex;
+}
+
+@media (max-width: 600px) {
+    .secondColumnBlock{
+        display: block !important;
+        text-align: left;
+    }
+    .secondColumn{
+        text-align: left;
+    }
 }

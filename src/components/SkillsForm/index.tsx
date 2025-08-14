@@ -67,10 +67,6 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     useLayoutEffect(() => {
         if (turnEditin) {
             setIsEditing(true);
-        } else {
-            if (skills.length === 0) {
-                setIsEditing(true);
-            }
         }
     }, [turnEditin]);
 
@@ -326,6 +322,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                 open={isRequestModalOpen}
                 onCancel={() => setIsRequestModalOpen(false)}
                 onSave={handleRequestSkill}
+                type="2"
             />
         </div>
     );

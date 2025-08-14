@@ -119,7 +119,7 @@ import flagEN from './flag-en.svg';
 import actively70plus from './actively70plus.png';
 import actively70minus from './actively70minus.png';
 import activelyAlert from './activelyAlert.png';
-
+import resumeFilled from './resumeFilled.svg';
 
 import pdf1 from './pdf1.png';
 import pdf2 from './pdf2.png';
@@ -130,6 +130,7 @@ export const Images = {
     flagAM,
     flagRU,
     flagEN,
+    resumeFilled,
     actively70plus,
     actively70minus,
     activelyAlert,

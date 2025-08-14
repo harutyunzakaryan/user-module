@@ -27,6 +27,26 @@ interface User {
   upload_video_text?: string;
   skills?: any;
   languages?: any;
+  phone?: string;
+  age?: string;
+  job_type?: string;
+  start_date?: string;
+  has_driving_license?: boolean;
+  ready_to_relocate?: boolean;
+  accepts_business_trips?: boolean;
+  current_location?: string;
+  residential_address?: string;
+  salary?: string;
+  salary_currency?: number;
+  headline?: string;
+  twitter_profile?: string;
+  instagram_profile?: string;
+  facebook_profile?: string;
+  linkedin_profile?: string;
+  vkontakte_profile?: string;
+  youtube_profile?: string;
+  user_city_id?: number;
+  can_start?: string;
 }
 
 interface AuthState {

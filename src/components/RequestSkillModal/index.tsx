@@ -69,8 +69,8 @@ const RequestSkillModal: React.FC<RequestSkillModalProps> = ({
             title={t('requestNewSkill')}
             open={open}
             onCancel={onCancel}
-            okText="Save"
-            cancelText="Cancel"
+            okText={t('save')}
+            cancelText={t('cancel')}
             onOk={handleSubmit}
             okButtonProps={{ className: styles.saveButton }}
         >
@@ -80,7 +80,7 @@ const RequestSkillModal: React.FC<RequestSkillModalProps> = ({
                 <Form.Item
                     name="english"
                     label={t('skillNameInEnglish')}
-                    rules={[{ required: true, message: t('required') }]}
+                    rules={[{ required: true, message: t('required') }]}  
                 >
                     <Input />
                 </Form.Item>
@@ -90,7 +90,7 @@ const RequestSkillModal: React.FC<RequestSkillModalProps> = ({
                     label={t('skillNameInArmenian')}
                     rules={[{ required: true, message: t('required') }]}
                 >
-                    <Input />
+                    <Input /> 
                 </Form.Item>
 
                 <Form.Item
