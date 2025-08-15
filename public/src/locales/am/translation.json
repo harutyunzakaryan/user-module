@@ -221,7 +221,7 @@
     "age": "Տարիքը",
 
     "personalInformation": "Անձնական տվյալներ",
-    "contactInformation": "Անձնական տվյալներ",
+    "contactInformation": "Կոնտակտային տվյալներ",
     "generalInformation": "Ընդհանուր տվյալներ",
     "firstName": "Անուն",
     "lastName": "Ազգանուն",
@@ -390,7 +390,12 @@
   "choosePreviewOption": "Choose preview option",
   "choosePreviewDesc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed euismod velit auctor vitae.",
   "chooseColorForYourResume": "Choose color for your resume",
-  "drivelicense":"Driving license",
+  "drivelicense":"Վարորդական իրավունք",
   "businessTrips":"Business trips",
-  "currentlyLocated":"Currently located"
+  "currentlyLocated":"Currently located",
+  "aMonth": "ամսական",
+  "aYear": "տարեկան",
+  "anHour": "ժամում",
+  "aDay": "օրական",
+  "aWeek": "շաբաթական"
 }

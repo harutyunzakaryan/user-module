@@ -1,12 +1,14 @@
 import React, { useContext, useState, useEffect } from 'react';
-import { Card, Typography, Button, Avatar, Dropdown } from 'antd';
+import { Card, Typography, Button, Avatar, Dropdown } from '@hkarapetyan/react-component';
 import { UserOutlined, CameraOutlined, MoreOutlined } from '@ant-design/icons';
 import styles from './ProfileCard.module.css';
 import AvatarEditModal from '../AvatarEditModal';
+import ProfileEditModal from '../ProfileEditModal';
 import { AuthContext } from '../../context/AuthContext';
 import { getImagePathFromString } from '../../utils/helper';
 import { Images } from '../../assets/images';
 import { useTranslation } from 'react-i18next';
+import { useAppSelector } from '../../store/hooks';
 
 const { Text, Title } = Typography;
 
@@ -19,20 +21,22 @@ interface ProfileCardProps {
 
 const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
     const authContext = useContext(AuthContext);
+    const user = useAppSelector((state) => state.auth.user);
     const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
     const [avatarUrl, setAvatarUrl] = useState<any>('');
-    const [selectedView, setSelectedView] = useState<'personal' | 'contact'>('contact');
+    const [selectedView, setSelectedView] = useState<'personal' | 'contact' | 'supplemental'>('contact');
+    const [isProfileEditModalOpen, setIsProfileEditModalOpen] = useState(false);
     const { t } = useTranslation();
 
     useEffect(() => {
-        const profileImage = authContext?.authData?.user?.profile_image;
+        const profileImage = user?.profile_image;
         if (profileImage) {
             const fullUrl = profileImage.startsWith('http')
                 ? profileImage
                 : getImagePathFromString(profileImage);
             setAvatarUrl(fullUrl);
         }
-    }, [authContext]);
+    }, [user]);
 
     const handleAvatarClick = () => {
         setIsAvatarModalOpen(true);
@@ -46,8 +50,13 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
     const handleMenuClick = ({ key }: { key: string }) => {
         if (key === '1') {
             setSelectedView('personal');
+            setIsProfileEditModalOpen(true);
         } else if (key === '2') {
             setSelectedView('contact');
+            setIsProfileEditModalOpen(true);
+        } else if (key === '3') {
+            setSelectedView('supplemental');
+            setIsProfileEditModalOpen(true);
         }
     };
 
@@ -55,26 +64,38 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
         <>
             <Card className={styles.profileCard}>
                 <div className={styles.dropdownWrapper}>
-                    <Dropdown
-                        menu={{
-                            items: [
-                                {
-                                    key: '1',
-                                    label: t('personalInformation'),
-                                },
-                                {
-                                    key: '2',
-                                    label: t('contactInformation'),
-                                },
-                            ],
-                            onClick: handleMenuClick,
-                        }}
-                        trigger={['click']}
-                        placement="bottomRight"
-                        overlayStyle={{ marginTop: '8px' }}
-                    >
-                        <MoreOutlined className={styles.moreIcon} />
-                    </Dropdown>
+                    {user?.first_name && (
+                        <Dropdown
+                            menu={{
+                                items: [
+                                    {
+                                        key: '1',
+                                        label: t('personalInformation'),
+                                    },
+                                    {
+                                        key: '2',
+                                        label: t('contactInformation'),
+                                    },
+                                    {
+                                        key: '3',
+                                        label: t('supplemental'),
+                                    }
+                                ],
+                                onClick: handleMenuClick,
+                            }}
+                            trigger={['click']}
+                            placement="bottomRight"
+                            overlayStyle={{ marginTop: '8px' }}
+                        >
+                            <MoreOutlined className={styles.moreIcon} />
+                        </Dropdown>
+                    )}
+                    
+                    { !user?.first_name && 
+                          <Button size='small' type="primary" ghost onClick={onAddClick}>
+                          + {t('add')}
+                      </Button>
+                    }       
                 </div>
                 <div className={styles.profileContent}>
                     <div
@@ -93,131 +114,147 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                     </div>
                     <div className={styles.userInfo}>
                         <Title level={5}>
-                            {authContext?.authData?.user?.first_name}{' '}
-                            {authContext?.authData?.user?.last_name}
+                            {user?.first_name}{' '}
+                            {user?.last_name}
                         </Title>
                         <div className={styles.threeColumns}>
-                            <div className={styles.secondColumn}>
-                                {selectedView === 'personal' ? (
-                                    <div className={`${styles.secondColumnBlock}`}>
-                                      <div style={{display:'flex', flexDirection:'column', paddingRight:'20px'}}>
-                                      <Text>
-                                            <img className="mr-6" src={Images.smallUserOutlined} />
-                                            <Text strong>{t('age')}: </Text>
-                                            {authContext?.authData?.user?.age || ''}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallClockCircleOutlined} />
-                                            <Text strong>{t('jobType')}: </Text>
-                                            {authContext?.authData?.user?.job_type || ''}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallHourglassOutlined} />
-                                            <Text strong>{t('getToWork')}: </Text>
-                                            {authContext?.authData?.user?.can_start || ''}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallIdcardOutlined} />
-                                            <Text strong>{t('drivelicense')}: </Text>
-                                            {authContext?.authData?.user?.has_driving_license
-                                                ? t('yes')
-                                                : t('no') }
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallHomeOutlined} />
-                                            <Text strong>{t('readyToRelocate')}: </Text>
-                                            {authContext?.authData?.user?.ready_to_relocate ? t('yes') : t('no')}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallCarOutlined} />
-                                            <Text strong>{t('businessTrips')}: </Text>
-                                            {authContext?.authData?.user?.accepts_business_trips
-                                                ? t('yes')
-                                                : t('no') }
-                                        </Text>
-
-                                      </div>
-
-                                      <div style={{display:'flex', flexDirection:'column'}}>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallEnvironmentOutlined} />
-                                            <Text strong>{t('currentlyLocated')}: </Text>
-                                            {authContext?.authData?.user?.current_location ||
-                                                ''}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallFlagOutlined} />
-                                            <Text strong>{t('residentialAddress')}: </Text>
-                                            {authContext?.authData?.user?.residential_address ||
-                                                ''}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.dollarOutlined} />
-                                            <Text strong>{t('salary')}: </Text>
-                                            {authContext?.authData?.user?.salary || ''}
-                                            {authContext?.authData?.user?.salary_currency && 
-                                                ` (${authContext?.authData?.user?.salary_currency === 1 ? 'USD' : 
-                                                  authContext?.authData?.user?.salary_currency === 2 ? 'AMD' : 
-                                                  authContext?.authData?.user?.salary_currency === 3 ? 'EUR' : 'USD'})`
-                                            }
-                                        </Text>
-                                            </div>            
-                                    </div>
-                                ) : (
-                                    <>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallMailOutlined} />
-                                            <Text strong>{t('email')}: </Text>
-                                            {authContext?.authData?.user?.email || ''}
-                                        </Text>
-                                        <Text>
-                                            <img className="mr-6" src={Images.smallPhoneOutlined} />
-                                            <Text strong>{t('phoneNumber')}: </Text>
-                                            {authContext?.authData?.user?.phone || ''}
-                                        </Text>
-                                        <div className="d-flex gap-10 mt-6 cursor-pointer">
-                                            {authContext?.authData?.user?.facebook_profile && (
-                                                <span>
-                                                    <a href={authContext?.authData?.user?.facebook_profile} target='_blank'>
-                                                        <img src={Images.smallFacebook} alt="Facebook" />
-                                                    </a>
-                                                </span>
-                                            )}
-                                            {authContext?.authData?.user?.twitter_profile && (
-                                                <span>
-                                                      <a href={authContext?.authData?.user?.twitter_profile} target='_blank'>
+                            {/* First Column - Contact Information */}
+                            <div className={styles.firstColumn}>
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallMailOutlined} />
+                                        {user?.email || ''}
+                                    </Text>           
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallPhoneOutlined} />
+                                        {user?.phone || ''}
+                                    </Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                        
+                                    <div className="d-flex gap-10 mt-6 cursor-pointer">
+                                        {user?.facebook_profile && (
+                                            <span>
+                                                <a href={user?.facebook_profile} target='_blank'>
+                                                    <img src={Images.smallFacebook} alt="Facebook" />
+                                                </a>
+                                            </span>
+                                        )}
+                                        {user?.twitter_profile && (
+                                            <span>
+                                                <a href={user?.twitter_profile} target='_blank'>
                                                     <img src={Images.smallTwitter} alt="Twitter" />
-                                                    </a>
-                                                </span>
-                                            )}
-                                            {authContext?.authData?.user?.instagram_profile && (
-                                                <span>
-                                                          <a href={authContext?.authData?.user?.instagram_profile} target='_blank'>
+                                                </a>
+                                            </span>
+                                        )}
+                                        {user?.instagram_profile && (
+                                            <span>
+                                                <a href={user?.instagram_profile} target='_blank'>
                                                     <img src={Images.smallInstagram} alt="Instagram" />
-                                                    </a>
-                                                </span>
-                                            )}
-                                            {authContext?.authData?.user?.linkedin_profile && (
-                                                <span>
-                                                      <a href={authContext?.authData?.user?.linkedin_profile} target='_blank'>
+                                                </a>
+                                            </span>
+                                        )}
+                                        {user?.linkedin_profile && (
+                                            <span>
+                                                <a href={user?.linkedin_profile} target='_blank'>
                                                     <img src={Images.smallLinkedin} alt="Linkedin" />
-                                                    </a>
-                                                </span>
-                                            )}
-                                         </div>
-                                    </>
-                                )}
+                                                </a>
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
-                      
-                        </div>
-                    </div>
 
-                    { !authContext?.authData?.user?.first_name && 
-                          <Button type="primary" ghost onClick={onAddClick}>
-                          + {t('add')}
-                      </Button>
-                    }            
-              
+                            {/* Second Column - Personal Information */}
+                            <div className={styles.secondColumn}>
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallUserOutlined} />
+                                        <Text strong>{t('age')}: </Text>
+                                    </Text>
+                                    <Text>{user?.age || ''}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallClockCircleOutlined} />
+                                        <Text strong>{t('jobType')}: </Text>
+                                    </Text>
+                                    <Text>{user?.job_type || ''}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallHourglassOutlined} />
+                                        <Text strong>{t('getToWork')}: </Text>
+                                    </Text>
+                                    <Text>{user?.can_start || ''}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallIdcardOutlined} />
+                                        <Text strong>{t('drivelicense')}: </Text>
+                                    </Text>
+                                    <Text>{user?.has_driving_license ? t('yes') : t('no')}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallHomeOutlined} />
+                                        <Text strong>{t('readyToRelocate')}: </Text>
+                                    </Text>
+                                    <Text>{user?.ready_to_relocate ? t('yes') : t('no')}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallCarOutlined} />
+                                        <Text strong>{t('businessTrips')}: </Text>
+                                    </Text>
+                                    <Text>{user?.accepts_business_trips ? t('yes') : t('no')}</Text>
+                                </div>
+                            </div>
+
+                            {/* Third Column - Location and Salary */}
+                            <div className={styles.thirdColumn}>
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallEnvironmentOutlined} />
+                                        <Text strong>{t('currentlyLocated')}: </Text>
+                                    </Text>
+                                    <Text>{user?.current_location || ''}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.smallFlagOutlined} />
+                                        <Text strong>{t('residentialAddress')}: </Text>
+                                    </Text>
+                                    <Text>{user?.residential_address || ''}</Text>
+                                </div>
+                                
+                                <div className={styles.columnItem}>
+                                    <Text>
+                                        <img className="mr-6" src={Images.dollarOutlined} />
+                                        <Text strong>{t('salary')}: </Text>
+                                    </Text>
+                                    <Text>
+                                        {user?.salary || ''}
+                                        {user?.salary_currency && 
+                                            ` (${user?.salary_currency === 1 ? 'USD' : 
+                                              user?.salary_currency === 2 ? 'AMD' : 
+                                              user?.salary_currency === 3 ? 'EUR' : 'USD'})`
+                                        }
+                                    </Text>
+                                </div>
+                            </div>
+                        </div>
+                    </div>          
                 </div>
             </Card>
 
@@ -226,6 +263,17 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                 onClose={() => setIsAvatarModalOpen(false)}
                 onSave={handleAvatarSave}
                 imageUrl={avatarUrl || ''}
+            />
+            
+            <ProfileEditModal
+                isOpen={isProfileEditModalOpen}
+                onClose={() => setIsProfileEditModalOpen(false)}
+                onSubmit={() => {
+                    setIsProfileEditModalOpen(false);
+                }}
+                initialStep={selectedView === 'personal' ? 0 : selectedView === 'contact' ? 1 : selectedView === 'supplemental' ? 2 : 0}
+                user={user}
+                singleCaseMode={true}
             />
         </>
     );

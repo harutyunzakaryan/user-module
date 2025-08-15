@@ -39,6 +39,8 @@ export const useClientApi = () => {
         updateFollows: (params: BaseParams & { id: number }) => put(`follows/${params.id}`, params),
         createFollows: (params: BaseParams) => post(`follows`, params),
 
+        getCities: (id: number) => get(`cities/${id}`),
+        getCountries: (params?: BaseParams) => get('inputs?type=countries', params),
         getCompanies: (params?: BaseParams) => get('inputs?type=companies', params),
         getLanguages: (params?: BaseParams) => get('inputs?type=languages', params),
         getNotifications: (params?: BaseParams) => get('messages/notifications', params),
