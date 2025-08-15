@@ -388,8 +388,13 @@
   "choosePreviewDesc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed euismod velit auctor vitae.",
   "chooseColorForYourResume": "Choose color for your resume",
   "getToWork":"I'll get to work",
-  "drivelicense":"Driving license",
+  "drivelicense":"Водительские права",
   "businessTrips":"Business trips",
-  "currentlyLocated":"Currently located"
+  "currentlyLocated":"Currently located",
+  "aMonth": "в месяц",
+  "aYear": "в год",
+  "anHour": "в час",
+  "aDay": "в день",
+  "aWeek": "в неделю"
 
 }

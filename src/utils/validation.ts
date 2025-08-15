@@ -78,13 +78,14 @@ export const emailValidationRule = {
     }
 };
 
-export const phoneValidationRule = (countryCode: CountryCode = 'US') => ({
+export const phoneValidationRule = (countryCode: CountryCode = 'US', t?: (key: string) => string) => ({
     validator: (_: any, value: string) => {
         if (!value) {
             return Promise.resolve();
         }
         if (!validatePhoneNumber(value, countryCode)) {
-            return Promise.reject(new Error('Please enter a valid phone number'));
+            const errorMessage = t ? t('validPhone') : 'Please enter a valid phone number';
+            return Promise.reject(new Error(errorMessage));
         }
         return Promise.resolve();
     }
