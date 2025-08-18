@@ -412,7 +412,7 @@ const Header: React.FC = () => {
                 </Link>
             </Menu.Item>
             <Menu.Item
-                key="settings"
+                key="headerSettings"
                 icon={
                     <img
                         src={isDark() ? Images.profileSettingsDark : Images.profileSettings}
