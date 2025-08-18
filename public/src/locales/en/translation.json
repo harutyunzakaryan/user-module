@@ -373,11 +373,11 @@
   "shareCvTitle":"Share your CV through social media.",
   "shareCvDesc":"Or copy the link to send via other sources.",
   "activelyMinusTitle":"Receive a long-awaited job offer",
-  "activelyMinusDesc":"You could get noticed by employers and receive a long-awaited job offer. You just need to fill out your online CV on staff.am to 70%. After reaching this milestone, your profile will appear in our talent database",
-  "activelyPlusTitle":"Actively Searching badge is now active!",
-  "activelyPlusDesc":"You can choose to hide your Actively Searching badge from specific companies below.",
+  "activelyMinusDesc":"You could get noticed by employers and receive a long-awaited job offer. \nYou just need to fill out your online CV on staff.am to 70%. After reaching this milestone, your profile will appear in our talent database.",
+  "activelyPlusTitle":"\"Actively Searching\" badge is now active!",
+  "activelyPlusDesc":"Do you want to hide your \"Actively Searching badge\" from specific companies?",
   "activelyAlertTitle":"Actively searching?",
-  "activelyAlertDesc":"Take advantage of the 'Actively Searching' badge on staff.am to find your next opportunity even faster.",
+  "activelyAlertDesc":"Take advantage of the \"Actively Searching\" badge on staff.am to find your next opportunity even faster.",
   "CompleteMyCV":"Complete my CV",
   "remove":"Remove",
   "change":"Change",
@@ -397,6 +397,13 @@
   "aYear": "a year",
   "anHour": "an hour",
   "aDay": "a day",
-  "aWeek": "a week"
-
+  "aWeek": "a week",
+  "noDataAvailable": "This field has not been filled in.",
+  "download": "Download",
+  "profileUpdateRequired": "Profile Update Required",
+  "profileUpdateRequiredDesc": "You currently have profiles in three languages. To simplify your experience and maintain a single, consistent profile, please choose which language profile you wish to keep.",
+  "profileUpdateRequiredNotice": "Please note: Data from the unselected profiles will be permanently deleted. This action cannot be undone.",
+  "cvCompleteness": "Profile completeness",
+  "select": "Select",
+  "noData": "No data"
 }

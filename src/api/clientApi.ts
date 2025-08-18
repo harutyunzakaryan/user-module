@@ -106,6 +106,7 @@ export const useClientApi = () => {
         deleteUserLanguage: (id: number) => del(`user-languages/${id}`),
 
         profileImage: (params: BaseParams) => post('profile-image', params),
+        deleteProfileImage: () => del('profile-image'),
         addBulkSkills: (params: BaseParams) => post('user-skills/bulk-insert', params),
         addBulkLang: (params: BaseParams) => post('user-languages/bulk-insert', params),
         setCommunications: (params: BaseParams) => post('user/communication', params),

@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
-import { Modal } from '@hkarapetyan/react-component';
+import { Modal, Button } from '@hkarapetyan/react-component';
+import { useTranslation } from 'react-i18next';
 
 interface PdfPreviewModalProps {
     open: boolean;
     onClose: () => void;
+    onBack?: () => void;
     templateType: number;
     color: string;
 }
@@ -11,23 +13,41 @@ interface PdfPreviewModalProps {
 const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
     open,
     onClose,
+    onBack,
     templateType,
     color,
 }) => {
     const pdfUrl = `http://api.staff.loc/en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
-    
+    const pdfUrlDownload = `http://api.staff.loc/en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true`;
+    const { t } = useTranslation();
+    const handleDownload = () => {
+        window.open(pdfUrlDownload, '_blank', 'noopener,noreferrer');
+    };
     return (
         <Modal
             open={open}
             onCancel={onClose}
-            title="PDF Preview"
-            footer={null}
+            title={t('preview')}
+            footer={[
+                <Button
+                    key="back"
+                    onClick={() => {
+                        onClose();
+                        if (onBack) onBack();
+                    }}
+                >
+                    {t('back')}
+                </Button>,
+                <Button key="download" type="primary" onClick={handleDownload}>
+                    {t('download')}
+                </Button>,
+            ]}
             width="800px"
             style={{ top: 20 }}
             styles={{ body: { height: '80vh', padding: 0 } }}
         >
-            <object 
-                className="pdf-object-style" 
+            <object
+                className="pdf-object-style"
                 type="application/pdf"
                 key={pdfUrl}
                 data={pdfUrl}
@@ -38,7 +58,7 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
                 }}
                 width="100%"
                 height="100%"
-                title="PDF Preview"
+                title={t('preview')}
             >
                 <param name="toolbar" value="0" />
                 <param name="navpanes" value="0" />

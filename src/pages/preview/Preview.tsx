@@ -56,6 +56,7 @@ import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
 import { COUNTRY_CODES } from '../../utils/helper';
 import { ColorPicker } from 'antd';
+import PdfPreviewModal from '../../components/PdfPreviewModal';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -130,6 +131,7 @@ const CreateCV: React.FC = () => {
     const [education, setEducation] = useState<EducationType[]>([]);
     const [editingWorkExpIndex, setEditingWorkExpIndex] = useState<number | null>(null);
     const [editingEducationIndex, setEditingEducationIndex] = useState<number | null>(null);
+    const [isPdfPreviewModalOpen, setIsPdfPreviewModalOpen] = useState(false);
     const { Text } = Typography;
     const { RangePicker } = DatePicker;
     const [workExpForm] = Form.useForm();
@@ -1121,15 +1123,18 @@ const CreateCV: React.FC = () => {
                         <Button
                             key="preview"
                             type="primary"
-                            onClick={() => setIsPreviewModalOpen(false)}
+                            onClick={() => {
+                                setIsPreviewModalOpen(false);
+                                setIsPdfPreviewModalOpen(true);
+                            }}
                         >
-                            Preview
+                            {t('preview')}
                         </Button>,
                     ]}
                     width={800}
                 >
                     <div style={{ marginBottom: 16 }}>
-                        <div style={{ color: '#888' }}>
+                        <div style={{ color: '#888' }}>                
                             {t('choosePreviewDesc')}
                         </div>
                     </div>
@@ -1165,7 +1170,7 @@ const CreateCV: React.FC = () => {
                         ))}
                     </div>
                     <div style={{ marginBottom: 16, fontWeight: 500 }}>
-                            {t('chooseColorForYourResume')}  
+                        {t('chooseColorForYourResume')}
                     </div>
                     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
                         {previewColors.map((color) => (
@@ -1221,7 +1226,6 @@ const CreateCV: React.FC = () => {
                                             ? '0 0 0 2px #27AE60'
                                             : undefined,
                                 }}
-                                title="Choose custom color"
                             >
                                 {!customColor && (
                                     <span style={{ fontSize: 18, lineHeight: 1 }}>+</span>
@@ -1239,6 +1243,14 @@ const CreateCV: React.FC = () => {
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
                 isPrivate={authContext?.authData?.user?.is_private || false}
+            />
+
+    <PdfPreviewModal
+                open={isPdfPreviewModalOpen}
+                onClose={() => setIsPdfPreviewModalOpen(false)}
+                onBack={() => setIsPreviewModalOpen(true)}
+                templateType={selectedTemplate || 0}
+                color={selectedColor}
             />
         </div>
     );

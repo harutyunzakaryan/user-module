@@ -129,9 +129,17 @@ const AvatarEditModal: React.FC<AvatarEditModalProps> = ({ isOpen, onClose, onSa
         }
     };
 
-    const handleRemove = () => {
-        // Handle image removal
-        onClose();
+    const handleRemove = async () => {
+        try {
+            await clientApi.deleteProfileImage();
+            dispatch(loadUser());
+            onSave('');
+            setSelectedImage('');
+            setCurrentFormData(null);
+            onClose();
+        } catch (error) {
+            message.error(t('error'));
+        }
     };
 
     const handleChangeImage = () => {

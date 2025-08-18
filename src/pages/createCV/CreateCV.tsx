@@ -1849,7 +1849,6 @@ const CreateCV: React.FC = () => {
                                             ? '0 0 0 2px #27AE60'
                                             : undefined,
                                 }}
-                                title="Choose custom color"
                             >
                                 {!customColor && (
                                     <span style={{ fontSize: 18, lineHeight: 1 }}>+</span>
@@ -1956,6 +1955,7 @@ const CreateCV: React.FC = () => {
             <PdfPreviewModal
                 open={isPdfPreviewModalOpen}
                 onClose={() => setIsPdfPreviewModalOpen(false)}
+                onBack={() => setIsPreviewModalOpen(true)}
                 templateType={selectedTemplate || 0}
                 color={selectedColor}
             />

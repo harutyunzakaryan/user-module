@@ -566,6 +566,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                                     .toLowerCase()
                                                     .includes(input.toLowerCase())
                                             }
+                                            notFoundContent={t('noData')}
                                         />
                                     </Form.Item>
                                 </Col>
@@ -581,6 +582,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                                     .toLowerCase()
                                                     .includes(input.toLowerCase())
                                             }
+                                            notFoundContent={t('noData')}
                                         />
                                     </Form.Item>
                                 </Col>
@@ -609,6 +611,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                                     .toLowerCase()
                                                     .includes(input.toLowerCase())
                                             }
+                                            notFoundContent={t('noData')}
                                         />
                                     </Form.Item>
                                 </Col>
@@ -624,6 +627,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                                     .toLowerCase()
                                                     .includes(input.toLowerCase())
                                             }
+                                            notFoundContent={t('noData')}
                                         />
                                     </Form.Item>
                                 </Col>
