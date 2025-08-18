@@ -47,7 +47,7 @@ const History: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
-    const scrollToTop = useScrollToTop();
+    useScrollToTop();
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -216,7 +216,7 @@ const History: React.FC = () => {
                             locale: { items_per_page: t('tablePageSelect') },
                             pageSizeOptions: ['10', '20'],
                             onChange: () => {
-                                scrollToTop();
+                                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                             },
                             style: isSmallScreen
                                 ? {

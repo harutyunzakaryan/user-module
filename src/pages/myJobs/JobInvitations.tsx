@@ -33,7 +33,7 @@ const JobInvitations: React.FC = () => {
     const [data, setData] = useState<JobItem[]>([]);
     const { updateInvitationJobAction, removeInvitationJob } = useClientApi();
     const { Text } = Typography;
-    const scrollToTop = useScrollToTop();
+    useScrollToTop();
     const formatDate = useFormattedDate();
     const { getExternalUrl } = useLocalizedUrl();
     const fetchData = async () => {
@@ -230,7 +230,7 @@ const JobInvitations: React.FC = () => {
                         pageSizeOptions: ['50', '100'],
                         locale: { items_per_page: t('tablePageSelect') },
                         onChange: () => {
-                            scrollToTop();
+                            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                         },
                         style: isSmallScreen
                             ? {

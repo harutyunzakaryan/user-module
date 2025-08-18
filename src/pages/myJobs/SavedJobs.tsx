@@ -29,7 +29,7 @@ const SavedJobs: React.FC = () => {
     const screens = useBreakpoint();
     const isSmallScreen = !screens.md;
     const formatDate = useFormattedDate();
-    const scrollToTop = useScrollToTop();
+    useScrollToTop();
     const handleDeleteRow = async (id: string) => {
         try {
             setData((prev) => prev.filter((item) => item.savedJobId !== id));
@@ -162,7 +162,7 @@ const SavedJobs: React.FC = () => {
                         pageSizeOptions: ['50', '100'],
                         locale: { items_per_page: t('tablePageSelect') },
                         onChange: () => {
-                            scrollToTop();
+                            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                         },
                         style: isSmallScreen
                             ? {

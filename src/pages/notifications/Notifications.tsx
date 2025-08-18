@@ -53,7 +53,7 @@ const Notifications: React.FC = () => {
     const formatDate = useFormattedDate();
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
-    const scrollToTop = useScrollToTop();
+    useScrollToTop();
     const { getNotifications, removeNotifications, removeBulkNotifications, notificationSeen } =
         useClientApi();
     const [data, setData] = useState<NotificationRecord[]>([]);
@@ -214,7 +214,7 @@ const Notifications: React.FC = () => {
                             onChange: (page, size) => {
                                 setCurrentPage(page);
                                 setPageSize(size || 10);
-                                scrollToTop();
+                                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                             },
                             showSizeChanger: false,
                             pageSizeOptions: ['10', '20', '50'],
