@@ -113,30 +113,31 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                         </div>
                     </div>
                     <div className={styles.userInfo}>
-                        <Title level={5}>
+                        <Text className={styles.userName}>
                             {user?.first_name}{' '}
                             {user?.last_name}
-                        </Title>
+                        </Text>
+                        <Text className='mb-4' strong>{user?.headline}</Text>
                         <div className={styles.threeColumns}>
                             {/* First Column - Contact Information */}
                             <div className={styles.firstColumn}>
                                 <div className={styles.columnItem}>
-                                    <Text>
-                                        <img className="mr-6" src={Images.smallMailOutlined} />
+                                <img className="mr-6" src={Images.smallMailOutlined} />
+                                    <Text className='fs-12'>                                   
                                         {user?.email || ''}
                                     </Text>           
                                 </div>
                                 
                                 <div className={styles.columnItem}>
-                                    <Text>
-                                        <img className="mr-6" src={Images.smallPhoneOutlined} />
+                                <img className="mr-6" src={Images.smallPhoneOutlined} />
+                                    <Text className='fs-12'>                                 
                                         {user?.phone || ''}
                                     </Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                         
-                                    <div className="d-flex gap-10 mt-6 cursor-pointer">
+                                    <div className="d-flex gap-10 cursor-pointer">
                                         {user?.facebook_profile && (
                                             <span>
                                                 <a href={user?.facebook_profile} target='_blank'>
@@ -174,49 +175,49 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallUserOutlined} />
-                                        <Text strong>{t('age')}: </Text>
+                                        <Text className='fs-12' strong>{t('age')}: </Text>
                                     </Text>
-                                    <Text>{user?.age || ''}</Text>
+                                    <Text className='fs-12'>{user?.age || ''}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallClockCircleOutlined} />
-                                        <Text strong>{t('jobType')}: </Text>
+                                        <Text strong className='fs-12'>{t('jobType')}: </Text>
                                     </Text>
-                                    <Text>{user?.job_type || ''}</Text>
+                                    <Text className='fs-12'>{user?.job_type || ''}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallHourglassOutlined} />
-                                        <Text strong>{t('getToWork')}: </Text>
+                                        <Text className='fs-12' strong>{t('getToWork')}: </Text>
                                     </Text>
-                                    <Text>{user?.can_start || ''}</Text>
+                                    <Text className='fs-12'>{user?.can_start || ''}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallIdcardOutlined} />
-                                        <Text strong>{t('drivelicense')}: </Text>
+                                        <Text className='fs-12' strong>{t('drivelicense')}: </Text>
                                     </Text>
-                                    <Text>{user?.has_driving_license ? t('yes') : t('no')}</Text>
+                                    <Text className='fs-12'>{user?.has_driving_license ? t('yes') : t('no')}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallHomeOutlined} />
-                                        <Text strong>{t('readyToRelocate')}: </Text>
+                                        <Text className='fs-12' strong>{t('readyToRelocate')}: </Text>
                                     </Text>
-                                    <Text>{user?.ready_to_relocate ? t('yes') : t('no')}</Text>
+                                    <Text className='fs-12'>{user?.ready_to_relocate ? t('yes') : t('no')}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallCarOutlined} />
-                                        <Text strong>{t('businessTrips')}: </Text>
+                                        <Text className='fs-12' strong>{t('businessTrips')}: </Text>
                                     </Text>
-                                    <Text>{user?.accepts_business_trips ? t('yes') : t('no')}</Text>
+                                    <Text className='fs-12'>{user?.accepts_business_trips ? t('yes') : t('no')}</Text>
                                 </div>
                             </div>
 
@@ -225,25 +226,25 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallEnvironmentOutlined} />
-                                        <Text strong>{t('currentlyLocated')}: </Text>
+                                        <Text className='fs-12' strong>{t('currentlyLocated')}: </Text>
                                     </Text>
-                                    <Text>{user?.current_location || ''}</Text>
+                                    <Text className='fs-12'>{user?.current_location || ''}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.smallFlagOutlined} />
-                                        <Text strong>{t('residentialAddress')}: </Text>
+                                        <Text className='fs-12' strong>{t('residentialAddress')}: </Text>
                                     </Text>
-                                    <Text>{user?.residential_address || ''}</Text>
+                                    <Text className='fs-12'>{user?.residential_address || ''}</Text>
                                 </div>
                                 
                                 <div className={styles.columnItem}>
                                     <Text>
                                         <img className="mr-6" src={Images.dollarOutlined} />
-                                        <Text strong>{t('salary')}: </Text>
+                                        <Text className='fs-12' strong>{t('salary')}: </Text>
                                     </Text>
-                                    <Text>
+                                    <Text className='fs-12'>
                                         {user?.salary || ''}
                                         {user?.salary_currency && 
                                             ` (${user?.salary_currency === 1 ? 'USD' : 
