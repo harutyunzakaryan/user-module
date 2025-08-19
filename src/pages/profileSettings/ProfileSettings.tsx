@@ -621,6 +621,7 @@ const ProfileSettings: React.FC = () => {
                                                             [method]: countryCode,
                                                         }));
                                                     }}
+                                                    placeholder={t('enterPhoneNumber')}
                                                 />
                                             )}
                                         </Form.Item>

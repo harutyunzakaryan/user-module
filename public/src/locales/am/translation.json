@@ -394,7 +394,7 @@
   "getToWork":"Ես կանցնեմ աշխատանքի",
   "drivelicense":"Վարորդական իրավունք",
   "businessTrips":"Գործուղումներ",
-  "currentlyLocated":"Currently located",
+  "currentlyLocated":"Ներկայումս գտնվում եմ",
   "aMonth": "ամսական",
   "aYear": "տարեկան",
   "anHour": "ժամում",
@@ -408,5 +408,6 @@
   "cvCompleteness": "Պրոֆիլի լիարժեքություն",
   "select": "Ընտրել",
   "noData": "Տվյալներ չկան",
-  "activateNow" : "Ակտիվացնել հիմա"
+  "activateNow" : "Ակտիվացնել հիմա",
+  "enterPhoneNumber": "Մուտքագրեք հեռախոսահամարը"
 }

@@ -391,7 +391,7 @@
   "getToWork":"Приступлю к работе",
   "drivelicense":"Водительские права",
   "businessTrips":"Командировки",
-  "currentlyLocated":"Currently located",
+  "currentlyLocated":"Текущее местонахождение",
   "aMonth": "в месяц",
   "aYear": "в год",
   "anHour": "в час",
@@ -405,6 +405,7 @@
   "cvCompleteness": "Заполненность профиля",
   "select": "Выбрать",
   "noData": "Нет данных",
-  "activateNow" : "Активировать сейчас"
+  "activateNow" : "Активировать сейчас",
+  "enterPhoneNumber": "Введите номер телефона"
 
 }

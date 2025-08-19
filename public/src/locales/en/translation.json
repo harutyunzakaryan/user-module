@@ -407,5 +407,6 @@
   "cvCompleteness": "Profile completeness",
   "select": "Select",
   "noData": "No data",
-  "activateNow" : "Activate Now"
+  "activateNow" : "Activate Now",
+  "enterPhoneNumber": "Enter phone number"
 }
