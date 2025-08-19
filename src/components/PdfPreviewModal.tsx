@@ -27,7 +27,7 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
         <Modal
             open={open}
             onCancel={onClose}
-            title={t('preview')}
+            title={t('previewDownload')}
             footer={[
                 <Button
                     key="back"

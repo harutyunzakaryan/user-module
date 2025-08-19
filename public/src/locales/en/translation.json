@@ -385,10 +385,11 @@
   "rotateRight" : "Rotate Right",
   "downloadMyCV": "Download my CV",
   "preview": "Preview", 
+  "previewDownload": "Download your CV",
   "shareCV": "Share CV",
-  "choosePreviewOption": "Choose preview option",
-  "choosePreviewDesc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis commodo sollicitudin urna id aliquet. Nunc ultricies scelerisque urna, sed euismod velit auctor vitae.",
-  "chooseColorForYourResume": "Choose color for your resume",
+  "choosePreviewOption": "Preview your CV",
+  "choosePreviewDesc": "Select an appearance to see your CV before downloading. ",
+  "chooseColorForYourResume": "Choose a color for your CV.",
   "getToWork":"I'll get to work",
   "drivelicense":"Driving license",
   "businessTrips":"Business trips",
@@ -405,5 +406,6 @@
   "profileUpdateRequiredNotice": "Please note: Data from the unselected profiles will be permanently deleted. This action cannot be undone.",
   "cvCompleteness": "Profile completeness",
   "select": "Select",
-  "noData": "No data"
+  "noData": "No data",
+  "activateNow" : "Activate Now"
 }
