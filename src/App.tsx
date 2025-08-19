@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { CookiesProvider } from 'react-cookie'
+import { CookiesProvider } from 'react-cookie';
 import Layout from './components/Layout';
 import AppRoutes from './routes/AppRoutes';
 import NotFound from './pages/notFound/NotFound';
@@ -10,7 +10,7 @@ import { ThemeProvider, useThemeMode } from './context/ThemeContext';
 import { LayoutProvider } from './context/LayoutContext';
 import { ConfigProvider, App as AntApp } from '@hkarapetyan/react-component';
 import '@hkarapetyan/react-component/dist/esm/index.css';
-import './global.css'
+import './global.css';
 import { useAppDispatch, useAppSelector } from './store/hooks';
 import { loadUser } from './store/slices/authSlice';
 import ProfileTypeModal from './components/ProfileTypeModal';
@@ -30,7 +30,7 @@ const AppWithTheme: React.FC = () => {
         if (user && user.cv_lang_id === null) {
             setModalOpen(true);
         } else {
-            setModalOpen(true);
+            setModalOpen(false);
         }
     }, [user]);
 
@@ -81,7 +81,6 @@ const App: React.FC = () => {
                 <AppWithTheme />
             </ThemeProvider>
         </CookiesProvider>
-        
     );
 };
 
