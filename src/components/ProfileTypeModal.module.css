@@ -2,23 +2,23 @@
   padding: 0;
 }
 .title {
-  font-size: 20px;
   font-weight: 600;
   margin-bottom: 8px;
   text-align: left;
 }
 .desc {
-  color: #6b7280;
-  font-size: 15px;
   margin-bottom: 18px;
   text-align: left;
 }
 .warning {
   border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 15px;
+  padding: 10px 10px;
+  font-size: 14px;
   margin: 16px 0;
-  text-align: left;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
 }
 .optionsRow {
   display: flex;
@@ -28,7 +28,7 @@
 .card {
   border: 2px solid #e5e7eb;
   border-radius: 14px;
-  padding: 24px 28px 18px 28px;
+  padding: 15px 5px;
   min-width: 140px;
   display: flex;
   flex-direction: column;
@@ -57,13 +57,11 @@
   margin-bottom: 6px;
 }
 .completeness {
-  color: #6b7280;
-  font-size: 14px;
+  font-size: 10px;
 }
 .notice {
   margin-top: 28px;
   margin-bottom: 0;
-  color: #1890ff;
   font-size: 16px;
   text-align: center;
   font-weight: 500;
@@ -98,12 +96,8 @@
   margin-bottom: 2px;
 }
 .bottomCompleteness {
-  color: #6b7280;
   font-size: 14px;
 }
 .selectBtn {
-  margin-top: 18px;
-  font-size: 16px;
-  height: 40px;
-  font-weight: 500;
+ width: 75px;
 }

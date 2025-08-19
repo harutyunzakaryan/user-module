@@ -1887,7 +1887,9 @@ const CreateCV: React.FC = () => {
                 <div>
                     <Text className="d-block">{t('activelyMinusDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img src={Images.actively70minus}></img>
+                        <img
+                            src={isDark() ? Images.actively70minusDark : Images.actively70minus}
+                        ></img>
                     </div>
                 </div>
             </Modal>
@@ -1916,7 +1918,10 @@ const CreateCV: React.FC = () => {
                 <div>
                     <Text className="d-block">{t('activelyAlertDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img className="mt-18" src={Images.activelyAlert} />
+                        <img
+                            className="mt-18"
+                            src={isDark() ? Images.activelyAlertDark : Images.activelyAlert}
+                        />
                     </div>
                 </div>
             </Modal>
@@ -1945,7 +1950,7 @@ const CreateCV: React.FC = () => {
                 <div>
                     <Text className="d-block">{t('activelyPlusDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img src={Images.actively70plus} />
+                        <img src={isDark() ? Images.actively70plusDark : Images.actively70plus} />
                     </div>
                 </div>
             </Modal>

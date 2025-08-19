@@ -11,18 +11,28 @@ import { LayoutProvider } from './context/LayoutContext';
 import { ConfigProvider, App as AntApp } from '@hkarapetyan/react-component';
 import '@hkarapetyan/react-component/dist/esm/index.css';
 import './global.css'
-import { useAppDispatch } from './store/hooks';
+import { useAppDispatch, useAppSelector } from './store/hooks';
 import { loadUser } from './store/slices/authSlice';
 import ProfileTypeModal from './components/ProfileTypeModal';
 
 const AppWithTheme: React.FC = () => {
     const { algorithm } = useThemeMode();
     const dispatch = useAppDispatch();
+    const user = useAppSelector((state) => state.auth.user);
     const [profileType, setProfileType] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
+
     useEffect(() => {
         dispatch(loadUser());
     }, [dispatch]);
+
+    useEffect(() => {
+        if (user && user.cv_lang_id === null) {
+            setModalOpen(true);
+        } else {
+            setModalOpen(true);
+        }
+    }, [user]);
 
     const handleSelect = (key: string) => {
         setProfileType(key);
