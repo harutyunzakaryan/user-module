@@ -189,6 +189,7 @@ const ReferenceExperience: React.FC<ReferenceExperienceProps> = ({
                         className={styles.minWidthInput}
                         countryCode={phoneCountryCode}
                         onCountryChange={(code) => setPhoneCountryCode(code)}
+                        placeholder={t('enterPhoneNumber')}
                     />
                 </Form.Item>
                 <Form.Item>

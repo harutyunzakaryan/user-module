@@ -375,6 +375,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                     <PhoneInput
                                         countryCode={phoneCountryCode}
                                         onCountryChange={(newCode) => setPhoneCountryCode(newCode)}
+                                        placeholder={t('enterPhoneNumber')}
                                     />
                                 </Form.Item>
                             </Col>

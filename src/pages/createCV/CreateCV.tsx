@@ -1383,6 +1383,7 @@ const CreateCV: React.FC = () => {
                                     onCountryChange={(newCode) =>
                                         setReferencePhoneCountryCode(newCode)
                                     }
+                                    placeholder={t('enterPhoneNumber')}
                                 />
                             </Form.Item>
                             <Form.Item>
