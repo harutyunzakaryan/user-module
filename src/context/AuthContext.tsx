@@ -75,7 +75,7 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         user: null,
     });
 
-    const { getUser } = useClientApi();
+    const { getUser, fetchUserToken } = useClientApi();
 
     const loadUser = async () => {
         try {
@@ -97,8 +97,30 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
     };
 
+    const loadAuthToken = async () => {
+        try {
+            const response = await fetchUserToken();
+            console.log(response)
+        } catch (error) {
+            setAuthData({
+                isAuthenticated: false,
+                user: null,
+            });
+        }
+    };
+
     useEffect(() => {
-        loadUser();
+
+        if (false){
+            loadUser();
+        }else {
+            loadAuthToken()
+        }
+
+
+
+        console.log(1);
+        
     }, []);
 
     return (

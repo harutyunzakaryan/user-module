@@ -121,6 +121,7 @@ export const useClientApi = () => {
         
         renderUserPdf: (type: number, color: string) =>
             get(`user-pdf/render?type=${type}&color=${encodeURIComponent(color)}`),
+        fetchUserToken: post('auths/get-token'),
     };
 };
 // only because Redux thunks can’t use hooks
