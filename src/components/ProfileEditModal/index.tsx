@@ -40,6 +40,45 @@ interface ProfileEditModalProps {
     singleCaseMode?: boolean;
 }
 
+const CURRENCY_MAP: { [key: string]: number } = {
+    'AMD': 4,
+    'RUB': 3,
+    'USD': 2,
+    'EUR': 1,
+};
+
+const JOB_TYPE_MAP: { [key: string]: number } = {
+    'fullTime': 1,
+    'partTime': 2,
+    'fixedTermContract': 5,
+    'other': 6,
+    'tender': 7,
+};
+
+const CAN_START_MAP: { [key: string]: number } = {
+    'jobOption1': 1,
+    'jobOption2': 3,
+    'jobOption3': 4,
+};
+
+const PERIOD_MAP: { [key: string]: number } = {
+    'aMonth': 1,
+    'aYear': 2,
+    'anHour': 3,
+    'aDay': 4,
+    'aWeek': 5,
+};
+
+const LEGAL_STATUS_MAP: { [key: string]: number } = {
+    'yes': 1,
+    'no': 0,
+};
+
+const YES_NO_MAP: { [key: string]: number } = {
+    'yes': 1,
+    'no': 0,
+};
+
 const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
     isOpen,
     onClose,
@@ -173,8 +212,9 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
         formData.headline = user.headline || '';
         formData.firstName = user.first_name || '';
         formData.lastName = user.last_name || '';
-        formData.hidePhoneFromCV = user.is_hidden_phone === 1;
+        formData.hidePhoneFromCV = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.is_hidden_phone) || '';
         formData.phone = user.phone || '';
+        formData.email = user.email || '';
 
         // Extract country code from phone number if it exists
         if (user.phone) {
@@ -191,12 +231,12 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
         formData.linkedin = user.linkedin_profile || '';
 
         formData.dateOfBirth = user.date_of_birth ? dayjs(user.date_of_birth) : null;
-        formData.hideFromCV = user.is_hidden_date_of_birth === 1;
-        formData.jobType = user.job_type || '';
-        formData.startTime = user.can_start ? [user.can_start] : [];
-        formData.readyForBusinessTrips = user.ready_for_business_trips === 1 ? ['yes'] : ['no'];
-        formData.readyToRelocate = user.ready_to_relocate === 1 ? ['yes'] : ['no'];
-        formData.drivingLicense = user.driving_license === 1 ? ['yes'] : ['no'];
+        formData.hideFromCV = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.is_hidden_date_of_birth) || '';
+        formData.jobType = Object.keys(JOB_TYPE_MAP).find(key => JOB_TYPE_MAP[key] === user.job_type) || '';
+        formData.can_start = Object.keys(CAN_START_MAP).find(key => CAN_START_MAP[key] === user.can_start) || '';
+        formData.readyForBusinessTrips = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.ready_for_business_trips) || '';
+        formData.readyToRelocate = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.ready_to_relocate) || '';
+        formData.drivingLicense = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.driving_license) || '';
 
         formData.registration = {
             country: user.country || '',
@@ -208,8 +248,11 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
             city: user.current_city_id || '',
             address: user.current_address || '',
         };
-        formData.legalStatus = user.has_armenian_document === 1 ? ['yes'] : ['no'];
+        formData.legalStatus = Object.keys(LEGAL_STATUS_MAP).find(key => LEGAL_STATUS_MAP[key] === user.has_armenian_document) || '';
         formData.isRepatApplicant = user.is_repat === 1;
+        formData.salary = user.salary || '';
+        formData.currency = Object.keys(CURRENCY_MAP).find(key => CURRENCY_MAP[key] === user.salary_currency) || '';
+        formData.period = Object.keys(PERIOD_MAP).find(key => PERIOD_MAP[key] === user.salary_period) || '';
 
         form.setFieldsValue(formData);
 
@@ -233,7 +276,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             headline: values.headline,
                             first_name: values.firstName,
                             last_name: values.lastName,
-                            is_hidden_phone: values.hidePhoneFromCV ? 1 : 0,
+                            is_hidden_phone: values.hidePhoneFromCV === 'yes' ? 1 : 0,
                             phone: formatPhoneWithCountryCode(values.phone, phoneCountryCode),
                             instagram_profile: values.instagram,
                             behance_profile: values.behance,
@@ -247,14 +290,12 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                     case 1: // Contact
                         await updateContact({
                             date_of_birth: values.dateOfBirth?.format('YYYY-MM-DD'),
-                            is_hidden_date_of_birth: values.hideFromCV ? 1 : 0,
-                            job_type: values.jobType,
-                            can_start: values.startTime?.[0] || null,
-                            ready_for_business_trips: values.readyForBusinessTrips?.includes('yes')
-                                ? 1
-                                : 0,
-                            ready_to_relocate: values.readyToRelocate?.includes('yes') ? 1 : 0,
-                            driving_license: values.drivingLicense?.includes('yes') ? 1 : 0,
+                            is_hidden_date_of_birth: values.hideFromCV === 'yes' ? 1 : 0,
+                            job_type: JOB_TYPE_MAP[values.jobType] || null,
+                            can_start: values.can_start ? CAN_START_MAP[values.can_start] : null,
+                            ready_for_business_trips: values.readyForBusinessTrips ? YES_NO_MAP[values.readyForBusinessTrips] : null,
+                            ready_to_relocate: values.readyToRelocate ? YES_NO_MAP[values.readyToRelocate] : null,
+                            driving_license: values.drivingLicense ? YES_NO_MAP[values.drivingLicense] : null,
                         } as any);
                         message.success(t('success'));
                         break;
@@ -267,8 +308,11 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             current_location: values.residential?.country,
                             current_city_id: values.residential?.city,
                             current_address: values.residential?.address,
-                            has_armenian_document: values.legalStatus?.includes('yes') ? 1 : 0,
+                            has_armenian_document: values.legalStatus ? LEGAL_STATUS_MAP[values.legalStatus] : null,
                             is_repat: values.isRepatApplicant ? 1 : 0,
+                            salary: values.salary,
+                            currency: CURRENCY_MAP[values.currency] || null,
+                            period: PERIOD_MAP[values.period] || null,
                         } as any);
                         message.success(t('success'));
                         break;
@@ -355,7 +399,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                         </span>
                                     }
                                 >
-                                    <Input />
+                                    <Input disabled />
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -380,8 +424,14 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                 </Form.Item>
                             </Col>
                             <Col span={10} xs={24}>
-                                <Form.Item name="hidePhoneFromCV" valuePropName="checked" noStyle>
-                                    <Checkbox>{t('hideFromCv')}</Checkbox>
+                                <Form.Item name="hidePhoneFromCV" noStyle>
+                                    <Radio.Group>
+                                        {Object.entries(YES_NO_MAP).map(([key, value]) => (
+                                            <Radio key={key} value={key}>
+                                                {t(key)}
+                                            </Radio>
+                                        ))}
+                                    </Radio.Group>
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -480,28 +530,34 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             <Col span={12} sm={12} xs={24}>
                                 <Form.Item name="jobType" label={t('jobTitle')}>
                                     <Select>
-                                        <Select.Option value="1">{t('fullTime')}</Select.Option>
-                                        <Select.Option value="2">{t('partTime')}</Select.Option>
-                                        <Select.Option value="5">
-                                            {t('fixedTermContract')}
-                                        </Select.Option>
-                                        <Select.Option value="6">{t('other')}</Select.Option>
-                                        <Select.Option value="7">{t('tender')}</Select.Option>
+                                        {Object.entries(JOB_TYPE_MAP).map(([key, value]) => (
+                                            <Select.Option key={key} value={key}>
+                                                {t(value)}
+                                            </Select.Option>
+                                        ))}
                                     </Select>
                                 </Form.Item>
                             </Col>
                         </Row>
 
-                        <Form.Item name="hideFromCV" valuePropName="checked">
-                            <Checkbox>{t('hideFromCv')}</Checkbox>
+                        <Form.Item name="hideFromCV" noStyle>
+                            <Radio.Group>
+                                {Object.entries(YES_NO_MAP).map(([key, value]) => (
+                                    <Radio key={key} value={key}>
+                                        {t(key)}
+                                    </Radio>
+                                ))}
+                            </Radio.Group>
                         </Form.Item>
 
                         <Form.Item label={t('whenCanYouStart')}>
-                            <Checkbox.Group name="startTime">
-                                <Checkbox value="2weeks">{t('jobOption1')}</Checkbox>
-                                <Checkbox value="1month">{t('jobOption2')}</Checkbox>
-                                <Checkbox value="moreThan1month">{t('jobOption3')}</Checkbox>
-                            </Checkbox.Group>
+                            <Radio.Group name="can_start">
+                                {Object.entries(CAN_START_MAP).map(([key, value]) => (
+                                    <Radio key={key} value={key}>
+                                        {t(value)}
+                                    </Radio>
+                                ))}
+                            </Radio.Group>
                         </Form.Item>
 
                         <Row gutter={16} align="middle" className="mb-16">
@@ -510,10 +566,13 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Col>
                             <Col>
                                 <Form.Item name="drivingLicense" noStyle>
-                                    <Checkbox.Group>
-                                        <Checkbox value="yes">{t('yes')}</Checkbox>
-                                        <Checkbox value="no">{t('no')}</Checkbox>
-                                    </Checkbox.Group>
+                                    <Radio.Group>
+                                        {Object.entries(YES_NO_MAP).map(([key, value]) => (
+                                            <Radio key={key} value={key}>
+                                                {t(key)}
+                                            </Radio>
+                                        ))}
+                                    </Radio.Group>
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -524,10 +583,13 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Col>
                             <Col>
                                 <Form.Item name="readyToRelocate" noStyle>
-                                    <Checkbox.Group>
-                                        <Checkbox value="yes">{t('yes')}</Checkbox>
-                                        <Checkbox value="no">{t('no')}</Checkbox>
-                                    </Checkbox.Group>
+                                    <Radio.Group>
+                                        {Object.entries(YES_NO_MAP).map(([key, value]) => (
+                                            <Radio key={key} value={key}>
+                                                {t(key)}
+                                            </Radio>
+                                        ))}
+                                    </Radio.Group>
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -538,10 +600,13 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Col>
                             <Col>
                                 <Form.Item name="readyForBusinessTrips" noStyle>
-                                    <Checkbox.Group>
-                                        <Checkbox value="yes">{t('yes')}</Checkbox>
-                                        <Checkbox value="no">{t('no')}</Checkbox>
-                                    </Checkbox.Group>
+                                    <Radio.Group>
+                                        {Object.entries(YES_NO_MAP).map(([key, value]) => (
+                                            <Radio key={key} value={key}>
+                                                {t(key)}
+                                            </Radio>
+                                        ))}
+                                    </Radio.Group>
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -646,10 +711,13 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Col>
                             <Col>
                                 <Form.Item name="legalStatus" noStyle>
-                                    <Checkbox.Group>
-                                        <Checkbox value="yes">{t('yes')}</Checkbox>
-                                        <Checkbox value="no">{t('no')}</Checkbox>
-                                    </Checkbox.Group>
+                                    <Radio.Group>
+                                        {Object.entries(LEGAL_STATUS_MAP).map(([key, value]) => (
+                                            <Radio key={key} value={key}>
+                                                {t(key)}
+                                            </Radio>
+                                        ))}
+                                    </Radio.Group>
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -664,21 +732,23 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                 <Form.Item name="currency" label={t('currency')}>
                                     <Select placeholder={t('currency')}>
                                         <Select.Option value="">{t('currency')}</Select.Option>
-                                        <Select.Option value="4">AMD</Select.Option>
-                                        <Select.Option value="3">RUB</Select.Option>
-                                        <Select.Option value="2">USD</Select.Option>
-                                        <Select.Option value="1">EUR</Select.Option>
+                                        {Object.entries(CURRENCY_MAP).map(([key, value]) => (
+                                            <Select.Option key={key} value={key}>
+                                                {key}
+                                            </Select.Option>
+                                        ))}
                                     </Select>
                                 </Form.Item>
                             </Col>
                             <Col span={8} sm={8} xs={24}>
                                 <Form.Item name="period" label={t('period')}>
                                     <Select placeholder={t('period')}>
-                                        <Select.Option value="1">{t('aMonth')}</Select.Option>
-                                        <Select.Option value="2">{t('aYear')}</Select.Option>
-                                        <Select.Option value="3">{t('anHour')}</Select.Option>
-                                        <Select.Option value="4">{t('aDay')}</Select.Option>
-                                        <Select.Option value="5">{t('aWeek')}</Select.Option>
+                                        <Select.Option value="">{t('period')}</Select.Option>
+                                        {Object.entries(PERIOD_MAP).map(([key, value]) => (
+                                            <Select.Option key={key} value={key}>
+                                                {t(value)}
+                                            </Select.Option>
+                                        ))}
                                     </Select>
                                 </Form.Item>
                             </Col>
