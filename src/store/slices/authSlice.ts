@@ -31,11 +31,11 @@ interface User {
   age?: string;
   job_type?: string;
   start_date?: string;
-  has_driving_license?: boolean;
-  ready_to_relocate?: boolean;
-  accepts_business_trips?: boolean;
-  current_location?: string;
-  residential_address?: string;
+  driving_license?: number;
+  ready_to_relocate?: number;
+  ready_for_business_trips?: number;
+  address?: string;
+  current_address?: string;
   salary?: string;
   salary_currency?: number;
   headline?: string;
