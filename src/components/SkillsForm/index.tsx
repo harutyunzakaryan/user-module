@@ -70,10 +70,8 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     useEffect(() => {
         if (skills.length === 0) {
             setIsEditing(true);
-        } else {
-            setIsEditing(false);
         }
-    }, [skills]);
+    }, []);
 
     useEffect(() => {
         if (previewMode) {

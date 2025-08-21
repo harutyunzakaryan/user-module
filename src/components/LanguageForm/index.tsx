@@ -62,10 +62,8 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
     useEffect(() => {
         if (languages.length === 0) {
             setIsEditing(true);
-        } else {
-            setIsEditing(false);
         }
-    }, [languages]);
+    }, []);
 
     useLayoutEffect(() => {
         if (turnEditin) {
