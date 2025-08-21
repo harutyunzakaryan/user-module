@@ -2,51 +2,52 @@ import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
 import { fetchUser, fetchAuthToken } from '../../api/clientApi';
 
 interface User {
-    id: string;
-    first_name: string;
-    last_name: string;
-    email: string;
-    profile_image: string;
-    is_private: boolean;
-    completeness?: number;
-    hidden_companies?: Array<{
-        id: number;
-        title: {
-            ru: string;
-            en: string;
-            am: string;
-        };
-    }>;
-    preferred_language_id?: number;
-    summary?: string;
-    hobbies?: string;
-    additional_info?: string;
-    active_search?: boolean;
-    personal_skills?: any;
-    video_url?: string;
-    upload_video_text?: string;
-    skills?: any;
-    languages?: any;
-    phone?: string;
-    age?: string;
-    job_type?: string;
-    start_date?: string;
-    has_driving_license?: boolean;
-    ready_to_relocate?: boolean;
-    accepts_business_trips?: boolean;
-    current_location?: string;
-    residential_address?: string;
-    salary?: string;
-    salary_currency?: number;
-    headline?: string;
-    twitter_profile?: string;
-    instagram_profile?: string;
-    facebook_profile?: string;
-    linkedin_profile?: string;
-    vkontakte_profile?: string;
-    youtube_profile?: string;
-    user_city_id?: number;
-    can_start?: string;
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  profile_image: string;
+  is_private: boolean;
+  completeness?: number;
+  hidden_companies?: Array<{
+    id: number;
+    title: {
+      ru: string;
+      en: string;
+      am: string;
+    };
+  }>;
+  preferred_language_id?: number;
+  summary?: string;
+  hobbies?: string;
+  additional_info?: string;
+  active_search?: boolean;
+  personal_skills?: any;
+  video_url?: string;
+  upload_video_text?: string;
+  skills?: any;
+  languages?: any;
+  phone?: string;
+  age?: string;
+  job_type?: string;
+  start_date?: string;
+  driving_license?: number;
+  ready_to_relocate?: number;
+  ready_for_business_trips?: number;
+  address?: string;
+  current_address?: string;
+  salary?: string;
+  salary_currency?: number;
+  headline?: string;
+  twitter_profile?: string;
+  instagram_profile?: string;
+  facebook_profile?: string;
+  linkedin_profile?: string;
+  vkontakte_profile?: string;
+  youtube_profile?: string;
+  user_city_id?: number;
+  can_start?: string;
+  cv_lang_id?: number | null;
 }
 
 interface AuthState {
@@ -100,7 +101,6 @@ export const getToken = createAsyncThunk<string, void, { rejectValue: string }>(
     },
 );
 
-console.log('auth slice');
 const authSlice = createSlice({
     name: 'auth',
     initialState,

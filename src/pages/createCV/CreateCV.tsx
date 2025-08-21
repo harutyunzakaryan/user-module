@@ -65,7 +65,6 @@ import { useAppSelector } from '../../store/hooks';
 import { useActivelyAlertModal } from '../../hooks/useActivelyAlert';
 import { ColorPicker } from 'antd';
 
-
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
 Work experience - 25%
@@ -1384,6 +1383,7 @@ const CreateCV: React.FC = () => {
                                     onCountryChange={(newCode) =>
                                         setReferencePhoneCountryCode(newCode)
                                     }
+                                    placeholder={t('enterPhoneNumber')}
                                 />
                             </Form.Item>
                             <Form.Item>
@@ -1697,9 +1697,9 @@ const CreateCV: React.FC = () => {
                             {t('downloadMyCV')}
                         </Button>
                         <Link to={getInternalUrl('preview')}>
-                        <Button size="small" type="text" icon={<EyeOutlined />}>
-                            {t('preview')}
-                        </Button>
+                            <Button size="small" type="text" icon={<EyeOutlined />}>
+                                {t('preview')}
+                            </Button>
                         </Link>
                     </div>
                 </div>
@@ -1741,7 +1741,7 @@ const CreateCV: React.FC = () => {
                     title={<div style={{ fontWeight: 600 }}>{t('choosePreviewOption')}</div>}
                     footer={[
                         <Button key="cancel" onClick={() => setIsPreviewModalOpen(false)}>
-                            Cancel
+                            {t('cancel')}
                         </Button>,
                         <Button
                             key="preview"
@@ -1751,15 +1751,13 @@ const CreateCV: React.FC = () => {
                                 setIsPdfPreviewModalOpen(true);
                             }}
                         >
-                            Preview
+                            {t('preview')}
                         </Button>,
                     ]}
                     width={800}
                 >
                     <div style={{ marginBottom: 16 }}>
-                        <div style={{ color: '#888' }}>                
-                            {t('choosePreviewDesc')}
-                        </div>
+                        <div style={{ color: '#888' }}>{t('choosePreviewDesc')}</div>
                     </div>
                     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
                         {previewTemplates.map((src, idx) => (
@@ -1889,7 +1887,9 @@ const CreateCV: React.FC = () => {
                 <div>
                     <Text className="d-block">{t('activelyMinusDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img src={Images.actively70minus}></img>
+                        <img
+                            src={isDark() ? Images.actively70minusDark : Images.actively70minus}
+                        ></img>
                     </div>
                 </div>
             </Modal>
@@ -1902,13 +1902,26 @@ const CreateCV: React.FC = () => {
                     activelyAlert.close();
                     hasRecordedActivelyAlertOpenRef.current = false;
                 }}
-                footer={null}
+                footer={[
+                    <Button
+                        key="hide"
+                        type="primary"
+                        onClick={() => {
+                            setIsActivelyAlertOpen(false);
+                        }}
+                    >
+                        {t('activateNow')}
+                    </Button>,
+                ]}
                 title={<Text style={{ fontWeight: 600 }}>{t('activelyAlertTitle')}</Text>}
             >
                 <div>
                     <Text className="d-block">{t('activelyAlertDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img className="mt-18" src={Images.activelyAlert} />
+                        <img
+                            className="mt-18"
+                            src={isDark() ? Images.activelyAlertDark : Images.activelyAlert}
+                        />
                     </div>
                 </div>
             </Modal>
@@ -1937,7 +1950,7 @@ const CreateCV: React.FC = () => {
                 <div>
                     <Text className="d-block">{t('activelyPlusDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img src={Images.actively70plus} />
+                        <img src={isDark() ? Images.actively70plusDark : Images.actively70plus} />
                     </div>
                 </div>
             </Modal>

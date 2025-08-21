@@ -1118,7 +1118,7 @@ const CreateCV: React.FC = () => {
                     title={<div style={{ fontWeight: 600 }}>{t('choosePreviewOption')}</div>}
                     footer={[
                         <Button key="cancel" onClick={() => setIsPreviewModalOpen(false)}>
-                            Cancel
+                            {t('cancel')}
                         </Button>,
                         <Button
                             key="preview"
