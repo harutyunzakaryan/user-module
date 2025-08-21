@@ -6,9 +6,12 @@ import { AuthProvider } from './context/AuthContext';
 import store from './store/store';
 import App from './App';
 import './conf/i18n';
+import { getToken } from './store/slices/authSlice';
 // import 'antd/dist/reset.css';
 
+store.dispatch(getToken());
 const root = ReactDOM.createRoot(document.getElementById('root')!);
+console.log('main');
 root.render(
     <CookiesProvider>
         <Provider store={store}>

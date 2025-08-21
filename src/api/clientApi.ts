@@ -121,7 +121,6 @@ export const useClientApi = () => {
         
         renderUserPdf: (type: number, color: string) =>
             get(`user-pdf/render?type=${type}&color=${encodeURIComponent(color)}`),
-        fetchUserToken: post('auths/get-token'),
     };
 };
 // only because Redux thunks can’t use hooks
@@ -129,8 +128,28 @@ export async function fetchUser() {
     const baseUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4`;
     const endpoint = 'user?expand=langInfo,skillData,knowledgeData,referenceData';
     const url = `${baseUrl}/${endpoint}`;
+    const token = localStorage.getItem('authToken');
     const res = await fetch(url, {
         method: 'GET',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+            xapiversion: '5',
+            ...(token ? { ReactAuthToken: `${token}` } : {}),
+        },
+    });
+    if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error || `HTTP ${res.status}`);
+    }
+    return res.json();
+}
+export async function fetchAuthToken() {
+    const baseUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4`;
+    const endpoint = 'auths/get-token';
+    const url = `${baseUrl}/${endpoint}`;
+    const res = await fetch(url, {
+        method: 'POST',
         credentials: 'include',
         headers: {
             'Content-Type': 'application/json',
@@ -141,5 +160,9 @@ export async function fetchUser() {
         const error = await res.text();
         throw new Error(error || `HTTP ${res.status}`);
     }
-    return res.json();
+    const data = await res.json();
+    if (data.access_token && data.access_token.token) {
+        localStorage.setItem('authToken', data.access_token.token);
+    }
+    return data;
 }
