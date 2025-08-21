@@ -1266,7 +1266,13 @@ const CreateCV: React.FC = () => {
                         setIsRequestModalOpen={setIsRequestModalOpen}
                         handleRequestSkill={handleRequestSkill}
                         handleCancel={handleCancel}
-                        onCancel={() => handleSectionCancel('Personal skills')}
+                        onCancel={() => {
+                            handleSectionCancel('Personal skills');
+                            setExpandedSections((prev) => ({
+                                ...prev,
+                                ['Personal skills']: false,
+                            }));
+                        }}
                         turnEditin={userSkills.length === 0 ? true : false}
                     />
                 );

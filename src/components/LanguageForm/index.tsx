@@ -43,7 +43,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
     previewMode = false,
 }) => {
     const [languages, setLanguages] = useState<Language[]>([]);
-    const [isEditing, setIsEditing] = useState(true);
+    const [isEditing, setIsEditing] = useState(false);
     const { Text } = Typography;
     const { t } = useTranslation();
     const proficiencyLevels = [t('beginner'), t('advanced'), t('fullProficiency'), t('native')];
@@ -59,9 +59,19 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
         }
     }, [previewMode]);
 
+    useEffect(() => {
+        if (languages.length === 0) {
+            setIsEditing(true);
+        } else {
+            setIsEditing(false);
+        }
+    }, [languages]);
+
     useLayoutEffect(() => {
         if (turnEditin) {
             setIsEditing(true);
+        } else {
+            setIsEditing(false);
         }
     }, [turnEditin]);
 
@@ -295,7 +305,9 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
                                     onClick={() => {
                                         setIsEditing(false);
                                         fetchSelectedLanguages();
-                                        onCancel();
+                                        if (languages.length === 0) {
+                                            onCancel();
+                                        }
                                     }}
                                 >
                                     {t('cancel')}

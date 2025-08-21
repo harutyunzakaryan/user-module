@@ -47,28 +47,39 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     previewMode = false,
 }) => {
     const [skills, setSkills] = useState<Skill[]>([]);
-    const [isEditing, setIsEditing] = useState(true);
+    const [isEditing, setIsEditing] = useState(false);
     const { Text } = Typography;
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const { addBulkSkills, getHardUserSkills } = useClientApi();
     const defaultProficiencyLevels = [t('beginner'), t('mid'), t('good'), t('excellent')];
     const { token } = theme.useToken();
+
     useLayoutEffect(() => {
         fetchSelectedSkills();
     }, []);
+
+    useLayoutEffect(() => {
+        if (turnEditin) {
+            setIsEditing(true);
+        } else {
+            setIsEditing(false);
+        }
+    }, [turnEditin]);
+
+    useEffect(() => {
+        if (skills.length === 0) {
+            setIsEditing(true);
+        } else {
+            setIsEditing(false);
+        }
+    }, [skills]);
 
     useEffect(() => {
         if (previewMode) {
             setIsEditing(false);
         }
     }, [previewMode]);
-
-    useLayoutEffect(() => {
-        if (turnEditin) {
-            setIsEditing(true);
-        }
-    }, [turnEditin]);
 
     const fetchSelectedSkills = async () => {
         const res = await getHardUserSkills();

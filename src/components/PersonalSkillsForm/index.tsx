@@ -127,11 +127,7 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
 
     return (
         <Form form={personalSkillsForm} layout="vertical">
-            <Form.Item
-                name="personalSkills"
-                label={t('softSkillsTitle')}
-                rules={[{ required: true, message: t('required') }]}
-            >
+            <Form.Item name="personalSkills" label={t('softSkillsTitle')}>
                 <Select
                     showSearch
                     filterOption={(input, option) =>
@@ -169,6 +165,9 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
                         type="default"
                         onClick={() => {
                             setIsEditing(false);
+                            if (userSkills.length === 0) {
+                                onCancel();
+                            }
                         }}
                     >
                         {t('cancel')}
