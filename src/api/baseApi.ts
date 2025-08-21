@@ -1,5 +1,16 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+    readonly VITE_API_BASE_URL: string;
+}
+
+interface ImportMeta {
+    readonly env: ImportMetaEnv;
+}
+
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAppSelector } from '../store/hooks';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
@@ -29,6 +40,7 @@ function buildUrl(
 
 export const useApi = (defaultHeaders: HeadersInit = {}) => {
     const { i18n } = useTranslation();
+    const { token } = useAppSelector(state => state.auth);
 
     const baseUrl = `${import.meta.env.VITE_API_BASE_URL}${i18n.language}/v4`;
 
@@ -47,6 +59,7 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
                     ...defaultHeaders,
                     ...options.headers,
                     xapiversion: '5',
+                    ...(token ? { ReactAuthToken: `${token}` } : {}),
                 },
                 body: options.body ? JSON.stringify(options.body) : undefined,
                 credentials: 'include',
@@ -64,7 +77,7 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
 
             return (method === 'DELETE' ? null : {}) as ResBody;
         },
-        [baseUrl, defaultHeaders],
+        [baseUrl, defaultHeaders, token],
     );
 
     const get = useCallback(
@@ -90,6 +103,7 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
                     'Content-Type': 'application/json',
                     ...defaultHeaders,
                     ...headers,
+                    ...(token ? { ReactAuthToken: `${token}` } : {}),
                 },
                 credentials: 'include',
             });
@@ -109,7 +123,7 @@ export const useApi = (defaultHeaders: HeadersInit = {}) => {
 
             return { data, headers: res.headers };
         },
-        [baseUrl, defaultHeaders],
+        [baseUrl, defaultHeaders, token],
     );
 
     const post = useCallback(

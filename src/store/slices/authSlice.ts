@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import { fetchUser } from '../../api/clientApi';
+import { fetchUser, fetchAuthToken } from '../../api/clientApi';
 
 interface User {
   id: string;
@@ -51,73 +51,103 @@ interface User {
 }
 
 interface AuthState {
-  isAuthenticated: boolean;
-  user: User | null;
-  maxCompleteness?: number;
-  loading: boolean;
-  error: string | null;
+    isAuthenticated: boolean;
+    user: User | null;
+    maxCompleteness?: number;
+    loading: boolean;
+    error: string | null;
+    token: string | null; // Add token to AuthState
 }
 
 const initialState: AuthState = {
-  isAuthenticated: false,
-  user: null,
-  loading: false,
-  error: null,
+    isAuthenticated: false,
+    user: null,
+    loading: false,
+    error: null,
+    token: localStorage.getItem('authToken') || null, // Initialize token from localStorage
 };
 
 // Async thunk for loading user
 type LoadUserResponse = {
-  user: User;
-  completeness?: number;
-  completness?: number;
-  maxCompleteness?: number;
-  [key: string]: unknown;
+    user: User;
+    completeness?: number;
+    completness?: number;
+    maxCompleteness?: number;
+    [key: string]: unknown;
 };
 
 export const loadUser = createAsyncThunk<LoadUserResponse, void, { rejectValue: string }>(
-  'auth/loadUser',
-  async (_, { rejectWithValue }) => {
-    try {
-      const response = (await fetchUser()) as LoadUserResponse;
-      return response;
-    } catch (err: any) {
-      return rejectWithValue(err.message || 'Failed to load user');
-    }
-  }
+    'auth/loadUser',
+    async (_, { rejectWithValue }) => {
+        try {
+            const response = (await fetchUser()) as LoadUserResponse;
+            return response;
+        } catch (err: any) {
+            return rejectWithValue(err.message || 'Failed to load user');
+        }
+    },
+);
+
+// Async thunk for fetching token
+export const getToken = createAsyncThunk<string, void, { rejectValue: string }>(
+    'auth/getToken',
+    async (_, { rejectWithValue }) => {
+        try {
+            const response = await fetchAuthToken();
+            return response.access_token.token; // Assuming the API returns { access_token: { token: '...' } }
+        } catch (err: any) {
+            return rejectWithValue(err.message || 'Failed to fetch token');
+        }
+    },
 );
 
 const authSlice = createSlice({
-  name: 'auth',
-  initialState,
-  reducers: {
-    setUser(state, action: PayloadAction<User>) {
-      state.user = action.payload;
-      state.isAuthenticated = true;
+    name: 'auth',
+    initialState,
+    reducers: {
+        setUser(state, action: PayloadAction<User>) {
+            state.user = action.payload;
+            state.isAuthenticated = true;
+        },
+        logout(state) {
+            state.user = null;
+            state.isAuthenticated = false;
+            localStorage.removeItem('authToken'); // Remove token from localStorage on logout
+        },
     },
-    logout(state) {
-      state.user = null;
-      state.isAuthenticated = false;
+    extraReducers: (builder) => {
+        builder
+            .addCase(loadUser.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(loadUser.fulfilled, (state, action: PayloadAction<LoadUserResponse>) => {
+                state.user = action.payload.user;
+                state.maxCompleteness = action.payload.maxCompleteness as number | undefined;
+                state.isAuthenticated = true;
+                state.loading = false;
+            })
+            .addCase(loadUser.rejected, (state, action) => {
+                state.user = null;
+                state.isAuthenticated = false;
+                state.loading = false;
+                state.error = action.payload as string;
+            })
+            .addCase(getToken.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(getToken.fulfilled, (state, action: PayloadAction<string>) => {
+                state.token = action.payload;
+                localStorage.setItem('authToken', action.payload); // Store token in localStorage
+                state.loading = false;
+            })
+            .addCase(getToken.rejected, (state, action) => {
+                state.token = null;
+                state.loading = false;
+                state.error = action.payload as string;
+            });
     },
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(loadUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(loadUser.fulfilled, (state, action: PayloadAction<LoadUserResponse>) => {
-        state.user = action.payload.user;
-        state.maxCompleteness = action.payload.maxCompleteness as number | undefined;
-        state.isAuthenticated = true;
-        state.loading = false;
-      })
-      .addCase(loadUser.rejected, (state, action) => {
-        state.user = null;
-        state.isAuthenticated = false;
-        state.loading = false;
-        state.error = action.payload as string;
-      });
-  },
 });
 
 export const { setUser, logout } = authSlice.actions;

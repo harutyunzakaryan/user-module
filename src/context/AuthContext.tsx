@@ -74,7 +74,7 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         isAuthenticated: false,
         user: null,
     });
-
+    console.log('auth provider');
     const { getUser } = useClientApi();
 
     const loadUser = async () => {
@@ -97,12 +97,10 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
     };
 
-    useEffect(() => {
-        loadUser();
-    }, []);
-
     return (
-        <AuthContext.Provider value={{ authData, setAuthData, refreshUser: loadUser }}>{children}</AuthContext.Provider>
+        <AuthContext.Provider value={{ authData, setAuthData, refreshUser: loadUser }}>
+            {children}
+        </AuthContext.Provider>
     );
 };
 
