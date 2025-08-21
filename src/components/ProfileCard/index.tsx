@@ -114,7 +114,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
                         </Dropdown>
                     )}
 
-                    {!user?.first_name && (
+                    {true && (
                         <Button size="small" type="primary" ghost onClick={onAddClick}>
                             + {t('add')}
                         </Button>

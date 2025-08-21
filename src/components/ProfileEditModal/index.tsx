@@ -152,13 +152,13 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
     ) => {
         setSelectedCountryId(countryId);
 
-        // Clear cities for the other field if it's a different country
+        // Clear the current field's city and options before loading new ones
         if (fieldName === 'registration') {
-            form.setFieldsValue({ residential: { city: undefined } });
-            setResidentialCities([]);
-        } else {
             form.setFieldsValue({ registration: { city: undefined } });
             setRegistrationCities([]);
+        } else {
+            form.setFieldsValue({ residential: { city: undefined } });
+            setResidentialCities([]);
         }
 
         try {
@@ -290,6 +290,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             headline: values.headline,
                             first_name: values.firstName,
                             last_name: values.lastName,
+                            
                             is_hidden_phone: values.hidePhoneFromCV ? 1 : 0, // Convert boolean to 1 or 0
                             phone: formatPhoneWithCountryCode(values.phone, phoneCountryCode),
                             instagram_profile: values.instagram,
