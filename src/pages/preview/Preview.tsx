@@ -469,7 +469,6 @@ const CreateCV: React.FC = () => {
     };
 
     const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
-        console.log('Requested new skill:', values);
         setIsRequestModalOpen(false);
     };
 
@@ -1134,9 +1133,7 @@ const CreateCV: React.FC = () => {
                     width={800}
                 >
                     <div style={{ marginBottom: 16 }}>
-                        <div style={{ color: '#888' }}>                
-                            {t('choosePreviewDesc')}
-                        </div>
+                        <div style={{ color: '#888' }}>{t('choosePreviewDesc')}</div>
                     </div>
                     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
                         {previewTemplates.map((src, idx) => (
@@ -1245,7 +1242,7 @@ const CreateCV: React.FC = () => {
                 isPrivate={authContext?.authData?.user?.is_private || false}
             />
 
-    <PdfPreviewModal
+            <PdfPreviewModal
                 open={isPdfPreviewModalOpen}
                 onClose={() => setIsPdfPreviewModalOpen(false)}
                 onBack={() => setIsPreviewModalOpen(true)}

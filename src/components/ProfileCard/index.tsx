@@ -82,7 +82,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
             setIsProfileEditModalOpen(true);
         }
     };
-console.log(user,'useruseruser');
+
     return (
         <>
             <Card className={styles.profileCard}>
@@ -207,7 +207,9 @@ console.log(user,'useruseruser');
                                             {t('age')}:{' '}
                                         </Text>
                                     </Text>
-                                    <Text className="fs-12">{calculateAge(user?.date_of_birth)}</Text>
+                                    <Text className="fs-12">
+                                        {calculateAge(user?.date_of_birth)}
+                                    </Text>
                                 </div>
 
                                 <div className={styles.columnItem}>
@@ -220,7 +222,9 @@ console.log(user,'useruseruser');
                                             {t('jobType')}:{' '}
                                         </Text>
                                     </Text>
-                                    <Text className="fs-12">{getJobTypeText(user?.job_type, t)}</Text>
+                                    <Text className="fs-12">
+                                        {getJobTypeText(user?.job_type, t)}
+                                    </Text>
                                 </div>
 
                                 <div className={styles.columnItem}>
@@ -230,7 +234,9 @@ console.log(user,'useruseruser');
                                             {t('getToWork')}:{' '}
                                         </Text>
                                     </Text>
-                                    <Text className="fs-12">{getCanStartText(user?.can_start, t)}</Text>
+                                    <Text className="fs-12">
+                                        {getCanStartText(user?.can_start, t)}
+                                    </Text>
                                 </div>
 
                                 <div className={styles.columnItem}>

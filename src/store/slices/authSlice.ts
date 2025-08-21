@@ -46,6 +46,7 @@ interface User {
   vkontakte_profile?: string;
   youtube_profile?: string;
   user_city_id?: number;
+  current_city_id?: number;
   can_start?: string;
   cv_lang_id?: number | null;
 }

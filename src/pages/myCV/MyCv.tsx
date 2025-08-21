@@ -49,7 +49,6 @@ const MyCV: React.FC = () => {
     };
 
     const handleProfileSubmit = (values: ProfileFormValues) => {
-        console.log('Profile values:', values);
         setIsProfileModalOpen(false);
     };
 

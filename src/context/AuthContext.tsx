@@ -45,6 +45,7 @@ interface User {
     vkontakte_profile?: string;
     youtube_profile?: string;
     user_city_id?: number;
+    current_city_id?: number;
     can_start?: string;
 }
 
@@ -74,7 +75,7 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         isAuthenticated: false,
         user: null,
     });
-    console.log('auth provider');
+
     const { getUser } = useClientApi();
 
     const loadUser = async () => {

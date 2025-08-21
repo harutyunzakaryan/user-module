@@ -145,7 +145,11 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
     }, [currentLanguage]); // Re-run when language changes
 
     // Load cities when country is selected
-    const handleCountryChange = async (countryId: number, fieldName: string) => {
+    const handleCountryChange = async (
+        countryId: number,
+        fieldName: 'registration' | 'residential',
+        preselectCityId?: number,
+    ) => {
         setSelectedCountryId(countryId);
 
         // Clear cities for the other field if it's a different country
@@ -174,8 +178,14 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
 
                 if (fieldName === 'registration') {
                     setRegistrationCities(cityOptions);
+                    if (preselectCityId != null) {
+                        form.setFieldsValue({ registration: { city: Number(preselectCityId) } });
+                    }
                 } else {
                     setResidentialCities(cityOptions);
+                    if (preselectCityId != null) {
+                        form.setFieldsValue({ residential: { city: Number(preselectCityId) } });
+                    }
                 }
             }
         } catch (error) {
@@ -212,7 +222,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
         formData.headline = user.headline || '';
         formData.firstName = user.first_name || '';
         formData.lastName = user.last_name || '';
-        formData.hidePhoneFromCV = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.is_hidden_phone) || '';
+        formData.hidePhoneFromCV = user.is_hidden_phone === 1; // Convert 1 to true, 0 to false
         formData.phone = user.phone || '';
         formData.email = user.email || '';
 
@@ -231,21 +241,21 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
         formData.linkedin = user.linkedin_profile || '';
 
         formData.dateOfBirth = user.date_of_birth ? dayjs(user.date_of_birth) : null;
-        formData.hideFromCV = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.is_hidden_date_of_birth) || '';
+        formData.hideFromCV = user.is_hidden_date_of_birth === 1; // Convert 1 to true, 0 to false
         formData.jobType = Object.keys(JOB_TYPE_MAP).find(key => JOB_TYPE_MAP[key] === user.job_type) || '';
-        formData.can_start = Object.keys(CAN_START_MAP).find(key => CAN_START_MAP[key] === user.can_start) || '';
+        formData.can_start = typeof user.can_start === 'number' ? user.can_start : null;
         formData.readyForBusinessTrips = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.ready_for_business_trips) || '';
         formData.readyToRelocate = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.ready_to_relocate) || '';
         formData.drivingLicense = Object.keys(YES_NO_MAP).find(key => YES_NO_MAP[key] === user.driving_license) || '';
 
         formData.registration = {
-            country: user.country || '',
-            city: user.user_city_id || '',
+            country: user.country != null ? Number(user.country) : undefined,
+            city: undefined,
             address: user.address || '',
         };
         formData.residential = {
-            country: user.current_location || '',
-            city: user.current_city_id || '',
+            country: user.current_location != null ? Number(user.current_location) : undefined,
+            city: undefined,
             address: user.current_address || '',
         };
         formData.legalStatus = Object.keys(LEGAL_STATUS_MAP).find(key => LEGAL_STATUS_MAP[key] === user.has_armenian_document) || '';
@@ -257,11 +267,15 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
         form.setFieldsValue(formData);
 
         // Load cities if country is already selected
-        if (user.country) {
-            handleCountryChange(user.country, 'registration');
+        if (user.country != null) {
+            handleCountryChange(Number(user.country), 'registration',
+                user.user_city_id != null ? Number(user.user_city_id) : undefined,
+            );
         }
-        if (user.current_location) {
-            handleCountryChange(user.current_location, 'residential');
+        if (user.current_location != null) {
+            handleCountryChange(Number(user.current_location), 'residential',
+                user.current_city_id != null ? Number(user.current_city_id) : undefined,
+            );
         }
     };
 
@@ -276,7 +290,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             headline: values.headline,
                             first_name: values.firstName,
                             last_name: values.lastName,
-                            is_hidden_phone: values.hidePhoneFromCV === 'yes' ? 1 : 0,
+                            is_hidden_phone: values.hidePhoneFromCV ? 1 : 0, // Convert boolean to 1 or 0
                             phone: formatPhoneWithCountryCode(values.phone, phoneCountryCode),
                             instagram_profile: values.instagram,
                             behance_profile: values.behance,
@@ -290,9 +304,9 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                     case 1: // Contact
                         await updateContact({
                             date_of_birth: values.dateOfBirth?.format('YYYY-MM-DD'),
-                            is_hidden_date_of_birth: values.hideFromCV === 'yes' ? 1 : 0,
+                            is_hidden_date_of_birth: values.hideFromCV ? 1 : 0, // Convert boolean to 1 or 0
                             job_type: JOB_TYPE_MAP[values.jobType] || null,
-                            can_start: values.can_start ? CAN_START_MAP[values.can_start] : null,
+                            can_start: typeof values.can_start === 'number' ? values.can_start : null,
                             ready_for_business_trips: values.readyForBusinessTrips ? YES_NO_MAP[values.readyForBusinessTrips] : null,
                             ready_to_relocate: values.readyToRelocate ? YES_NO_MAP[values.readyToRelocate] : null,
                             driving_license: values.drivingLicense ? YES_NO_MAP[values.drivingLicense] : null,
@@ -424,14 +438,8 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                 </Form.Item>
                             </Col>
                             <Col span={10} xs={24}>
-                                <Form.Item name="hidePhoneFromCV" noStyle>
-                                    <Radio.Group>
-                                        {Object.entries(YES_NO_MAP).map(([key, value]) => (
-                                            <Radio key={key} value={key}>
-                                                {t(key)}
-                                            </Radio>
-                                        ))}
-                                    </Radio.Group>
+                                <Form.Item name="hidePhoneFromCV" valuePropName="checked" noStyle>
+                                    <Checkbox>{t('hideFromCv')}</Checkbox>
                                 </Form.Item>
                             </Col>
                         </Row>
@@ -532,7 +540,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                     <Select>
                                         {Object.entries(JOB_TYPE_MAP).map(([key, value]) => (
                                             <Select.Option key={key} value={key}>
-                                                {t(value)}
+                                                {t(key)}
                                             </Select.Option>
                                         ))}
                                     </Select>
@@ -540,21 +548,18 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             </Col>
                         </Row>
 
-                        <Form.Item name="hideFromCV" noStyle>
-                            <Radio.Group>
-                                {Object.entries(YES_NO_MAP).map(([key, value]) => (
-                                    <Radio key={key} value={key}>
-                                        {t(key)}
-                                    </Radio>
-                                ))}
-                            </Radio.Group>
+                        <div className='mb-10'>
+                        <Form.Item name="hideFromCV" valuePropName="checked" noStyle>
+                            <Checkbox>{t('hideFromCv')}</Checkbox>
                         </Form.Item>
+                        </div>
+                    
 
-                        <Form.Item label={t('whenCanYouStart')}>
-                            <Radio.Group name="can_start">
+                        <Form.Item name="can_start" label={t('whenCanYouStart')}>
+                            <Radio.Group>
                                 {Object.entries(CAN_START_MAP).map(([key, value]) => (
-                                    <Radio key={key} value={key}>
-                                        {t(value)}
+                                    <Radio key={key} value={value}>
+                                        {t(key)}
                                     </Radio>
                                 ))}
                             </Radio.Group>
@@ -746,7 +751,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                                         <Select.Option value="">{t('period')}</Select.Option>
                                         {Object.entries(PERIOD_MAP).map(([key, value]) => (
                                             <Select.Option key={key} value={key}>
-                                                {t(value)}
+                                                {t(key)}
                                             </Select.Option>
                                         ))}
                                     </Select>
