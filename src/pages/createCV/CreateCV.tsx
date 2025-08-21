@@ -176,6 +176,7 @@ const CreateCV: React.FC = () => {
     const [hardSkills, setHardSkills] = useState<any[]>([]);
     const [userLanguages, setUserLanguages] = useState<any[]>([]);
     const [userSkills, setUserSkills] = useState<any[]>([]);
+    const [hardUserSkills, setHardUserSkills] = useState<any[]>([]);
     const [referenceExperience, setReferenceExperience] = useState<ReferenceExperienceItem[]>([]);
     const [stillWorking, setStillWorking] = useState(0);
     const [stillStudying, setStillStudying] = useState(0);
@@ -398,6 +399,10 @@ const CreateCV: React.FC = () => {
             setUserSkills(res || []);
         });
 
+        getHardUserSkills().then((res: any) => {
+            setHardUserSkills(res || []);
+        });
+
         getUserLanguages().then((res: any) => {
             setUserLanguages(res || []);
         });
@@ -471,7 +476,7 @@ const CreateCV: React.FC = () => {
             if (volunteerExperience.length > 0) newState['Volunteer experience'] = true;
             if (education.length > 0) newState['Education and training'] = true;
             if (userSkills.length > 0) newState['Personal skills'] = true;
-            if (hardSkills.length > 0) newState['Professional skills'] = true;
+            if (hardUserSkills.length > 0) newState['Professional skills'] = true;
             if (userLanguages.length > 0) newState['Languages'] = true;
             if (referenceExperience.length > 0) newState['References'] = true;
             if (authContext?.authData.user?.video_url?.length > 0) newState['Video'] = true;
@@ -1249,7 +1254,7 @@ const CreateCV: React.FC = () => {
                                 ['Professional skills']: false,
                             }));
                         }}
-                        turnEditin={skills.length === 0 ? true : false}
+                        turnEditin={hardUserSkills.length === 0 ? true : false}
                     />
                 );
             case 'Personal skills':
