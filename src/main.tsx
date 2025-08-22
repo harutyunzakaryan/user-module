@@ -12,6 +12,10 @@ import { getToken } from './store/slices/authSlice';
 store.dispatch(getToken());
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
+import { Buffer } from 'buffer';
+
+window.Buffer = Buffer;
+
 root.render(
     <CookiesProvider>
         <Provider store={store}>

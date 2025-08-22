@@ -1,6 +1,11 @@
 import React, { useEffect } from 'react';
 import { Modal, Button } from '@hkarapetyan/react-component';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
+// @ts-ignore
+import { Buffer } from 'buffer';
+// @ts-ignore
+import moment from 'moment';
+import { useAppSelector } from '../store/hooks';
 
 interface PdfPreviewModalProps {
     open: boolean;
@@ -17,8 +22,18 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
     templateType,
     color,
 }) => {
-    const pdfUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
-    const pdfUrlDownload = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true`;
+    const { user, token } = useAppSelector((state) => state.auth);
+
+    const mysqlFormat = (date: any) => {
+        return moment(date).format('YYYY-MM-DD');
+    };
+
+    const encodedAuth = new Buffer(
+        `${user?.id}:${token}:staff.am:${mysqlFormat(new Date())}`,
+    ).toString('base64');
+
+    const pdfUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&auth=${encodedAuth}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
+    const pdfUrlDownload = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true&auth=${encodedAuth}`;
     const { t } = useTranslation();
 
     const handleDownload = () => {
