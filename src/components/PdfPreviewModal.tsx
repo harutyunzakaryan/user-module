@@ -17,9 +17,10 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
     templateType,
     color,
 }) => {
-    const pdfUrl = `http://api.staff.loc/en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
-    const pdfUrlDownload = `http://api.staff.loc/en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true`;
+    const pdfUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
+    const pdfUrlDownload = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true`;
     const { t } = useTranslation();
+
     const handleDownload = () => {
         window.open(pdfUrlDownload, '_blank', 'noopener,noreferrer');
     };
