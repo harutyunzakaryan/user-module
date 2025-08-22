@@ -108,6 +108,10 @@ const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
     };
 
+    useEffect(() => {
+        loadUser();
+    }, []);
+
     return (
         <AuthContext.Provider value={{ authData, setAuthData, refreshUser: loadUser }}>
             {children}
