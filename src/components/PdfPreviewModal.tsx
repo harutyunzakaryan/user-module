@@ -29,7 +29,7 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
     };
 
     const encodedAuth = new Buffer(
-        `${user?.id}:${user?.auth_key}:staff.am:${mysqlFormat(new Date())}`,
+        `${user?.struct_id}:${user?.auth_key}:staff.am:${mysqlFormat(new Date())}`,
     ).toString('base64');
 
     const pdfUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&auth=${encodedAuth}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;

@@ -9,6 +9,7 @@ interface User {
     profile_image: string;
     is_private: boolean;
     auth_key: string;
+    struct_id: string;
     hidden_companies?: Array<{
         id: number;
         title: {
