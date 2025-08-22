@@ -15,13 +15,16 @@ import {
     DatePicker,
     Radio,
     Tooltip,
-    message,
+
 } from '@hkarapetyan/react-component';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import styles from './ProfileEditModal.module.css';
 import { Images } from '../../assets/images';
 import { useTranslation } from 'react-i18next';
 import { useClientApi } from '../../api/clientApi';
+import { useAppDispatch } from '../../store/hooks';
+import { loadUser } from '../../store/slices/authSlice';
+import message from '../../components/Message';
 import dayjs from 'dayjs';
 import PhoneInput from '../PhoneInput';
 import {
@@ -104,6 +107,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
     const { t, i18n } = useTranslation();
     const { updatePersonal, updateContact, updateSupplemental, getCountries, getCities } =
         useClientApi();
+    const dispatch = useAppDispatch();
     const steps = [{ title: t('personal') }, { title: t('contact') }, { title: t('supplemental') }];
 
     // Get current language for localized titles
@@ -300,6 +304,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             linkedin_profile: values.linkedin,
                         } as any);
                         message.success(t('success'));
+                        dispatch(loadUser());
                         break;
 
                     case 1: // Contact
@@ -313,6 +318,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             driving_license: values.drivingLicense ? YES_NO_MAP[values.drivingLicense] : null,
                         } as any);
                         message.success(t('success'));
+                        dispatch(loadUser());
                         break;
 
                     case 2: // Supplemental
@@ -330,6 +336,7 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                             period: PERIOD_MAP[values.period] || null,
                         } as any);
                         message.success(t('success'));
+                        dispatch(loadUser());
                         break;
                 }
 

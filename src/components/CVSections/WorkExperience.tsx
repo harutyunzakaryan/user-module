@@ -34,7 +34,7 @@ interface WorkExperience {
     start_date: string;
     end_date: string | null;
     responsibilities: string;
-    company_image: string;
+    company_image?: string;
     still_working?: 0 | 1;
 }
 
