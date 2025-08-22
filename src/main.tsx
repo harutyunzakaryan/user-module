@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { CookiesProvider } from 'react-cookie';
 import { Provider } from 'react-redux';
-import { AuthProvider } from './context/AuthContext';
 import store from './store/store';
 import App from './App';
 import './conf/i18n';
@@ -19,9 +18,7 @@ window.Buffer = Buffer;
 root.render(
     <CookiesProvider>
         <Provider store={store}>
-            <AuthProvider>
-                <App />
-            </AuthProvider>
+            <App />
         </Provider>
     </CookiesProvider>,
 );

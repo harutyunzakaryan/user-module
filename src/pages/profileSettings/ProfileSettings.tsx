@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useThemeToken } from '../../hooks/useThemeToken';
+import { useAppSelector, useAppDispatch } from '../../store/hooks';
+import { loadUser } from '../../store/slices/authSlice';
 import {
     Radio,
     Input,
@@ -25,7 +27,6 @@ import styles from './ProfileSettings.module.css';
 import CustomTitle from '../../components/CustomTitle';
 import { useClientApi } from '../../api/clientApi';
 import { message } from '../../components/Message';
-import { AuthContext } from '../../context/AuthContext';
 import Title from 'antd/es/typography/Title';
 import PhoneInput from '../../components/PhoneInput';
 import {
@@ -117,8 +118,9 @@ const ProfileSettings: React.FC = () => {
     } = useClientApi();
     const [companies, setCompanies] = useState<Company[]>([]);
     const [loading, setLoading] = useState(false);
-    const authContext = useContext(AuthContext);
     const [deactivateForm] = Form.useForm();
+    const user = useAppSelector((state) => state.auth.user);
+    const dispatch = useAppDispatch();
     const [isPrivate, setIsPrivate] = useState<number | undefined>(undefined);
     const [preferredLanguage, setPreferredLanguage] = useState<string | undefined>(undefined);
     const [originalLanguage, setOriginalLanguage] = useState<string | undefined>(undefined);
@@ -132,7 +134,7 @@ const ProfileSettings: React.FC = () => {
         whatsapp: '',
         telegram: '',
     });
-    const refreshUser = authContext?.refreshUser;
+    const refreshUser = user?.refreshUser;
     const [originalCommunicationMethod, setOriginalCommunicationMethod] = useState<
         CommunicationMethodType[]
     >([]);
@@ -161,32 +163,32 @@ const ProfileSettings: React.FC = () => {
         };
 
         fetchCompanies();
-        refreshUser?.();
+        dispatch(loadUser());
     }, []);
 
     useEffect(() => {
-        if (authContext?.authData?.user?.hidden_companies) {
-            const hiddenCompaniesArray = authContext.authData.user.hidden_companies.map((company) =>
+        if (user?.hidden_companies) {
+            const hiddenCompaniesArray = user.hidden_companies.map((company) =>
                 company.id.toString(),
             );
             setSelectedCompanies(hiddenCompaniesArray);
             setTempSelectedCompanies(hiddenCompaniesArray);
         }
-    }, [authContext]);
+    }, [user]);
 
     useEffect(() => {
-        if (authContext?.authData?.user?.is_private !== undefined) {
-            setIsPrivate(Number(authContext.authData.user.is_private));
+        if (user?.is_private !== undefined) {
+            setIsPrivate(Number(user.is_private));
         }
-    }, [authContext?.authData?.user?.is_private]);
+    }, [user?.is_private]);
 
     useEffect(() => {
-        if (authContext?.authData?.user?.preferred_language_id !== undefined) {
-            const langId = authContext.authData.user.preferred_language_id.toString();
+        if (user?.preferred_language_id !== undefined) {
+            const langId = user.preferred_language_id.toString();
             setPreferredLanguage(langId);
             setOriginalLanguage(langId);
         }
-    }, [authContext?.authData?.user?.preferred_language_id]);
+    }, [user?.preferred_language_id]);
 
     useEffect(() => {
         const fetchCommunications = async () => {
@@ -316,7 +318,7 @@ const ProfileSettings: React.FC = () => {
         }));
     };
 
-    const hiddenCompanies = authContext?.authData?.user?.hidden_companies;
+    const hiddenCompanies = user?.hidden_companies;
     const timeZoneOptions: TimeZoneOption[] = [
         { label: 'UTC−08:00 Pacific Time (US & Canada)', value: 'PST' },
         { label: 'UTC−05:00 Eastern Time (US & Canada)', value: 'EST' },
@@ -505,7 +507,7 @@ const ProfileSettings: React.FC = () => {
                                 const newValue = Number(e.target.value);
                                 setIsPrivate(newValue);
                                 changeProfilePrivancySettings({ isPrivate: newValue });
-                                refreshUser?.();
+                                dispatch(loadUser());
                                 message.success(t('success'));
                             }}
                         >

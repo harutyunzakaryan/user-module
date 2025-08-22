@@ -165,42 +165,44 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
                     return (
                         <Row key={skill.id} gutter={16} align="middle" className={styles.skillRow}>
                             <Col flex="300px">
-                                <Form.Item rules={[{ required: true, message: t('required') }]}>
-                                    {isEditing ? (
-                                        <Select
-                                            showSearch
-                                            filterOption={(input, option) =>
-                                                (option?.children ?? '')
-                                                    .toLowerCase()
-                                                    .includes(input.toLowerCase())
-                                            }
-                                            value={skill.name}
-                                            onChange={(value) =>
-                                                handleSkillChange(skill.id, 'name', value)
-                                            }
-                                            placeholder={placeholder}
-                                        >
-                                            {(hardSkills || []).map((option) => (
-                                                <Select.Option
-                                                    key={option.id}
-                                                    value={String(option.id)}
-                                                >
-                                                    {option.title?.[i18n.language] ||
-                                                        option.title?.en ||
-                                                        ''}
-                                                </Select.Option>
-                                            ))}
-                                        </Select>
-                                    ) : (
-                                        <span className="d-flex" style={{ textAlign: 'left' }}>
-                                            {option
-                                                ? option.title?.[i18n.language] ||
-                                                  option.title?.en ||
-                                                  ''
-                                                : ''}
-                                        </span>
-                                    )}
-                                </Form.Item>
+                                <Form>
+                                    <Form.Item rules={[{ required: true, message: t('required') }]}>
+                                        {isEditing ? (
+                                            <Select
+                                                showSearch
+                                                filterOption={(input, option) =>
+                                                    (option?.children ?? '')
+                                                        .toLowerCase()
+                                                        .includes(input.toLowerCase())
+                                                }
+                                                value={skill.name}
+                                                onChange={(value) =>
+                                                    handleSkillChange(skill.id, 'name', value)
+                                                }
+                                                placeholder={placeholder}
+                                            >
+                                                {(hardSkills || []).map((option) => (
+                                                    <Select.Option
+                                                        key={option.id}
+                                                        value={String(option.id)}
+                                                    >
+                                                        {option.title?.[i18n.language] ||
+                                                            option.title?.en ||
+                                                            ''}
+                                                    </Select.Option>
+                                                ))}
+                                            </Select>
+                                        ) : (
+                                            <span className="d-flex" style={{ textAlign: 'left' }}>
+                                                {option
+                                                    ? option.title?.[i18n.language] ||
+                                                      option.title?.en ||
+                                                      ''
+                                                    : ''}
+                                            </span>
+                                        )}
+                                    </Form.Item>
+                                </Form>
                             </Col>
                             <Col flex="1">
                                 <div className={styles.proficiencyWrapper}>

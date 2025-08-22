@@ -43,6 +43,7 @@ interface WorkExperienceProps {
     onEdit?: (index: number) => void;
     onAdd?: () => void;
     onDelete?: (id: number) => void;
+    onCancel?: () => void;
     previewMode?: boolean;
 }
 

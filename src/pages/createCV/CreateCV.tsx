@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     Typography,
     Button,
@@ -39,8 +39,12 @@ import { useClientApi } from '../../api/clientApi';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './CreateCV.module.css';
-import { AuthContext } from '../../context/AuthContext';
-import { useThemeMode } from '../../context/ThemeContext';
+import { useAppSelector, useAppDispatch } from '../../store/hooks';
+import { useActivelyAlertModal } from '../../hooks/useActivelyAlert';
+import { ColorPicker } from 'antd';
+import { setUser, loadUser } from '../../store/slices/authSlice';
+import { useNavigate, Link } from 'react-router-dom';
+import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
 import EducationSection from '../../components/CVSections/EducationSection';
 import VolunteerExperience from '../../components/CVSections/VolunteerExperience';
 import HobbieSection from '../../components/HobbieSection';
@@ -49,7 +53,6 @@ import PersonalSkillsForm from '../../components/PersonalSkillsForm';
 import ReferenceForm from '../../components/ReferenceForm';
 import PhoneInput from '../../components/PhoneInput';
 import message from '../../components/Message';
-import VideoForm from '../../components/VideoForm';
 import ShareCVModal from '../../components/ShareCVModal';
 import PrivateCVModal from '../../components/PrivateCVModal';
 import HideActivelyModal from '../../components/HideActivelyModal';
@@ -57,13 +60,8 @@ import PdfPreviewModal from '../../components/PdfPreviewModal';
 import ruRU from 'antd/es/date-picker/locale/ru_RU';
 import enUS from 'antd/es/date-picker/locale/en_US';
 import enAM from 'antd/es/date-picker/locale/az_AZ';
-import { COUNTRY_CODES } from '../../utils/helper';
-import { CountryCode, getCountryCallingCode, phoneValidationRule } from '../../utils/validation';
-import { Link, useNavigate } from 'react-router-dom';
-import { useLocalizedUrl } from '../../hooks/useLocalizedUrl';
-import { useAppSelector } from '../../store/hooks';
-import { useActivelyAlertModal } from '../../hooks/useActivelyAlert';
-import { ColorPicker } from 'antd';
+import { getCountryCallingCode, phoneValidationRule, CountryCode } from '../../utils/validation';
+import VideoForm from '../../components/VideoForm';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -136,12 +134,12 @@ const CreateCV: React.FC = () => {
     const [videoSectionForm] = Form.useForm();
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
-    const authContext = useContext(AuthContext);
     const navigate = useNavigate();
     const { getInternalUrl } = useLocalizedUrl();
     const user = useAppSelector((state) => state.auth.user);
-    const maxCompleteness = useAppSelector((state) => state.auth.maxCompleteness);
-    const progressPercent = typeof maxCompleteness === 'number' ? maxCompleteness : 0;
+    const dispatch = useAppDispatch();
+    const progressPercent = user?.profile_completeness ?? 0;
+    console.log(user);
     const {
         getWorkExperience,
         changeActiveSearch,
@@ -165,13 +163,16 @@ const CreateCV: React.FC = () => {
         getUserLanguages,
     } = useClientApi();
 
+    useEffect(() => {
+        dispatch(loadUser()); // Ensure user data is loaded on component mount
+    }, [dispatch]);
+
     // Modals for Actively Searching toggle
     const [isLowCompletenessModalOpen, setIsLowCompletenessModalOpen] = useState(false);
     const [isHideCompaniesModalOpen, setIsHideCompaniesModalOpen] = useState(false);
     const [isActivateBadgeInfoOpen, setIsActivateBadgeInfoOpen] = useState(false);
     const [initialHiddenCompanies, setInitialHiddenCompanies] = useState<string[]>([]);
     const [isActivelyAlertOpen, setIsActivelyAlertOpen] = useState(false);
-    const { isDark } = useThemeMode();
     const [skills, setSkills] = useState<any[]>([]);
     const [hardSkills, setHardSkills] = useState<any[]>([]);
     const [userLanguages, setUserLanguages] = useState<any[]>([]);
@@ -188,7 +189,7 @@ const CreateCV: React.FC = () => {
     const [isPdfPreviewModalOpen, setIsPdfPreviewModalOpen] = useState(false);
     const [selectedTemplate, setSelectedTemplate] = useState<number | null>(0);
     const [selectedColor, setSelectedColor] = useState<string>('#212529');
-    const [languages, setLanguages] = useState();
+    const [languages, setLanguages] = useState<Array<{ id: number; label: string }> | undefined>();
     const [rangePickerOpenIndex, setRangePickerOpenIndex] = useState<0 | 1 | null>(null);
     const [educationRangePickerOpenIndex, setEducationRangePickerOpenIndex] = useState<
         0 | 1 | null
@@ -199,8 +200,8 @@ const CreateCV: React.FC = () => {
     const [referencePhoneCountryCode, setReferencePhoneCountryCode] = useState<CountryCode>('AM');
     const hasRecordedActivelyAlertOpenRef = useRef(false);
     const activelyAlert = useActivelyAlertModal({
-        userId: authContext?.authData?.user?.id,
-        isActiveSearch: !!authContext?.authData?.user?.active_search,
+        userId: user?.id,
+        isActiveSearch: !!user?.active_search,
     });
 
     const sections = [
@@ -368,22 +369,22 @@ const CreateCV: React.FC = () => {
     };
 
     useEffect(() => {
-        if (authContext?.authData?.user?.personal_skills) {
-            const personalSkillIds = authContext.authData.user.personal_skills.map(
+        if (user?.personal_skills) {
+            const personalSkillIds = user.personal_skills.map(
                 (s: any) => s.skill_id,
             );
             personalSkillsForm.setFieldsValue({ personalSkills: personalSkillIds });
         }
 
         videoSectionForm.setFieldsValue({
-            video_url: authContext?.authData?.user?.video_url,
-            upload_video_text: authContext?.authData?.user?.upload_video_text,
+            video_url: user?.video_url,
+            upload_video_text: user?.upload_video_text,
         });
-    }, [authContext, skills]);
+    }, [user, skills]);
 
     useEffect(() => {
         const userPersonalSkillIds =
-            authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+            user?.personal_skills?.map((s: any) => s.skill_id) || [];
         if (userPersonalSkillIds.length && skills.length) {
             const allPresent: boolean = userPersonalSkillIds.every((id: number) =>
                 skills.some((s: any) => s.id === id),
@@ -392,7 +393,7 @@ const CreateCV: React.FC = () => {
                 personalSkillsForm.setFieldsValue({ personalSkills: userPersonalSkillIds });
             }
         }
-    }, [authContext?.authData?.user?.personal_skills, skills]);
+    }, [user?.personal_skills, skills]);
 
     useEffect(() => {
         getUserSkills().then((res: any) => {
@@ -413,7 +414,7 @@ const CreateCV: React.FC = () => {
 
         const languageOptions = staticLanguages.map((l) => ({
             id: l.id,
-            label: l.language_title[i18n.language] || l.language_title.en,
+            label: l.language_title[i18n.language as 'en' | 'am' | 'ru'] || l.language_title.en,
         }));
         setLanguages(languageOptions);
 
@@ -446,7 +447,7 @@ const CreateCV: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        const userPersonalSkills: any[] = authContext?.authData?.user?.personal_skills || [];
+        const userPersonalSkills: any[] = user?.personal_skills || [];
         setSkills((prevSkills: any[]) => {
             const missing: any[] = userPersonalSkills
                 .filter((ps: any) => !prevSkills.some((s: any) => s.id === ps.skill_id))
@@ -460,13 +461,13 @@ const CreateCV: React.FC = () => {
                 }));
             return [...prevSkills, ...missing];
         });
-    }, [authContext?.authData?.user?.personal_skills]);
+    }, [user?.personal_skills]);
 
     // AutoToggle sections if not empty
     useEffect(() => {
-        const summary = authContext?.authData?.user?.summary;
-        const hobbies = authContext?.authData?.user?.hobbies;
-        const additional_info = authContext?.authData?.user?.additional_info;
+        const summary = user?.summary;
+        const hobbies = user?.hobbies;
+        const additional_info = user?.additional_info;
         setExpandedSections((prev) => {
             let newState = { ...prev };
             if (summary) newState['Summary'] = true;
@@ -479,11 +480,11 @@ const CreateCV: React.FC = () => {
             if (hardUserSkills.length > 0) newState['Professional skills'] = true;
             if (userLanguages.length > 0) newState['Languages'] = true;
             if (referenceExperience.length > 0) newState['References'] = true;
-            if (authContext?.authData.user?.video_url?.length > 0) newState['Video'] = true;
+            if (user?.video_url && user.video_url.length > 0) newState['Video'] = true;
             return newState;
         });
     }, [
-        authContext?.authData.user,
+        user,
         workExperience,
         education,
         volunteerExperience,
@@ -494,8 +495,8 @@ const CreateCV: React.FC = () => {
     ]);
 
     useEffect(() => {
-        setIsActivelySearching(!!authContext?.authData.user?.active_search);
-    }, [authContext?.authData.user?.active_search]);
+        setIsActivelySearching(!!user?.active_search);
+    }, [user?.active_search]);
 
     // Sync local modal state with reusable hook
     useEffect(() => {
@@ -525,7 +526,7 @@ const CreateCV: React.FC = () => {
         }
     };
 
-    const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
+    const handleRequestSkill = (values: { type: string; title: { en: string; am: string; ru: string } }) => {
         setIsRequestModalOpen(false);
     };
 
@@ -617,10 +618,7 @@ const CreateCV: React.FC = () => {
     const handleSummarySave = async (summary: string) => {
         try {
             await updateUserInfo({ summary });
-            authContext?.setAuthData((prev) => ({
-                ...prev,
-                user: { ...prev.user!, summary },
-            }));
+            dispatch(setUser({ ...user!, summary }));
             message.success(t('success'));
             handleCancel('Summary');
         } catch (e) {
@@ -632,10 +630,7 @@ const CreateCV: React.FC = () => {
     const handleAdditionalSave = async (additional_info: string) => {
         try {
             await updateUserInfo({ additional_info });
-            authContext?.setAuthData((prev) => ({
-                ...prev,
-                user: { ...prev.user!, additional_info },
-            }));
+            dispatch(setUser({ ...user!, additional_info }));
             message.success(t('success'));
             handleCancel('Additional information');
         } catch (e) {
@@ -647,10 +642,7 @@ const CreateCV: React.FC = () => {
     const handleHobbieSave = async (hobbies: string) => {
         try {
             await updateUserInfo({ hobbies });
-            authContext?.setAuthData((prev) => ({
-                ...prev,
-                user: { ...prev.user!, hobbies },
-            }));
+            dispatch(setUser({ ...user!, hobbies }));
             message.success(t('success'));
             handleCancel('Interests and hobbies');
         } catch (e) {
@@ -752,16 +744,16 @@ const CreateCV: React.FC = () => {
             console.error('Failed to delete education:', error);
         }
     };
-console.log(authContext?.authData.user,'asdaweqwdasdsad');
+
     const renderForm = (section: string) => {
         switch (section) {
             case 'Summary':
                 return (
                     <SummarySection
-                        summary={authContext?.authData.user?.summary}
+                        summary={user?.summary}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                summary: authContext?.authData.user?.summary,
+                                summary: user?.summary,
                             });
                         }}
                         onSave={handleSummarySave}
@@ -775,7 +767,6 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                         onEdit={handleWorkExperienceEdit}
                         onAdd={handleWorkExperienceAdd}
                         onDelete={handleWorkExperienceDelete}
-                        onCancel={() => handleSectionCancel('Work experience')}
                     />
                 ) : (
                     <>
@@ -898,7 +889,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                                 </div>
                             </Form.Item>
                             <Form.Item name="description" label={t('jobDetails')}>
-                                <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                <div className={'ckeditor-default'}>
                                     <CKEditor
                                         editor={ClassicEditor as any}
                                         data={workExpForm.getFieldValue('description')}
@@ -1049,7 +1040,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                             </div>
                         </Form.Item>
                         <Form.Item name="education_details" label={t('educationDetails')}>
-                            <div className={isDark() ? 'ckeditor-dark' : ''}>
+                            <div className={'ckeditor-default'}>
                                 <CKEditor
                                     editor={ClassicEditor as any}
                                     data={educationForm.getFieldValue('education_details')}
@@ -1212,7 +1203,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                                 </div>
                             </Form.Item>
                             <Form.Item name="description" label={t('volunteerDetails')}>
-                                <div className={isDark() ? 'ckeditor-dark' : ''}>
+                                <div className={'ckeditor-default'}>
                                     <CKEditor
                                         editor={ClassicEditor as any}
                                         data={volunteerForm.getFieldValue('description')}
@@ -1254,6 +1245,12 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                                 ['Professional skills']: false,
                             }));
                         }}
+                        onSave={(updatedSkills) => {
+                            // This is a placeholder for saving logic. 
+                            // The actual saving should happen inside SkillsForm, 
+                            // but we need to satisfy the prop requirement.
+                            console.log('Skills saved:', updatedSkills);
+                        }}
                         turnEditin={hardUserSkills.length === 0 ? true : false}
                     />
                 );
@@ -1286,7 +1283,10 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                                 ['Languages']: false,
                             }));
                         }}
-                        languageOptions={languages}
+                        languageOptions={languages || []}
+                        onSave={(updatedLanguages) => {
+                            console.log('Languages saved:', updatedLanguages);
+                        }}
                         turnEditin={userLanguages.length === 0 ? true : false}
                     />
                 );
@@ -1294,17 +1294,18 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                 return (
                     <VideoForm
                         videoSectionForm={videoSectionForm}
-                        videoUrl={authContext?.authData?.user?.video_url}
-                        videoText={authContext?.authData?.user?.upload_video_text}
+                        videoUrl={user?.video_url}
+                        videoText={user?.upload_video_text}
                         onSave={async ({ video_url, upload_video_text }) => {
                             try {
                                 await updateUserInfo({ video_url, upload_video_text });
-                                authContext?.setAuthData((prev) => ({
-                                    ...prev,
-                                    user: prev.user
-                                        ? { ...prev.user, video_url, upload_video_text }
-                                        : prev.user,
-                                }));
+                                dispatch(
+                                    setUser({
+                                        ...user!,
+                                        video_url,
+                                        upload_video_text,
+                                    }),
+                                );
                                 message.success(t('success'));
                             } catch (error: any) {
                                 const errorString = error.toString().replace('Error: ', '');
@@ -1416,10 +1417,10 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
             case 'Additional information':
                 return (
                     <AdditionalSection
-                        additional_info={authContext?.authData.user?.additional_info}
+                        additional_info={user?.additional_info}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                additional_info: authContext?.authData.user?.additional_info,
+                                additional_info: user?.additional_info,
                             });
                         }}
                         onSave={handleAdditionalSave}
@@ -1429,10 +1430,10 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
             case 'Interests and hobbies':
                 return (
                     <HobbieSection
-                        hobbies={authContext?.authData.user?.hobbies}
+                        hobbies={user?.hobbies}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                hobbies: authContext?.authData.user?.hobbies,
+                                hobbies: user?.hobbies,
                             });
                         }}
                         onSave={handleHobbieSave}
@@ -1457,7 +1458,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
     };
 
     const handleShareCVClick = () => {
-        if (authContext?.authData?.user?.is_private) {
+        if (user?.is_private) {
             setIsPrivateCVModalOpen(true);
         } else {
             setIsShareCVModalOpen(true);
@@ -1477,7 +1478,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
     };
 
     const switchAction = async () => {
-        const completeness = (user as any)?.completeness ?? maxCompleteness;
+        const completeness = (user as any)?.completeness ?? 0;
         const numericCompleteness = typeof completeness === 'number' ? completeness : 0;
         if (!isActivelySearching) {
             if (numericCompleteness < 70) {
@@ -1486,16 +1487,13 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
             }
             // open reusable hide-companies modal locally
             setInitialHiddenCompanies(
-                (authContext?.authData?.user?.hidden_companies || []).map((c: any) => String(c.id)),
+                (user?.hidden_companies || []).map((c: any) => String(c.id)),
             );
             setIsActivateBadgeInfoOpen(true);
             try {
                 await changeActiveSearch({ active_search: 1 });
                 setIsActivelySearching(true);
-                authContext?.setAuthData((prev) => ({
-                    ...prev,
-                    user: { ...prev.user!, active_search: true },
-                }));
+                dispatch(setUser({ ...user!, active_search: true }));
             } catch (e) {
                 message.error(t('error'));
             }
@@ -1503,10 +1501,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
             try {
                 await changeActiveSearch({ active_search: 0 });
                 setIsActivelySearching(false);
-                authContext?.setAuthData((prev) => ({
-                    ...prev,
-                    user: { ...prev.user!, active_search: false },
-                }));
+                dispatch(setUser({ ...user!, active_search: false }));
             } catch (e) {
                 message.error(t('error'));
             }
@@ -1874,7 +1869,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                 open={isPrivateCVModalOpen}
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
-                isPrivate={authContext?.authData?.user?.is_private || false}
+                isPrivate={user?.is_private || false}
             />
 
             {/* Modal: completeness < 70 */}
@@ -1898,9 +1893,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                 <div>
                     <Text className="d-block">{t('activelyMinusDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img
-                            src={isDark() ? Images.actively70minusDark : Images.actively70minus}
-                        ></img>
+                        <img src={Images.actively70minus} />
                     </div>
                 </div>
             </Modal>
@@ -1929,10 +1922,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                 <div>
                     <Text className="d-block">{t('activelyAlertDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img
-                            className="mt-18"
-                            src={isDark() ? Images.activelyAlertDark : Images.activelyAlert}
-                        />
+                        <img className="mt-18" src={Images.activelyAlert} />
                     </div>
                 </div>
             </Modal>
@@ -1961,7 +1951,7 @@ console.log(authContext?.authData.user,'asdaweqwdasdsad');
                 <div>
                     <Text className="d-block">{t('activelyPlusDesc')}</Text>
                     <div className={styles.activelyImg}>
-                        <img src={isDark() ? Images.actively70plusDark : Images.actively70plus} />
+                        <img src={Images.actively70plus} />
                     </div>
                 </div>
             </Modal>

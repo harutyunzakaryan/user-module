@@ -5,7 +5,8 @@ import styles from './PrivateCVModal.module.css';
 import { useTranslation } from 'react-i18next';
 import { useClientApi } from '../api/clientApi';
 import { message } from './Message';
-import { AuthContext } from '../context/AuthContext';
+import { useAppDispatch } from '../store/hooks';
+import { loadUser } from '../store/slices/authSlice';
 
 interface PrivateCVModalProps {
     open: boolean;
@@ -24,15 +25,14 @@ const PrivateCVModal: React.FC<PrivateCVModalProps> = ({
     const { t } = useTranslation();
     const [form] = Form.useForm();
     const { changeProfilePrivancySettings } = useClientApi();
-    const authContext = useContext(AuthContext);
-    const refreshUser = authContext?.refreshUser;
+    const dispatch = useAppDispatch();
     const handleSave = () => {
         form.validateFields().then(async (values) => {
             const isPrivateSelected = values.privacy === 'private';
             try {
                 await changeProfilePrivancySettings({ isPrivate: isPrivateSelected ? 1 : 0 });
                 message.success(t('success'));
-                refreshUser?.();
+                dispatch(loadUser());
                 onTogglePrivacy(isPrivateSelected);
                 onClose();
             } catch (err) {

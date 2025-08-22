@@ -1,12 +1,12 @@
-import React, { useContext, useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Form, Select, Button, Space, Typography, theme, Card } from '@hkarapetyan/react-component';
 import RequestSkillModal from '../RequestSkillModal';
 import { useTranslation } from 'react-i18next';
 import styles from './PersonalSkillsForm.module.css';
 import { EditOutlined } from '@ant-design/icons';
-import { AuthContext } from '../../context/AuthContext';
 import { useClientApi } from '../../api/clientApi';
 import message from '../Message';
+import { useAppSelector, useAppDispatch } from '../../store/hooks';
 
 interface PersonalSkillsFormProps {
     skills: any[];
@@ -37,11 +37,12 @@ const PersonalSkillsForm: React.FC<PersonalSkillsFormProps> = ({
     previewMode = false,
 }) => {
     const { t, i18n } = useTranslation();
-    const authContext = useContext(AuthContext);
     const [isEditing, setIsEditing] = useState(false);
     const { token } = theme.useToken();
     const { addBulkSkills, getUserSkills } = useClientApi();
     const [userSkills, setUserSkills] = useState([]);
+    const user = useAppSelector((state) => state.auth.user);
+    const dispatch = useAppDispatch();
 
     useLayoutEffect(() => {
         if (turnEditin) {

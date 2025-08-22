@@ -10,7 +10,6 @@ interface User {
   is_private: boolean;
   auth_key?: string; 
   struct_id: string;
-  completeness?: number;
   hidden_companies?: Array<{
     id: number;
     title: {
@@ -51,15 +50,20 @@ interface User {
   current_city_id?: number;
   can_start?: string;
   cv_lang_id?: number | null;
+  completeness?: number; 
+  max_completeness?: number; 
+  profile_completeness?: number; 
+  gender?: string;
+  birth_date?: string;
 }
 
 interface AuthState {
     isAuthenticated: boolean;
     user: User | null;
-    maxCompleteness?: number;
     loading: boolean;
     error: string | null;
-    token: string | null; // Add token to AuthState
+    token: string | null; 
+    maxCompleteness: number; 
 }
 
 const initialState: AuthState = {
@@ -67,15 +71,14 @@ const initialState: AuthState = {
     user: null,
     loading: false,
     error: null,
-    token: localStorage.getItem('authToken') || null, // Initialize token from localStorage
+    token: localStorage.getItem('authToken') || null, 
+    maxCompleteness: 0, 
 };
 
-// Async thunk for loading user
+
 type LoadUserResponse = {
     user: User;
-    completeness?: number;
-    completness?: number;
-    maxCompleteness?: number;
+    maxCompleteness: number; 
     [key: string]: unknown;
 };
 
@@ -97,7 +100,7 @@ export const getToken = createAsyncThunk<string, void, { rejectValue: string }>(
     async (_, { rejectWithValue }) => {
         try {
             const response = await fetchAuthToken();
-            return response.access_token.token; // Assuming the API returns { access_token: { token: '...' } }
+            return response.access_token.token;
         } catch (err: any) {
             return rejectWithValue(err.message || 'Failed to fetch token');
         }
@@ -125,10 +128,15 @@ const authSlice = createSlice({
                 state.error = null;
             })
             .addCase(loadUser.fulfilled, (state, action: PayloadAction<LoadUserResponse>) => {
-                state.user = action.payload.user;
-                state.maxCompleteness = action.payload.maxCompleteness as number | undefined;
+                state.user = {
+                    ...action.payload.user,
+                    personal_skills: action.payload.user.personal_skills,
+                    skills: action.payload.user.skills,
+                    languages: action.payload.user.languages,
+                };
                 state.isAuthenticated = true;
                 state.loading = false;
+                state.maxCompleteness = action.payload.maxCompleteness; // Update maxCompleteness
             })
             .addCase(loadUser.rejected, (state, action) => {
                 state.user = null;

@@ -1,10 +1,9 @@
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, Typography, Button, Avatar, Dropdown } from '@hkarapetyan/react-component';
 import { UserOutlined, CameraOutlined, MoreOutlined } from '@ant-design/icons';
 import styles from './ProfileCard.module.css';
 import AvatarEditModal from '../AvatarEditModal';
 import ProfileEditModal from '../ProfileEditModal';
-import { AuthContext } from '../../context/AuthContext';
 import { getImagePathFromString } from '../../utils/helper';
 import { Images } from '../../assets/images';
 import { useTranslation } from 'react-i18next';
@@ -41,7 +40,6 @@ const CAN_START_MAP: { [key: string]: string } = {
 };
 
 const ProfileCard: React.FC<ProfileCardProps> = ({ onAddClick }) => {
-    const authContext = useContext(AuthContext);
     const user = useAppSelector((state) => state.auth.user);
     const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
     const [avatarUrl, setAvatarUrl] = useState<any>('');
