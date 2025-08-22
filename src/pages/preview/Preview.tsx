@@ -40,7 +40,7 @@ import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import styles from './Preview.module.css';
 import { useAppSelector, useAppDispatch } from '../../store/hooks';
-import { setUser } from '../../store/slices/authSlice';
+import { setUser, loadUser } from '../../store/slices/authSlice';
 import { useThemeMode } from '../../context/ThemeContext';
 import EducationSection from '../../components/CVSections/EducationSection';
 import VolunteerExperience from '../../components/CVSections/VolunteerExperience';
@@ -145,6 +145,12 @@ const CreateCV: React.FC = () => {
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const user = useAppSelector((state) => state.auth.user);
     const dispatch = useAppDispatch();
+    const progressPercent = user?.profile_completeness ?? 0;
+
+    useEffect(() => {
+        dispatch(loadUser());
+    }, [dispatch]);
+
     const {
         getWorkExperience,
         changeActiveSearch,
@@ -183,7 +189,7 @@ const CreateCV: React.FC = () => {
     const [selectedTemplate, setSelectedTemplate] = useState<number | null>(0);
     const [selectedColor, setSelectedColor] = useState<string>('#212529');
     const [customColor, setCustomColor] = useState<string | null>(null);
-    const [languages, setLanguages] = useState();
+    const [languages, setLanguages] = useState<Array<{ id: number; label: string }> | undefined>();
     const [rangePickerOpenIndex, setRangePickerOpenIndex] = useState<0 | 1 | null>(null);
     const [educationRangePickerOpenIndex, setEducationRangePickerOpenIndex] = useState<
         0 | 1 | null
@@ -396,7 +402,7 @@ const CreateCV: React.FC = () => {
 
         const languageOptions = staticLanguages.map((l) => ({
             id: l.id,
-            label: l.language_title[i18n.language] || l.language_title.en,
+            label: l.language_title[i18n.language as 'en' | 'am' | 'ru'] || l.language_title.en,
         }));
         setLanguages(languageOptions);
 
@@ -468,7 +474,7 @@ const CreateCV: React.FC = () => {
         }
     };
 
-    const handleRequestSkill = (values: { english: string; armenian: string; russian: string }) => {
+    const handleRequestSkill = (values: { type: string; title: { en: string; am: string; ru: string } }) => {
         setIsRequestModalOpen(false);
     };
 
@@ -759,6 +765,9 @@ const CreateCV: React.FC = () => {
                         }}
                         turnEditin={skills.length === 0 ? true : false}
                         previewMode={true}
+                        onSave={(updatedSkills) => {
+                            console.log('Skills saved:', updatedSkills);
+                        }}
                     />
                 );
             case 'Personal skills':
@@ -785,7 +794,10 @@ const CreateCV: React.FC = () => {
                                 ['Languages']: false,
                             }));
                         }}
-                        languageOptions={languages}
+                        languageOptions={languages || []}
+                        onSave={(updatedLanguages) => {
+                            console.log('Languages saved:', updatedLanguages);
+                        }}
                         turnEditin={userLanguages.length === 0 ? true : false}
                         previewMode={true}
                     />
@@ -1050,7 +1062,7 @@ const CreateCV: React.FC = () => {
                             <Text className="fs-12" strong type="secondary">
                                 {t('resumeFilledIn')}
                             </Text>
-                            <Progress percent={0} size="small" />
+                            <Progress percent={progressPercent} size="small" />
                             <Tooltip
                                 title={
                                     <span dangerouslySetInnerHTML={{ __html: t('cvTooltip') }} />

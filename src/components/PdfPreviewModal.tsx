@@ -23,6 +23,7 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
     color,
 }) => {
     const { user } = useAppSelector((state) => state.auth);
+    const { i18n } = useTranslation();
 
     const mysqlFormat = (date: any) => {
         return moment(date).format('YYYY-MM-DD');
@@ -32,8 +33,8 @@ const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
         `${user?.struct_id}:${user?.auth_key}:staff.am:${mysqlFormat(new Date())}`,
     ).toString('base64');
 
-    const pdfUrl = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&auth=${encodedAuth}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
-    const pdfUrlDownload = `${import.meta.env.VITE_API_BASE_URL}en/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true&auth=${encodedAuth}`;
+    const pdfUrl = `${import.meta.env.VITE_API_BASE_URL}${i18n.language}/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&auth=${encodedAuth}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&scrollbar=0&view=FitH`;
+    const pdfUrlDownload = `${import.meta.env.VITE_API_BASE_URL}${i18n.language}/v4/user-pdf/render?type=${Number(templateType) + 1}&color=${encodeURIComponent(color)}&download=true&auth=${encodedAuth}`;
     const { t } = useTranslation();
 
     const handleDownload = () => {

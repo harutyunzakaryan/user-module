@@ -139,7 +139,7 @@ const CreateCV: React.FC = () => {
     const user = useAppSelector((state) => state.auth.user);
     const dispatch = useAppDispatch();
     const progressPercent = user?.profile_completeness ?? 0;
-    console.log(user);
+
     const {
         getWorkExperience,
         changeActiveSearch,
