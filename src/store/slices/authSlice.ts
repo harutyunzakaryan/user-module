@@ -8,6 +8,7 @@ interface User {
   email: string;
   profile_image: string;
   is_private: boolean;
+  auth_key?: string; 
   completeness?: number;
   hidden_companies?: Array<{
     id: number;
