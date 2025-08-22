@@ -199,8 +199,8 @@ const CreateCV: React.FC = () => {
     const [referencePhoneCountryCode, setReferencePhoneCountryCode] = useState<CountryCode>('AM');
     const hasRecordedActivelyAlertOpenRef = useRef(false);
     const activelyAlert = useActivelyAlertModal({
-        userId: authContext?.authData?.user?.id,
-        isActiveSearch: !!authContext?.authData?.user?.active_search,
+        userId: user?.id,
+        isActiveSearch: !!user?.active_search,
     });
 
     const sections = [
@@ -368,22 +368,21 @@ const CreateCV: React.FC = () => {
     };
 
     useEffect(() => {
-        if (authContext?.authData?.user?.personal_skills) {
-            const personalSkillIds = authContext.authData.user.personal_skills.map(
+        if (user?.personal_skills) {
+            const personalSkillIds = user?.personal_skills.map(
                 (s: any) => s.skill_id,
             );
             personalSkillsForm.setFieldsValue({ personalSkills: personalSkillIds });
         }
 
         videoSectionForm.setFieldsValue({
-            video_url: authContext?.authData?.user?.video_url,
-            upload_video_text: authContext?.authData?.user?.upload_video_text,
+            video_url: user?.video_url,
+            upload_video_text: user?.upload_video_text,
         });
     }, [authContext, skills]);
 
     useEffect(() => {
-        const userPersonalSkillIds =
-            authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+        const userPersonalSkillIds = user?.personal_skills?.map((s: any) => s.skill_id) || [];
         if (userPersonalSkillIds.length && skills.length) {
             const allPresent: boolean = userPersonalSkillIds.every((id: number) =>
                 skills.some((s: any) => s.id === id),
@@ -392,7 +391,7 @@ const CreateCV: React.FC = () => {
                 personalSkillsForm.setFieldsValue({ personalSkills: userPersonalSkillIds });
             }
         }
-    }, [authContext?.authData?.user?.personal_skills, skills]);
+    }, [user?.personal_skills, skills]);
 
     useEffect(() => {
         getUserSkills().then((res: any) => {
@@ -446,7 +445,7 @@ const CreateCV: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        const userPersonalSkills: any[] = authContext?.authData?.user?.personal_skills || [];
+        const userPersonalSkills: any[] = user?.personal_skills || [];
         setSkills((prevSkills: any[]) => {
             const missing: any[] = userPersonalSkills
                 .filter((ps: any) => !prevSkills.some((s: any) => s.id === ps.skill_id))
@@ -460,13 +459,13 @@ const CreateCV: React.FC = () => {
                 }));
             return [...prevSkills, ...missing];
         });
-    }, [authContext?.authData?.user?.personal_skills]);
+    }, [user?.personal_skills]);
 
     // AutoToggle sections if not empty
     useEffect(() => {
-        const summary = authContext?.authData.user?.summary;
-        const hobbies = authContext?.authData.user?.hobbies;
-        const additional_info = authContext?.authData.user?.additional_info;
+        const summary = user?.summary;
+        const hobbies = user?.hobbies;
+        const additional_info = user?.additional_info;
         setExpandedSections((prev) => {
             let newState = { ...prev };
             if (summary) newState['Summary'] = true;
@@ -479,11 +478,11 @@ const CreateCV: React.FC = () => {
             if (hardUserSkills.length > 0) newState['Professional skills'] = true;
             if (userLanguages.length > 0) newState['Languages'] = true;
             if (referenceExperience.length > 0) newState['References'] = true;
-            if (authContext?.authData.user?.video_url?.length > 0) newState['Video'] = true;
+            if (user?.video_url?.length > 0) newState['Video'] = true;
             return newState;
         });
     }, [
-        authContext?.authData.user,
+        user,
         workExperience,
         education,
         volunteerExperience,
@@ -494,8 +493,8 @@ const CreateCV: React.FC = () => {
     ]);
 
     useEffect(() => {
-        setIsActivelySearching(!!authContext?.authData.user?.active_search);
-    }, [authContext?.authData.user?.active_search]);
+        setIsActivelySearching(!!user?.active_search);
+    }, [user?.active_search]);
 
     // Sync local modal state with reusable hook
     useEffect(() => {
@@ -758,10 +757,10 @@ const CreateCV: React.FC = () => {
             case 'Summary':
                 return (
                     <SummarySection
-                        summary={authContext?.authData.user?.summary}
+                        summary={user?.summary}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                summary: authContext?.authData.user?.summary,
+                                summary: user?.summary,
                             });
                         }}
                         onSave={handleSummarySave}
@@ -1254,7 +1253,7 @@ const CreateCV: React.FC = () => {
                                 ['Professional skills']: false,
                             }));
                         }}
-                        turnEditin={hardUserSkills.length === 0 ? true : false}
+                        turnEditin={hardUserSkills.length === 0  ? true : false}
                     />
                 );
             case 'Personal skills':
@@ -1294,8 +1293,8 @@ const CreateCV: React.FC = () => {
                 return (
                     <VideoForm
                         videoSectionForm={videoSectionForm}
-                        videoUrl={authContext?.authData?.user?.video_url}
-                        videoText={authContext?.authData?.user?.upload_video_text}
+                        videoUrl={user?.video_url}
+                        videoText={user?.upload_video_text}
                         onSave={async ({ video_url, upload_video_text }) => {
                             try {
                                 await updateUserInfo({ video_url, upload_video_text });
@@ -1416,10 +1415,10 @@ const CreateCV: React.FC = () => {
             case 'Additional information':
                 return (
                     <AdditionalSection
-                        additional_info={authContext?.authData.user?.additional_info}
+                        additional_info={user?.additional_info}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                additional_info: authContext?.authData.user?.additional_info,
+                                additional_info: user?.additional_info,
                             });
                         }}
                         onSave={handleAdditionalSave}
@@ -1429,10 +1428,10 @@ const CreateCV: React.FC = () => {
             case 'Interests and hobbies':
                 return (
                     <HobbieSection
-                        hobbies={authContext?.authData.user?.hobbies}
+                        hobbies={user?.hobbies}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                hobbies: authContext?.authData.user?.hobbies,
+                                hobbies: user?.hobbies,
                             });
                         }}
                         onSave={handleHobbieSave}
@@ -1457,7 +1456,7 @@ const CreateCV: React.FC = () => {
     };
 
     const handleShareCVClick = () => {
-        if (authContext?.authData?.user?.is_private) {
+        if (user?.is_private) {
             setIsPrivateCVModalOpen(true);
         } else {
             setIsShareCVModalOpen(true);
@@ -1485,9 +1484,7 @@ const CreateCV: React.FC = () => {
                 return;
             }
             // open reusable hide-companies modal locally
-            setInitialHiddenCompanies(
-                (authContext?.authData?.user?.hidden_companies || []).map((c: any) => String(c.id)),
-            );
+            setInitialHiddenCompanies((user?.hidden_companies || []).map((c: any) => String(c.id)));
             setIsActivateBadgeInfoOpen(true);
             try {
                 await changeActiveSearch({ active_search: 1 });
@@ -1874,7 +1871,7 @@ const CreateCV: React.FC = () => {
                 open={isPrivateCVModalOpen}
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
-                isPrivate={authContext?.authData?.user?.is_private || false}
+                isPrivate={user?.is_private || false}
             />
 
             {/* Modal: completeness < 70 */}

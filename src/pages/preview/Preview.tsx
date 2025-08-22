@@ -57,6 +57,7 @@ import enAM from 'antd/es/date-picker/locale/az_AZ';
 import { COUNTRY_CODES } from '../../utils/helper';
 import { ColorPicker } from 'antd';
 import PdfPreviewModal from '../../components/PdfPreviewModal';
+import { useAppSelector } from '../../store/hooks';
 
 const CV_COMPLETENESS_INFO = `What is CV completeness?
 CV completeness is defined by information available on your profile. The higher your CV completeness the higher your chances of finding a good job.
@@ -143,6 +144,7 @@ const CreateCV: React.FC = () => {
     const { t, i18n } = useTranslation();
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const authContext = useContext(AuthContext);
+    const user = useAppSelector((state) => state.auth.user);
     const {
         getWorkExperience,
         changeActiveSearch,
@@ -355,22 +357,19 @@ const CreateCV: React.FC = () => {
     };
 
     useEffect(() => {
-        if (authContext?.authData?.user?.personal_skills) {
-            const personalSkillIds = authContext.authData.user.personal_skills.map(
-                (s: any) => s.skill_id,
-            );
+        if (user?.personal_skills) {
+            const personalSkillIds = user?.personal_skills.map((s: any) => s.skill_id);
             personalSkillsForm.setFieldsValue({ personalSkills: personalSkillIds });
         }
 
         videoSectionForm.setFieldsValue({
-            video_url: authContext?.authData?.user?.video_url,
-            upload_video_text: authContext?.authData?.user?.upload_video_text,
+            video_url: user?.video_url,
+            upload_video_text: user?.upload_video_text,
         });
-    }, [authContext, skills]);
+    }, [user, skills]);
 
     useEffect(() => {
-        const userPersonalSkillIds =
-            authContext?.authData?.user?.personal_skills?.map((s: any) => s.skill_id) || [];
+        const userPersonalSkillIds = user?.personal_skills?.map((s: any) => s.skill_id) || [];
         if (userPersonalSkillIds.length && skills.length) {
             const allPresent: boolean = userPersonalSkillIds.every((id: number) =>
                 skills.some((s: any) => s.id === id),
@@ -379,7 +378,7 @@ const CreateCV: React.FC = () => {
                 personalSkillsForm.setFieldsValue({ personalSkills: userPersonalSkillIds });
             }
         }
-    }, [authContext?.authData?.user?.personal_skills, skills]);
+    }, [user?.personal_skills, skills]);
 
     useEffect(() => {
         getUserSkills().then((res: any) => {
@@ -429,7 +428,7 @@ const CreateCV: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        const userPersonalSkills: any[] = authContext?.authData?.user?.personal_skills || [];
+        const userPersonalSkills: any[] = user?.personal_skills || [];
         setSkills((prevSkills: any[]) => {
             const missing: any[] = userPersonalSkills
                 .filter((ps: any) => !prevSkills.some((s: any) => s.id === ps.skill_id))
@@ -443,11 +442,11 @@ const CreateCV: React.FC = () => {
                 }));
             return [...prevSkills, ...missing];
         });
-    }, [authContext?.authData?.user?.personal_skills]);
+    }, [user?.personal_skills]);
 
     useEffect(() => {
-        setIsActivelySearching(!!authContext?.authData.user?.active_search);
-    }, [authContext?.authData.user?.active_search]);
+        setIsActivelySearching(!!user?.active_search);
+    }, [user?.active_search]);
 
     const handleCancel = (sectionTitle: string) => {
         setExpandedSections((prev) => ({ ...prev, [sectionTitle]: false }));
@@ -701,10 +700,10 @@ const CreateCV: React.FC = () => {
             case 'Summary':
                 return (
                     <SummarySection
-                        summary={authContext?.authData.user?.summary}
+                        summary={user?.summary}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                summary: authContext?.authData.user?.summary,
+                                summary: user?.summary,
                             });
                         }}
                         onSave={handleSummarySave}
@@ -803,8 +802,8 @@ const CreateCV: React.FC = () => {
                 return (
                     <VideoForm
                         videoSectionForm={videoSectionForm}
-                        videoUrl={authContext?.authData?.user?.video_url}
-                        videoText={authContext?.authData?.user?.upload_video_text}
+                        videoUrl={user?.video_url}
+                        videoText={user?.upload_video_text}
                         previewMode={true}
                         onSave={async ({ video_url, upload_video_text }) => {
                             try {
@@ -841,10 +840,10 @@ const CreateCV: React.FC = () => {
             case 'Additional information':
                 return (
                     <AdditionalSection
-                        additional_info={authContext?.authData.user?.additional_info}
+                        additional_info={user?.additional_info}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                additional_info: authContext?.authData.user?.additional_info,
+                                additional_info: user?.additional_info,
                             });
                         }}
                         onSave={handleAdditionalSave}
@@ -855,10 +854,10 @@ const CreateCV: React.FC = () => {
             case 'Interests and hobbies':
                 return (
                     <HobbieSection
-                        hobbies={authContext?.authData.user?.hobbies}
+                        hobbies={user?.hobbies}
                         onEdit={() => {
                             workExpForm.setFieldsValue({
-                                hobbies: authContext?.authData.user?.hobbies,
+                                hobbies: user?.hobbies,
                             });
                         }}
                         onSave={handleHobbieSave}
@@ -884,7 +883,7 @@ const CreateCV: React.FC = () => {
     };
 
     const handleShareCVClick = () => {
-        if (authContext?.authData?.user?.is_private) {
+        if (user?.is_private) {
             setIsPrivateCVModalOpen(true);
         } else {
             setIsShareCVModalOpen(true);
@@ -1239,7 +1238,7 @@ const CreateCV: React.FC = () => {
                 open={isPrivateCVModalOpen}
                 onClose={handlePrivateCVModalClose}
                 onTogglePrivacy={handleTogglePrivacy}
-                isPrivate={authContext?.authData?.user?.is_private || false}
+                isPrivate={user?.is_private || false}
             />
 
             <PdfPreviewModal
