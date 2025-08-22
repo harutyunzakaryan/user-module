@@ -8,6 +8,7 @@ interface User {
     email: string;
     profile_image: string;
     is_private: boolean;
+    auth_key: string;
     hidden_companies?: Array<{
         id: number;
         title: {
@@ -65,6 +66,14 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+const useAuth = () => {
+    const context = React.useContext(AuthContext);
+    if (context === undefined) {
+        throw new Error('useAuth must be used within an AuthProvider');
+    }
+    return context;
+};
 
 interface AuthProviderProps {
     children: ReactNode;
