@@ -19,7 +19,7 @@ const AppWithTheme: React.FC = () => {
     const { algorithm } = useThemeMode();
     const dispatch = useAppDispatch();
     const user = useAppSelector((state) => state.auth.user);
-    const [profileType, setProfileType] = useState(null);
+    const [profileType, setProfileType] = useState<string | null>(null);
     const [modalOpen, setModalOpen] = useState(false);
 
     useEffect(() => {
@@ -27,8 +27,18 @@ const AppWithTheme: React.FC = () => {
     }, [dispatch]);
 
     useEffect(() => {
-        if (user && user.cv_lang_id === null) {
+        const hasShownProfileTypeModal = localStorage.getItem('hasShownProfileTypeModal');
+
+        if (!hasShownProfileTypeModal) {
+            if ((user && user.cv_lang_id === null) || user === null) {
+                setModalOpen(true);
+                localStorage.setItem('hasShownProfileTypeModal', 'true');
+            } else {
+                setModalOpen(false);
+            }
+        } else if (user && user.cv_lang_id === null && hasShownProfileTypeModal === 'false') {
             setModalOpen(true);
+            localStorage.setItem('hasShownProfileTypeModal', 'true');
         } else {
             setModalOpen(false);
         }
@@ -39,6 +49,7 @@ const AppWithTheme: React.FC = () => {
     };
     const handleClose = () => {
         setModalOpen(false);
+        localStorage.setItem('hasShownProfileTypeModal', 'true');
     };
 
     return (

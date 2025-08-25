@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import {
     Typography,
     Button,
@@ -204,6 +204,15 @@ const CreateCV: React.FC = () => {
         isActiveSearch: !!user?.active_search,
     });
 
+    const memoizedTurnEditinForSkills = useMemo(
+        () => hardUserSkills.length === 0,
+        [hardUserSkills],
+    );
+    const memoizedTurnEditinForLanguages = useMemo(
+        () => userLanguages.length === 0,
+        [userLanguages],
+    );
+
     const sections = [
         {
             title: 'Summary',
@@ -370,9 +379,7 @@ const CreateCV: React.FC = () => {
 
     useEffect(() => {
         if (user?.personal_skills) {
-            const personalSkillIds = user.personal_skills.map(
-                (s: any) => s.skill_id,
-            );
+            const personalSkillIds = user.personal_skills.map((s: any) => s.skill_id);
             personalSkillsForm.setFieldsValue({ personalSkills: personalSkillIds });
         }
 
@@ -383,8 +390,7 @@ const CreateCV: React.FC = () => {
     }, [user, skills]);
 
     useEffect(() => {
-        const userPersonalSkillIds =
-            user?.personal_skills?.map((s: any) => s.skill_id) || [];
+        const userPersonalSkillIds = user?.personal_skills?.map((s: any) => s.skill_id) || [];
         if (userPersonalSkillIds.length && skills.length) {
             const allPresent: boolean = userPersonalSkillIds.every((id: number) =>
                 skills.some((s: any) => s.id === id),
@@ -526,7 +532,10 @@ const CreateCV: React.FC = () => {
         }
     };
 
-    const handleRequestSkill = (values: { type: string; title: { en: string; am: string; ru: string } }) => {
+    const handleRequestSkill = (values: {
+        type: string;
+        title: { en: string; am: string; ru: string };
+    }) => {
         setIsRequestModalOpen(false);
     };
 
@@ -1246,12 +1255,9 @@ const CreateCV: React.FC = () => {
                             }));
                         }}
                         onSave={(updatedSkills) => {
-                            // This is a placeholder for saving logic. 
-                            // The actual saving should happen inside SkillsForm, 
-                            // but we need to satisfy the prop requirement.
                             console.log('Skills saved:', updatedSkills);
                         }}
-                        turnEditin={hardUserSkills.length === 0 ? true : false}
+                        turnEditin={memoizedTurnEditinForSkills}
                     />
                 );
             case 'Personal skills':
@@ -1287,7 +1293,7 @@ const CreateCV: React.FC = () => {
                         onSave={(updatedLanguages) => {
                             console.log('Languages saved:', updatedLanguages);
                         }}
-                        turnEditin={userLanguages.length === 0 ? true : false}
+                        turnEditin={memoizedTurnEditinForLanguages}
                     />
                 );
             case 'Video':
@@ -1486,9 +1492,7 @@ const CreateCV: React.FC = () => {
                 return;
             }
             // open reusable hide-companies modal locally
-            setInitialHiddenCompanies(
-                (user?.hidden_companies || []).map((c: any) => String(c.id)),
-            );
+            setInitialHiddenCompanies((user?.hidden_companies || []).map((c: any) => String(c.id)));
             setIsActivateBadgeInfoOpen(true);
             try {
                 await changeActiveSearch({ active_search: 1 });

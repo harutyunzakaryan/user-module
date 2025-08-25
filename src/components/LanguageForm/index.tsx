@@ -59,7 +59,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
         }
     }, [previewMode]);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (languages.length === 0) {
             setIsEditing(true);
         }
@@ -130,6 +130,7 @@ const LanguageForm: React.FC<LanguageFormProps> = ({
             if (languages.length === 0) {
                 onCancel();
             }
+            fetchSelectedLanguages();
         } catch (error: any) {
             let errorMsg = t('error');
             try {

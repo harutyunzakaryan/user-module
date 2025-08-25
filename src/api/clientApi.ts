@@ -110,7 +110,8 @@ export const useClientApi = () => {
 
         profileImage: (params: BaseParams) => post('profile-image', params),
         deleteProfileImage: () => del('profile-image'),
-        addBulkSkills: (params: BaseParams) => post('user-skills/bulk-insert', params),
+        addBulkSkills: (params: { type: number; data: { skill_id: number; knowledge_level_id: string }[] }) =>
+            post('user-skills/bulk-insert', params),
         addBulkLang: (params: BaseParams) => post('user-languages/bulk-insert', params),
         setCommunications: (params: BaseParams) => post('user/communication', params),
         getCommunications: (params: BaseParams) => get('user/communication', params),

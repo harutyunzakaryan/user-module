@@ -55,9 +55,22 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
     const defaultProficiencyLevels = [t('beginner'), t('mid'), t('good'), t('excellent')];
     const { token } = theme.useToken();
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         fetchSelectedSkills();
     }, []);
+
+    useEffect(() => {
+        if (previewMode) {
+            setIsEditing(false);
+        }
+    }, [previewMode]);
+
+    useLayoutEffect(() => {
+        if (skills.length === 0) {
+            setIsEditing(true);
+        }
+    }, []);
+
 
     useLayoutEffect(() => {
         if (turnEditin) {
@@ -67,17 +80,6 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
         }
     }, [turnEditin]);
 
-    useEffect(() => {
-        if (skills.length === 0) {
-            setIsEditing(true);
-        }
-    }, []);
-
-    useEffect(() => {
-        if (previewMode) {
-            setIsEditing(false);
-        }
-    }, [previewMode]);
 
     const fetchSelectedSkills = async () => {
         const res = await getHardUserSkills();
@@ -125,6 +127,7 @@ const SkillsForm: React.FC<SkillsFormProps> = ({
             if (skills.length === 0) {
                 onCancel();
             }
+            fetchSelectedSkills();
         } catch (error: any) {
             let errorMsg = t('error');
             try {
