@@ -145,7 +145,8 @@ const CreateCV: React.FC = () => {
     const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
     const user = useAppSelector((state) => state.auth.user);
     const dispatch = useAppDispatch();
-    const progressPercent = user?.profile_completeness ?? 0;
+    const maxCompleteness = useAppSelector((state) => state.auth.maxCompleteness);
+    const progressPercent = maxCompleteness ?? 0;
 
     useEffect(() => {
         dispatch(loadUser());
@@ -375,8 +376,7 @@ const CreateCV: React.FC = () => {
     }, [user, skills]);
 
     useEffect(() => {
-        const userPersonalSkillIds =
-            user?.personal_skills?.map((s: any) => s.skill_id) || [];
+        const userPersonalSkillIds = user?.personal_skills?.map((s: any) => s.skill_id) || [];
         if (userPersonalSkillIds.length && skills.length) {
             const allPresent: boolean = userPersonalSkillIds.every((id: number) =>
                 skills.some((s: any) => s.id === id),
@@ -474,7 +474,10 @@ const CreateCV: React.FC = () => {
         }
     };
 
-    const handleRequestSkill = (values: { type: string; title: { en: string; am: string; ru: string } }) => {
+    const handleRequestSkill = (values: {
+        type: string;
+        title: { en: string; am: string; ru: string };
+    }) => {
         setIsRequestModalOpen(false);
     };
 
@@ -753,7 +756,7 @@ const CreateCV: React.FC = () => {
                     </div>
                 );
             case 'Professional skills':
-                return (
+                return skills.length > 0 ? (
                     <SkillsForm
                         hardSkills={hardSkills}
                         onCancel={() => {
@@ -769,9 +772,13 @@ const CreateCV: React.FC = () => {
                             console.log('Skills saved:', updatedSkills);
                         }}
                     />
+                ) : (
+                    <div className={styles.sectionContent}>
+                        <Text>{t('noDataAvailable')}</Text>
+                    </div>
                 );
             case 'Personal skills':
-                return (
+                return skills.length > 0 ? (
                     <PersonalSkillsForm
                         skills={skills}
                         personalSkillsForm={personalSkillsForm}
@@ -783,9 +790,13 @@ const CreateCV: React.FC = () => {
                         turnEditin={userSkills.length === 0 ? true : false}
                         previewMode={true}
                     />
+                ) : (
+                    <div className={styles.sectionContent}>
+                        <Text>{t('noDataAvailable')}</Text>
+                    </div>
                 );
             case 'Languages':
-                return (
+                return userLanguages.length > 0 ? (
                     <LanguageForm
                         onCancel={() => {
                             handleSectionCancel('Languages');
@@ -801,6 +812,10 @@ const CreateCV: React.FC = () => {
                         turnEditin={userLanguages.length === 0 ? true : false}
                         previewMode={true}
                     />
+                ) : (
+                    <div className={styles.sectionContent}>
+                        <Text>{t('noDataAvailable')}</Text>
+                    </div>
                 );
             case 'Video':
                 return (

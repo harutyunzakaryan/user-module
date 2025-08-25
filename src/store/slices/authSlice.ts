@@ -2,59 +2,60 @@ import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
 import { fetchUser, fetchAuthToken } from '../../api/clientApi';
 
 interface User {
-  id: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  profile_image: string;
-  is_private: boolean;
-  auth_key?: string; 
-  struct_id: string;
-  hidden_companies?: Array<{
-    id: number;
-    title: {
-      ru: string;
-      en: string;
-      am: string;
-    };
-  }>;
-  preferred_language_id?: number;
-  summary?: string;
-  hobbies?: string;
-  additional_info?: string;
-  active_search?: boolean;
-  personal_skills?: any;
-  video_url?: string;
-  upload_video_text?: string;
-  skills?: any;
-  languages?: any;
-  phone?: string;
-  age?: string;
-  job_type?: string;
-  start_date?: string;
-  driving_license?: number;
-  ready_to_relocate?: number;
-  ready_for_business_trips?: number;
-  address?: string;
-  current_address?: string;
-  salary?: string;
-  salary_currency?: number;
-  headline?: string;
-  twitter_profile?: string;
-  instagram_profile?: string;
-  facebook_profile?: string;
-  linkedin_profile?: string;
-  vkontakte_profile?: string;
-  youtube_profile?: string;
-  user_city_id?: number;
-  current_city_id?: number;
-  can_start?: string;
-  cv_lang_id?: number | null;
-  completeness?: number; 
-  max_completeness?: number; 
-  profile_completeness?: number; 
-  gender?: string;
-  birth_date?: string;
+    id: string;
+    first_name: string;
+    last_name: string;
+    email: string;
+    profile_image: string;
+    is_private: boolean;
+    auth_key?: string;
+    struct_id: string;
+    hidden_companies?: Array<{
+        id: number;
+        title: {
+            ru: string;
+            en: string;
+            am: string;
+        };
+    }>;
+    preferred_language_id?: number;
+    summary?: string;
+    hobbies?: string;
+    additional_info?: string;
+    active_search?: boolean;
+    personal_skills?: any;
+    video_url?: string;
+    upload_video_text?: string;
+    skills?: any;
+    languages?: any;
+    phone?: string;
+    age?: string;
+    job_type?: string;
+    start_date?: string;
+    driving_license?: number;
+    ready_to_relocate?: number;
+    ready_for_business_trips?: number;
+    address?: string;
+    current_address?: string;
+    salary?: string;
+    salary_currency?: number;
+    headline?: string;
+    twitter_profile?: string;
+    instagram_profile?: string;
+    facebook_profile?: string;
+    linkedin_profile?: string;
+    vkontakte_profile?: string;
+    youtube_profile?: string;
+    user_city_id?: number;
+    current_city_id?: number;
+    can_start?: string;
+    cv_lang_id?: number | null;
+    completeness?: number;
+    max_completeness?: number;
+    profile_completeness?: number;
+    maxCompleteness?: number;
+    gender?: string;
+    birth_date?: string;
 }
 
 interface AuthState {
@@ -62,8 +63,8 @@ interface AuthState {
     user: User | null;
     loading: boolean;
     error: string | null;
-    token: string | null; 
-    maxCompleteness: number; 
+    token: string | null;
+    maxCompleteness: number;
 }
 
 const initialState: AuthState = {
@@ -71,14 +72,13 @@ const initialState: AuthState = {
     user: null,
     loading: false,
     error: null,
-    token: localStorage.getItem('authToken') || null, 
-    maxCompleteness: 0, 
+    token: localStorage.getItem('authToken') || null,
+    maxCompleteness: 0,
 };
-
 
 type LoadUserResponse = {
     user: User;
-    maxCompleteness: number; 
+    maxCompleteness: number;
     [key: string]: unknown;
 };
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     Typography,
     Button,
@@ -138,7 +138,8 @@ const CreateCV: React.FC = () => {
     const { getInternalUrl } = useLocalizedUrl();
     const user = useAppSelector((state) => state.auth.user);
     const dispatch = useAppDispatch();
-    const progressPercent = user?.profile_completeness ?? 0;
+    const maxCompleteness = useAppSelector((state) => state.auth.maxCompleteness);
+    const progressPercent = maxCompleteness ?? 0;
 
     const {
         getWorkExperience,
@@ -203,15 +204,6 @@ const CreateCV: React.FC = () => {
         userId: user?.id,
         isActiveSearch: !!user?.active_search,
     });
-
-    const memoizedTurnEditinForSkills = useMemo(
-        () => hardUserSkills.length === 0,
-        [hardUserSkills],
-    );
-    const memoizedTurnEditinForLanguages = useMemo(
-        () => userLanguages.length === 0,
-        [userLanguages],
-    );
 
     const sections = [
         {
@@ -1257,7 +1249,7 @@ const CreateCV: React.FC = () => {
                         onSave={(updatedSkills) => {
                             console.log('Skills saved:', updatedSkills);
                         }}
-                        turnEditin={memoizedTurnEditinForSkills}
+                        turnEditin={hardUserSkills.length === 0 ? true : false}
                     />
                 );
             case 'Personal skills':
@@ -1293,7 +1285,7 @@ const CreateCV: React.FC = () => {
                         onSave={(updatedLanguages) => {
                             console.log('Languages saved:', updatedLanguages);
                         }}
-                        turnEditin={memoizedTurnEditinForLanguages}
+                        turnEditin={userLanguages.length === 0 ? true : false}
                     />
                 );
             case 'Video':

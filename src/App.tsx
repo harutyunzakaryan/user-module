@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { CookiesProvider } from 'react-cookie'
+import { CookiesProvider } from 'react-cookie';
 import Layout from './components/Layout';
 import AppRoutes from './routes/AppRoutes';
 import NotFound from './pages/notFound/NotFound';
@@ -27,18 +27,8 @@ const AppWithTheme: React.FC = () => {
     }, [dispatch]);
 
     useEffect(() => {
-        const hasShownProfileTypeModal = localStorage.getItem('hasShownProfileTypeModal');
-
-        if (!hasShownProfileTypeModal) {
-            if ((user && user.cv_lang_id === null) || user === null) {
-                setModalOpen(true);
-                localStorage.setItem('hasShownProfileTypeModal', 'true');
-            } else {
-                setModalOpen(false);
-            }
-        } else if (user && user.cv_lang_id === null && hasShownProfileTypeModal === 'false') {
+        if (user && user.cv_lang_id === null) {
             setModalOpen(true);
-            localStorage.setItem('hasShownProfileTypeModal', 'true');
         } else {
             setModalOpen(false);
         }
@@ -49,7 +39,6 @@ const AppWithTheme: React.FC = () => {
     };
     const handleClose = () => {
         setModalOpen(false);
-        localStorage.setItem('hasShownProfileTypeModal', 'true');
     };
 
     return (
